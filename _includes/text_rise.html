@@ -1,0 +1,110 @@
+{%- comment -%} Headlines that come up one word at a time once they are properly on screen. Pass `targets` (a CSS selector list) to run it, or call
+window.sidRise(selector, step, base) from another script. The text is only hidden once this script has run, and reduced motion and print get the
+finished page. Include before motion.html, which skips anything already carrying data-mo. Never aim it at an element with data-livetype or
+data-breathe-text: those split their own characters. {%- endcomment -%}
+<style>
+  .cm [data-cm="rise"] .cm-w {
+    display: inline-block;
+    opacity: 0;
+    transform: translate3d(0, 0.7em, 0);
+    filter: blur(7px);
+    transition:
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: calc(var(--cm-base, 0ms) + var(--i) * var(--cm-step, 34ms));
+  }
+  .cm [data-cm="rise"].cm-in .cm-w {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+  @media print {
+    .cm [data-cm] .cm-w {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>
+<script>
+  (function () {
+    "use strict";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+    if (!window.sidRise) {
+      var waiting = [];
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            entry.target.classList.add("cm-in");
+          });
+        },
+        { rootMargin: "0px 0px -9% 0px", threshold: 0.01 }
+      );
+
+      window.sidSplit = function (el) {
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        var nodes = [];
+        var words = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+          if (!node.nodeValue.trim()) return;
+          var frag = document.createDocumentFragment();
+          node.nodeValue.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(" "));
+              return;
+            }
+            var span = document.createElement("span");
+            span.className = "cm-w";
+            span.style.setProperty("--i", words.length);
+            span.textContent = part;
+            words.push(span);
+            frag.appendChild(span);
+          });
+          node.parentNode.replaceChild(frag, node);
+        });
+        return words;
+      };
+
+      window.sidRise = function (selector, step, base) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), function (el) {
+          if (el.hasAttribute("data-cm")) return;
+          var words = window.sidSplit(el);
+          if (!words.length) return;
+          /* A long line still finishes within about a second. */
+          el.style.setProperty("--cm-step", Math.min(step || 60, 900 / words.length) + "ms");
+          if (base) el.style.setProperty("--cm-base", base + "ms");
+          el.setAttribute("data-cm", "rise");
+          el.setAttribute("data-mo", "words");
+          waiting.push(el);
+          /* Two frames so the first paint holds the start state, then it plays. */
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              io.observe(el);
+            });
+          });
+        });
+        document.documentElement.classList.add("cm");
+      };
+
+      /* Anything already scrolled past by a jump is finished, never left blank. */
+      window.addEventListener(
+        "scroll",
+        function () {
+          for (var i = waiting.length - 1; i >= 0; i--) {
+            if (waiting[i].classList.contains("cm-in")) waiting.splice(i, 1);
+            else if (waiting[i].getBoundingClientRect().bottom < 0) waiting[i].classList.add("cm-in");
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    {% if include.targets %}window.sidRise("{{ include.targets }}", 70);{% endif %}
+  })();
+</script>

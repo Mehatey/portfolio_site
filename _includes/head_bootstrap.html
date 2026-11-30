@@ -4,6 +4,29 @@ measurements: fourteen rAF loops and twenty two canvases put the home page at 13
 <script src="{{ site.baseurl }}/assets/js/motion-budget.js"></script>
 <script src="{{ site.baseurl }}/assets/js/tab-life.js" defer></script>
 <script>
+  /* Coming back from a case study, its cover travels home to the card it came from. Registered in the head because
+     pagereveal fires before the first frame. Only a card that is actually on screen takes it. */
+  window.addEventListener("pagereveal", function (e) {
+    if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    if (location.search.indexOf("p=") > -1) return;
+    var from = new URL(navigation.activation.from.url).pathname;
+    var cards = document.querySelectorAll("a.wk-card, a.sel__card");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].pathname !== from) continue;
+      var media = cards[i].querySelector("img");
+      if (!media) continue;
+      var r = media.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 40) continue;
+      media.style.viewTransitionName = "project-hero";
+      var clear = function () {
+        media.style.viewTransitionName = "";
+      };
+      e.viewTransition.finished.then(clear, clear);
+      return;
+    }
+  });
+</script>
+<script>
   // Theme + cursor bootstrap — runs in <head> before any body paint to avoid flash of wrong theme
   // and to gate cursor: none rules. Saved theme wins; new visitors start in light mode.
   (function () {

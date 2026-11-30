@@ -1,0 +1,82 @@
+{%- comment -%} Pictures open from the bottom edge as they arrive, easing out of a slight zoom, and a row opens left to right. Pass `targets`, a CSS
+selector list for the frames. It plays once, then removes itself so hover effects and shadows behave as before. Only individual `scale` is used on the
+picture, so existing hover transforms still work. {%- endcomment -%}
+<style>
+  [data-unmask] {
+    clip-path: inset(100% 0 0 0);
+  }
+  [data-unmask] img {
+    scale: 1.24;
+  }
+  [data-unmask].is-unmasked {
+    clip-path: inset(-80px -80px -80px -80px);
+    transition: clip-path 1.15s cubic-bezier(0.7, 0, 0.18, 1) var(--um-d, 0ms) !important;
+  }
+  [data-unmask].is-unmasked img {
+    scale: 1;
+    transition: scale 1.7s cubic-bezier(0.16, 1, 0.3, 1) var(--um-d, 0ms) !important;
+  }
+  @media print {
+    [data-unmask] {
+      clip-path: none;
+    }
+    [data-unmask] img {
+      scale: 1;
+    }
+  }
+</style>
+<script>
+  (function () {
+    "use strict";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    var frames = [].slice.call(document.querySelectorAll("{{ include.targets }}"));
+    if (!frames.length) return;
+
+    function open(frame) {
+      if (!frame.hasAttribute("data-unmask") || frame.classList.contains("is-unmasked")) return;
+      var left = frame.getBoundingClientRect().left;
+      frame.style.setProperty("--um-d", Math.round(Math.max(0, left / window.innerWidth) * 260) + "ms");
+      frame.classList.add("is-unmasked");
+      setTimeout(function () {
+        frame.removeAttribute("data-unmask");
+        frame.classList.remove("is-unmasked");
+      }, 2200);
+    }
+
+    /* The parent is observed, because a fully clipped frame can read as off screen. */
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          entry.target.__unmask.forEach(open);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+    var parents = [];
+    frames.forEach(function (frame) {
+      /* Anything already passed on load stays as it is. */
+      if (frame.getBoundingClientRect().bottom < 0) return;
+      frame.setAttribute("data-unmask", "");
+      var parent = frame.parentElement;
+      if (!parent.__unmask) {
+        parent.__unmask = [];
+        parents.push(parent);
+      }
+      parent.__unmask.push(frame);
+    });
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        parents.forEach(function (p) {
+          io.observe(p);
+        });
+      });
+    });
+    window.addEventListener("beforeprint", function () {
+      frames.forEach(function (f) {
+        f.removeAttribute("data-unmask");
+      });
+    });
+  })();
+</script>

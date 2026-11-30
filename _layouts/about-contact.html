@@ -1669,6 +1669,95 @@
         filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
       }
 
+      /* ── THE TIMELINE DRAWS ITSELF ────────────────────────────────────
+         A rail beside Experience and Education fills as the list is read,
+         and each marker lights as its row passes. It sits in the margin, so
+         the text keeps its left edge, and nothing is ever hidden. */
+      .exp-list {
+        position: relative;
+      }
+      .exp-list::before,
+      .exp-list::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        bottom: 8px;
+        left: -20px;
+        width: 1px;
+        background: color-mix(in srgb, var(--ink) 14%, transparent);
+      }
+      .exp-list::after {
+        width: 2px;
+        left: -20.5px;
+        background: var(--accent);
+        transform-origin: 50% 0;
+      }
+      .exp-list .exp-role {
+        position: relative;
+      }
+      .exp-list .exp-role::before {
+        content: "";
+        position: absolute;
+        top: 0.5em;
+        left: -24px;
+        width: 9px;
+        height: 9px;
+        border-radius: 2px;
+        background: var(--accent);
+      }
+      @supports (animation-timeline: view()) {
+        @media (prefers-reduced-motion: no-preference) {
+          .exp-list {
+            view-timeline: --exp block;
+          }
+          .exp-list::after {
+            animation: expFill linear both;
+            animation-timeline: --exp;
+            animation-range: entry 20% cover 62%;
+          }
+          .exp-list .exp-role::before {
+            animation: expMark linear both;
+            animation-timeline: view();
+            animation-range: entry 40% cover 38%;
+          }
+          .recog-pin {
+            animation: pinPop linear both;
+            animation-timeline: view();
+            animation-range: entry 20% cover 34%;
+          }
+        }
+      }
+      @keyframes expFill {
+        from {
+          transform: scaleY(0);
+        }
+      }
+      @keyframes expMark {
+        from {
+          scale: 0.2;
+          opacity: 0.25;
+          rotate: -90deg;
+        }
+      }
+      @keyframes pinPop {
+        from {
+          scale: 0.3;
+          rotate: -18deg;
+          opacity: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .exp-list::before {
+          left: -14px;
+        }
+        .exp-list::after {
+          left: -14.5px;
+        }
+        .exp-list .exp-role::before {
+          left: -18px;
+        }
+      }
+
       /* ── THE SHINE ────────────────────────────────────────────────────
          A narrow diagonal highlight that crosses the row once on hover.
          It is masked to the row and sits under the type, so it lights the
@@ -3906,7 +3995,8 @@
       </div>
     </main>
 
-    {% include live_type.html %} {% include motion.html %} {% include site_footer.html hide_ticker=true %} {% include cursor_fluid.html %}
+    {% include live_type.html %} {% include text_rise.html targets=".about-grid .g-label, .about-caps > .g-label, .faq-section .g-label" %} {% include
+    motion.html %} {% include site_footer.html hide_ticker=true %} {% include cursor_fluid.html %}
 
     <script>
       (function () {

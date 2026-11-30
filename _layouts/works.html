@@ -363,6 +363,80 @@
         border-color: color-mix(in srgb, var(--wk-ink) 62%, transparent);
         background: color-mix(in srgb, var(--wk-ink) 7%, transparent);
       }
+      /* One highlight that slides to the chosen filter. Without script the rule above still marks it. */
+      .wk-filters.has-ink {
+        position: relative;
+      }
+      /* With the shelf filtered away, the one lane left sits straight under the filters. */
+      .wk-featured[hidden] ~ .wk-lane {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+      .wk-filters.has-ink .wk-pill.is-on {
+        border-color: transparent;
+        background: transparent;
+      }
+      .wk-pill {
+        position: relative;
+        z-index: 1;
+      }
+      .wk-pill-ink {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--wk-ink) 62%, transparent);
+        background: color-mix(in srgb, var(--wk-ink) 7%, transparent);
+        pointer-events: none;
+        transition:
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      /* While filtering, the page holds still and only the cards travel. */
+      html.is-filtering::view-transition-old(root) {
+        display: none;
+      }
+      html.is-filtering::view-transition-new(root) {
+        animation: none;
+      }
+      html.is-filtering .studio-nav {
+        view-transition-name: wk-nav;
+      }
+      html.is-filtering::view-transition-group(wk-nav) {
+        z-index: 20;
+      }
+      html.is-filtering::view-transition-group(*) {
+        animation-duration: 0.6s;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      html.is-filtering::view-transition-new(*):only-child {
+        animation: wkEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      html.is-filtering::view-transition-old(*):only-child {
+        animation: wkLeave 0.25s ease both;
+      }
+      @keyframes wkEnter {
+        from {
+          opacity: 0;
+          transform: translateY(28px) scale(0.94);
+        }
+      }
+      @keyframes wkLeave {
+        to {
+          opacity: 0;
+          transform: scale(0.94);
+        }
+      }
+      /* Six in a lane left one card alone on the last row. It closes the lane as a wide frame instead. */
+      @media (min-width: 1081px) {
+        .wk-lane .wk-grid > li:nth-child(6):last-child {
+          grid-column: 1 / -1;
+        }
+        .wk-lane .wk-grid > li:nth-child(6):last-child .wk-cover {
+          aspect-ratio: 21 / 9;
+        }
+      }
       .wk-pill.is-on span {
         opacity: 1;
       }
@@ -1621,7 +1695,7 @@
                   />{% else %}<img
                     src="{{ site.baseurl }}{{ img_base }}-900.webp"
                     srcset="{{ site.baseurl }}{{ img_base }}-480.webp 480w, {{ site.baseurl }}{{ img_base }}-900.webp 900w, {{ site.baseurl }}{{ w.img }} {{ w.imgw }}w"
-                    sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), {% if forloop.first %}min(900px, 62vw){% else %}min(500px, 33vw){% endif %}"
+                    sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), {% if forloop.first %}min(900px, 62vw){% elsif forloop.index == 6 and forloop.last %}calc(100vw - 116px){% else %}min(500px, 33vw){% endif %}"
                     alt="{{ w.title }}"
                     {%
                     if
@@ -1737,8 +1811,41 @@
           var shelfCount = shelf ? shelf.querySelector(".wk-lane-n") : null;
           if (!pills.length || !lanes.length) return;
 
+          var nav = document.querySelector(".wk-filters");
+          var ink = document.createElement("span");
+          ink.className = "wk-pill-ink";
+          ink.setAttribute("aria-hidden", "true");
+          nav.appendChild(ink);
+          function placeInk() {
+            var on = nav.querySelector(".wk-pill.is-on");
+            if (!on) return;
+            ink.style.width = on.offsetWidth + "px";
+            ink.style.height = on.offsetHeight + "px";
+            ink.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+          }
+          nav.classList.add("has-ink");
+          placeInk();
+          window.addEventListener("resize", placeInk, { passive: true });
+          if (document.fonts) document.fonts.ready.then(placeInk);
+
+          /* Names only the cards near the screen, and only for the length of the move. */
+          function nameCards() {
+            [].slice.call(document.querySelectorAll(".wk-card")).forEach(function (card, i) {
+              var r = card.getBoundingClientRect();
+              var near = card.offsetParent !== null && r.bottom > -200 && r.top < window.innerHeight + 400;
+              card.style.viewTransitionName = near ? "wk-card-" + i : "";
+            });
+          }
+          function clearNames() {
+            [].slice.call(document.querySelectorAll(".wk-card")).forEach(function (card) {
+              card.style.viewTransitionName = "";
+            });
+            document.documentElement.classList.remove("is-filtering");
+          }
+
           pills.forEach(function (btn) {
             btn.addEventListener("click", function () {
+              if (btn.classList.contains("is-on")) return;
               var want = btn.getAttribute("data-filter");
               /* The filter is part of the address, so /works/#ai can be sent to
                  someone and a refresh keeps it. replaceState, not a new entry:
@@ -1746,18 +1853,19 @@
               try {
                 history.replaceState(null, "", want === "all" ? location.pathname + location.search : "#" + want);
               } catch (_) {}
-              pills.forEach(function (b) {
-                b.classList.toggle("is-on", b === btn);
-                b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-              });
-              lanes.forEach(function (sec) {
-                var lane = sec.getAttribute("data-lane");
-                /* A lane with no data-lane is the unfiled section, which only
+              function apply() {
+                pills.forEach(function (b) {
+                  b.classList.toggle("is-on", b === btn);
+                  b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+                });
+                lanes.forEach(function (sec) {
+                  var lane = sec.getAttribute("data-lane");
+                  /* A lane with no data-lane is the unfiled section, which only
                    ever shows under "All" -- it is the catch-all and belongs to
                    no filter. */
-                sec.hidden = want !== "all" && lane !== want;
-              });
-              /* ── AND THE SHELF FILTERS WITH THEM ──────────────────────
+                  sec.hidden = want !== "all" && lane !== want;
+                });
+                /* ── AND THE SHELF FILTERS WITH THEM ──────────────────────
                  Sid: "check that the filters on the work page work properly."
 
                  They ran, but the numbers lied. The pills count every visible
@@ -1772,33 +1880,30 @@
                  So the shelf answers the filter too, and the heading says
                  which set it is showing. Every pill now renders its own
                  number. */
-              featuredCards.forEach(function (li) {
-                li.hidden = want !== "all" && li.getAttribute("data-lane") !== want;
+                featuredCards.forEach(function (li) {
+                  li.hidden = want !== "all" && li.getAttribute("data-lane") !== want;
+                });
+                if (shelf) {
+                  var left = featuredCards.filter(function (li) {
+                    return !li.hidden;
+                  }).length;
+                  shelf.hidden = left === 0;
+                  if (shelfCount) shelfCount.textContent = left;
+                }
+                placeInk();
+              }
+              /* The cards that stay glide to their new places, the rest leave and arrive. */
+              if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                apply();
+                return;
+              }
+              document.documentElement.classList.add("is-filtering");
+              nameCards();
+              var move = document.startViewTransition(function () {
+                apply();
+                nameCards();
               });
-              if (shelf) {
-                var left = featuredCards.filter(function (li) {
-                  return !li.hidden;
-                }).length;
-                shelf.hidden = left === 0;
-                if (shelfCount) shelfCount.textContent = left;
-              }
-              /* A filter that cuts reads as a glitch. The cards now settle in
-                 with a short stagger, so the change is a reply to the click.
-                 Skipped for reduced motion and where WAAPI is missing. */
-              if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && document.body.animate) {
-                var shown = [].slice.call(document.querySelectorAll(".wk-card")).filter(function (c) {
-                  return c.offsetParent !== null && c.getBoundingClientRect().top < window.innerHeight * 1.5;
-                });
-                shown.slice(0, 14).forEach(function (c, i) {
-                  c.animate(
-                    [
-                      { opacity: 0, transform: "translateY(14px)" },
-                      { opacity: 1, transform: "none" },
-                    ],
-                    { duration: 480, delay: i * 40, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }
-                  );
-                });
-              }
+              move.finished.then(clearNames, clearNames);
             });
           });
           /* Open on the lane named in the address, if any. */
@@ -1838,8 +1943,8 @@
       </script>
     </main>
 
-    {% include motion_covers.html %} {% include work_quick.html %} {% include live_type.html %} {% include hero_morph.html %} {% include
-    site_footer.html compact=true %} {% include cursor_fluid.html %}
+    {% include motion_covers.html %} {% include work_quick.html %} {% include live_type.html %} {% include text_rise.html targets=".wk-lane-head h3"
+    %} {% include hero_morph.html %} {% include site_footer.html compact=true %} {% include cursor_fluid.html %}
     <!-- scroll_length.html (the right-edge reading rail) removed: two
          indicators for one thing. The top .progress-bar is the one kept. -->
     {% comment %} ── THE LENS BAND CAME OUT ──────────────────────────────────────────────── Sid: "in Works, there is this rectangle which is sticky

@@ -1380,3 +1380,17 @@ Sid on /mool/: the one-liner was too big, text did not animate while scrolling, 
 - When and Role tags hide while they would cover text. The jump list is hidden on phones.
 - The 0.6px caption "breathing" was removed because it split the same text a second time.
 - Mool: shorter captions and the two moving image strips are back. Works: air above the first lane.
+
+## 30 Nov, second pass: motion and transitions across the site
+
+- Cover transitions go both ways. Home cards and the next project panel morph into the case study (`hero_morph.html`),
+  and going back shrinks the cover into its card (`pagereveal` in `head_bootstrap.html`). On the case study,
+  `case_interactions.html` drops the hero's name on `pageswap` when the hero is off screen.
+- `text_rise.html` raises headlines word by word (Home, Works lanes, About labels, Play, AI experiments). Do not aim it
+  at `data-livetype` or `data-breathe-text` elements. `case_motion.html` builds on it.
+- `media_unmask.html` opens pictures from the bottom on Home and Play. It removes its own attributes afterwards.
+- Works filters use a same document view transition and a sliding highlight. A sixth card in a lane spans the row.
+- About: a rail fills beside Experience and Education, award pins pop. Body text is never hidden.
+- Case studies: pointer light on decision cards, smooth "Full reasoning", a Copy email button, press feedback site wide.
+- The Works grid still has no entry animation, on Sid's earlier call.
+- To test a navigation in puppeteer, click through `element.click()` and wait. `waitForNavigation` times out here.

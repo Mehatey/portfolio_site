@@ -45,9 +45,11 @@
        list is deliberately explicit rather than "any link with an image in
        it" — the footer strip, the nav and the chapter map all contain images
        inside links and none of them leads to a case-study hero. */
-    var SOURCES = ".wk-card, .gal-link, .proj-next";
+    var SOURCES = ".wk-card, .gal-link, .proj-next, .sel__card, .nextscroll__pin";
 
     function clearAll() {
+      var own = document.querySelector(".hero-video");
+      if (own) own.style.viewTransitionName = "";
       var marked = document.querySelectorAll("[data-vt-marked]");
       for (var i = 0; i < marked.length; i++) {
         marked[i].style.viewTransitionName = "";
@@ -64,10 +66,15 @@
            anywhere and marking it would leave a stray name behind. */
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
 
-        var media = link.querySelector("img, video");
+        var media = link.querySelector(".nextscroll__cover--fill") || link.querySelector("img, video");
         if (!media) return;
+        /* A moving cover is two layers, so the frame travels rather than the still under it. */
+        if (link.querySelector("video[data-motion-cover]")) media = media.parentElement;
 
         clearAll();
+        /* On a case study the hero already holds the name, and only one element may. */
+        var own = document.querySelector(".hero-video");
+        if (own) own.style.viewTransitionName = "none";
         media.style.viewTransitionName = NAME;
         media.setAttribute("data-vt-marked", "");
       },
