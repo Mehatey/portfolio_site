@@ -40,7 +40,10 @@ reflection: >
   What surprised me was how much the voice carried the experience. The visuals set the stage, but the moment the tree spoke, everything changed. The right pacing made it feel alive. The wrong pacing made it feel like a demo. That line was narrower than I expected, and finding it took more iteration than any technical problem.
 refl_bg: "15.bloom-vp/lotus.mp4"
 decisions:
-  - choice: "Made attention the only input and removed the controls"
+  - title: "Attention is the only input"
+    short: "No menus or panels. The tree responds to gaze and voice."
+    cost: "When the voice mishears, there is no easy way to recover."
+    choice: "Made attention the only input and removed the controls"
     why: >
       Every spatial demo answers the question of what you can do here. The thesis question was whether presence
       alone could hold someone, so there is no menu, no pinch-to-open, no settings panel anywhere in the room. Gaze
@@ -48,7 +51,10 @@ decisions:
     tradeoff: >
       There is no way to recover from a misunderstanding. When the voice mishears, the user has no control to reach
       for and no obvious way to steer, and more than one tester sat through a stretch they had no idea how to leave.
-  - choice: "Slowed the voice past the point that felt comfortable"
+  - title: "A slower voice"
+    short: "The pauses are the content, so silence is held after each question."
+    cost: "The first ninety seconds can feel broken."
+    choice: "Slowed the voice past the point that felt comfortable"
     why: >
       Conversational AI defaults to fast turn-taking because latency reads as failure. Here the pauses were the
       content. Response timing was stretched deliberately and the silence after a question was held rather than
@@ -56,7 +62,10 @@ decisions:
     tradeoff: >
       The first ninety seconds feel broken. Several testers assumed the app had hung before they understood that the
       pacing was the point, and I never found an onboarding line that fixes this without spoiling it.
-  - choice: "Placed the tree at conversational distance instead of filling the room"
+  - title: "Conversation distance"
+    short: "At about two metres the tree feels like someone to talk with."
+    cost: "Less spectacle, and small rooms can clip the placement."
+    choice: "Placed the tree at conversational distance instead of filling the room"
     why: >
       The instinct on Vision Pro is scale, because scale is what the device does that a screen cannot. But a tree at
       room scale turns the person wearing the headset into an audience. At roughly two metres, sized to be looked at

@@ -47,7 +47,10 @@ refl_source: Stuart Campbell
 refl_role: "Founder: EyeJack"
 refl_bg: "1.met/12.webp"
 decisions:
-  - choice: "Captured 25 artworks on a phone instead of bringing production gear into the museum"
+  - title: "Captured on a phone"
+    short: "A production rig would have ended an unsanctioned show on day one."
+    cost: "Gallery light meant some scans took five attempts."
+    choice: "Captured 25 artworks on a phone instead of bringing production gear into the museum"
     why: >
       The exhibition was unsanctioned. Anything that read as a production setup (a rig, lighting, a tripod) would
       have ended the project on the first day. A phone in a gallery is invisible. The entire capture pipeline was
@@ -56,7 +59,10 @@ decisions:
       Scan quality was hostage to gallery lighting and to how long I could circle an object without drawing
       attention. Several pieces took four or five attempts, and a few in the darker rooms never reached a mesh I was
       willing to ship.
-  - choice: "Anchored to Niantic Lightship VPS rather than to markers or GPS"
+  - title: "Anchored to the room"
+    short: "Niantic VPS places art without markers or GPS."
+    cost: "It either localises or it doesn't. No graceful fallback."
+    choice: "Anchored to Niantic Lightship VPS rather than to markers or GPS"
     why: >
       The overlays had to sit registered to the actual artwork, inside a building where GPS is useless and where you
       cannot attach a marker to a wall. Visual positioning localises against the space itself, which was the only
@@ -65,7 +71,10 @@ decisions:
       It made the work dependent on a third-party localisation service and on visitors carrying a compatible device.
       Where the VPS map was thin the content drifted, and there is no graceful degradation: it either localises or
       it does not.
-  - choice: "Let the artists' interpretations lead and kept the AR craft quiet"
+  - title: "Kept the AR quiet"
+    short: "The artists' readings lead. The effects stay out of the way."
+    cost: "Less impressive in a thirty second clip."
+    choice: "Let the artists' interpretations lead and kept the AR craft quiet"
     why: >
       The reflex in AR is to prove the technology. Here the technology was a delivery mechanism for someone else's
       reading of a museum object, and any effect that pulled attention toward the rendering pulled it away from the

@@ -31,12 +31,18 @@ highlights:
   - value: 2020
     label: self-initiated study
 decisions:
-  - choice: "Started from conversations with my father, who studies Jain philosophy, instead of from visual references"
+  - title: "Started with my father"
+    short: "He studies Jain philosophy, so I learned the ideas before choosing any visuals."
+    cost: "No visual library to borrow. Everything came from the source."
+    choice: "Started from conversations with my father, who studies Jain philosophy, instead of from visual references"
     why: >
       Translating Jain philosophy into design meant carrying responsibility alongside the aesthetics. Understanding these ideas from the inside, before any visual decision, changed how I approached the system that followed.
     tradeoff: >
       There was no existing visual library to adapt. The vocabulary for stories, symbols, and sculpture had to be built from the source material rather than borrowed from comparable apps.
-  - choice: "Carried one identity across the app, the book, and physical touchpoints like temple cards and stands"
+  - title: "One identity, screen to temple"
+    short: "App, book, temple cards and stands share one system."
+    cost: "It had to survive small black and white print."
+    choice: "Carried one identity across the app, the book, and physical touchpoints like temple cards and stands"
     why: >
       The work depended on staying faithful to the source, so type, colour, and compositional patterns had to interpret the material rather than just decorate it, and that interpretation needed to hold from a phone screen to a card left at the foot of an idol.
     tradeoff: >

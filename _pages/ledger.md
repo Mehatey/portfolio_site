@@ -57,27 +57,42 @@ highlights:
   - value: "2"
     label: interface modes, light and dark
 decisions:
-  - choice: "Scored whether a submission is complete separately from whether it is good"
+  - title: "Complete is not good"
+    short: "Completeness and quality are scored separately."
+    cost: "One more column on screen."
+    choice: "Scored whether a submission is complete separately from whether it is good"
     why: >
       Those two questions arrive at the same moment, and a single star rating collapses them: a candidate who shipped strong work with no README would score the same as one who shipped nothing. Splitting them means every score afterward means something narrower and more honest.
     tradeoff: >
       Pulling them apart cost a column of screen a single combined score would not have needed.
-  - choice: "Wrote an anchored rubric with a behavioural description for every point on every criterion"
+  - title: "An anchored rubric"
+    short: "Every score has a described behaviour, so reviews stay consistent."
+    cost: "It is the heaviest thing on the page."
+    choice: "Wrote an anchored rubric with a behavioural description for every point on every criterion"
     why: >
       It is the reason a reviewer can score consistently at submission nineteen instead of drifting from submission one.
     tradeoff: >
       It is also the heaviest thing on the page. I would want to watch somebody use it for an hour before defending the weight.
-  - choice: "Scored product judgment, craft, implementation, and communication as four separate numbers instead of one rating"
+  - title: "Four scores, not stars"
+    short: "Separate axes stop one strong impression colouring everything."
+    cost: "Four calls per submission instead of one."
+    choice: "Scored product judgment, craft, implementation, and communication as four separate numbers instead of one rating"
     why: >
       A single star rating invites halo bias: one strong first impression bleeds into every other dimension. Four axes make it visible when someone writes a beautiful README but builds carelessly, or the reverse.
     tradeoff: >
       Four decisions per submission instead of one. The anchored wording from the rubric above is what keeps that from feeling slower than it is worth.
-  - choice: "Tagged every item in a candidate's stack as detected evidence or an unverified claim, instead of one flat list"
+  - title: "Evidence or claim"
+    short: "Each stack item is tagged as detected or unverified."
+    cost: "Only works if detection is honest."
+    choice: "Tagged every item in a candidate's stack as detected evidence or an unverified claim, instead of one flat list"
     why: >
       Review tools tend to render whatever a candidate typed as though it were fact. Marking the difference costs one visual token and changes how much weight a reviewer gives the rest of the page.
     tradeoff: >
       It only means anything if detection is honest. A badge that claims to have checked something it has not would be worse than no badge at all.
-  - choice: "Gave a submitted verdict a six second undo instead of only confirming it went through"
+  - title: "Six seconds to undo"
+    short: "A verdict on someone's work deserves a way back."
+    cost: "Very little. It was cheap to build."
+    choice: "Gave a submitted verdict a six second undo instead of only confirming it went through"
     why: >
       Recording a judgment on someone's work is the one action in the tool that most deserves a way back. People change their mind in the second after clicking, and a tool that makes correction expensive quietly encourages a wrong verdict to stand.
     tradeoff: >

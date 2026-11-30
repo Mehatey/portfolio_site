@@ -38,17 +38,26 @@ cover_summary: Care discovery redesigned around urgency, helping drive $13.6M+ i
 reflection: >
   Anxious patients pay for every extra option, so the first fold carries only what they need now. Sorting care by urgency, instead of the health system's internal structure, gave patients one entry point and directed routine demand toward virtual and preventive care.
 decisions:
-  - choice: "Organised care around urgency"
+  - title: "Organised around urgency"
+    short: "Patients can answer one thing fast: how soon they need care."
+    cost: "Teams could no longer lead with their own service."
+    choice: "Organised care around urgency"
     why: >
       The old page reflected the hospital's internal structure. We reframed it around a question patients could answer immediately: how soon do you need care?
     tradeoff: >
       Several internal teams wanted their service surfaced first. The urgency model gave every service more qualified demand instead.
-  - choice: "Put actions in the first screen"
+  - title: "Actions on the first screen"
+    short: "Core choices come first. Explanation waits one layer down."
+    cost: "Cost and eligibility moved one click deeper."
+    choice: "Put actions in the first screen"
     why: >
       Important actions were buried beneath copy a stressed patient was unlikely to read. We surfaced the core choices first and moved explanation into progressive layers.
     tradeoff: >
       Cost, eligibility, and clinical nuance moved one click deeper so the first screen stayed actionable.
-  - choice: "Joined patient clarity to the business goal"
+  - title: "Clarity that serves the goal"
+    short: "Routine care follows the same path, away from the emergency room."
+    cost: "Promotions never outrank an immediate care need."
+    choice: "Joined patient clarity to the business goal"
     why: >
       The brief also needed to move routine demand away from the emergency room. Labs, checkups, and preventive care became part of the same urgency-led path.
     tradeoff: >

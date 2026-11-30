@@ -39,7 +39,10 @@ reflection: >
   The installation worked best when the space held still. Darker rooms, fewer people, quieter conditions. What surprised me was how much the lighting and acoustic setup shaped the experience before anyone even looked at the screen. Design kept expanding to include things I had not thought of as design.
 refl_bg: "4.mandala/blobs.mp4"
 decisions:
-  - choice: "Asked one question and refused to add a second"
+  - title: "One question only"
+    short: "Who are you? Everything that did not serve it was cut."
+    cost: "The second minute feels much like the first."
+    choice: "Asked one question and refused to add a second"
     why: >
       Installations drift toward becoming systems with several modes. Holding to a single prompt meant the
       generative visuals had nothing to explain and the visitor had nothing to complete. The room only had to
@@ -47,7 +50,10 @@ decisions:
     tradeoff: >
       It gave the piece a low ceiling. Visitors who wanted somewhere further to go found the second minute much like
       the first, and there is nothing waiting to reward them for staying.
-  - choice: "Tuned for a dark, near-empty room rather than for a gallery floor"
+  - title: "Made for a quiet room"
+    short: "It works best when the space is dark and still."
+    cost: "It does not survive a busy opening."
+    choice: "Tuned for a dark, near-empty room rather than for a gallery floor"
     why: >
       In testing the piece worked in direct proportion to how still the space was. Rather than harden it against
       noise and crowds, I tuned the setup for the condition where it was strongest and staged the entry to slow
@@ -55,7 +61,10 @@ decisions:
     tradeoff: >
       It does not survive a busy opening. In the conditions where most people actually encounter work like this, the
       piece is at its weakest. That is a real limitation, not a preference.
-  - choice: "Used body tracking as a slow influence rather than as direct control"
+  - title: "Tracking that moves slowly"
+    short: "Your body shapes growth over seconds, so it can't be performed."
+    cost: "Some visitors never noticed it was responding."
+    choice: "Used body tracking as a slow influence rather than as direct control"
     why: >
       MediaPipe makes one-to-one mapping easy, and one-to-one mapping turns an installation into a mirror: people
       start testing what the system does instead of being in the room with it. The tracking feeds the mandala's

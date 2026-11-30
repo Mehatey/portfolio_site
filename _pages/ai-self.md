@@ -30,12 +30,18 @@ highlights:
   - value: Solo
     label: research & prototyping
 decisions:
-  - choice: "Designed Chaise as a mascot that becomes a companion over time, not a chat assistant you open and close"
+  - title: "A companion, not a chatbot"
+    short: "Chaise is a mascot that grows familiar over time."
+    cost: "When presence turns into intrusion is still unresolved."
+    choice: "Designed Chaise as a mascot that becomes a companion over time, not a chat assistant you open and close"
     why: >
       If an AI perceives pattern rather than meaning, the real design question isn't what it can answer, it's what it feels like to have that living alongside you all day.
     tradeoff: >
       That question, when presence becomes intrusion, is one I raised and did not resolve. Chaise is a design concept, not a tested one.
-  - choice: "Let AI Self stay rough rather than polish it, in Unity, a tool I was learning for the first time"
+  - title: "Left it rough"
+    short: "A system building a room from what it learned shouldn't look finished."
+    cost: "Some roughness is just me being new to Unity."
+    choice: "Let AI Self stay rough rather than polish it, in Unity, a tool I was learning for the first time"
     why: >
       The roughness fit the premise: a system trying to understand humanity by building a room out of everything it had learned shouldn't look finished.
     tradeoff: >

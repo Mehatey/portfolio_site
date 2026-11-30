@@ -49,7 +49,10 @@ refl_bg: "5.mool/reflection.png"
 reflection: >
   Regional motifs carry the brand through illustration, empty states and confirmations, while balances, dates and account numbers remain neutral and precise. The split lets the interface feel locally familiar without making financial information decorative.
 decisions:
-  - choice: "Built the folk-art vocabulary into the system, not onto it"
+  - title: "Folk art inside the system"
+    short: "Regional motifs live in illustrations, empty states and confirmations."
+    cost: "Slower to extend. New screens need someone who knows the references."
+    choice: "Built the folk-art vocabulary into the system, not onto it"
     why: >
       Every fintech product aimed at this audience looked like a Western banking app that had been translated. The
       visual language itself said the product came from somewhere else. Regional motifs went into the illustration
@@ -59,7 +62,10 @@ decisions:
       It made the design system slow to extend. A new screen could not be assembled from generic components.
       Someone had to decide which regional vocabulary it belonged to, and that decision needed a person who knew the
       reference.
-  - choice: "Kept the numbers plain while the rest of the interface stayed rich"
+  - title: "Plain numbers"
+    short: "Balances and dates stay neutral, high contrast and tabular."
+    cost: "Dense screens still feel split between two voices."
+    choice: "Kept the numbers plain while the rest of the interface stayed rich"
     why: >
       Trust in a banking app is won or lost at the balance. Whatever richness the surrounding screen carried,
       amounts, dates and account numbers stayed in one neutral face at high contrast with tabular figures, so
@@ -67,7 +73,10 @@ decisions:
     tradeoff: >
       The two voices share a screen, and on the dense views (statements, full transaction history) the split reads
       as unresolved rather than deliberate. It is the part of the system I would rebuild first.
-  - choice: "Designed for a first-time smartphone user, not a first-time banking user"
+  - title: "One step per screen"
+    short: "Built for people new to smartphones, with explicit confirmation."
+    cost: "Experienced users tap more."
+    choice: "Designed for a first-time smartphone user, not a first-time banking user"
     why: >
       The assumption everyone starts with is that the gap is financial literacy. The harder gap was interface
       literacy: for a meaningful share of this audience, this was among the first apps they had installed. Flows
@@ -163,6 +172,28 @@ next_project:
   }
   .mool-scroll:hover .mool-scroll__track {
     animation-play-state: paused;
+  }
+  .mool-scroll--tall img {
+    height: clamp(260px, 34vw, 440px);
+  }
+  .mool-scroll--reverse .mool-scroll__track {
+    animation-direction: reverse;
+    animation-duration: 38s;
+  }
+  /* The gap is a margin on each picture, so the loop point at -50% is exact. */
+  .mool-scroll__track {
+    gap: 0 !important;
+  }
+  .mool-scroll__track img {
+    margin-right: 16px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mool-scroll {
+      overflow-x: auto;
+    }
+    .mool-scroll__track {
+      animation: none;
+    }
   }
   .mool-scroll img {
     height: clamp(220px, 30vw, 380px);
@@ -315,7 +346,7 @@ next_project:
   <h2 class="cs-section-label">The shipped product</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>My remit was the visual system and product UI: make first-use banking feel familiar without ever making the money itself feel ornamental.</em></p>
+<p class="cube-cap cube-cap--above"><em>My remit: the visual system and product UI.</em></p>
 <div class="cs-bleed">
   <img src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing and logo construction" loading="eager" decoding="async" />
 </div>
@@ -324,11 +355,28 @@ next_project:
   <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal written as a question in everyday language" loading="lazy" decoding="async" /></div>
 </div>
 
+<div class="mool-scroll mool-scroll--tall" role="img" aria-label="Mool screens: bank account, goals, investments and splash">
+  <div class="mool-scroll__track">
+    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
+  </div>
+</div>
+
 <div class="cs-section" id="mool-problem">
   <h2 class="cs-section-label">The problem</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Most digital banks borrowed a Western visual language. Mool needed to make money understandable without making its audience feel like an afterthought.</em></p>
+<p class="cube-cap cube-cap--above"><em>Six kinds of users, with very different comfort around digital tools.</em></p>
 <div class="cs-bleed">
   <img src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segments mapped by income and openness to digital tools" loading="lazy" decoding="async" />
 </div>
@@ -337,7 +385,7 @@ next_project:
   <h2 class="cs-section-label">A local visual system</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>The key design decision: regional motifs and folk-art references belong in the system, while balances, dates, and account numbers stay neutral and precise.</em></p>
+<p class="cube-cap cube-cap--above"><em>Folk art carries the brand. Money stays plain and precise.</em></p>
 <div class="cs-grid cs-grid--one">
   <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four Mool brand colors and the meanings assigned to them" loading="lazy" decoding="async" /></div>
 </div>
@@ -346,11 +394,26 @@ next_project:
   <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/6.webp" alt="Onboarding screens combining regional illustration with clear product language" loading="lazy" decoding="async" /></div>
 </div>
 
+<div class="mool-scroll mool-scroll--reverse" role="img" aria-label="Mool interface details: performance chart, splash line, goal card, icons and debit card">
+  <div class="mool-scroll__track">
+    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
+    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
+  </div>
+</div>
+
 <div class="cs-section" id="mool-decisions">
   <h2 class="cs-section-label">Designing for trust</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>One decision per screen, explicit confirmation, and goals written in the words people already use for them.</em></p>
+<p class="cube-cap cube-cap--above"><em>Goals are written in the words people already use.</em></p>
 <div class="cs-bleed">
   <img src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Income, expenses, and monthly balance shown through clear charts" loading="lazy" decoding="async" />
 </div>
@@ -362,7 +425,7 @@ next_project:
   <h2 class="cs-section-label">Out in the world</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>The system extended from the app into a public campaign about empathy, equality, and freedom. Mool reached 100,000+ downloads and received a Kyoorius Design Award.</em></p>
+<p class="cube-cap cube-cap--above"><em>Out of home, the campaign speaks about empathy, equality and freedom.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/13.jpg" alt="Mool outdoor campaign at a bus shelter" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="Mool campaign closing statement about better banking" loading="lazy" decoding="async" /></div>

@@ -41,17 +41,26 @@ reflection: >
 
   The same system works on a tablet at the desk and in a browser in the back office. A warm neutral base, one accent and a strict hierarchy keep the operational states distinct.
 decisions:
-  - choice: "Built one dashboard that reads in a glance, not a wall of dashboards"
+  - title: "The shift on one screen"
+    short: "Arrivals, rooms and cases sit on a single overview."
+    cost: "Secondary metrics moved into detail views."
+    choice: "Built one dashboard that reads in a glance, not a wall of dashboards"
     why: >
       An associate does not have time to hunt across screens mid shift. We put the whole day on one overview, arrivals and departures, occupancy, room status, cases and events, with a strict visual hierarchy so the most time sensitive numbers read first and detail waits one tap away.
     tradeoff: >
       Several secondary metrics moved into detail views so the overview could prioritize the live shift.
-  - choice: "Used a warm neutral system with one accent for dense operational data"
+  - title: "One accent, real alerts"
+    short: "Warm neutrals and one gold, so urgent states stand out."
+    cost: "Less colour coding, so shape and position carry meaning."
+    choice: "Used a warm neutral system with one accent for dense operational data"
     why: >
       Operational data is unforgiving, and colour used carelessly turns a dashboard into noise. We held to a warm neutral base with one gold accent and reserved stronger colour only for states that need attention, so an alert actually feels like an alert.
     tradeoff: >
       A restrained palette gives up some quick visual coding. We made up for it with shape, weight and position so meaning still comes through without leaning on colour.
-  - choice: "Designed loyalty enrolment as a guided, glanceable flow"
+  - title: "Guided loyalty sign up"
+    short: "Associates can enrol a guest while talking to them."
+    cost: "Fewer shortcuts for rare edge cases."
+    choice: "Designed loyalty enrolment as a guided, glanceable flow"
     why: >
       Enrolling a guest into Bonvoy at the desk had to be fast and hard to get wrong. We built a membership card carousel and a guided enrolment with clear tiers and benefits, so an associate can move a guest through it while talking to them.
     tradeoff: >

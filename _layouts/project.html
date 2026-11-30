@@ -2172,20 +2172,19 @@
         position: relative;
         z-index: 3;
         margin: 0;
-        padding: calc(var(--nav-h, 72px) + clamp(28px, 6vh, 64px)) 60px clamp(24px, 4vh, 44px);
-        max-width: 1180px;
-        margin-inline: 0;
+        padding: calc(var(--nav-h, 72px) + 26px) var(--gutter) 18px;
         font-family: var(--font-head, "Figtree", sans-serif);
-        font-size: clamp(24px, 3vw, 44px);
+        font-size: clamp(17px, 1.3vw, 20px);
         font-weight: 400;
-        line-height: 1.22;
-        letter-spacing: -0.02em;
+        line-height: 1.4;
+        letter-spacing: -0.008em;
         color: var(--ink, #f4f7f8);
         text-wrap: balance;
       }
       @media (max-width: 760px) {
         .proj-why {
-          padding-inline: 20px;
+          padding: calc(var(--nav-h, 72px) + 14px) 20px 14px;
+          font-size: 16px;
         }
       }
       .proj-why + .proj-hero {
@@ -2244,18 +2243,8 @@
          case study reads as a sheet lifting over it. Same move as the home
          hero, so the two pages feel like one site. */
       @media (prefers-reduced-motion: no-preference) {
-        .proj-why {
-          animation: whyIn 1000ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
-        }
         .project-cover-title {
           animation: coverTitleIn 1200ms cubic-bezier(0.16, 1, 0.3, 1) 450ms backwards;
-        }
-        @keyframes whyIn {
-          from {
-            opacity: 0;
-            transform: translateY(26px);
-            filter: blur(6px);
-          }
         }
         @keyframes coverTitleIn {
           from {
@@ -2285,122 +2274,154 @@
           }
         }
       }
+      /* ── DECISIONS, SKIMMABLE ──────────────────────────────────────────
+         Sid: "design decisions which is too much text". Each decision is a
+         card: a short title, one line of why, one line of cost. The full
+         reasoning is still there, one tap away. */
       .proj-decisions {
-        max-width: 1180px;
+        width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
         margin: 0 auto;
-        padding: 0 var(--gutter);
-      }
-      /* The header, every decision row and the closing block share one column
-         split, so the section has a single vertical rule running down it. An
-         earlier pass gave the header the narrower .case-context ratio, which
-         put the lede 230px left of every "why" beneath it — the kind of
-         near-alignment that reads as a mistake rather than as a distinction. */
-      .proj-decisions__head,
-      .decision,
-      .proj-next-steps {
-        display: grid;
-        grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
-        gap: 0 clamp(24px, 3vw, 52px);
-        align-items: start;
-      }
-      .proj-decisions__head {
-        padding: 0 0 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        padding: clamp(48px, 6vw, 88px) 0 clamp(8px, 2vw, 24px);
       }
       .proj-decisions__eyebrow {
-        margin: 4px 0 0;
+        margin: 0 0 clamp(20px, 2.4vw, 32px);
         font-family: var(--font-head);
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0.01em;
-        line-height: 1.4;
-        /* 13px in --accent-dim measured 4.04:1 on the dark ground, under AA.
-           Lifted toward white by a fifth; light theme has its own rule below. */
-        color: color-mix(in srgb, var(--accent-dim) 78%, #fff);
-      }
-      .proj-decisions__lede {
-        margin: 0;
-        max-width: 56ch;
-        font: var(--type-meta);
-        color: var(--ink-3);
+        font-size: clamp(30px, 3vw, 44px);
+        font-weight: 430;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
       }
       .decision-list {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: clamp(12px, 1.4vw, 20px);
+        align-items: stretch;
         margin: 0;
         padding: 0;
         list-style: none;
       }
       .decision {
-        grid-template-columns: minmax(220px, 0.34fr) minmax(0, 0.66fr);
-        gap: 0 clamp(20px, 2.6vw, 44px);
-        padding: 28px 14px 28px 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        transition: background-color 260ms ease;
+        position: relative;
+        grid-column: span 2;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-width: 0;
+        margin: 0;
+        padding: clamp(20px, 2vw, 28px);
+        border-radius: 18px;
+        border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+        background: color-mix(in srgb, var(--ink) 3%, transparent);
       }
-      .decision:hover {
-        background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent 72%);
+      /* Two, one and five cards each fill their rows. */
+      .decision-list[data-n="2"] .decision,
+      .decision-list[data-n="4"] .decision,
+      .decision-list[data-n="5"] .decision:nth-child(n + 4) { grid-column: span 3; }
+      .decision-list[data-n="1"] .decision { grid-column: span 3; }
+      /* A rule in the project accent draws across the top as the card lands. */
+      .decision::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: 24px;
+        right: 24px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--d, 0s) + 0.35s);
+      }
+      .decision.is-visible::before { transform: scaleX(1); }
+      .decision[data-reveal] {
+        transform: translateY(44px);
+        transition:
+          opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+          transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+          filter 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+          border-color 0.25s ease;
+      }
+      .decision[data-reveal].is-visible { transform: none; }
+      .decision[data-reveal].is-visible:hover {
+        transform: translateY(-4px);
+        transition-delay: 0s;
+        border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      }
+      .decision__n {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-3);
       }
       .decision__choice {
         margin: 0;
         font-family: var(--font-head);
-        font-size: clamp(16px, 1.35vw, 19px);
-        font-weight: 400;
-        line-height: 1.4;
-        letter-spacing: -0.012em;
+        font-size: clamp(21px, 1.8vw, 27px);
+        font-weight: 450;
+        line-height: 1.15;
+        letter-spacing: -0.022em;
         color: var(--ink);
-        text-wrap: pretty;
+        text-wrap: balance;
       }
-      /* The index is a reading aid, not a ranking — kept small and above the
-         line so the choice text still starts on the section's left edge. */
-      /* 0.6 rather than the 0.5 this started at: composited against the near-
-         black page, 0.5 lands at ~3.9:1, which is under the 4.5:1 floor for
-         10px type. 0.6 clears it at ~5.1:1 and still reads as an index rather
-         than as part of the heading. */
-      .decision__n {
-        display: none;
-        margin: 4px 0 0;
-        font: var(--type-micro);
-        letter-spacing: var(--track-micro);
-        /* 0.6 painted at 2.12 -- the same 10px-mono shortfall as .g-label on
-           the about page, where the stated alpha and the alpha that reaches
-           the screen are different numbers because almost none of the glyph
-           is a whole pixel. Measured on /marriott/, which is the page with
-           the most of these. */
-        color: var(--accent);
-        font-variant-numeric: tabular-nums;
-      }
-      .decision__body {
-        min-width: 0;
-      }
-      .decision__why {
+      .decision__short {
         margin: 0;
-        /* Capped at 62ch. The 0.62fr column runs 633px at 1440, which is ~90
-           characters of 14px prose — past the point where the eye reliably
-           finds the next line. The trailing space at wide viewports is the
-           cheaper cost. */
-        max-width: 58ch;
         font-family: var(--font-head);
-        font-size: clamp(16px, 1.2vw, 18px);
-        font-weight: 400;
-        line-height: 1.65;
+        font-size: 16px;
+        line-height: 1.5;
         color: var(--ink-2);
         text-wrap: pretty;
       }
-      /* Set apart, not styled down. The tradeoff is the most credible sentence
-         in the section, so it gets its own rule above it rather than being
-         demoted to fine print at the end of the paragraph. */
-      .decision__tradeoff {
-        display: block;
-        margin: 14px 0 0;
-        padding: 0;
-        max-width: 58ch;
+      .decision__cost {
+        margin: auto 0 0;
+        padding-top: 14px;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
         font-family: var(--font-head);
-        font-size: clamp(15px, 1.1vw, 17px);
-        font-weight: 400;
-        line-height: 1.65;
+        font-size: 14px;
+        line-height: 1.45;
+        color: var(--ink-2);
+      }
+      .decision__cost b {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 12px;
+        font-weight: 500;
         color: var(--ink-3);
       }
-      .decision__tradeoff-label {
-        display: none;
+      .decision__more summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        margin-bottom: -12px;
+        cursor: pointer;
+        list-style: none;
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .decision__more summary::-webkit-details-marker { display: none; }
+      .decision__more summary::after {
+        content: "+";
+        font-size: 17px;
+        line-height: 1;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .decision__more[open] summary::after { transform: rotate(45deg); }
+      .decision__full {
+        padding-top: 16px;
+        font-family: var(--font-head);
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--ink-2);
+      }
+      .decision__full p { margin: 0 0 10px; }
+      .decision__full p + p { color: var(--ink-3); }
+      @media (max-width: 900px) {
+        .decision-list { display: flex; flex-direction: column; }
+      }
+      @media print {
+        .decision__more { display: none; }
       }
 
       /* ─── WHAT I'D DO NEXT ───
@@ -2436,45 +2457,8 @@
       }
 
       @media (max-width: 900px) {
-        .proj-decisions__head,
-        .decision,
-        .proj-next-steps {
-          display: block;
-        }
-        .proj-decisions__lede { margin-top: 11px; }
-        .decision { padding: 26px 0; }
-        .decision__n { margin-bottom: 9px; }
-        .decision__body { margin-top: 13px; }
+        .proj-next-steps { display: block; }
         .proj-next-steps__body { margin-top: 13px; }
-      }
-      @media (max-width: 600px) {
-        .decision {
-          padding: 28px 0;
-        }
-        /* The label sits on its own line below 600px — at this width a 9px
-           flex-none label plus a 13px sentence leaves the sentence about 22
-           characters wide, which is unreadable. */
-        .decision__n {
-          display: none;
-        }
-        .decision__choice {
-          font-size: 21px;
-          line-height: 1.35;
-        }
-        .decision__body {
-          margin-top: 18px;
-        }
-        .decision__why {
-          font-size: 16px;
-          line-height: 1.62;
-        }
-        .decision__tradeoff {
-          display: block;
-          margin-top: 14px;
-          font-size: 14px;
-          line-height: 1.6;
-          color: var(--ink-4);
-        }
       }
 
       /* ─── REFLECTION ─── */
@@ -4053,8 +4037,6 @@
       html[data-theme="light"] .proj-decisions__eyebrow,
       html[data-theme="light"] .proj-next-steps__label { color: var(--accent-ink); }
       html[data-theme="light"] .proj-decisions__lede { color: var(--ink-3); }
-      html[data-theme="light"] .decision { border-bottom-color: var(--ink-4); }
-      html[data-theme="light"] .decision__choice { color: var(--ink-2); }
       /* Darkened rather than opaqued, same call as .intro-label: this one
          carries the accent hue and pushing a mid-blue to full alpha makes it
          a wash instead of a colour. Painted 2.25 before, on cream. */
@@ -7823,7 +7805,6 @@
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
           .project-brief__title,
-          .project-brief__summary,
           .project-brief__proof,
           .project-brief__facts,
           .project-brief__links {
@@ -7831,7 +7812,6 @@
             animation-timeline: view();
             animation-range: entry 0% entry 55%;
           }
-          .project-brief__summary { animation-range: entry 5% entry 62%; }
           .project-brief__proof { animation-range: entry 8% entry 66%; }
           .project-brief__facts { animation-range: entry 10% entry 70%; }
           .project-brief__links { animation-range: entry 15% entry 78%; }
@@ -7846,18 +7826,19 @@
       @supports (animation-timeline: view()) {
         @media (prefers-reduced-motion: no-preference) {
           .cs-grid-item,
-          .cs-bleed,
-          .cs-section-label,
-          .cube-cap {
+          .cs-bleed {
             animation: mediaSettle linear both;
             animation-timeline: view();
-            animation-range: entry 0% entry 38%;
+            animation-range: entry 0% cover 30%;
           }
+          .cs-grid-item:nth-child(2) { animation-range: entry 10% cover 34%; }
+          .cs-grid-item:nth-child(3) { animation-range: entry 18% cover 38%; }
         }
       }
       @keyframes mediaSettle {
-        from { opacity: 0; translate: 0 26px; }
-        to { opacity: 1; translate: 0 0; }
+        0% { opacity: 0; translate: 0 72px; scale: 0.93; }
+        45% { opacity: 1; }
+        100% { opacity: 1; translate: 0 0; scale: 1; }
       }
       @keyframes briefResolve {
         from { opacity: 0; transform: translateY(22px); filter: blur(7px); }
@@ -8045,6 +8026,44 @@
         .project-brief__label { font-size: 12px; }
         .project-brief__facts li > span:not(.project-brief__label) { font-size: 13px; }
         .project-brief__links { gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-5); font-size: 13px; }
+      }
+
+      .proj-reflection .refl-quote,
+      .proj-reflection .refl-quote p {
+        max-width: 38ch !important;
+        margin-inline: auto !important;
+        font-size: clamp(19px, 2vw, 29px) !important;
+        line-height: 1.45 !important;
+        letter-spacing: -0.014em !important;
+        text-wrap: pretty;
+      }
+      .proj-reflection .refl-quote { max-width: none !important; }
+      .proj-reflection .refl-quote p + p { margin-top: 0.9em !important; }
+      @media (max-width: 760px) {
+        .case-context { display: none !important; }
+      }
+      /* Section headings are big enough to be read, and to be seen moving.
+         They and their captions share the media's left edge. */
+      body[data-pillar] .case-story .proj-body .cs-section {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 14px !important;
+      }
+      body[data-pillar] .case-story .proj-body .cs-section::before { display: none !important; }
+      body[data-pillar] .case-story .proj-body .cs-section-label {
+        margin: 0;
+        padding-left: 0 !important;
+        font-size: clamp(24px, 2.4vw, 36px) !important;
+        font-weight: 430 !important;
+        line-height: 1.12 !important;
+        letter-spacing: -0.025em !important;
+        text-transform: none !important;
+        color: var(--ink) !important;
+      }
+      body[data-pillar] .case-story .proj-body .cs-section-label::after { display: none !important; }
+      body[data-pillar] .case-story .proj-body .cube-cap {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
       }
 
       /* Case study metadata stays quiet without looking machine-generated. */
@@ -8392,19 +8411,28 @@
       {% if page.decisions %}
       <section class="proj-decisions" id="case-decisions" aria-labelledby="case-decisions-title">
         <div class="proj-decisions__head">
-          <h2 class="proj-decisions__eyebrow" id="case-decisions-title" data-reveal>Decisions</h2>
+          <h2 class="proj-decisions__eyebrow" id="case-decisions-title">Decisions</h2>
         </div>
-        <ol class="decision-list">
+        <ol class="decision-list" data-n="{{ page.decisions | size }}">
           {% for d in page.decisions %}
-          <li class="decision" data-reveal data-chroma>
+          <li class="decision" data-reveal>
             <span class="decision__n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
-            <h3 class="decision__choice">{{ d.choice }}</h3>
-            <div class="decision__body">
-              <p class="decision__why">{{ d.why }}</p>
-              {% if d.tradeoff %}
-              <p class="decision__tradeoff">{{ d.tradeoff }}</p>
-              {% endif %}
-            </div>
+            <h3 class="decision__choice">{{ d.title | default: d.choice }}</h3>
+            {% if d.short %}
+            <p class="decision__short">{{ d.short }}</p>
+            {% endif %}
+            {% if d.cost %}
+            <p class="decision__cost"><b>Trade-off</b>{{ d.cost }}</p>
+            {% endif %}
+            <details class="decision__more">
+              <summary>Full reasoning</summary>
+              <div class="decision__full">
+                <p>{{ d.why }}</p>
+                {% if d.tradeoff %}
+                <p>{{ d.tradeoff }}</p>
+                {% endif %}
+              </div>
+            </details>
           </li>
           {% endfor %}
         </ol>
@@ -8420,6 +8448,16 @@
         (function () {
           var pops = document.querySelectorAll(".proj-pop");
           if (!pops.length) return;
+          /* True when a tag would sit on top of something somebody reads. */
+          function covers(pop) {
+            var a = pop.getBoundingClientRect();
+            var els = document.querySelectorAll(".cube-cap, .cs-section-label, .decision, .proj-decisions__eyebrow, .refl-quote, .project-brief");
+            for (var i = 0; i < els.length; i++) {
+              var b = els[i].getBoundingClientRect();
+              if (b.bottom > a.top - 18 && b.top < a.bottom + 6 && b.right > a.left - 8 && b.left < a.right + 8) return true;
+            }
+            return false;
+          }
           function tick() {
             var vh = window.innerHeight;
             var y = window.scrollY || 0;
@@ -8432,7 +8470,7 @@
             var close = document.querySelector(".proj-close");
             if (on && close && close.getBoundingClientRect().top < vh) on = false;
             pops.forEach(function (p) {
-              p.classList.toggle("is-on", on);
+              p.classList.toggle("is-on", on && !covers(p));
             });
           }
           window.addEventListener("scroll", tick, { passive: true });
@@ -8738,22 +8776,7 @@
     </main>
 
     {% include live_type.html %}
-<script>
-  /* Sid, pointing at jackiehu.design's About section: "subtle gentle
-     movement... it moves on its own." .intro-tagline and .about-say
-     already own their own motion (a scroll-tracked word reveal), so
-     layering a second one there would be two systems fighting the same
-     text -- confirmed firsthand: the first attempt at this clobbered that
-     reveal's own <w> elements. The caption under the hero image is the
-     one short, otherwise-still line captions.html's convention (one,
-     maybe two per page) doesn't already touch, and "a project caption
-     breathing" is closer to what was asked for than the tagline anyway. */
-  (function () {
-    var cap = document.querySelector(".cube-cap, .cube-cap--above");
-    if (cap) cap.setAttribute("data-breathe-text", "");
-  })();
-</script>
-{% include text_breathe.html %} {% include motion.html %} {% include hero_morph.html %} {% include case_lightbox.html %} {% comment %} `bare` keeps
+{% include case_motion.html %} {% include motion.html %} {% include hero_morph.html %} {% include case_lightbox.html %} {% comment %} `bare` keeps
     every script and the layout grid and drops only the visible footer composition. A case study ends with the handover below. Kept on one line: the
     Liquid formatter cannot parse an include tag wrapped across a newline. {% endcomment %} {% include site_footer.html bare=true %}
     <!-- The visual story, miniaturised down the right edge, so a reader can

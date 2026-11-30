@@ -33,12 +33,18 @@ highlights:
   - value: NYC
     label: public interaction
 decisions:
-  - choice: "Asked one open question instead of a structured survey"
+  - title: "One open question"
+    short: "It drew specific, personal answers a survey would not."
+    cost: "285+ answers can't be charted. I read them all."
+    choice: "Asked one open question instead of a structured survey"
     why: >
       The prompt created the opening; the artifact just recorded what people chose to share. An open question is what got answers as specific as "my grandmother at 3am" instead of "my grandmother," people writing for themselves, which is what let the piece feel like people writing for each other.
     tradeoff: >
       285+ free-text answers don't aggregate into anything you can chart. Reading them was the analysis; there was no faster way through it.
-  - choice: "Spent two days on the interface and the rest of the project reading submissions"
+  - title: "Two days building, then reading"
+    short: "The responses were the real material, so my time went there."
+    cost: "The interface never got its polish pass."
+    choice: "Spent two days on the interface and the rest of the project reading submissions"
     why: >
       The responses were the actual material. Once the piece could collect what people wrote, more time on the build would have been time away from the thing worth paying attention to.
     tradeoff: >

@@ -35,27 +35,42 @@ highlights:
   - value: "2"
     label: drawn back at random, unnamed
 decisions:
-  - choice: "Marked every machine-asserted figure with its own evidence state instead of shipping a clean-looking memo"
+  - title: "Every figure shows its proof"
+    short: "Proved, conflicting and unsupported numbers are marked in the memo."
+    cost: "Not yet tested on a real analyst's workload."
+    choice: "Marked every machine-asserted figure with its own evidence state instead of shipping a clean-looking memo"
     why: >
       An agent that drafts in minutes and looks finished is the problem, not the fix: a well written memo with thirty eight numbers in it and no way to tell which the machine invented just moves the four hours of checking onto the analyst. Underlining proof, conflict, and missing support at reading speed means the speed the agent saved actually reaches the person reviewing it.
     tradeoff: >
       The interface marks inferred behaviour as inferred. It has not yet been tested against a real analyst's workload.
-  - choice: "Ordered the review queue by risk rather than by the memo's own order"
+  - title: "Riskiest claim first"
+    short: "The queue follows risk, not the order of the memo."
+    cost: "The ranking logic needs testing with analysts."
+    choice: "Ordered the review queue by risk rather than by the memo's own order"
     why: >
       The most consequential unsupported claim should be the first thing a reviewer sees, not whatever the agent happened to write first.
     tradeoff: >
       The ordering assumption itself, crossing debt load with evidence reliability, is the first thing that needs testing with venture debt analysts under real time pressure.
-  - choice: "Disclosed that two of the twelve queued figures are spot checks drawn at random, without disclosing which two"
+  - title: "Hidden spot checks"
+    short: "Two of twelve queued figures are random samples, left unnamed."
+    cost: "Knowing a sample exists may inflate measured accuracy."
+    choice: "Disclosed that two of the twelve queued figures are spot checks drawn at random, without disclosing which two"
     why: >
       It answers the strongest objection to the whole product: what if a wrong figure sits in the twenty eight the agent already marked proved and nobody ever looks at. Measuring accuracy only on what the agent chose to show would let the system grade its own homework.
     tradeoff: >
       An analyst who knows a sample exists may work all twelve rows harder, which biases the measured accuracy upward. Blind on both count and identity would be cleaner science. I took the disclosed version anyway: a measurement that flatters slightly is recoverable, a sampling mechanism a compliance reviewer finds undisclosed is not.
-  - choice: "Split the two things the product learns from into separate loops: outcomes train the accuracy score, decisions train what the agent surfaces next time"
+  - title: "Two separate learning loops"
+    short: "Outcomes train accuracy. Analyst decisions train what gets surfaced."
+    cost: "Real outcomes arrive slowly."
+    choice: "Split the two things the product learns from into separate loops: outcomes train the accuracy score, decisions train what the agent surfaces next time"
     why: >
       If analyst agreement trained the accuracy number, the system would learn to flatter the analyst instead of to be correct. Keeping the loops apart is the difference between a tool that gets more agreeable and one that gets more right.
     tradeoff: >
       It means waiting on real outcomes, audited statements, tripped covenants, to move the one number that matters most, which is slower than training on agreement would have been.
-  - choice: "Made the one metric the product claims to improve, an analyst's attention time, pause itself after 45 seconds idle or when the tab is hidden"
+  - title: "An honest timer"
+    short: "Attention time pauses when idle or when the tab is hidden."
+    cost: "Very little. It was cheap to do."
+    choice: "Made the one metric the product claims to improve, an analyst's attention time, pause itself after 45 seconds idle or when the tab is hidden"
     why: >
       A throughput claim measured dishonestly would make the whole product's premise hypocritical. The clock only runs while someone is actually working.
     tradeoff: >

@@ -1366,3 +1366,17 @@ It is `nowrap` above 760px now. `jekyll serve` takes about two minutes here and 
   shots, Obin `00-full` and `06-thesis`, and both share cards (`render.cjs <name> --og`).
 - Each AI case study has its cover loop before the first section. Works section names are sentence case headings.
 - Unlinked files `17.ledger/00-landing*.webp`, `v4-evidence.mp4` and `v5-handoff.mp4` still show Sid's name.
+
+## 30 Nov, case study reading pass (local, not committed)
+
+Sid on /mool/: the one-liner was too big, text did not animate while scrolling, and Decisions was too much text.
+
+- `.proj-why` is now 17 to 20px, one line at 1440 on all 18 pages.
+- Decisions are cards: `title`, `short` and `cost` in each page's front matter. `choice`, `why` and `tradeoff` stay
+  and `why` plus `tradeoff` open under "Full reasoning". A new decision needs the three short fields.
+- `_includes/case_motion.html`: headings, captions, one-liner and summary rise word by word, result figures count up,
+  the reflection fills in with the scroll. It must stay before `motion.html`. Off for reduced motion and print.
+- Pictures arrive over a longer scroll range. Section headings are 24 to 36px.
+- When and Role tags hide while they would cover text. The jump list is hidden on phones.
+- The 0.6px caption "breathing" was removed because it split the same text a second time.
+- Mool: shorter captions and the two moving image strips are back. Works: air above the first lane.

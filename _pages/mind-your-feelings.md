@@ -33,7 +33,10 @@ highlights:
     label: touchscreen-to-LED response
 refl_bg: "6.mindu/refl_bg.jpg"
 decisions:
-  - choice: "Treated the latency between a touchscreen choice and the brain lighting up as the thing to get right, over any other feature"
+  - title: "Response time first"
+    short: "The brain lights up before people finish choosing."
+    cost: "Bridging Python and the LEDs ate time from other features."
+    choice: "Treated the latency between a touchscreen choice and the brain lighting up as the thing to get right, over any other feature"
     why: >
       The Arduino brain needed to respond within milliseconds or the experience would feel broken. Done right, it responded before people had finished choosing, which is what made it feel like the room was reacting to them rather than running a script.
     tradeoff: >
