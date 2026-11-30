@@ -47,8 +47,9 @@ reflection: >
 
   The value is not in any single piece but in the accumulation. Looking back at all of it together is where patterns appear.
 next_project:
-  title: "Broken and Beautiful"
-  url: /b-plus-b/
+  title: "M Health Fairview"
+  url: /m-health-fairview/
+  desc: Care discovery redesigned around how soon a patient needs help.
 ---
 
 <style>

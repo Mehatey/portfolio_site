@@ -40,8 +40,8 @@ hero_pos: "50% 16%"
 meta:
   - label: Year
     value: "2026"
-  - label: Client
-    value: Exercise · concept
+  - label: Context
+    value: Product concept
   - label: Role
     value: Design · Front end
   - label: Tools
@@ -88,12 +88,20 @@ reflection: >
   The one I would revisit is the anchored rubric. Writing behavioural descriptions for every point on every criterion is the reason a reviewer can score consistently at submission nineteen, and it is also the heaviest thing on the page. I would want to watch somebody use it for an hour before defending the weight.
 refl_bg: "17.ledger/04-system.webp"
 next_project:
-  title: "Obin"
-  url: /obin/
+  title: "Mool"
+  url: /mool/
+  desc: Folk art banking that reached 100k+ downloads across India.
 ---
 
 <div class="cs-intro">
   <p>Ledger gives a reviewer one place to understand a submission, inspect the evidence behind it, and make a fair decision. The repository, live demo, walkthrough, and scorecard stay together.</p>
+</div>
+
+<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>The product in one loop. Five loose tabs become one surface, four scores and a verdict.</em></p>
+<div class="cs-bleed cs-loop">
+  <video width="1200" height="900" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/17.ledger/cover-motion.webp" aria-label="Five separate tabs gathering into one review surface, where four criteria are scored and the candidate is advanced">
+    <source data-src="{{ site.baseurl }}/17.ledger/cover-motion.mp4" type="video/mp4" />
+  </video>
 </div>
 
 <div class="cs-section"><span class="cs-section-label">Why it exists</span></div>

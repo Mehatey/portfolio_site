@@ -52,8 +52,9 @@ refl_bg: "5.bb/board2.2.mp4"
 # pointed at, so the handover chain stays a complete cycle over the thirteen
 # projects that are actually on /works/.
 next_project:
-  title: "Encoded"
-  url: /encoded/
+  title: "Illustrations"
+  url: /illustrations/
+  desc: Independent illustration that informs product and spatial work.
 ---
 
 <style>

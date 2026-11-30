@@ -381,24 +381,22 @@
         flex-wrap: nowrap;
         margin-bottom: clamp(22px, 3vh, 38px);
       }
-      /* The count sits with the label as a pair, not as a badge. Same mono,
-         same tracking, one step quieter -- it annotates the name, and a pill
-         or a circle around it would make it a status. */
+      /* The count sits with the heading as a pair, one step quieter: it annotates the name, and a pill or a circle
+         around it would make it a status. Sentence case at a real size, since a section name is hierarchy and tiny
+         tracked capitals do not carry it. */
       .wk-lane-n {
-        font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 16px;
         font-weight: 400;
-        letter-spacing: var(--track-micro);
         color: var(--wk-faint);
-        margin-left: -14px;
+        margin-left: -12px;
       }
       .wk-lane-head h3 {
         margin: 0;
-        font-family: var(--font-mono);
-        font-size: 11px;
-        font-weight: 400;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
+        font-size: clamp(20px, 1.7vw, 24px);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.018em;
+        text-transform: none;
         color: var(--wk-ink, inherit);
       }
       /* The note is the half of this that a recruiter actually reads, so it
@@ -597,6 +595,27 @@
           opacity: 0;
         }
       }
+      /* A cover that moves. The still underneath is the video's own first frame, so the swap is invisible, and it
+         remains the cover wherever the video never plays: reduced motion, data saver, no script. */
+      .wk-cover video.wk-motion {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .wk-cover video.wk-motion.is-playing {
+        opacity: 1;
+      }
+      /* The moving covers carry their own mark top left, where the card's index number would sit on top of it. */
+      .wk-cover:has(video.wk-motion) .wk-mark {
+        display: none;
+      }
       .wk-cover img {
         width: 100%;
         height: 100%;
@@ -654,6 +673,9 @@
         .wk-card:hover .wk-cover img {
           transform: scale(1.07) !important;
           filter: saturate(1.12) brightness(1.04) !important;
+        }
+        .wk-card:hover .wk-cover video.wk-motion {
+          transform: scale(1.07) !important;
         }
         .wk-grid:has(.wk-card:hover) .wk-card:not(:hover) {
           opacity: 0.5;
@@ -895,7 +917,9 @@
         .wk-lane .wk-grid > li:first-child .wk-cover {
           aspect-ratio: 16 / 9;
         }
-        .wk-lane .wk-grid > li:nth-child(5) .wk-cover {
+        /* Not the product lane: there the fifth card is a three day prototype and the tall frame made it the
+           biggest thing after Marriott. */
+        .wk-lane:not([data-lane="product"]) .wk-grid > li:nth-child(5) .wk-cover {
           aspect-ratio: 4 / 5;
         }
         /* The card beside a lane lead is an upright too. A 4:3 here left
@@ -1092,21 +1116,44 @@
         font-size: 0.84rem;
         line-height: 1.4;
       }
+      /* Project name first. The grid printed only the descriptor, so Marriott, Mool and M Health Fairview were
+         named nowhere on the work index. Name and descriptor share a line where they fit; where they do not, the
+         descriptor moves down whole. */
       .wk-summary {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 8px;
+        column-gap: 10px;
+        row-gap: 2px;
         margin: 0;
         min-width: 0;
         color: var(--wk-muted);
         font-size: 0.92rem;
         line-height: 1.4;
       }
+      .wk-summary > strong {
+        color: var(--wk-ink);
+        font-size: 1.08rem;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        white-space: nowrap;
+      }
       .wk-summary > span {
         min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+      }
+      /* Narrow cards stack the descriptor for every card alike, so tags stay level across a row. The arrow
+         stays beside the name. */
+      .wk-grid > li {
+        container-type: inline-size;
+      }
+      @container (max-width: 390px) {
+        .wk-summary > i {
+          order: 1;
+        }
+        .wk-summary > span {
+          order: 2;
+          flex-basis: 100%;
+        }
       }
       .wk-summary small {
         flex: 0 0 auto;
@@ -1267,8 +1314,6 @@
       }
       .wk-head p,
       .wk-filter,
-      .wk-lane-n,
-      .wk-lane-head h3,
       .wk-mark,
       .wk-summary small {
         font-size: 12px !important;
@@ -1417,6 +1462,13 @@
                   cover_priority = "auto" %} {% endif %} {% if w.vector_cover %}<img
                     src="{{ site.baseurl }}{{ w.img }}"
                     alt="{{ w.title }}"
+                    {%
+                    if
+                    w.pos
+                    %}style="object-position: {{ w.pos }}"
+                    {%
+                    endif
+                    %}
                     loading="{{ cover_loading }}"
                     decoding="{{ cover_decoding }}"
                     fetchpriority="{{ cover_priority }}"
@@ -1427,12 +1479,31 @@
                     srcset="{{ site.baseurl }}{{ img_base }}-480.webp 480w, {{ site.baseurl }}{{ img_base }}-900.webp 900w, {{ site.baseurl }}{{ w.img }} {{ w.imgw }}w"
                     sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), min(680px, 50vw)"
                     alt="{{ w.title }}"
+                    {%
+                    if
+                    w.pos
+                    %}style="object-position: {{ w.pos }}"
+                    {%
+                    endif
+                    %}
                     loading="{{ cover_loading }}"
                     decoding="{{ cover_decoding }}"
                     fetchpriority="{{ cover_priority }}"
                     width="1200"
                     height="900"
-                  />{% endif %} {% comment %} No mark on the top shelf. The lanes number from 01 within themselves, so a second numbered sequence on
+                  />{% endif %} {% if w.motion %}<video
+                    class="wk-motion"
+                    data-motion-cover
+                    data-src="{{ site.baseurl }}{{ w.motion }}"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    disablepictureinpicture
+                    aria-hidden="true"
+                    tabindex="-1"
+                  ></video
+                  >{% endif %} {% comment %} No mark on the top shelf. The lanes number from 01 within themselves, so a second numbered sequence on
                   the same page would read as a rank the page never explains, and Sid's standing note on this grid is no year dates. The award ribbon
                   is the only mark these three need. {% endcomment %} {% if w.award_image %}<span class="wk-award">
                     <img src="{{ site.baseurl }}{{ w.award_image }}" alt="{{ w.award }}" loading="eager" decoding="async" />
@@ -1441,7 +1512,8 @@
                 </div>
                 <div class="wk-body">
                   <p class="wk-summary">
-                    <span>{{ w.label | default: w.title }}</span>
+                    <strong>{{ w.title }}</strong>
+                    {% if w.label %}<span>{{ w.label }}</span>{% endif %}
                     <i aria-hidden="true">&rarr;</i>
                   </p>
                   {% if w.proof %}
@@ -1533,6 +1605,13 @@
                   remove: ".webp" | remove: ".jpg" | remove: ".jpeg" | remove: ".png" %} {% if w.vector_cover %}<img
                     src="{{ site.baseurl }}{{ w.img }}"
                     alt="{{ w.title }}"
+                    {%
+                    if
+                    w.pos
+                    %}style="object-position: {{ w.pos }}"
+                    {%
+                    endif
+                    %}
                     loading="{% if lane == 'product' %}eager{% else %}lazy{% endif %}"
                     decoding="async"
                     width="1200"
@@ -1542,11 +1621,30 @@
                     srcset="{{ site.baseurl }}{{ img_base }}-480.webp 480w, {{ site.baseurl }}{{ img_base }}-900.webp 900w, {{ site.baseurl }}{{ w.img }} {{ w.imgw }}w"
                     sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), {% if forloop.first %}min(900px, 62vw){% else %}min(500px, 33vw){% endif %}"
                     alt="{{ w.title }}"
+                    {%
+                    if
+                    w.pos
+                    %}style="object-position: {{ w.pos }}"
+                    {%
+                    endif
+                    %}
                     loading="{% if lane == 'product' %}eager{% else %}lazy{% endif %}"
                     decoding="async"
                     width="1200"
                     height="900"
-                  />{% endif %}
+                  />{% endif %} {% if w.motion %}<video
+                    class="wk-motion"
+                    data-motion-cover
+                    data-src="{{ site.baseurl }}{{ w.motion }}"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    disablepictureinpicture
+                    aria-hidden="true"
+                    tabindex="-1"
+                  ></video
+                  >{% endif %}
                   <span class="wk-mark">
                     <b class="wk-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>
                     <b class="wk-year">{{ w.year }}</b>
@@ -1558,7 +1656,8 @@
                 </div>
                 <div class="wk-body">
                   <p class="wk-summary">
-                    <span>{{ w.label | default: w.title }}</span>
+                    <strong>{{ w.title }}</strong>
+                    {% if w.label %}<span>{{ w.label }}</span>{% endif %}
                     <i aria-hidden="true">&rarr;</i>
                   </p>
                   {% if w.proof %}
@@ -1737,8 +1836,8 @@
       </script>
     </main>
 
-    {% include work_quick.html %} {% include live_type.html %} {% include hero_morph.html %} {% include site_footer.html %} {% include
-    cursor_fluid.html %}
+    {% include motion_covers.html %} {% include work_quick.html %} {% include live_type.html %} {% include hero_morph.html %} {% include
+    site_footer.html compact=true %} {% include cursor_fluid.html %}
     <!-- scroll_length.html (the right-edge reading rail) removed: two
          indicators for one thing. The top .progress-bar is the one kept. -->
     {% comment %} ── THE LENS BAND CAME OUT ──────────────────────────────────────────────── Sid: "in Works, there is this rectangle which is sticky

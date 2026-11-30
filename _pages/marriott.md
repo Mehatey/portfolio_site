@@ -57,9 +57,9 @@ decisions:
     tradeoff: >
       A guided flow is less flexible than a raw form. For the rare edge case an associate has fewer shortcuts, but the common path is far faster and less error prone.
 next_project:
-  title: "Cube of Creations"
-  url: /cube-guy/
-  desc: Six years of a character world, made for play.
+  title: "Collectio"
+  url: /collectio/
+  desc: A waste system that holds uncertain sorting calls instead of guessing.
 ---
 
 <style>

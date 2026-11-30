@@ -6,7 +6,7 @@ why: "The exhibition was unsanctioned, so I captured 25 artworks on a phone and 
 project_title: Encoded
 proj_num: "00"
 tagline: >
-  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks, reaching 2,000+ visitors and earning two Webby Awards.
+  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks, drawing 2,000+ activations and earning two Webby Awards.
 category: AR · Exhibition
 year: 2025
 hero_bg: "radial-gradient(ellipse at 25% 55%, #0d1535 0%, #060b1f 50%, #010208 100%)"

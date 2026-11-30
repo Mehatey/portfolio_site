@@ -47,8 +47,9 @@ reflection: >
   Chaise was the harder problem. If AI sees pattern instead of meaning, what would it feel like to have that living alongside you all day? The design question was when presence becomes intrusion. AI Self was the most difficult to make. Unity was new to me, and the result was rougher than intended. That roughness fit a system trying to understand humanity by building a room out of it.
 refl_bg: "2.ai-self/reflection.webp"
 next_project:
-  title: "Aananda"
-  url: /aananda/
+  title: "Bloom; who are you"
+  url: /mandalas/
+  desc: Generative mandalas and sound, built around one question.
 ---
 
 <style>

@@ -48,8 +48,9 @@ reflection: >
   Simplification is not dumbing down: every financial concept has a core mechanic, and finding that mechanic was the real design problem. Pixel art made commitment unavoidable. Each shape landed and stayed.
 refl_bg: "10.alpha/reflection.jpg"
 next_project:
-  title: Illustrations
-  url: /illustrations/
+  title: "M Health Fairview"
+  url: /m-health-fairview/
+  desc: Care discovery redesigned around how soon a patient needs help.
 ---
 
 <style>

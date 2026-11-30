@@ -46,6 +46,7 @@ reflection: >
 next_project:
   title: "AI Self"
   url: /ai-self/
+  desc: AI, AR and VR experiments on what machines notice.
 ---
 
 <style>

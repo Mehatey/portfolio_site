@@ -71,9 +71,9 @@ next_steps: >
   the claim the thesis actually makes is about sustained attention, which a fifteen-minute demo can neither
   prove nor disprove.
 next_project:
-  title: "Bloom; who are you"
-  url: /mandalas/
-  desc: The installation the thesis grew from.
+  title: "Mind Your Feelings"
+  url: /mind-your-feelings/
+  desc: A library installation where 800+ people mapped feelings to light.
 ---
 
 <style>

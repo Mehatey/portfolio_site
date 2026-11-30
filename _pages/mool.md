@@ -83,9 +83,9 @@ next_steps: >
   the two-voice type system. The ornamental and the numeric never fully reconciled on the dense screens, and I
   would rather resolve that than keep defending it.
 next_project:
-  title: "M Health Fairview"
-  url: /m-health-fairview/
-  desc: Enterprise UX for a health system serving millions.
+  title: "Encoded"
+  url: /encoded/
+  desc: 25 artist led AR activations in the American Wing.
 ---
 
 <style>

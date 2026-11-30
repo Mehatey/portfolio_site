@@ -3213,8 +3213,51 @@ include film_grade.html %}
   .ftr__clock {
     color: inherit;
   }
+  /* Name bottom left, links bottom right, at every width above a phone. Between about 760px and 1200px the
+     right block wrapped under the name and dropped off the film onto the navy floor. */
+  @media (min-width: 761px) {
+    .ftr__body {
+      flex-wrap: nowrap;
+    }
+    .ftr__body > .ftr__left {
+      flex: 1 1 0;
+    }
+  }
+  /* In light theme the closing film washes to cream, so the ground under it is cream too and the type takes
+     page ink at every width. It used to land on a navy band, with the links pale gray on the wash. */
+  html[data-theme="light"] .ftr::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    width: 100vw;
+    background: #f5f3ee;
+    pointer-events: none;
+  }
+  html[data-theme="light"] .site-footer .ftr__nav--out a {
+    color: #1c232b;
+  }
+  html[data-theme="light"] .site-footer .ftr__nav--out a:hover,
+  html[data-theme="light"] .site-footer .ftr__nav--out a:focus-visible {
+    color: #000;
+  }
   html[data-theme="light"] .ftr__status {
-    color: #4e5358;
+    color: #2f353c;
+  }
+  html[data-theme="light"] .site-footer .ftr__name-audio {
+    color: #1c232b;
+    background: rgba(255, 255, 255, 0.66);
+  }
+  /* Works ends straight after the index, so in light theme the whole compact footer is page cream and the film
+     fades in from it. */
+  html[data-theme="light"] .site-footer--compact {
+    background: #f5f3ee;
+  }
+  html[data-theme="light"] .site-footer--compact::before,
+  html[data-theme="light"] .site-footer--compact::after {
+    content: none;
   }
   .ftr__clock::before {
     content: none;
@@ -3765,6 +3808,17 @@ include film_grade.html %}
     display: inline-flex;
     align-items: center;
   }
+
+  /* The compact close, used on Works. A shorter plate, so the name and links arrive within one screen. */
+  .site-footer--compact .ftr {
+    padding-block: 0 clamp(20px, 4vh, 44px);
+  }
+  .site-footer--compact .ftr__film {
+    height: clamp(340px, 52vh, 560px);
+  }
+  .site-footer--compact .ftr__body {
+    padding-bottom: clamp(56px, 6vw, 84px);
+  }
 </style>
 
 <!-- No record contains a space: multi-word facts are written with `~` and put
@@ -3822,7 +3876,11 @@ wall and the Buddha all sit inside the one `
   ` element below. Everything outside it -- styles, scripts, the grid -- loads exactly as before. The rail script and its neighbours already guard on
   their own elements (`if (!strip || !rows || !row) return;`), so they cost one failed querySelector each and throw nothing. {% endcomment %}{% unless
   include.bare %}
-  <footer class="site-footer" aria-label="Site footer" data-biome="{{ include.biome | default: _biome }}">
+  <footer
+    class="site-footer{% if include.compact %} site-footer--compact{% endif %}"
+    aria-label="Site footer"
+    data-biome="{{ include.biome | default: _biome }}"
+  >
     <!-- ══════════════════════════════════════════════════════════════════════
        THE TIDE LINE
 
@@ -3872,7 +3930,9 @@ wall and the Buddha all sit inside the one `
 
     {% comment %} The ticker is the fourth printing of the same credentials on /about/ — the hero, the experience column and the recognition column
     carry the other three, and there they are structured rather than scrolling. Repetition without escalation reads as padding, so about opts out.
-    Everywhere else the ticker is the only place these facts appear and it stays. {% endcomment %} {% unless include.hide_ticker %}
+    Everywhere else the ticker is the only place these facts appear and it stays. {% endcomment %} {% comment %} `compact` ends the page at the close:
+    name, links and the film. The ticker, the photo strip, the music panel and the wall stay on Home and About. On Works they added about three
+    screens after the last project. {% endcomment %} {% unless include.compact %} {% unless include.hide_ticker %}
     <section class="kts" aria-label="More about Sid">
       <p class="sr-only">
         Brooklyn, New York. Eastern Time. MFA Design and Technology at Parsons. Two Webby Awards for Encoded. Kyoorius Design Award for Mool. MIT
@@ -4759,7 +4819,7 @@ wall and the Buddha all sit inside the one `
     inherited the footer's horizontal padding, so the band had hard vertical edges 58px in from each side instead of running full-bleed, and its
     colours are all low-alpha over near-black, which is grey, not turquoise. The original brief was "the water changes into another gradient swipe
     thing" -- the idea was fine, this execution was a large empty rectangle. `_includes/footer_surface.html` is left in the repo unreferenced so the
-    sweep can be rebuilt full-bleed and behind real content rather than as a screen of its own. {% endcomment %}
+    sweep can be rebuilt full-bleed and behind real content rather than as a screen of its own. {% endcomment %} {% endunless %}
 
     <!-- Two lines. Left says what made it, right says what to do about it. The
        colophon is not a link and the sign-off is, which is the only hierarchy

@@ -1301,3 +1301,68 @@ TASKS_RECRUITER_READY.md along with the list held for Sid. Traps found on the wa
 - **Puppeteer `clip` is in document coordinates.** Pass `scrollY` as `y` or the screenshot is of the top of the page.
 - **A `requestAnimationFrame` hook is the fast way to find a runaway loop**: wrap it in evaluateOnNewDocument and key
   counts by stack.
+
+## 28 Nov, recruiter path pass
+
+Walked the live site as a recruiter first. Two structural faults: the home page showed no project anywhere, and
+/works/ never printed a project name (cards led with `label`, so "Marriott" or "Mool" appeared nowhere).
+
+- **Home** now has `_includes/home_selected.html` between the hero and "What I bring": Fairview, Mool, Encoded,
+  Marriott, static, no pinned scroll. Facts come from `_data/works.yml`; `role` was added there for those four,
+  taken from each page's front matter. The hero primary button scrolls to it (`#selected-work`).
+- **What I bring** uses its own pictures (Collectio, specimen network, Vision Pro) so it does not repeat the
+  covers above it. Product and Creative cards open the matching Works lane (`/works/#product`, `#ai`). Its heading
+  is the same size as "Selected work".
+- **Works cards** lead with the project name. Under 390px card width the descriptor stacks (container query).
+- **Product lane order**: Marriott, Collectio, Obin, Ledger, Alpha. The tall fifth card rule skips that lane.
+  `pos:` in works.yml sets `object-position` for a cover that crops badly in an upright frame.
+- Case study When tag covered the "Email Sid" button; the tags now leave when `.proj-close` arrives.
+- Light theme: footer links and the hero availability line were using the wrong theme's text colour. The hero
+  paints its water colour before the lake loads, so the headline reads from the first frame.
+- About experience type is larger.
+
+**Traps.** The footer's right block used to wrap under the name between about 760px and 1200px and land on navy.
+It is `nowrap` above 760px now. `jekyll serve` takes about two minutes here and misses edits made during the first build.
+
+## 28 Nov, motion covers for Obin and Ledger
+
+- Sid asked for After Effects style covers for the two AI projects, showing the key thing, simple and well animated.
+  Obin: marked memo, the lien lifts into the queue, risk order moves it from ninth to first. Ledger: one review
+  surface, four scores and a verdict, then the five loose tabs snapping back together.
+- Source is `bin/motion/` (`obin.html`, `ledger.html`, `common.js`). Each scene is a pure function of time.
+  Re-render with `PUPPETEER_FROM=<folder with puppeteer> node bin/motion/render.cjs obin` (needs ffmpeg and Chrome).
+  `--stills 0,2,4 <dir>` writes review frames. The MP4 and the three poster sizes land in `16.obin/` and `17.ledger/`.
+- `motion:` in `_data/works.yml` adds the video to a Works card. It loads and plays only while on screen, and stays a
+  still under reduced motion or data saver. Cards with a video hide the index number, which collided with the mark.
+- All figures come from the prototypes (38 figures, 28 proved, lien ninth in document order). The Ledger scores
+  3, 4, 3, 4 are an illustration of the scorecard, not a recorded review.
+- `bin/motion/ledger-room.jpg` is an unused crop left behind.
+
+## 28 Nov, case study openings, project path and home
+
+- Commit 37e42ed9 (7 Nov) had hidden the facts and result figures on every case study, with no reason recorded.
+  `SID_DESIGN_CONTEXT.md` and `PRODUCT.md` both ask for role, client, year and proof at the top, so a compact
+  version now sits under the summary in `.project-brief` (`__proof`, `__facts`). The first screen is still only the
+  premise and cover. The old blocks stay hidden. The When and Role tags wait until the brief has left the screen.
+  Not yet seen by Sid.
+- `next_project` is now one path, product work first: Fairview, Marriott, Collectio, Obin, Ledger, Mool, Encoded,
+  Bloom, Mind Your Feelings, AI Self, Mandalas, Cube, Naavo, Aananda, Shot on iPhone, B+B, Illustrations, then back.
+  Alpha Stockathon links into it but nothing links to Alpha, on purpose.
+- Obin and Ledger are a third row in the home Selected work, marked Concept. The cover player is shared in
+  `_includes/motion_covers.html`; mark a video with `data-motion-cover`.
+- Obin: prototype title and link preview no longer say contract review, and the reflection no longer says the
+  concept turned four hours into four minutes.
+- Sid confirmed on 28 Nov that the Mind Your Feelings claim, the Collectio 29% and the Mool 6 months are true.
+
+## 28 Nov, Obin and Ledger presented as products
+
+- Sid: both began as design exercises for company interviews; present them as professional AI products and invent
+  what is needed. Done with invented people only (Ledger candidate Maya Chen, Obin analyst A. Moreno) and a
+  "Product concept" label. No invented clients, users, results or launches. Obin is also the name of a company
+  Sid interviewed with, so never list it as a client.
+- Ledger shows invented repo and demo addresses; `repoHref` and `demoHref` keep the links pointing at the real ones.
+- Fixed in the Ledger prototype: `.lg` overrode `.toast{position:fixed}`, so the six second Undo was off screen.
+- New media: `17.ledger/v3-review.mp4` (record with `bin/motion/record-ledger.mjs`), review, system and toolbar
+  shots, Obin `00-full` and `06-thesis`, and both share cards (`render.cjs <name> --og`).
+- Each AI case study has its cover loop before the first section. Works section names are sentence case headings.
+- Unlinked files `17.ledger/00-landing*.webp`, `v4-evidence.mp4` and `v5-handoff.mp4` still show Sid's name.

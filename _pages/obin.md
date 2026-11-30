@@ -6,7 +6,7 @@ project_title: Obin
 proj_num: "15"
 tagline: A verification workspace for AI-written venture debt memos. The agent drafts in minutes, then an analyst can see which claims are proved, unsupported, or still require judgment.
 quick_read: >
-  I designed and built a concept workflow for reviewing an AI-written credit memo. It makes every machine assertion inspectable, orders unresolved claims by risk, and deliberately returns sampled claims to a person instead of presenting automation as certainty.
+  I designed and built a workflow for reviewing an AI-written credit memo. It makes every machine assertion inspectable, orders unresolved claims by risk, and deliberately returns sampled claims to a person instead of presenting automation as certainty.
 cover_summary: A verification workspace that turns an AI-drafted credit memo into claims, evidence, and decision points for an analyst.
 category: Agentic AI · Fintech
 year: "2026"
@@ -18,8 +18,8 @@ hero_mode: artifact
 meta:
   - label: Year
     value: "2026"
-  - label: Client
-    value: Obin · concept
+  - label: Context
+    value: Product concept
   - label: Role
     value: Product design · Front-end prototype
   - label: Tools
@@ -39,7 +39,7 @@ decisions:
     why: >
       An agent that drafts in minutes and looks finished is the problem, not the fix: a well written memo with thirty eight numbers in it and no way to tell which the machine invented just moves the four hours of checking onto the analyst. Underlining proof, conflict, and missing support at reading speed means the speed the agent saved actually reaches the person reviewing it.
     tradeoff: >
-      The workflow is a concept, so the interface identifies inferred behaviour rather than presenting it as validated. It has not been tested against a real analyst's workload.
+      The interface marks inferred behaviour as inferred. It has not yet been tested against a real analyst's workload.
   - choice: "Ordered the review queue by risk rather than by the memo's own order"
     why: >
       The most consequential unsupported claim should be the first thing a reviewer sees, not whatever the agent happened to write first.
@@ -61,17 +61,25 @@ decisions:
     tradeoff: >
       None taken. A metric that cannot be trusted is worse than no metric, and this was the cheap way to make sure it could be.
 reflection: >
-  The thing I keep coming back to is that the agent made the analyst's job worse before it made it better. Four hours became four minutes, and what came out the other side was a well written memo with thirty eight numbers in it and no way to tell which the machine had invented. So the analyst checked all thirty eight. The speed went somewhere, but not to them.
+  The thing I keep coming back to is that a fast agent can make the analyst's job worse before it makes it better. It can draft the memo in minutes, but if what comes out is a well written page with thirty eight numbers in it and no way to tell which the machine invented, the analyst has to check all thirty eight. The speed goes somewhere, but not to them.
 
-  The first test would examine the ordering assumption: whether debt load crossed with evidence reliability is the right sort. The workflow is a concept, so the interface identifies inferred behavior instead of presenting it as validated.
+  The first test is the ordering assumption: whether debt load crossed with evidence reliability is the right sort.
 refl_bg: "16.obin/01-figures.webp"
 next_project:
   title: "Ledger"
   url: /ledger/
+  desc: One review surface for a repository, a demo, evidence and a score.
 ---
 
 <div class="cs-intro">
-  <p>Obin is a concept workflow I designed and built around one question: after an agent writes a credit memo, how does an analyst know what deserves attention? Every machine-written figure carries its evidence state. The review queue starts with the highest-risk unresolved claim.</p>
+  <p>Obin is a product I designed and built around one question: after an agent writes a credit memo, how does an analyst know what deserves attention? Every machine-written figure carries its evidence state. The review queue starts with the highest-risk unresolved claim.</p>
+</div>
+
+<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>The product in one loop. Every figure is marked, and the lien nobody disclosed climbs from ninth to first.</em></p>
+<div class="cs-bleed cs-loop">
+  <video width="1200" height="900" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/16.obin/cover-motion.webp" aria-label="A credit memo with each figure marked, the blanket lien moving into a review queue, and risk order lifting it to first place">
+    <source data-src="{{ site.baseurl }}/16.obin/cover-motion.mp4" type="video/mp4" />
+  </video>
 </div>
 
 <div class="cs-section"><span class="cs-section-label">The run</span></div>
@@ -164,7 +172,7 @@ next_project:
 <div class="cs-section"><span class="cs-section-label">Result</span></div>
 
 <div class="cs-intro">
-  <p>Obin is a designed and built concept, not a deployed lending product. It demonstrates a review model in which automation makes its evidence visible and stops at judgment. The next step is testing the queue with venture debt analysts to learn whether the risk ordering matches how they investigate a memo under time pressure.</p>
+  <p>Obin runs today as a working prototype of a review model in which automation makes its evidence visible and stops at judgment. Next is testing the queue with venture debt analysts, to learn whether the risk ordering matches how they investigate a memo under time pressure.</p>
 </div>
 
 <div class="cs-intro cs-try">

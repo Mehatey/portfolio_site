@@ -49,8 +49,9 @@ reflection: >
   I started thinking more carefully about packaging as a physical encounter. How it sits in someone's hand, how it reads from three feet away on a shelf, and what it says before anyone reads the label.
 refl_bg: "7.naavo/19.webp"
 next_project:
-  title: "Mool"
-  url: /mool/
+  title: "Aananda"
+  url: /aananda/
+  desc: A learning app and print system for Jain philosophy.
 ---
 
 <style>

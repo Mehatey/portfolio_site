@@ -46,8 +46,9 @@ reflection: >
 
   The work depended on staying faithful to the source. Type, color and compositional patterns had to interpret the material instead of borrowing its surface.
 next_project:
-  title: "Naavo"
-  url: /naavo/
+  title: "Shot on iPhone"
+  url: /shot-on-iphone/
+  desc: Photography prints that open the story behind each frame.
 ---
 
 <style>

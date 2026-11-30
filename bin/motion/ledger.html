@@ -1,0 +1,678 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Ledger cover motion</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #211e18;
+    --mid: #67625a;
+    --rule: rgba(34, 30, 24, 0.11);
+    --acc: #34518f;
+    --acc-w: #e8ecf5;
+    --go: #2f6b4a;
+    --go-w: #dcece2;
+    --hold: #7d5518;
+    --hold-w: #f6ead2;
+    --sans: Manrope, system-ui, sans-serif;
+    --mo: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    width: 1200px;
+    height: 900px;
+    overflow: hidden;
+  }
+  body {
+    background: radial-gradient(120% 90% at 50% 0%, #f7f4ed 0%, #eee9df 55%, #e4ddcf 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .abs {
+    position: absolute;
+  }
+  #brand {
+    left: 60px;
+    top: 42px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+  }
+  #pill {
+    right: 60px;
+    top: 42px;
+    height: 68px;
+    min-width: 330px;
+    border-radius: 34px;
+    background: #fff;
+    box-shadow: 0 12px 28px -18px rgba(60, 45, 20, 0.45);
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--mid);
+  }
+  #pill span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    white-space: nowrap;
+  }
+  #win {
+    left: 56px;
+    top: 134px;
+    width: 1088px;
+    height: 712px;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow:
+      0 44px 80px -42px rgba(60, 45, 20, 0.5),
+      0 2px 8px rgba(60, 45, 20, 0.06);
+  }
+  #head {
+    left: 80px;
+    top: 134px;
+    width: 1040px;
+    height: 108px;
+  }
+  #avatar {
+    left: 0;
+    top: 24px;
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    background: var(--acc);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  #who {
+    left: 86px;
+    top: 22px;
+    white-space: nowrap;
+  }
+  #who b {
+    display: block;
+    font-size: 33px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 40px;
+  }
+  #who span {
+    display: block;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--mid);
+    line-height: 32px;
+  }
+  #status {
+    right: 0;
+    top: 30px;
+    width: 238px;
+    height: 54px;
+    border-radius: 27px;
+    font-size: 25px;
+    font-weight: 700;
+  }
+  #status span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 27px;
+    white-space: nowrap;
+  }
+  #s-wait {
+    background: var(--hold-w);
+    color: var(--hold);
+  }
+  #s-done {
+    background: var(--go-w);
+    color: var(--go);
+  }
+  .tile {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    border: 2px solid var(--rule);
+    transform-origin: 50% 50%;
+  }
+  .chrome {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    padding: 0 20px;
+    background: #f1ede5;
+    font-size: 27px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .chrome i {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #cfc8ba;
+  }
+  .chrome b {
+    margin-left: 12px;
+    font-weight: 700;
+  }
+  .body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .body img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .label {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 25px;
+    background: #fff;
+    box-shadow: 0 8px 18px -10px rgba(40, 30, 10, 0.6);
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 50px;
+    white-space: nowrap;
+  }
+  .code {
+    position: absolute;
+    inset: 0;
+    padding: 26px 24px;
+    background: #1b1e25;
+  }
+  .code div {
+    display: flex;
+    gap: 10px;
+    height: 12px;
+    margin-bottom: 17px;
+  }
+  .code i {
+    height: 12px;
+    border-radius: 6px;
+  }
+  .doc {
+    position: absolute;
+    inset: 0;
+    padding: 24px 26px;
+    background: #fbfaf6;
+  }
+  .doc h4 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+  .doc p {
+    height: 12px;
+    margin-top: 18px;
+    border-radius: 6px;
+    background: #d9d3c6;
+  }
+  .reel {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(150deg, #5470b4 0%, #34518f 45%, #222f55 100%);
+  }
+  #wave {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 82px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #wave i {
+    width: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.62);
+  }
+  .play {
+    position: absolute;
+    left: 50%;
+    top: 36%;
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    left: 33px;
+    top: 24px;
+    border: 18px solid transparent;
+    border-left-color: #1b1e25;
+    border-right: 0;
+    border-left-width: 28px;
+  }
+  .time {
+    position: absolute;
+    right: 14px;
+    top: 14px;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: rgba(10, 11, 14, 0.8);
+    color: #fff;
+    font: 500 23px var(--mo);
+  }
+  .score {
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    width: 372px;
+    height: 524px;
+  }
+  .score h4 {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  #total {
+    position: absolute;
+    right: 0;
+    top: -6px;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  #total small {
+    font-size: 25px;
+    color: var(--mid);
+    font-weight: 600;
+  }
+  .crit {
+    position: absolute;
+    left: 0;
+    width: 372px;
+    height: 96px;
+  }
+  .crit span {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--mid);
+    white-space: nowrap;
+  }
+  .crit i {
+    position: absolute;
+    top: 36px;
+    width: 66px;
+    height: 50px;
+    border-radius: 12px;
+    border: 2px solid var(--rule);
+    display: grid;
+    place-items: center;
+    font: 500 23px var(--mo);
+    font-style: normal;
+    color: var(--mid);
+    background: #fff;
+  }
+  .acts {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 372px;
+    height: 70px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .acts i {
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    border: 2px solid var(--rule);
+    font-style: normal;
+    font-size: 24px;
+    font-weight: 700;
+    background: #fff;
+    white-space: nowrap;
+  }
+  #toast {
+    left: 168px;
+    top: 814px;
+    width: 440px;
+    height: 70px;
+    border-radius: 20px;
+    background: #211e18;
+    color: #fff;
+    box-shadow: 0 26px 44px -20px rgba(30, 20, 5, 0.7);
+    overflow: hidden;
+    font-size: 27px;
+    font-weight: 600;
+    z-index: 6;
+  }
+  #toast svg {
+    position: absolute;
+    left: 22px;
+    top: 17px;
+  }
+  #toast span {
+    position: absolute;
+    left: 76px;
+    top: 0;
+    line-height: 68px;
+    white-space: nowrap;
+  }
+  #toast u {
+    position: absolute;
+    right: 26px;
+    top: 0;
+    line-height: 68px;
+    text-decoration: none;
+    color: #a9beee;
+  }
+  #toast i {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 6px;
+    width: 100%;
+    background: #a9beee;
+    transform-origin: 0 50%;
+  }
+  #cursor {
+    left: 0;
+    top: 0;
+    width: 52px;
+    height: 52px;
+    margin: -4px 0 0 -8px;
+    transform-origin: 8px 4px;
+    filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+    z-index: 9;
+  }
+  #ring {
+    left: -45px;
+    top: -45px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 5px solid var(--acc);
+    opacity: 0;
+    z-index: 8;
+  }
+</style>
+
+<div id="brand" class="abs">
+  <svg width="64" height="64" viewBox="0 0 104 104">
+    <rect width="104" height="104" rx="30" fill="#34518f" />
+    <path d="M26 27h52M26 52h52M26 77h52" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+  </svg>
+  Ledger
+</div>
+<div id="pill" class="abs"><span id="p-one">Submission 1 of 5</span><span id="p-many">5 tabs open</span></div>
+
+<div id="win" class="abs"></div>
+<div id="head" class="abs">
+  <div id="avatar" class="abs">MC</div>
+  <div id="who" class="abs"><b>Maya Chen</b><span>Vantage · Expressive AI interface</span></div>
+  <div id="status" class="abs"><span id="s-wait">Needs review</span><span id="s-done">Advanced</span></div>
+</div>
+
+<div class="tile" data-id="demo">
+  <div class="chrome"><i></i><i></i><i></i><b>Live demo</b></div>
+  <div class="body">
+    <img src="ledger-demo.jpg" alt="" />
+    <div class="label">Live demo</div>
+  </div>
+</div>
+<div class="tile" data-id="walk">
+  <div class="chrome"><i></i><i></i><i></i><b>Walkthrough</b></div>
+  <div class="body">
+    <div class="reel"><div id="wave"></div></div>
+    <div class="play"></div>
+    <div class="time">4:12</div>
+    <div class="label">Walkthrough</div>
+  </div>
+</div>
+<div class="tile" data-id="repo">
+  <div class="chrome"><i></i><i></i><i></i><b>Repository</b></div>
+  <div class="body">
+    <div class="code" id="code"></div>
+    <div class="label">Repository</div>
+  </div>
+</div>
+<div class="tile" data-id="readme">
+  <div class="chrome"><i></i><i></i><i></i><b>README</b></div>
+  <div class="body">
+    <div class="doc">
+      <h4>Vantage</h4>
+      <p style="width: 92%"></p>
+      <p style="width: 78%"></p>
+      <p style="width: 86%"></p>
+      <p style="width: 52%"></p>
+      <p style="width: 70%"></p>
+      <p style="width: 64%"></p>
+    </div>
+    <div class="label">README</div>
+  </div>
+</div>
+<div class="tile" data-id="score">
+  <div class="chrome"><i></i><i></i><i></i><b>Score sheet</b></div>
+  <div class="body">
+    <div class="score">
+      <h4>Scorecard</h4>
+      <div id="total"><span>0</span><small> / 16</small></div>
+      <div id="crits"></div>
+      <div class="acts"><i id="adv">Advance</i><i>Hold</i><i>Pass</i></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="abs">
+  <svg width="34" height="34" viewBox="0 0 34 34">
+    <circle cx="17" cy="17" r="17" fill="#6fbe92" />
+    <path id="tick" d="M9 17.5l5.5 5.5L25 12" fill="none" stroke="#10241a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span>Advanced</span><u>Undo</u><i></i>
+</div>
+<div id="ring" class="abs"></div>
+<svg id="cursor" class="abs" viewBox="0 0 24 24">
+  <path d="M4 2l15.5 11.2-7 .9-3.7 6.4z" fill="#211e18" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+</svg>
+
+<script src="common.js"></script>
+<script>
+  window.DURATION = 8;
+  /* the loop opens on the recorded verdict, which is also the poster */
+  window.OFFSET = 3.4;
+
+  /* abstract source lines: indent, then segment widths and colours */
+  const C = { k: "#8faae4", s: "#6fbe92", v: "#dfae64", t: "#676d7a" };
+  $("#code").innerHTML = [
+    [0, "k60", "t110"],
+    [24, "t70", "s90"],
+    [24, "v50", "t80", "k40"],
+    [48, "s120"],
+    [48, "t60", "v70"],
+    [24, "k46", "t96"],
+    [0, "t38"],
+    [0, "k72", "s64", "t50"],
+    [24, "v110"],
+    [24, "t90", "k58"],
+    [48, "s76", "t44"],
+    [0, "t30"],
+  ]
+    .map(
+      ([indent, ...parts]) =>
+        `<div style="padding-left:${indent}px">${parts.map((p) => `<i style="width:${p.slice(1)}px;background:${C[p[0]]}"></i>`).join("")}</div>`
+    )
+    .join("");
+
+  $("#wave").innerHTML = Array.from({ length: 30 }, () => "<i></i>").join("");
+  const wave = $$("#wave i");
+
+  const NAMES = ["Product judgment", "Visual craft", "Implementation", "Communication"];
+  const PICK = [3, 4, 3, 4];
+  const AT = [0.65, 1.1, 1.55, 2.0];
+  $("#crits").innerHTML = NAMES.map(
+    (n, r) =>
+      `<div class="crit" style="top:${52 + r * 96}px"><span>${n}</span>${[0, 1, 2, 3, 4].map((v) => `<i style="left:${v * 76.5}px">${v}</i>`).join("")}</div>`
+  ).join("");
+  const crits = $$(".crit");
+
+  /* [x, y, w, h, degrees, layer] in the single surface, then loose on the desktop */
+  const L = {
+    demo: { home: [80, 250, 290, 280, 0, 2], away: [46, 146, 480, 392, -6, 3], d: 0 },
+    walk: { home: [386, 250, 290, 280, 0, 2], away: [672, 500, 486, 348, -4, 4], d: 0.07 },
+    repo: { home: [80, 546, 290, 276, 0, 2], away: [86, 526, 436, 338, 4.5, 2], d: 0.1 },
+    readme: { home: [386, 546, 290, 276, 0, 2], away: [706, 136, 440, 336, 5, 2], d: 0.04 },
+    score: { home: [700, 250, 420, 572, 0, 2], away: [392, 232, 422, 624, -1.5, 1], d: 0.02 },
+  };
+  const tiles = Object.fromEntries($$(".tile").map((el) => [el.dataset.id, el]));
+  const back = (x) => 1 + 2.1 * Math.pow(x - 1, 3) + 1.1 * Math.pow(x - 1, 2);
+
+  window.ready = Promise.all([
+    ...["500 20px Manrope", "600 20px Manrope", "700 20px Manrope", "500 20px 'JetBrains Mono'"].map((f) => document.fonts.load(f)),
+    ...$$("img").map((i) => i.decode()),
+  ]);
+
+  window.render = (t) => {
+    /* 0.0 the surface · 0.65 four scores · 2.7 advance · 4.2 it comes apart into the old tabs
+       6.4 the tabs come back together */
+    let loose = 0;
+    Object.entries(L).forEach(([id, cfg], i) => {
+      const el = tiles[id];
+      const out = seg(t, 4.2 + cfg.d, 5.05 + cfg.d, E.glide);
+      const home = seg(t, 6.4 + cfg.d, 7.4 + cfg.d, back);
+      const p = out * (1 - home);
+      loose = Math.max(loose, clamp(p));
+      const drift = clamp(p) * Math.sin((t - 4.2) * 2.1 + i * 1.7);
+      const [x, y, w, h, r] = cfg.home.slice(0, 5).map((v, k) => lerp(v, cfg.away[k], p));
+      el.style.width = `${w}px`;
+      el.style.height = `${h}px`;
+      el.style.transform = `translate(${x + drift * 5}px, ${y + drift * 9}px) rotate(${r + drift * 0.5}deg)`;
+      /* the tab being looked at jumps to the front */
+      const front = (id === "readme" && t > 5.4 && t < 5.95) || (id === "repo" && t >= 5.95 && t < 6.5) ? 5 : p > 0.3 ? cfg.away[5] : 2;
+      el.style.zIndex = front;
+      el.style.boxShadow = p > 0.01 ? `0 ${34 * p}px ${54 * p}px -26px rgba(50, 36, 12, 0.55)` : "none";
+      el.style.borderColor = `rgba(34, 30, 24, ${0.11 + 0.05 * clamp(p)})`;
+      $(".chrome", el).style.height = `${58 * clamp(p * 1.15)}px`;
+      $(".chrome", el).style.opacity = clamp(p * 1.4 - 0.15);
+      const label = $(".label", el);
+      if (label) label.style.opacity = clamp(1 - p * 3);
+    });
+
+    const solid = clamp(1 - loose * 2.4);
+    $("#win").style.opacity = solid;
+    $("#win").style.transform = `scale(${lerp(0.95, 1, solid)})`;
+    $("#head").style.opacity = solid;
+    $("#head").style.transform = `translateY(${(1 - solid) * -16}px)`;
+    $("#p-one").style.opacity = clamp(1 - loose * 2);
+    $("#p-many").style.opacity = clamp(loose * 2 - 1);
+
+    /* scoring: each number fills on its click, and clears while the surface is apart */
+    const live = t < 4.7;
+    const fade = 1 - seg(t, 4.25, 4.65);
+    let total = 0;
+    crits.forEach((row, r) => {
+      const on = live && t >= AT[r] ? seg(t, AT[r], AT[r] + 0.28, E.out) : 0;
+      if (live) total += PICK[r] * seg(t, AT[r], AT[r] + 0.34, E.out);
+      $$("i", row).forEach((b, v) => {
+        const chosen = v === PICK[r] ? on * fade : 0;
+        const trail = v < PICK[r] ? seg(t, AT[r] - 0.02 + v * 0.025, AT[r] + 0.2 + v * 0.025) * (live ? fade : 0) : 0;
+        b.style.background = chosen > 0.02 ? `rgba(52, 81, 143, ${chosen})` : trail > 0.02 ? `rgba(52, 81, 143, ${trail * 0.14})` : "#fff";
+        b.style.color = chosen > 0.45 ? "#fff" : "var(--mid)";
+        b.style.borderColor = chosen > 0.45 ? "var(--acc)" : "var(--rule)";
+        b.style.transform = v === PICK[r] && live ? `scale(${1 + 0.16 * bump(t, AT[r], AT[r] + 0.34)})` : "none";
+      });
+    });
+    $("#total span").textContent = Math.round(total * fade);
+
+    const done = seg(t, 2.72, 3.0, E.out) * (1 - seg(t, 4.2, 4.5));
+    const adv = $("#adv");
+    adv.style.background = done > 0.02 ? `rgba(47, 107, 74, ${done})` : "#fff";
+    adv.style.color = done > 0.45 ? "#fff" : "var(--ink)";
+    adv.style.borderColor = done > 0.45 ? "var(--go)" : "var(--rule)";
+    adv.style.transform = `scale(${1 - 0.08 * bump(t, 2.64, 2.84) + 0.07 * bump(t, 2.84, 3.16)})`;
+    $("#s-wait").style.opacity = 1 - clamp(done * 2);
+    $("#s-done").style.opacity = clamp(done * 2 - 1);
+    $("#status").style.transform = `scale(${1 + 0.13 * bump(t, 2.78, 3.18)})`;
+
+    const toast = $("#toast");
+    const tin = seg(t, 2.86, 3.34, back) * (1 - seg(t, 4.05, 4.32, E.in));
+    toast.style.opacity = clamp(tin * 1.5);
+    toast.style.transform = `translateY(${(1 - tin) * 60}px) scale(${lerp(0.92, 1, tin)})`;
+    $("i", toast).style.transform = `scaleX(${1 - 0.55 * seg(t, 3.0, 4.25, E.linear)})`;
+    const tick = $("#tick");
+    tick.style.strokeDasharray = 30;
+    tick.style.strokeDashoffset = 30 * (1 - seg(t, 3.08, 3.4, E.out));
+
+    /* the recording's level meter moves while it sits on screen */
+    wave.forEach((bar, i) => {
+      bar.style.height = `${10 + 40 * Math.abs(Math.sin(i * 0.9 + t * Math.PI) * Math.sin(i * 0.37 + 1))}px`;
+    });
+
+    const bx = (v) => 724 + v * 76.5 + 40;
+    const by = (r) => 387 + r * 96 + 6;
+    if (t < 4.0)
+      pointer(
+        t,
+        [
+          [0, 1150, 860],
+          [0.2, 1150, 860],
+          [0.58, bx(3), by(0)],
+          [0.72, bx(3), by(0)],
+          [1.04, bx(4), by(1)],
+          [1.17, bx(4), by(1)],
+          [1.49, bx(3), by(2)],
+          [1.62, bx(3), by(2)],
+          [1.94, bx(4), by(3)],
+          [2.12, bx(4), by(3)],
+          [2.6, 800, 770],
+          [2.9, 800, 770],
+          [3.3, 900, 880],
+        ],
+        [...AT, 2.7],
+        [[0.2, 3.25]]
+      );
+    else
+      pointer(
+        t,
+        [
+          [4.95, 640, 700],
+          [5.35, 960, 190],
+          [5.48, 960, 190],
+          [5.9, 300, 560],
+          [6.1, 300, 560],
+          [6.45, 500, 640],
+        ],
+        [5.4, 5.95],
+        [[5.0, 6.5]]
+      );
+  };
+</script>

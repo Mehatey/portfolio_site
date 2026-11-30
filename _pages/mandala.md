@@ -69,8 +69,9 @@ next_steps: >
   to someone who does not leave. I would also stop treating the room as fixed. The lighting and the acoustics
   turned out to matter more than the visuals did, and I designed them last instead of first.
 next_project:
-  title: Mind Your Feelings
-  url: /mind-your-feelings/
+  title: "Cube of Creations"
+  url: /cube-guy/
+  desc: A six year character world told through film and game.
 ---
 
 <style>

@@ -7824,6 +7824,7 @@
         @media (prefers-reduced-motion: no-preference) {
           .project-brief__title,
           .project-brief__summary,
+          .project-brief__proof,
           .project-brief__facts,
           .project-brief__links {
             animation: briefResolve linear both;
@@ -7831,6 +7832,7 @@
             animation-range: entry 0% entry 55%;
           }
           .project-brief__summary { animation-range: entry 5% entry 62%; }
+          .project-brief__proof { animation-range: entry 8% entry 66%; }
           .project-brief__facts { animation-range: entry 10% entry 70%; }
           .project-brief__links { animation-range: entry 15% entry 78%; }
         }
@@ -7920,6 +7922,60 @@
         color: var(--ink);
         text-decoration: underline;
         text-underline-offset: 3px;
+      }
+      .project-brief__proof {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp-5) clamp(32px, 5vw, 72px);
+        margin: clamp(28px, 3vw, 40px) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .project-brief__proof li {
+        margin: 0;
+      }
+      .project-brief__proof b {
+        display: block;
+        font-family: var(--font-head);
+        font-size: clamp(30px, 3vw, 44px);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+        color: var(--ink);
+      }
+      .project-brief__proof span {
+        display: block;
+        max-width: 26ch;
+        margin-top: 6px;
+        font-family: var(--font-head);
+        font-size: 14px;
+        line-height: 1.4;
+        color: var(--ink-2);
+      }
+      .project-brief__facts li {
+        margin: 0;
+      }
+      /* On a phone the figures form a column with their words beside them, so three results take three lines. */
+      @media (max-width: 600px) {
+        .project-brief__proof {
+          display: grid;
+          grid-template-columns: max-content minmax(0, 1fr);
+          align-items: baseline;
+          gap: 12px 16px;
+        }
+        .project-brief__proof li {
+          display: contents;
+        }
+        .project-brief__proof b {
+          font-size: 28px;
+        }
+        .project-brief__proof span {
+          margin: 0;
+        }
+        .project-brief__facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       .project-brief__links {
         display: flex;
@@ -8141,6 +8197,26 @@
           <h1 class="project-brief__title">{{ page.project_title }}</h1>
           {% endif %}
           <p class="project-brief__summary">{{ page.cover_summary | default: page.quick_read | default: page.tagline }}</p>
+          {% comment %} The four things a reader needs before the story: what it is (above), the result, and then what Sid
+          owned, for whom and when. A figure that only repeats the date or says Solo is left to the facts row. {% endcomment %}
+          {% assign fact_year = "" %}{% assign fact_span = "" %}{% assign fact_role = "" %}
+          {% for item in page.meta %}{% if item.label == "Year" %}{% assign fact_year = item.value | append: "" %}{% elsif item.label == "Duration" %}{% assign fact_span = item.value | append: "" %}{% elsif item.label == "Role" %}{% assign fact_role = item.value %}{% endif %}{% endfor %}
+          {% if page.highlights %}
+          <ul class="project-brief__proof" aria-label="Results">
+            {% for h in page.highlights %}{% assign figure = h.value | append: "" %}{% assign about = h.label | downcase %}
+            {% unless figure == "Solo" or figure == fact_year or figure == fact_span or about contains "timeline" %}<li><b>{{ h.value }}</b> <span>{{ h.label }}</span></li>{% endunless %}
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if page.meta %}
+          <ul class="project-brief__facts" aria-label="Project facts">
+            {% assign fact_labels = "Role|Partner|Studio|Agency|Team|Context|Client|Year|Duration" | split: "|" %}
+            {% for label in fact_labels %}{% for item in page.meta %}{% if item.label == label %}
+            {% assign skip = false %}{% if label == "Client" and fact_role == "Solo" and item.value == "Self Initiated" %}{% assign skip = true %}{% endif %}{% if label == "Duration" and fact_year != "" %}{% assign skip = true %}{% endif %}
+            {% unless skip %}<li><span class="project-brief__label">{{ label }}</span> <span>{{ item.value }}</span></li>{% endunless %}
+            {% endif %}{% endfor %}{% endfor %}
+          </ul>
+          {% endif %}
           {% if page.meta %}
           {% assign has_cover_links = false %}
           {% for item in page.meta %}{% assign item_link = item.url | default: item.href %}{% if item_link %}{% assign has_cover_links = true %}{% endif %}{% endfor %}
@@ -8349,6 +8425,12 @@
             var y = window.scrollY || 0;
             var doc = document.documentElement.scrollHeight;
             var on = y > vh * 0.85 && y + vh < doc - 520;
+            var brief = document.querySelector(".project-brief");
+            if (on && brief && brief.getBoundingClientRect().bottom > 0) on = false;
+            /* The closing block carries the email button on the same bottom left corner as the When tag, and the
+               footer made the page far longer than the 520px allowance. Step aside as soon as it arrives. */
+            var close = document.querySelector(".proj-close");
+            if (on && close && close.getBoundingClientRect().top < vh) on = false;
             pops.forEach(function (p) {
               p.classList.toggle("is-on", on);
             });
