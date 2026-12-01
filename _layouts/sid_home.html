@@ -447,6 +447,21 @@
                 and spatial experiences.
               </span>
             </h1>
+            <script>
+              (function () {
+                var st = document.querySelector(".hero__statement");
+                if (!st || st.dataset.split) return;
+                st.dataset.split = "1";
+                var words = st.textContent.replace(/\s+/g, " ").trim().split(" ");
+                st.setAttribute("aria-label", words.join(" "));
+                st.innerHTML = words
+                  .map(function (w, i) {
+                    return '<span class="hw" aria-hidden="true" style="--i:' + i + '">' + w + "</span>";
+                  })
+                  .join(" ");
+              })();
+            </script>
+
             <p class="hero__scene-meta">
               <span
                 >Previously at
@@ -1351,6 +1366,93 @@
          always appeared here -- the footer is the last thing the site asks of
          you, the coda is the last thing it tells you. Removing the second
          include is what stops the homepage rendering it twice. -->
+    <style id="ide-terminal">
+      .ide__code,
+      .ide__code code {
+        font-family: var(--font-mono) !important;
+        font-size: 13px;
+        line-height: 1.75;
+      }
+      .ide__code .cur {
+        display: inline-block;
+        width: 0.6em;
+        height: 1.1em;
+        margin-left: 1px;
+        vertical-align: -0.18em;
+        background: currentColor;
+        animation: ideCaret 1s steps(1) infinite;
+      }
+      @keyframes ideCaret {
+        50% {
+          opacity: 0;
+        }
+      }
+    </style>
+    <style id="hero-sequence">
+      /* ── ONE ORDER FOR THE EYE ───────────────────────────────────────────────
+     Before: the sentence, the vinyl, the lake, the cat, the awards and the buttons all arrived inside the same
+     second, so nothing was first. Now the first screen reads in a fixed order, each step starting only after
+     the one before it has landed:
+       1  the sentence, word by word        0.2s
+       2  where I have worked               1.9s
+       3  availability, then the buttons    2.4s
+       4  the lake and the figure           2.9s
+       5  the record, last and quiet        4.0s
+     Backwards fill only, so once a step has played the element goes back to its own styles and the scroll
+     behaviour that fades the hero is not frozen by this. */
+      @media (prefers-reduced-motion: no-preference) {
+        .hero .hw {
+          display: inline-block;
+          animation: heroWord 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+          animation-delay: calc(0.2s + var(--i, 0) * 55ms);
+        }
+        .hero .hero__scene-meta {
+          animation: heroFade 0.9s ease backwards 1.9s !important;
+        }
+        .hero .hero__status {
+          animation: heroFade 0.8s ease backwards 2.4s !important;
+        }
+        .hero .hero__cta,
+        .hero .hero__foot-row {
+          animation: heroFade 0.9s ease backwards 2.65s !important;
+        }
+        .hero .hero-scene {
+          animation: heroScene 1.6s ease backwards 2.9s;
+        }
+        .hero .vinyl {
+          animation: heroFade 1.2s ease backwards 4s;
+        }
+      }
+      @keyframes heroWord {
+        from {
+          opacity: 0;
+          transform: translateY(0.5em);
+          filter: blur(6px);
+        }
+      }
+      @keyframes heroFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+      }
+      @keyframes heroScene {
+        from {
+          opacity: 0;
+        }
+      }
+      /* ── HAND OFF, DON'T SHRINK ──────────────────────────────────────────────
+     The hero used to scale to 96% and round its corners as you left it, which pulled lavender and peach slivers
+     in at the edges and read as the page glitching. It now stays whole and pinned while "Selected work" slides
+     up over it; the hero only dims a little underneath. */
+      @media (min-width: 1001px) and (prefers-reduced-motion: no-preference) {
+        .hero-runway > .hero {
+          transform: none !important;
+          border-radius: 0 !important;
+          filter: brightness(calc(1 - var(--hero-p, 0) * 0.28));
+        }
+      }
+    </style>
     {% include live_type.html %} {% include text_breathe.html %} {% include text_rise.html targets=".sel__head h2, .practice__intro h2" %} {% include
     media_unmask.html targets=".sel__cover, .practice__face" %} {% include hero_morph.html %} {% include site_footer.html %}
 
@@ -2249,8 +2351,22 @@
           /* Never blank recruiter-facing copy as the section enters. The
              observer panel animates through its wake sweep while the full
              assessment remains readable, including during fast scrolling. */
-          render(total);
-          typing = false;
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            render(total);
+            typing = false;
+            return;
+          }
+          /* Typed like a terminal: a caret writes the file out, quick at first and settling, about two seconds. */
+          typing = true;
+          var n = 0;
+          var step = function () {
+            n = Math.min(total, n + 3 + Math.floor(n / 90));
+            render(n);
+            if (n < total) requestAnimationFrame(step);
+            else typing = false;
+          };
+          render(0);
+          requestAnimationFrame(step);
         };
 
         var panel = fig.querySelector(".ide__panel");

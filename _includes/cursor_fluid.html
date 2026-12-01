@@ -707,12 +707,21 @@
     opacity: 0;
     transform: translateY(5px) scale(0.94);
     transform-origin: left center;
-    color: rgba(238, 246, 255, 0.94);
-    font: 500 10px/1 var(--font-head, Figtree, system-ui, sans-serif);
-    letter-spacing: 0.08em;
+    /* A solid capsule, not bare text: over a bright photograph, white type with a text shadow disappears.
+       The chip is the same near black in both themes so the label has one contrast, 15:1, on any image. */
+    padding: 7px 11px 7px 9px;
+    border-radius: 999px;
+    background: rgba(10, 12, 16, 0.88);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 8px 24px -8px rgba(0, 0, 0, 0.5);
+    color: #f4f7fb;
+    font: 400 11px/1 var(--font-mono);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    text-shadow: 0 1px 9px rgba(2, 6, 12, 0.95);
     transition:
       opacity 150ms ease,
       transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -736,10 +745,7 @@
     opacity: 1;
     transform: none;
   }
-  html[data-theme="light"] #cur-action {
-    color: rgba(10, 23, 39, 0.92);
-    text-shadow: 0 1px 8px rgba(246, 246, 242, 0.95);
-  }
+
   @media (hover: none), (pointer: coarse) {
     #cur-action {
       display: none;
@@ -6289,24 +6295,16 @@
        bottom right doesnt look pixel art and feels like a visual style
        different from all other icons." Lighter, too: four small clusters
        carry less ink than four solid blocks. -->
-  <svg class="nav-pixel fab-ai fab-grid" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <g class="fab-grid__cells">
-      <rect x="4" y="4" width="3" height="3" rx="1" />
-      <rect x="7" y="4" width="3" height="3" rx="1" />
-      <rect x="4" y="7" width="3" height="3" rx="1" />
-      <rect x="7" y="7" width="3" height="3" rx="1" />
-      <rect x="14" y="4" width="3" height="3" rx="1" />
-      <rect x="17" y="4" width="3" height="3" rx="1" />
-      <rect x="14" y="7" width="3" height="3" rx="1" />
-      <rect x="17" y="7" width="3" height="3" rx="1" />
-      <rect x="4" y="14" width="3" height="3" rx="1" />
-      <rect x="7" y="14" width="3" height="3" rx="1" />
-      <rect x="4" y="17" width="3" height="3" rx="1" />
-      <rect x="7" y="17" width="3" height="3" rx="1" />
-      <rect x="14" y="14" width="3" height="3" rx="1" />
-      <rect x="17" y="14" width="3" height="3" rx="1" />
-      <rect x="14" y="17" width="3" height="3" rx="1" />
-      <rect x="17" y="17" width="3" height="3" rx="1" />
+  <!-- Three dots that ripple in turn, the plain sign for "more". Hover fans them out, open turns them into a cross. -->
+  <svg class="nav-pixel fab-ai fab-grid fab-more" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <g class="fab-more__dots">
+      <circle cx="5" cy="12" r="2.3" />
+      <circle cx="12" cy="12" r="2.3" />
+      <circle cx="19" cy="12" r="2.3" />
+    </g>
+    <g class="fab-more__x" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M6 6 L18 18" />
+      <path d="M18 6 L6 18" />
     </g>
   </svg>
 </button>
@@ -6318,11 +6316,61 @@
     overflow: visible;
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  #cube-chat-fab:hover .fab-grid {
-    transform: rotate(45deg) scale(1.06);
+  #cube-chat-fab .fab-more__dots circle {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fabDot 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease;
   }
-  #cube-chat-fab.is-open .fab-grid {
-    transform: rotate(45deg);
+  #cube-chat-fab .fab-more__dots circle:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  #cube-chat-fab .fab-more__dots circle:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes fabDot {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+    }
+    30% {
+      transform: translateY(-3.5px);
+    }
+  }
+  #cube-chat-fab:hover .fab-more__dots circle {
+    animation-play-state: paused;
+  }
+  #cube-chat-fab:hover .fab-more__dots circle:first-child {
+    transform: translateX(-2px);
+  }
+  #cube-chat-fab:hover .fab-more__dots circle:last-child {
+    transform: translateX(2px);
+  }
+  #cube-chat-fab .fab-more__x {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+    transform-origin: 12px 12px;
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #cube-chat-fab.is-open .fab-more__x {
+    opacity: 1;
+    transform: none;
+  }
+  #cube-chat-fab.is-open .fab-more__dots circle {
+    opacity: 0;
+    animation: none;
+    transform: scale(0.2);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #cube-chat-fab .fab-more__dots circle {
+      animation: none;
+    }
   }
   #cube-chat-fab .fab-flower {
     width: 25px;

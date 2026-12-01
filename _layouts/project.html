@@ -2221,6 +2221,52 @@
         font-size: 16px;
         font-weight: 500;
       }
+
+      /* ── CONTEXT CARD: one small card, four labelled facts ─────────────── */
+      dl.proj-pop {
+        display: grid;
+        gap: var(--sp-2);
+        width: 292px;
+        padding: var(--sp-4);
+        margin: 0;
+        border-radius: 12px;
+      }
+      dl.proj-pop > div {
+        display: grid;
+        grid-template-columns: 52px 1fr;
+        gap: var(--sp-3);
+        align-items: baseline;
+      }
+      dl.proj-pop dt {
+        margin: 0;
+        font: 400 11px/16px var(--font-mono);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        opacity: 0.6;
+      }
+      dl.proj-pop dd {
+        margin: 0;
+        font: 450 13px/18px var(--font-head);
+        letter-spacing: 0;
+      }
+      /* ONE COLUMN. The page opened full width (cover, title, decisions) and then flipped to a rail on the left with
+         the story pushed right. The rail is gone: the top bar already names the chapter you are in, so the whole
+         case study keeps one left edge from first screen to last. */
+      .case-study-layout {
+        display: block !important;
+        grid-template-columns: none !important;
+      }
+      .case-context { display: none !important; }
+      .case-study-layout .proj-body,
+      .case-study-layout .case-story { grid-column: auto !important; margin-left: 0 !important; max-width: none !important; }
+      .proj-decisions__title, .proj-decisions h2 { color: var(--ink) !important; }
+      /* The one-liner that animated in above the cover is gone: the cover is the first screen, alone. */
+      .proj-why { display: none !important; }
+      /* First screen = the cover and nothing else. Title, proof and facts start below the fold. */
+      .proj-hero {
+        min-height: calc(100svh - var(--nav-h, 64px) - 24px) !important;
+        margin-bottom: var(--sp-8);
+      }
       .proj-pop--l {
         left: 76px;
       }
@@ -7466,7 +7512,7 @@
         z-index: 1;
       }
       .refl-inner {
-        max-width: 520px !important;
+        max-width: 760px !important;
         padding: 0 !important;
       }
       .refl-kicker {
@@ -8030,14 +8076,15 @@
 
       .proj-reflection .refl-quote,
       .proj-reflection .refl-quote p {
-        max-width: 38ch !important;
+        max-width: 62ch !important;
         margin-inline: auto !important;
-        font-size: clamp(19px, 2vw, 29px) !important;
-        line-height: 1.45 !important;
+        font-size: clamp(18px, 1.7vw, 24px) !important;
+        line-height: 1.5 !important;
         letter-spacing: -0.014em !important;
         text-wrap: pretty;
       }
-      .proj-reflection .refl-quote { max-width: none !important; }
+      .proj-reflection .refl-quote { max-width: none !important; text-align: left; }
+      .proj-reflection .refl-kicker, .proj-reflection .refl-attribution, .proj-reflection .refl-top { justify-content: center; }
       .proj-reflection .refl-quote p + p { margin-top: 0.9em !important; }
       @media (max-width: 760px) {
         .case-context { display: none !important; }
@@ -8442,8 +8489,15 @@
       {% if page.meta %}
       {% assign pop_year = "" %}{% assign pop_role = "" %}
       {% for item in page.meta %}{% if item.label == "Year" %}{% assign pop_year = item.value %}{% endif %}{% if item.label == "Role" %}{% assign pop_role = item.value %}{% endif %}{% endfor %}
-      {% if pop_year != "" %}<div class="proj-pop proj-pop--l" aria-hidden="true"><span>When</span><b>{{ pop_year }}</b></div>{% endif %}
-      {% if pop_role != "" %}<div class="proj-pop proj-pop--r" aria-hidden="true"><span>Role</span><b>{{ pop_role }}</b></div>{% endif %}
+      {% assign pop_client = "" %}{% assign pop_partner = "" %}
+      {% for item in page.meta %}{% if item.label == "Client" %}{% assign pop_client = item.value %}{% endif %}{% if item.label == "Partner" or item.label == "Studio" or item.label == "Agency" %}{% assign pop_partner = item.value %}{% endif %}{% endfor %}
+      <!-- Context card: who made it, what it is, where it was for, when. Real facts only, one small card. -->
+      <dl class="proj-pop proj-pop--l" aria-hidden="true">
+        {% if pop_role != "" %}<div><dt>Who</dt><dd>{{ pop_role }}</dd></div>{% endif %}
+        {% if page.category %}<div><dt>What</dt><dd>{{ page.category }}</dd></div>{% endif %}
+        {% if pop_partner != "" %}<div><dt>Where</dt><dd>{{ pop_partner }}</dd></div>{% elsif pop_client != "" %}<div><dt>Where</dt><dd>{{ pop_client }}</dd></div>{% endif %}
+        {% if pop_year != "" %}<div><dt>When</dt><dd>{{ pop_year }}</dd></div>{% endif %}
+      </dl>
       <script>
         (function () {
           var pops = document.querySelectorAll(".proj-pop");
@@ -8572,12 +8626,14 @@
         <div class="proj-close__inner">
           <p class="proj-close__kicker"><span class="proj-close__dot" aria-hidden="true"></span>Open to product design roles · NYC</p>
           <p class="proj-close__line">If this is the kind of work your team needs, I would like to hear about it.</p>
-          <div class="proj-close__row">
-            <a class="proj-close__btn proj-close__btn--primary" href="mailto:sidmehtadesign@gmail.com?subject=Hello%20Sid">Email Sid<span aria-hidden="true">&rarr;</span></a>
-            <button class="proj-close__btn proj-close__btn--copy" type="button" data-copy-email="sidmehtadesign@gmail.com">Copy email</button>
-            <a class="proj-close__btn" href="{{ site.baseurl }}/assets/Siddharth_Mehta_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
-            <a class="proj-close__btn" href="{{ site.baseurl }}/works/">All work</a>
-          </div>
+          <ul class="proj-close__list">
+            <li>
+              <a class="pc-row" href="mailto:sidmehtadesign@gmail.com?subject=Hello%20Sid"><span class="pc-row__t">Email Sid</span><span class="pc-row__s">sidmehtadesign@gmail.com</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a>
+              <button class="pc-copy" type="button" data-copy-email="sidmehtadesign@gmail.com">Copy email</button>
+            </li>
+            <li><a class="pc-row" href="{{ site.baseurl }}/assets/Siddharth_Mehta_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="pc-row__t">Résumé</span><span class="pc-row__s">PDF</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a></li>
+            <li><a class="pc-row" href="{{ site.baseurl }}/works/"><span class="pc-row__t">All work</span><span class="pc-row__s">19 projects</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a></li>
+          </ul>
         </div>
       </aside>
       <style>
@@ -8624,59 +8680,73 @@
           color: var(--ink);
           text-wrap: balance;
         }
-        .proj-close__row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-top: 4px;
+        .proj-close__inner { width: 100%; justify-items: stretch; gap: var(--sp-5); }
+        .proj-close__line { margin-bottom: var(--sp-3); }
+        .proj-close__list {
+          list-style: none;
+          margin: var(--sp-4) 0 0;
+          padding: 0;
+          border-top: 1px solid var(--line-2);
         }
-        .proj-close__btn {
-          display: inline-flex;
+        .proj-close__list li {
+          position: relative;
+          border-bottom: 1px solid var(--line-2);
+        }
+        .pc-row {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          display: grid;
+          grid-template-columns: minmax(160px, 0.4fr) 1fr auto;
           align-items: center;
-          gap: 8px;
-          min-height: 46px;
-          padding: 0 20px;
-          border-radius: 999px;
-          border: 1px solid var(--ink-3);
+          gap: var(--sp-5);
+          min-height: 80px;
+          padding: 0 var(--sp-5);
           color: var(--ink);
-          font-family: var(--font-head);
-          font-size: 15px;
-          font-weight: 500;
           text-decoration: none;
-          transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s, color 0.2s, border-color 0.2s;
         }
-        /* The site wide touch padding on mail links made this one button taller than its row. */
-        .proj-close__btn[href^="mailto:"] {
-          margin: 0;
-          padding-top: 0 !important;
-          padding-bottom: 0 !important;
-        }
-        .proj-close__btn--copy {
-            appearance: none;
-            cursor: pointer;
-            background: transparent;
-            min-width: 132px;
-            justify-content: center;
-          }
-          .proj-close__btn--copy.is-done {
-            border-color: #2fb36a;
-          }
-          .proj-close__btn span {
-          transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .proj-close__btn:hover,
-        .proj-close__btn:focus-visible {
-          transform: translateY(-2px);
-          border-color: var(--ink);
-        }
-        .proj-close__btn:hover span,
-        .proj-close__btn:focus-visible span {
-          transform: translateX(4px);
-        }
-        .proj-close__btn--primary {
+        /* The fill wipes up from the floor of the row; the type inverts as it passes. */
+        .pc-row::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
           background: var(--ink);
-          border-color: var(--ink);
-          color: var(--bg);
+          transform: scaleY(0);
+          transform-origin: 50% 100%;
+          transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .pc-row__t { font-family: var(--font-head); font-size: clamp(22px, 2.4vw, 32px); font-weight: 450; letter-spacing: -0.02em; }
+        .pc-row__s { font-family: var(--font-mono) !important; font-size: 12px; color: var(--ink-3); transition: color 0.3s; }
+        .pc-row__a { font-style: normal; font-size: 22px; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .pc-row:hover, .pc-row:focus-visible { color: var(--bg); }
+        .pc-row:hover .pc-row__s, .pc-row:focus-visible .pc-row__s { color: color-mix(in srgb, var(--bg) 70%, transparent); }
+        .pc-row:hover::before, .pc-row:focus-visible::before { transform: scaleY(1); }
+        .pc-row:hover .pc-row__a, .pc-row:focus-visible .pc-row__a { transform: translateX(8px) rotate(-45deg); }
+        .pc-copy {
+          position: absolute;
+          z-index: 2;
+          right: calc(var(--sp-5) + 48px);
+          top: 50%;
+          transform: translateY(-50%);
+          appearance: none;
+          cursor: pointer;
+          padding: var(--sp-2) var(--sp-3);
+          border: 0;
+          background: none;
+          color: var(--ink-3);
+          font-family: var(--font-mono) !important;
+          font-size: 12px;
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        .pc-copy:hover { color: var(--bg); mix-blend-mode: normal; }
+        .li-copy-hover .pc-copy { color: var(--bg); }
+        .pc-copy.is-done { color: #2fb36a; }
+        @media (max-width: 700px) {
+          .pc-row { grid-template-columns: 1fr auto; min-height: 72px; }
+          .pc-row__s { display: none; }
+          .pc-copy { display: none; }
         }
         @media (prefers-reduced-motion: reduce) {
           .proj-close__dot { animation: none; }

@@ -126,6 +126,28 @@
     z-index: 0;
     pointer-events: none;
   }
+  .coda__bloom {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(9px) saturate(1.3);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+  }
+  /* post: scanlines and a vignette that closes toward the phone */
+  .coda__stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+      radial-gradient(ellipse at 50% 52%, transparent 38%, rgba(2, 4, 9, 0.62) 100%);
+  }
   .coda__device {
     position: relative;
     z-index: 2;
@@ -1001,11 +1023,22 @@
 </script>
 
 <script>
+  /* ── THE WORLD IS TYPE ───────────────────────────────────────────────────
+     Sid: "i hate the music background and those flat vector things, can u try some ascii environment which has
+     hover and also gives the appearance of dreamy and post processing and focuses on the phone."
+     A grid of characters whose brightness is a drifting field, with sound rings leaving the phone. A calm zone is
+     cut around the device so the eye lands on it, and the pointer disturbs the field wherever it goes. A blurred
+     copy of the same frame is laid over it as bloom, and scanlines and a vignette finish it. */
   (function () {
     var cv = document.getElementById("coda-world");
     var sec = document.getElementById("coda");
     if (!cv || !sec || !cv.getContext) return;
     var ctx = cv.getContext("2d");
+    var bloom = document.createElement("canvas");
+    bloom.className = "coda__bloom";
+    bloom.setAttribute("aria-hidden", "true");
+    cv.parentNode.insertBefore(bloom, cv.nextSibling);
+    var bctx = bloom.getContext("2d");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var W = 0,
       H = 0,
@@ -1015,18 +1048,22 @@
       last = 0,
       lastY = window.scrollY,
       boost = 0;
-    var GLY = ["\u266a", "\u266b", "\u2669", "\u266c"];
-    var parts = [];
-    var BARS = 64;
-    var bars = [];
-    for (var i = 0; i < BARS; i++) bars.push({ v: Math.random(), p: Math.random() * 6.28, s: 0.6 + Math.random() * 1.4 });
+    var mx = -1e4,
+      my = -1e4,
+      mS = 0,
+      mT = 0;
+    var RAMP = " .:-=+*#%@";
+    var CW = 12,
+      CH = 20,
+      cols = 0,
+      rows = 0;
     function hue() {
-      var h = parseFloat(getComputedStyle(sec).getPropertyValue("--coda-h"));
       var d = document.getElementById("coda-device");
       if (d) {
         var dh = parseFloat(d.style.getPropertyValue("--coda-h"));
         if (!isNaN(dh)) return dh;
       }
+      var h = parseFloat(getComputedStyle(sec).getPropertyValue("--coda-h"));
       return isNaN(h) ? 208 : h;
     }
     function size() {
@@ -1034,88 +1071,101 @@
       dpr = Math.min(1.5, window.devicePixelRatio || 1);
       W = Math.max(1, r.width);
       H = Math.max(1, r.height);
-      cv.width = Math.round(W * dpr);
-      cv.height = Math.round(H * dpr);
+      [cv, bloom].forEach(function (c) {
+        c.width = Math.round(W * dpr);
+        c.height = Math.round(H * dpr);
+      });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      parts = [];
-      var n = Math.round(Math.min(46, W / 34));
-      for (var i = 0; i < n; i++) parts.push(spawn(true));
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      CW = Math.max(10, Math.round(W / 118));
+      CH = Math.round(CW * 1.7);
+      cols = Math.ceil(W / CW);
+      rows = Math.ceil(H / CH);
     }
-    function spawn(any) {
-      var z = Math.random();
-      return {
-        x: Math.random() * W,
-        y: any ? Math.random() * H : H + 30,
-        z: z,
-        g: Math.random() < 0.72 ? GLY[(Math.random() * GLY.length) | 0] : "",
-        s: 10 + z * 22,
-        v: 8 + z * 26,
-        p: Math.random() * 6.28,
-        sq: Math.random() < 0.18,
-      };
+    function sstep(a, b, x) {
+      var t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
     }
     function draw(t) {
       var h = hue();
       ctx.clearRect(0, 0, W, H);
       var cx = W / 2,
-        cy = H * 0.5;
-      /* sound rings, leaving the phone at a steady beat */
-      for (var k = 0; k < 5; k++) {
-        var ph = (((t * 0.00022 + k / 5) % 1) + 1) % 1;
-        var r = 120 + ph * Math.max(W, H) * 0.62;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, r * 1.25, r * 0.92, 0, 0, 6.2832);
-        ctx.strokeStyle = "hsla(" + h + ",80%,68%," + (0.2 * (1 - ph) * (1 - ph)).toFixed(3) + ")";
-        ctx.lineWidth = 1.5 + (1 - ph) * 2;
-        ctx.stroke();
-      }
-      /* the equaliser skyline */
-      var bw = W / BARS;
-      for (var b = 0; b < BARS; b++) {
-        var o = bars[b];
-        var near = 1 - Math.abs(b / BARS - 0.5) * 1.5;
-        var target = (0.35 + 0.65 * Math.abs(Math.sin(t * 0.0011 * o.s + o.p))) * (0.4 + near * 0.6) * (0.5 + boost * 0.9);
-        o.v += (target - o.v) * 0.12;
-        var bh = Math.max(3, o.v * H * 0.22);
-        ctx.fillStyle = "hsla(" + (h + b * 1.4) + ",78%,64%," + (0.1 + o.v * 0.16).toFixed(3) + ")";
-        ctx.fillRect(b * bw + bw * 0.22, H - bh, bw * 0.56, bh);
-      }
-      /* notes and record squares, rising on three depths */
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        var a = 0.16 + p.z * 0.4;
-        ctx.save();
-        ctx.translate(p.x + Math.sin(t * 0.0008 + p.p) * (10 + p.z * 16), p.y);
-        ctx.globalAlpha = a;
-        if (p.sq || !p.g) {
-          ctx.rotate(Math.sin(t * 0.0006 + p.p) * 0.4);
-          ctx.fillStyle = "hsl(" + ((h + p.p * 40) % 360).toFixed(0) + ",70%,62%)";
-          var q = 4 + p.z * 9;
-          ctx.fillRect(-q / 2, -q / 2, q, q);
-        } else {
-          ctx.fillStyle = "hsl(" + h + ",85%,76%)";
-          ctx.font = "600 " + p.s.toFixed(0) + "px Figtree, system-ui, sans-serif";
-          ctx.fillText(p.g, 0, 0);
+        cy = H * 0.5,
+        unit = Math.min(W, H);
+      var L = RAMP.length;
+      var groups = [];
+      for (var g = 0; g < 3 * L; g++) groups.push([]);
+      for (var j = 0; j < rows; j++) {
+        var y = j * CH + CH / 2;
+        for (var i = 0; i < cols; i++) {
+          var x = i * CW + CW / 2;
+          var nx = x / W,
+            ny = y / H;
+          var dx = (x - cx) / unit,
+            dy = (y - cy) / unit;
+          var r = Math.sqrt(dx * dx * 0.8 + dy * dy * 1.5);
+          /* drifting haze */
+          var v = 0.5 + 0.5 * Math.sin(nx * 6.2 + t * 0.00035 + Math.sin(ny * 4.6 - t * 0.00027) * 1.7);
+          v = v * 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(ny * 9 + nx * 3 - t * 0.0005));
+          /* sound leaving the phone */
+          v += 0.55 * Math.max(0, Math.sin(r * 24 - t * 0.0018)) * (1 - sstep(0.1, 0.95, r)) * (0.7 + boost);
+          /* the pointer disturbs it */
+          var pdx = x - mx,
+            pdy = y - my;
+          var pd = Math.sqrt(pdx * pdx + pdy * pdy);
+          v += mS * 1.25 * Math.exp(-(pd * pd) / (unit * unit * 0.018)) * (0.6 + 0.4 * Math.sin(pd * 0.045 - t * 0.012));
+          /* a calm zone around the phone, so the eye lands on it */
+          v *= sstep(0.13, 0.5, r);
+          /* fade toward the edges of the frame */
+          v *= 0.35 + 0.65 * (1 - sstep(0.62, 1.05, r));
+          v = Math.max(0, Math.min(0.999, v * 0.85));
+          var lv = (v * L) | 0;
+          if (lv < 1) continue;
+          var band = nx < 0.34 ? 0 : nx < 0.67 ? 1 : 2;
+          groups[band * L + lv].push(i * CW, j * CH);
         }
-        ctx.restore();
       }
+      ctx.font = CH * 0.9 + 'px "Departure Mono", ui-monospace, monospace';
+      ctx.textBaseline = "top";
+      for (var b = 0; b < 3; b++) {
+        for (var k = 1; k < L; k++) {
+          var arr = groups[b * L + k];
+          if (!arr.length) continue;
+          var a = 0.1 + 0.62 * (k / L);
+          ctx.fillStyle = "hsla(" + (h - 34 + b * 34) + "," + (60 + k * 3) + "%," + (58 + k * 3.2) + "%," + a.toFixed(2) + ")";
+          var ch = RAMP.charAt(k);
+          for (var q = 0; q < arr.length; q += 2) ctx.fillText(ch, arr[q], arr[q + 1]);
+        }
+      }
+      /* the bloom is the same frame, blurred by CSS and screened over the top */
+      bctx.clearRect(0, 0, W, H);
+      bctx.drawImage(cv, 0, 0, W, H);
     }
     function step(now) {
       raf = 0;
       if (!live) return;
-      var dt = Math.min(0.06, (now - last) / 1000 || 0.016);
+      raf = requestAnimationFrame(step);
+      if (now - last < 33) return;
       last = now;
       var dy = Math.abs(window.scrollY - lastY);
       lastY = window.scrollY;
       boost += (Math.min(1, dy / 40) - boost) * 0.1;
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        p.y -= (p.v + boost * 90 * p.z) * dt;
-        if (p.y < -40) parts[i] = spawn(false);
-      }
+      mS += (mT - mS) * 0.08;
       draw(now);
-      raf = requestAnimationFrame(step);
     }
+    sec.addEventListener(
+      "pointermove",
+      function (e) {
+        var r = cv.getBoundingClientRect();
+        mx = e.clientX - r.left;
+        my = e.clientY - r.top;
+        mT = 1;
+      },
+      { passive: true }
+    );
+    sec.addEventListener("pointerleave", function () {
+      mT = 0;
+    });
     size();
     window.addEventListener("resize", size, { passive: true });
     if (reduce) {
@@ -1127,7 +1177,7 @@
         function (en) {
           live = en[0].isIntersecting;
           if (live && !raf) {
-            last = performance.now();
+            last = 0;
             raf = requestAnimationFrame(step);
           }
         },
