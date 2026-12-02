@@ -18,7 +18,7 @@ hero_image: "5.mool/cover-award.webp"
 # the band has to start at or above 19px. `object-position` Y maps to
 # Y * (960 - 520) = Y * 440, which puts the ceiling at 4.3%. At the old 42%
 # the band started at 185px, eleven pixels below the bottom of the ribbon.
-hero_pos: "22% 4%"
+hero_pos: "22% 0%"
 og_image: "assets/img/og/mool-award.jpg"
 award_badge: "Kyoorius Design Award 2021"
 meta:
