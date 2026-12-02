@@ -143,16 +143,34 @@
       function dedupe() {
         var all = document.querySelectorAll(".cap__mount model-viewer");
         for (var i = 1; i < all.length; i++) {
-          var host = all[i].parentElement;
           all[i].remove();
           /* The empty clone gets the caption and nothing else, which is the
              correct outcome: one hat, turning, once. */
-          if (host) host.style.display = "none";
         }
       }
       [600, 1800, 4000].forEach(function (t) {
         setTimeout(dedupe, t);
       });
+
+      /* ── FOLLOW THE VISIBLE COPY ───────────────────────────────────────
+         The rail drifts through two copies of the row. The viewer lived in the first copy only, so whenever the
+         visible tile was the second copy the cap tile showed a caption and nothing else (reported as "not showing
+         up in the carousel"). One viewer, moved into whichever copy is on screen. */
+      setInterval(function () {
+        var mounts = document.querySelectorAll(".cap__mount");
+        var best = null,
+          bestD = 1e9;
+        for (var i = 0; i < mounts.length; i++) {
+          var r = mounts[i].getBoundingClientRect();
+          if (r.width < 4 || r.right < -40 || r.left > window.innerWidth + 40) continue;
+          var d = Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+          if (d < bestD) {
+            bestD = d;
+            best = mounts[i];
+          }
+        }
+        if (best && mv.parentElement !== best) best.appendChild(mv);
+      }, 400);
 
       /* model-viewer keeps rendering off screen. The strip is in the footer of
          every page, so that is a WebGL context turning a hat nobody is looking
