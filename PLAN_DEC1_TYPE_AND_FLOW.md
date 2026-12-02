@@ -28,3 +28,11 @@ Order: type system and Works/case study first, then home, then the rest. Light t
 - [ ] Nav "more" icon replaced, icons animated
 - [ ] Footer last three items as one piece with shared background transitions
 - [ ] Cube moving on project pages, better
+
+## Status, 1 Dec 2026 (end of pass)
+
+Done and live: type scale and two faces, water nav, hero sequence, What I bring, typed capabilities panel, ASCII Play coda, More icon, one-piece footer, one-column case studies with context card, CTA rows, reflection width, FAQ, contact desk, Sid AI coming soon, mono tags, cursor chip, Works cards (title on its own line, one-liner under it, on every card), footer marks fit on phones.
+
+Checked and left alone: the case study hero overlay is a plain black ramp with no colour; the old rainbow progress bar is hidden by design_tokens.
+
+Open, needs Sid: Collectio footage real vs generated, M Health Fairview $13.6M / 32% / 22% source, Marriott 17% meaning. Not tested: Safari, Firefox.
