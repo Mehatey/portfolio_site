@@ -874,3 +874,283 @@ include cube_says.html line="..." %}{% endraw %} Keep lines under about twelve w
     );
   })();
 </script>
+
+{% comment %} ── THE BAR TICKER ─────────────────────────────────────────────────────────
+Sid: "instead of showing the color squares at times when we're not hovering, what if we show certain lines of text which are relevant to a recruiter ...
+like the breaking news areas you have text moving from right to left ... a nice blur, enough margin on the left, and on the right we have all the nav
+icons ... it also has a link ... the link shouldn't be a blue link ... it doesn't always show up, just for key things ... short and sweet, not chaotic."
+
+THE RULES IT KEEPS. It speaks only in the stretch the cube already owns (past the mark, short of the first nav item). One line at a time, then a long
+silence: the first after the cube's own greeting has finished, the next well after, never more than two on a page, and across pages it walks through
+the list rather than repeating. It gives way at once to the hover chips and to the cube's hover lines, and to a case study's title when that takes the
+bar. A line is plain language about what a thing is and in what medium, never a claim about how good it is. The link is quiet ink with a hairline, not
+a button and not blue. Phones have no room, so they get nothing. {% endcomment %}
+<div id="bar-ticker" aria-hidden="false" hidden>
+  <div class="bar-ticker__lane"><span class="bar-ticker__item" role="note"></span></div>
+</div>
+
+<style>
+  #bar-ticker {
+    position: fixed;
+    z-index: 9001;
+    top: 14px;
+    height: 48px;
+    left: calc(var(--grid-left, 58px) + 56px);
+    right: var(--tk-right, 520px);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  #bar-ticker.is-on {
+    opacity: 1;
+  }
+  #bar-ticker[hidden] {
+    display: none;
+  }
+  .bar-ticker__lane {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    /* The text fades out under both edges; the blur overlays below add the soft focus the fade alone does not give. */
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 72px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 72px), transparent 100%);
+  }
+  .bar-ticker__item {
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: "Figtree", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0;
+    color: var(--tk-ink, rgba(22, 24, 30, 0.78));
+    transform: translate3d(var(--tk-from, 100vw), 0, 0);
+    will-change: transform;
+    pointer-events: none;
+  }
+  html[data-theme="dark"] .bar-ticker__item {
+    --tk-ink: rgba(236, 240, 246, 0.8);
+  }
+  #bar-ticker.is-run .bar-ticker__item {
+    animation: barTicker var(--tk-dur, 16s) linear forwards;
+  }
+  #bar-ticker.is-hold .bar-ticker__item,
+  #bar-ticker:hover .bar-ticker__item,
+  #bar-ticker:focus-within .bar-ticker__item {
+    animation-play-state: paused;
+  }
+  @keyframes barTicker {
+    from {
+      transform: translate3d(var(--tk-from, 100vw), 0, 0);
+    }
+    to {
+      transform: translate3d(var(--tk-to, -100%), 0, 0);
+    }
+  }
+  /* The link: quiet ink and a hairline. Mono, like every other label on the site, so it reads as a label and not as
+     part of the sentence. Brightens on hover; never a colour. */
+  .bar-ticker__link {
+    pointer-events: auto;
+    font-family: var(--font-mono, "Departure Mono", ui-monospace, monospace);
+    font-size: 12px;
+    color: inherit;
+    opacity: 0.62;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+    padding-bottom: 2px;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+  }
+  .bar-ticker__link:hover,
+  .bar-ticker__link:focus-visible {
+    opacity: 1;
+    border-color: currentColor;
+  }
+  .bar-ticker__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  /* Soft focus at both ends: a backdrop blur that is itself masked, so it ramps in instead of starting at an edge. */
+  #bar-ticker::before,
+  #bar-ticker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 84px;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+  }
+  #bar-ticker::before {
+    left: 0;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+    mask-image: linear-gradient(90deg, #000, transparent);
+  }
+  #bar-ticker::after {
+    right: 0;
+    -webkit-mask-image: linear-gradient(270deg, #000, transparent);
+    mask-image: linear-gradient(270deg, #000, transparent);
+  }
+  @media (max-width: 1099px) {
+    #bar-ticker {
+      display: none !important;
+    }
+  }
+  /* Reduced motion: no travel. The line fades in where it would have crossed, holds, and fades out. */
+  @media (prefers-reduced-motion: reduce) {
+    .bar-ticker__item {
+      transform: none;
+      left: 16px;
+      opacity: 0;
+    }
+    #bar-ticker.is-run .bar-ticker__item {
+      animation: barTickerStill var(--tk-hold, 9s) ease both;
+    }
+    @keyframes barTickerStill {
+      0%,
+      100% {
+        opacity: 0;
+      }
+      12%,
+      88% {
+        opacity: 1;
+      }
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    "use strict";
+    if (window.innerWidth < 1100) return;
+    var root = document.getElementById("bar-ticker");
+    if (!root) return;
+    var item = root.querySelector(".bar-ticker__item");
+    var base = {{ site.baseurl | jsonify }} || "";
+
+    /* What each line says: what it is, in what medium, in simple words. `to` is the page it points at. */
+    var LINES = [
+      { t: "Encoded, an AR exhibition at the Met, won two Webby Awards.", l: "See it", to: "/encoded/" },
+      { t: "Mool, a banking app for people new to smartphones, won a Kyoorius Design Award.", l: "See it", to: "/mool/" },
+      { t: "Bloom is an AI companion for Apple Vision Pro.", l: "Open it", to: "/bloom/" },
+      { t: "Obin is an AI tool that checks every figure in a credit memo.", l: "See it", to: "/obin/" },
+      { t: "M Health Fairview: a redesign of how patients find and book care.", l: "See it", to: "/m-health-fairview/" },
+      { t: "Marriott: one operations screen for hotel teams.", l: "See it", to: "/marriott/" },
+      { t: "Ledger is an AI workspace for reviewing submissions.", l: "Open it", to: "/ledger/" },
+      { t: "Ten AI experiments that run right in the browser.", l: "Try them", to: "/ai-prototypes/" },
+      { t: "Open to product design roles in New York.", l: "Say hello", to: "/contact/" }
+    ];
+
+    var KEY = "tk_i";
+    var path = location.pathname.replace(base, "");
+    var shown = 0;
+    var MAX = 2;
+
+    function lastIndex() {
+      try { return parseInt(sessionStorage.getItem(KEY) || "-1", 10); } catch (_) { return -1; }
+    }
+    function remember(i) {
+      try { sessionStorage.setItem(KEY, String(i)); } catch (_) {}
+    }
+    function pick() {
+      var i = lastIndex();
+      for (var n = 0; n < LINES.length; n++) {
+        i = (i + 1) % LINES.length;
+        if (path.indexOf(LINES[i].to) !== 0) return i; // never point at the page you are on
+      }
+      return -1;
+    }
+
+    /* The lane runs from just past the mark to the first nav item. */
+    function measure() {
+      var min = Infinity;
+      document.querySelectorAll(".studio-nav a").forEach(function (a) {
+        var r = a.getBoundingClientRect();
+        if (r.width && r.left > window.innerWidth * 0.4 && r.left < min) min = r.left;
+      });
+      if (!isFinite(min)) return false;
+      root.style.setProperty("--tk-right", Math.max(24, window.innerWidth - min + 28) + "px");
+      return true;
+    }
+
+    function busy() {
+      var cube = document.getElementById("cube-says");
+      if (cube && (cube.classList.contains("is-in") || cube.classList.contains("is-hues") || cube.classList.contains("is-out"))) return true;
+      if (document.body.classList.contains("nav-titled")) return true;
+      if (document.body.classList.contains("nav-away")) return true;
+      if (document.documentElement.classList.contains("is-onboarding")) return true;
+      if (document.hidden) return true;
+      return false;
+    }
+
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timer = null;
+    var running = false;
+
+    function stop() {
+      running = false;
+      root.classList.remove("is-on", "is-run");
+      setTimeout(function () { if (!running) root.hidden = true; }, 600);
+    }
+
+    function play() {
+      if (busy() || !measure()) return later(6000);
+      var i = pick();
+      if (i < 0) return;
+      var L = LINES[i];
+      item.textContent = "";
+      var s = document.createElement("span");
+      s.textContent = L.t;
+      var a = document.createElement("a");
+      a.className = "bar-ticker__link";
+      a.href = base + L.to;
+      a.textContent = L.l + " ↗";
+      item.appendChild(s);
+      item.appendChild(a);
+      root.hidden = false;
+      root.classList.remove("is-run");
+      var lane = root.querySelector(".bar-ticker__lane");
+      var laneW = lane.getBoundingClientRect().width;
+      var itemW = item.getBoundingClientRect().width;
+      var speed = 62; // px per second: readable, not newsroom
+      var dist = laneW + itemW;
+      root.style.setProperty("--tk-from", laneW + "px");
+      root.style.setProperty("--tk-to", -itemW + "px");
+      root.style.setProperty("--tk-dur", Math.max(12, dist / speed) + "s");
+      root.style.setProperty("--tk-hold", "9s");
+      void root.offsetWidth;
+      running = true;
+      shown++;
+      remember(i);
+      root.classList.add("is-on", "is-run");
+      var ms = reduce ? 9000 : (dist / speed) * 1000;
+      setTimeout(function () {
+        stop();
+        if (shown < MAX) later(38000 + Math.random() * 12000);
+      }, ms + 400);
+    }
+
+    function later(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(play, ms);
+    }
+
+    /* The hover chips and the cube's own lines always win: the moment either wakes, the ticker steps out. */
+    var cube = document.getElementById("cube-says");
+    if (cube && window.MutationObserver) {
+      new MutationObserver(function () {
+        if (running && busy()) stop();
+      }).observe(cube, { attributes: true, attributeFilter: ["class"] });
+    }
+    window.addEventListener("resize", function () { if (window.innerWidth < 1100) stop(); else measure(); });
+
+    /* First line: after the greeting, and only once the page has settled. */
+    later(9000);
+  })();
+</script>
