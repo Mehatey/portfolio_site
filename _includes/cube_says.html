@@ -875,16 +875,15 @@ include cube_says.html line="..." %}{% endraw %} Keep lines under about twelve w
   })();
 </script>
 
-{% comment %} ── THE BAR TICKER ─────────────────────────────────────────────────────────
-Sid: "instead of showing the color squares at times when we're not hovering, what if we show certain lines of text which are relevant to a recruiter ...
-like the breaking news areas you have text moving from right to left ... a nice blur, enough margin on the left, and on the right we have all the nav
-icons ... it also has a link ... the link shouldn't be a blue link ... it doesn't always show up, just for key things ... short and sweet, not chaotic."
-
-THE RULES IT KEEPS. It speaks only in the stretch the cube already owns (past the mark, short of the first nav item). One line at a time, then a long
-silence: the first after the cube's own greeting has finished, the next well after, never more than two on a page, and across pages it walks through
-the list rather than repeating. It gives way at once to the hover chips and to the cube's hover lines, and to a case study's title when that takes the
-bar. A line is plain language about what a thing is and in what medium, never a claim about how good it is. The link is quiet ink with a hairline, not
-a button and not blue. Phones have no room, so they get nothing. {% endcomment %}
+{% comment %} ── THE BAR TICKER ───────────────────────────────────────────────────────── Sid: "instead of showing the color squares at times when
+we're not hovering, what if we show certain lines of text which are relevant to a recruiter ... like the breaking news areas you have text moving from
+right to left ... a nice blur, enough margin on the left, and on the right we have all the nav icons ... it also has a link ... the link shouldn't be
+a blue link ... it doesn't always show up, just for key things ... short and sweet, not chaotic." THE RULES IT KEEPS. It speaks only in the stretch
+the cube already owns (past the mark, short of the first nav item). One line at a time, then a long silence: the first after the cube's own greeting
+has finished, the next well after, never more than two on a page, and across pages it walks through the list rather than repeating. It gives way at
+once to the hover chips and to the cube's hover lines, and to a case study's title when that takes the bar. A line is plain language about what a
+thing is and in what medium, never a claim about how good it is. The link is quiet ink with a hairline, not a button and not blue. Phones have no
+room, so they get nothing. {% endcomment %}
 <div id="bar-ticker" aria-hidden="false" hidden>
   <div class="bar-ticker__lane"><span class="bar-ticker__item" role="note"></span></div>
 </div>
@@ -895,7 +894,7 @@ a button and not blue. Phones have no room, so they get nothing. {% endcomment %
     z-index: 9001;
     top: 14px;
     height: 48px;
-    left: calc(var(--grid-left, 58px) + 56px);
+    left: var(--tk-left, calc(var(--grid-left, 58px) + 56px));
     right: var(--tk-right, 520px);
     pointer-events: none;
     opacity: 0;
@@ -963,7 +962,9 @@ a button and not blue. Phones have no room, so they get nothing. {% endcomment %
     text-decoration: none;
     border-bottom: 1px solid color-mix(in srgb, currentColor 38%, transparent);
     padding-bottom: 2px;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      border-color 0.2s ease;
   }
   .bar-ticker__link:hover,
   .bar-ticker__link:focus-visible {
@@ -1067,16 +1068,22 @@ a button and not blue. Phones have no room, so they get nothing. {% endcomment %
       return -1;
     }
 
-    /* The lane runs from just past the mark to the first nav item. */
+    /* The lane runs from just past the mark, or past the back link on a case study, to the first nav item. */
     function measure() {
       var min = Infinity;
-      document.querySelectorAll(".studio-nav a").forEach(function (a) {
+      document.querySelectorAll(".studio-nav a:not(.studio-back)").forEach(function (a) {
         var r = a.getBoundingClientRect();
-        if (r.width && r.left > window.innerWidth * 0.4 && r.left < min) min = r.left;
+        if (r.width && r.left > 80) min = Math.min(min, r.left);
       });
       if (!isFinite(min)) return false;
-      root.style.setProperty("--tk-right", Math.max(24, window.innerWidth - min + 28) + "px");
-      return true;
+      var back = document.querySelector(".studio-nav .studio-back");
+      var backRight = back ? back.getBoundingClientRect().right : 0;
+      if (backRight) root.style.setProperty("--tk-left", backRight + 24 + "px");
+      else root.style.removeProperty("--tk-left");
+      var right = window.innerWidth - min + 28;
+      root.style.setProperty("--tk-right", right + "px");
+      /* Under this the two soft edges meet and no part of the line is ever sharp. */
+      return window.innerWidth - right - (backRight ? backRight + 24 : 114) >= 320;
     }
 
     function busy() {
