@@ -1062,7 +1062,9 @@ include film_grade.html %}
       background:
         radial-gradient(circle at 18% 14%, rgba(55, 101, 153, 0.18), transparent 28%),
         radial-gradient(circle at 82% 34%, rgba(98, 66, 142, 0.15), transparent 30%),
-        linear-gradient(180deg, #080d16 0%, #07111f 46%, #050912 100%);
+        /* The base is the page's own dark (#07060c, violet black) with a faint cool lift in the middle. It was a
+           blue navy (#080d16 to #050912), which read as a different surface from the page it ends. */
+        linear-gradient(180deg, #07060c 0%, #080a12 46%, #07060c 100%);
       /* clip, not hidden. An `overflow: hidden` ancestor is a scroll container,
          and a scroll container is what `position: sticky` resolves against — so
          with `hidden` here the pinned water layer inside had a scrollport that
@@ -1104,14 +1106,23 @@ include film_grade.html %}
       top: 0;
       left: 0;
       right: 0;
-      height: min(34vh, 340px);
+      height: var(--seam, clamp(140px, 16vw, 230px));
       pointer-events: none;
-      background: linear-gradient(to bottom, var(--paper, #070b12), transparent);
-      opacity: 0.86;
-      transition: opacity 1.2s ease;
+      /* The seam. This faded from a dark blue into a dark footer, so it did nothing, and the page met the footer
+         on a hard horizontal edge (in light mode, cream straight to near black). It now fades from the PAGE
+         colour, whatever the theme, and stays at full strength: the footer rises out of the page instead of
+         starting under a ruler. Eased in stops so there is no visible band where the ramp begins. */
+      background: linear-gradient(
+        to bottom,
+        var(--bg, #07060c) 0%,
+        color-mix(in srgb, var(--bg, #07060c) 85%, transparent) 18%,
+        color-mix(in srgb, var(--bg, #07060c) 55%, transparent) 42%,
+        color-mix(in srgb, var(--bg, #07060c) 22%, transparent) 70%,
+        transparent 100%
+      );
+      opacity: 1;
     }
     .site-footer.is-entered::before { opacity: 0.58; transform: none; }
-    .site-footer.is-entered::after { opacity: 0.18; }
     @media (prefers-reduced-motion: reduce) {
       .site-footer::before { transform: none; transition: none; }
       .site-footer::after { transition: none; }
@@ -1225,14 +1236,22 @@ include film_grade.html %}
        light mode the two seams where the cream stopped and the water resumed
        were the most visible edges in the footer. */
     .site-footer > .kts {
-      background: linear-gradient(180deg, rgba(8, 13, 22, 0.96), rgba(7, 17, 31, 0.88));
+      background: linear-gradient(180deg, rgba(8, 10, 18, 0.96), rgba(8, 10, 18, 0.88));
       margin-inline: calc(-1 * var(--gutter, max(24px, 4vw)));
+    }
+    /* When the ticker is the footer's first child it starts after the page-colour fade has finished, so the page
+       eases into the dark instead of meeting a solid bar. */
+    .site-footer > .kts:first-child {
+      margin-top: var(--seam, clamp(140px, 16vw, 230px));
     }
 
     .site-footer > .sid-strip {
       background:
         radial-gradient(circle at 72% 18%, rgba(88, 72, 138, 0.14), transparent 34%),
-        linear-gradient(to bottom, #080d16 0%, rgba(7, 17, 31, 0.9) 76%, transparent 100%);
+        /* Opened from transparent. It began at solid navy, which cut the page off with a ruler line (cream to near
+           black in light mode, violet black to blue in dark). The ramp lets the footer's own fade from the page
+           colour show through at the top, then settles into the room. */
+        linear-gradient(to bottom, transparent 0%, rgba(8, 10, 18, 0.9) 30%, rgba(8, 10, 18, 0.9) 76%, transparent 100%);
       margin-inline: calc(-1 * var(--gutter, max(24px, 4vw)));
       padding-inline: var(--gutter, max(24px, 4vw));
       padding-bottom: var(--sp-8);
