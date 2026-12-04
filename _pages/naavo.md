@@ -92,15 +92,15 @@ next_project:
 <!-- ARCHIVED LONG FORM BODY. Preserved in source; the recruiter path now
      leads with the finished system and removes repeated collateral. -->
 <div class="cs-bleed breathe">
-  <img src="{{ site.baseurl }}/7.naavo/1.png" alt="The Naavo identity: New Age Ayurveda, set under a mark of three coloured segments in a circle" loading="eager" decoding="async" />
+  <img width="1920" height="1080" src="{{ site.baseurl }}/7.naavo/1.png" alt="The Naavo identity: New Age Ayurveda, set under a mark of three coloured segments in a circle" loading="eager" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/2.webp" alt="Dosha explained: five elements combine into three doshas, Vata as ether and air, Pitta as fire and water, Kapha as earth and water" loading="lazy" decoding="async" />
+  <img width="1800" height="1008" src="{{ site.baseurl }}/7.naavo/2.webp" alt="Dosha explained: five elements combine into three doshas, Vata as ether and air, Pitta as fire and water, Kapha as earth and water" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/3.1.webp" alt="Five elements, three doshas, one you, shown as leaf, fire, night sky, cloud and water" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="626" src="{{ site.baseurl }}/7.naavo/3.1.webp" alt="Five elements, three doshas, one you, shown as leaf, fire, night sky, cloud and water" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item">
     <video width="1440" height="810" autoplay muted loop playsinline preload="auto"><source src="{{ site.baseurl }}/7.naavo/3.2.mp4" type="video/mp4" /></video>
   </div>
@@ -112,17 +112,17 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Ideation.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/4.1.webp" alt="Handwritten research map connecting Ayurveda, the three doshas, diet and lifestyle" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/4.2.webp" alt="Logo development: the five elements reduced to overlapping circles, with sketch exploration and the dosha colour set" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1145" height="816" src="{{ site.baseurl }}/7.naavo/4.1.webp" alt="Handwritten research map connecting Ayurveda, the three doshas, diet and lifestyle" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1744" src="{{ site.baseurl }}/7.naavo/4.2.webp" alt="Logo development: the five elements reduced to overlapping circles, with sketch exploration and the dosha colour set" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/5.webp" alt="Positioning: where Naavo sits against other brands on authenticity and price" loading="lazy" decoding="async" />
+  <img width="1800" height="1052" src="{{ site.baseurl }}/7.naavo/5.webp" alt="Positioning: where Naavo sits against other brands on authenticity and price" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Logo breakdown.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the mark on a grid, and the three doshas combining into the human" loading="lazy" decoding="async" />
+  <img width="1800" height="694" src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the mark on a grid, and the three doshas combining into the human" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
@@ -150,24 +150,24 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Mobile app to purchase guided products.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/12.webp" alt="App screens: the Prakriti test, a user profile with dosha results, the splash, a recommended shelf and a product page" loading="lazy" decoding="async" />
+  <img width="1424" height="752" src="{{ site.baseurl }}/7.naavo/12.webp" alt="App screens: the Prakriti test, a user profile with dosha results, the splash, a recommended shelf and a product page" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/13.webp" alt="Inside a Naavo store, with a planted wall behind the counter" loading="lazy" decoding="async" />
+  <img width="1800" height="1236" src="{{ site.baseurl }}/7.naavo/13.webp" alt="Inside a Naavo store, with a planted wall behind the counter" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Naavo packaging labels.</em></p>
 <div class="cs-bleed breathe">
-  <img src="{{ site.baseurl }}/7.naavo/13.3 solo.webp" alt="The in-store dosha test on a kiosk, and how the product range differentiates by dosha" loading="lazy" decoding="async" />
+  <img width="1800" height="936" src="{{ site.baseurl }}/7.naavo/13.3 solo.webp" alt="The in-store dosha test on a kiosk, and how the product range differentiates by dosha" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/13.4 solo.webp" alt="Face and body oils on a plinth, beside a printed hang tag" loading="lazy" decoding="async" />
+  <img width="1600" height="794" src="{{ site.baseurl }}/7.naavo/13.4 solo.webp" alt="Face and body oils on a plinth, beside a printed hang tag" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed breathe">
-  <img src="{{ site.baseurl }}/7.naavo/13.5 solo.webp" alt="The oil range in five variants" loading="lazy" decoding="async" />
+  <img width="1800" height="814" src="{{ site.baseurl }}/7.naavo/13.5 solo.webp" alt="The oil range in five variants" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Product mock-up.</em></p>
@@ -178,25 +178,25 @@ next_project:
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/15.1.webp" alt="Massage oil cartons in kraft board" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/15.2 2.webp" alt="A Vata massage oil box" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1132" src="{{ site.baseurl }}/7.naavo/15.1.webp" alt="Massage oil cartons in kraft board" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1286" src="{{ site.baseurl }}/7.naavo/15.2 2.webp" alt="A Vata massage oil box" loading="lazy" decoding="async" /></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Product incense sticks.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/16.1.webp" alt="Vata lavender mint incense sticks, laid out with herbs and a mortar" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/16.2.webp" alt="Incense packaging opened, showing the inner sleeve" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1406" height="1418" src="{{ site.baseurl }}/7.naavo/16.1.webp" alt="Vata lavender mint incense sticks, laid out with herbs and a mortar" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1406" height="1418" src="{{ site.baseurl }}/7.naavo/16.2.webp" alt="Incense packaging opened, showing the inner sleeve" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/17.1.webp" alt="Kapha nagachampa incense sticks, with tuberose and a bowl of herbs" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/17.2.webp" alt="The three incense variants together, one for each dosha" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1406" height="1418" src="{{ site.baseurl }}/7.naavo/17.1.webp" alt="Kapha nagachampa incense sticks, with tuberose and a bowl of herbs" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1406" height="1418" src="{{ site.baseurl }}/7.naavo/17.2.webp" alt="The three incense variants together, one for each dosha" loading="lazy" decoding="async" /></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Creams and oils.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Hydrating sea salt crystal rose body polisher" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/18.2.webp" alt="Morning dew face serum, photographed among ferns and moss" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Hydrating sea salt crystal rose body polisher" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.2.webp" alt="Morning dew face serum, photographed among ferns and moss" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-section">
@@ -205,30 +205,30 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Branding collaterals.</em></p>
 <div class="cs-bleed breathe">
-  <img src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" />
+  <img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/20.1.webp" alt="A branded t-shirt and a woven care tag" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/20.2.webp" alt="The Naavo yoga mat, seen from above in child pose" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/20.1.webp" alt="A branded t-shirt and a woven care tag" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="962" height="480" src="{{ site.baseurl }}/7.naavo/20.2.webp" alt="The Naavo yoga mat, seen from above in child pose" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/21.webp" alt="Stationery: letterhead, business cards and envelope" loading="lazy" decoding="async" />
+  <img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/21.webp" alt="Stationery: letterhead, business cards and envelope" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Instagram posts and stories.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/22.webp" alt="The Instagram profile, a product post and a carousel" loading="lazy" decoding="async" />
+  <img width="1800" height="1168" src="{{ site.baseurl }}/7.naavo/22.webp" alt="The Instagram profile, a product post and a carousel" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Potential advertisements.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/23.webp" alt="Street posters pasted on a wall and in a shopfront: five elements, three doshas, one you" loading="lazy" decoding="async" />
+  <img width="964" height="662" src="{{ site.baseurl }}/7.naavo/23.webp" alt="Street posters pasted on a wall and in a shopfront: five elements, three doshas, one you" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/24.webp" alt="A lit billboard at night: discover your dosha today" loading="lazy" decoding="async" />
+  <img width="1600" height="1100" src="{{ site.baseurl }}/7.naavo/24.webp" alt="A lit billboard at night: discover your dosha today" loading="lazy" decoding="async" />
 </div>
 {% endcomment %}
 
@@ -237,11 +237,11 @@ next_project:
 </div>
 <p class="cube-cap cube-cap--above"><em>A botanical identity built to work across packaging, retail, and a guided product experience.</em></p>
 <div class="cs-bleed breathe">
-  <img src="{{ site.baseurl }}/7.naavo/1.png" alt="The Naavo identity and New Age Ayurveda positioning" loading="eager" decoding="async" />
+  <img width="1920" height="1080" src="{{ site.baseurl }}/7.naavo/1.png" alt="The Naavo identity and New Age Ayurveda positioning" loading="eager" decoding="async" />
 </div>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/13.4 solo.webp" alt="Naavo face and body oils with printed packaging" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/12.webp" alt="Naavo app screens and guided product recommendations" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="794" src="{{ site.baseurl }}/7.naavo/13.4 solo.webp" alt="Naavo face and body oils with printed packaging" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1424" height="752" src="{{ site.baseurl }}/7.naavo/12.webp" alt="Naavo app screens and guided product recommendations" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-section" id="naavo-foundation">
@@ -249,7 +249,7 @@ next_project:
 </div>
 <p class="cube-cap cube-cap--above"><em>The core Ayurvedic model became the organizing principle rather than surface decoration.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/2.webp" alt="Five elements combining into the three Ayurvedic doshas" loading="lazy" decoding="async" />
+  <img width="1800" height="1008" src="{{ site.baseurl }}/7.naavo/2.webp" alt="Five elements combining into the three Ayurvedic doshas" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="naavo-mark">
@@ -257,8 +257,8 @@ next_project:
 </div>
 <p class="cube-cap cube-cap--above"><em>Overlapping forms reduced the elements and doshas into one flexible symbol and pattern language.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/4.2.webp" alt="Logo exploration and the dosha color system" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the Naavo mark and its component forms" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1744" src="{{ site.baseurl }}/7.naavo/4.2.webp" alt="Logo exploration and the dosha color system" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="694" src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the Naavo mark and its component forms" loading="lazy" decoding="async" /></div>
 </div>
 <div class="cs-bleed">
   <video width="1400" height="800" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/7.naavo/7.1.mp4" type="video/mp4" /></video>
@@ -269,13 +269,14 @@ next_project:
 </div>
 <p class="cube-cap cube-cap--above"><em>Color, material, and pattern distinguish each product while keeping the family recognizable at shelf distance.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/15.1.webp" alt="Naavo massage oil cartons in kraft board" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Naavo body polisher packaging" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1132" src="{{ site.baseurl }}/7.naavo/15.1.webp" alt="Naavo massage oil cartons in kraft board" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Naavo body polisher packaging" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-zoom">
   <div class="cs-zoom__frame">
     <img
+      width="1800" height="1286"
       style="--zx: 42%; --zy: 38%; --zs: 1.55"
       src="{{ site.baseurl }}/7.naavo/15.2 2.webp"
       alt="Pushing in on a massage oil box: kraft board, the mark, and the handwritten New Age Ayurveda line"
@@ -286,13 +287,13 @@ next_project:
   <p class="cs-zoom__label">Kraft board, not gloss. The mark has to hold at arm's length and still feel warm in the hand.</p>
 </div>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/7.naavo/18.2.webp" alt="Naavo face serum photographed in a natural setting" loading="lazy" decoding="async" />
+  <img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.2.webp" alt="Naavo face serum photographed in a natural setting" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="naavo-world">
   <h2 class="cs-section-label">Out in the world</h2>
 </div>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/7.naavo/24.webp" alt="Naavo billboard inviting people to discover their dosha" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1100" src="{{ site.baseurl }}/7.naavo/24.webp" alt="Naavo billboard inviting people to discover their dosha" loading="lazy" decoding="async" /></div>
 </div>

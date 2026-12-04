@@ -184,6 +184,7 @@ next_project:
 <div class="cs-zoom">
   <div class="cs-zoom__frame">
     <img
+      width="1800" height="948"
       style="--zx: 14%; --zy: 18%; --zs: 1.4"
       src="{{ site.baseurl }}/5.bb/2.webp"
       alt="Pushing into a Reddit thread on r/AskNYC that asks for the best spots to cry in the city"
@@ -195,7 +196,7 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.bb/3.webp" alt="Research references" loading="lazy" decoding="async" />
+  <img width="1600" height="932" src="{{ site.baseurl }}/5.bb/3.webp" alt="Research references" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above">
@@ -218,13 +219,13 @@ next_project:
 
 <div class="cs-rail" tabindex="0" role="group" aria-label="Broken and Beautiful frames, scroll sideways">
   <figure class="cs-rail-item">
-  <img src="{{ site.baseurl }}/5.bb/4.webp" alt="Space reference: what it should feel like" loading="lazy" decoding="async" />
+  <img width="1600" height="744" src="{{ site.baseurl }}/5.bb/4.webp" alt="Space reference: what it should feel like" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-  <img src="{{ site.baseurl }}/5.bb/5.webp" alt="The cardboard prototype, the responses plotted by emotion, and a sketch of the stand on a Manhattan street" loading="lazy" decoding="async" />
+  <img width="1600" height="520" src="{{ site.baseurl }}/5.bb/5.webp" alt="The cardboard prototype, the responses plotted by emotion, and a sketch of the stand on a Manhattan street" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-  <img src="{{ site.baseurl }}/5.bb/6.webp" alt="In the city's rush, we often feel small. This space is an oasis, a break from it all" loading="lazy" decoding="async" />
+  <img width="1600" height="900" src="{{ site.baseurl }}/5.bb/6.webp" alt="In the city's rush, we often feel small. This space is an oasis, a break from it all" loading="lazy" decoding="async" />
   </figure>
 </div>
 
@@ -249,7 +250,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/5.bb/board1.3.webp" alt="The stand" loading="lazy" decoding="async" />
+    <img width="587" height="666" src="{{ site.baseurl }}/5.bb/board1.3.webp" alt="The stand" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -325,7 +326,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>I had an idea to create an online, Reddit-like site to store stories.</em></p>
 
 <div class="cs-bleed-full">
-  <img src="{{ site.baseurl }}/5.bb/branding.webp" alt="Broken and Beautiful branding" loading="lazy" decoding="async" />
+  <img width="1600" height="746" src="{{ site.baseurl }}/5.bb/branding.webp" alt="Broken and Beautiful branding" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
@@ -342,11 +343,11 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Each poster a small bet on which stranger stops long enough to scan.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.bb/d3.webp" alt="QR code poster variations" loading="lazy" decoding="async" />
+  <img width="1600" height="600" src="{{ site.baseurl }}/5.bb/d3.webp" alt="QR code poster variations" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.bb/d4.webp" alt="Poster variations" loading="lazy" decoding="async" />
+  <img width="1600" height="608" src="{{ site.baseurl }}/5.bb/d4.webp" alt="Poster variations" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Responses coming in. What felt broken, and what felt beautiful.</em></p>

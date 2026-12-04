@@ -266,7 +266,7 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/1.met/1.webp" alt="Encoded" loading="lazy" decoding="async" />
+  <img width="1600" height="848" src="{{ site.baseurl }}/1.met/1.webp" alt="Encoded" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">

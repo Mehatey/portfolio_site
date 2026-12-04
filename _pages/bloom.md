@@ -213,7 +213,7 @@ next_project:
 <!-- OPENING: start with the identity question, then move into spatial AI -->
 <div class="bl-story-open">
   <div class="cs-bleed bl-contain">
-    <img src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" alt="Bloom: who are you, to you" loading="eager" decoding="async" />
+    <img width="1280" height="1600" src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" alt="Bloom: who are you, to you" loading="eager" decoding="async" />
   </div>
   <div class="bl-story-open-copy">
     <h2>Who are you, to you?</h2>

@@ -124,18 +124,18 @@ next_project:
 
 <!-- 0 -->
 <div class="cs-bleed">
-  <img class="breathe" src="{{ site.baseurl }}/2.cube/conception/0.webp" alt="The cube guy in six colours, beside a portrait" style="object-fit: contain" loading="lazy" decoding="async" />
+  <img width="1800" height="562" class="breathe" src="{{ site.baseurl }}/2.cube/conception/0.webp" alt="The cube guy in six colours, beside a portrait" style="object-fit: contain" loading="lazy" decoding="async" />
 </div>
 
 <!-- caption + 1 -->
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>11.2 km/s is Earth's escape velocity.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/2.cube/conception/1.webp" alt="The 11.2 km/s cube, and the same mark tattooed on a forearm" style="object-fit: contain;" loading="lazy" decoding="async" />
+  <img width="1800" height="1012" src="{{ site.baseurl }}/2.cube/conception/1.webp" alt="The 11.2 km/s cube, and the same mark tattooed on a forearm" style="object-fit: contain;" loading="lazy" decoding="async" />
 </div>
 
 <!-- 2 -->
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/2.cube/conception/2.png" alt="The cube unfolding, in white on black" style="object-fit: contain;" loading="lazy" decoding="async" />
+  <img width="2400" height="749" src="{{ site.baseurl }}/2.cube/conception/2.png" alt="The cube unfolding, in white on black" style="object-fit: contain;" loading="lazy" decoding="async" />
 </div>
 
 <!-- Ideating sketches label + 6.1 + 6.2 -->
@@ -149,43 +149,43 @@ next_project:
      drawings to 16:9. -->
 <div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Conception sketches, scroll sideways">
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/6.1.webp" alt="A sketchbook spread, drawn edge to edge" loading="lazy" decoding="async" />
+    <img width="1800" height="1240" src="{{ site.baseurl }}/2.cube/conception/6.1.webp" alt="A sketchbook spread, drawn edge to edge" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/6.2.webp" alt="A crowd of cube-headed figures in colour study" loading="lazy" decoding="async" />
+    <img width="1800" height="1338" src="{{ site.baseurl }}/2.cube/conception/6.2.webp" alt="A crowd of cube-headed figures in colour study" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/7.1.webp" alt="A painted page of cube-headed figures" loading="lazy" decoding="async" />
+    <img width="1800" height="2400" src="{{ site.baseurl }}/2.cube/conception/7.1.webp" alt="A painted page of cube-headed figures" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/7.2.webp" alt="A notebook page working out who the character is: truth, thought, energy" loading="lazy" decoding="async" />
+    <img width="1800" height="2488" src="{{ site.baseurl }}/2.cube/conception/7.2.webp" alt="A notebook page working out who the character is: truth, thought, energy" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/7.3.jpg" alt="A watercolour of the cube opening between two mountains" loading="lazy" decoding="async" />
+    <img width="1200" height="1600" src="{{ site.baseurl }}/2.cube/conception/7.3.jpg" alt="A watercolour of the cube opening between two mountains" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/7.4.webp" alt="Be true: the figure drawn against a Mondrian grid" loading="lazy" decoding="async" />
+    <img width="1800" height="1332" src="{{ site.baseurl }}/2.cube/conception/7.4.webp" alt="Be true: the figure drawn against a Mondrian grid" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/7.5.webp" alt="Why do I play this game: hands holding an open cube" loading="lazy" decoding="async" />
+    <img width="1800" height="1280" src="{{ site.baseurl }}/2.cube/conception/7.5.webp" alt="Why do I play this game: hands holding an open cube" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/8.2.webp" alt="A pencil crowd scene from the sketchbook" loading="lazy" decoding="async" />
+    <img width="1800" height="2692" src="{{ site.baseurl }}/2.cube/conception/8.2.webp" alt="A pencil crowd scene from the sketchbook" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="object-fit: cover; object-position: top center;"> <source data-src="{{ site.baseurl }}/2.cube/conception/8.1.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/8.3.webp" alt="The cube guy taking off, painted in red and blue" loading="lazy" decoding="async" />
+    <img width="1800" height="1952" src="{{ site.baseurl }}/2.cube/conception/8.3.webp" alt="The cube guy taking off, painted in red and blue" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1440" height="1018" autoplay muted loop playsinline preload="none" style="width:100%;display:block;"> <source data-src="{{ site.baseurl }}/2.cube/conception/9.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/10.1.webp" alt="A screen of the character system: thought, conversation mirroring, and the pattern set" loading="lazy" decoding="async" />
+    <img width="1220" height="1648" src="{{ site.baseurl }}/2.cube/conception/10.1.webp" alt="A screen of the character system: thought, conversation mirroring, and the pattern set" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/2.cube/conception/10.2.webp" alt="A paper-cut city in magenta light" loading="lazy" decoding="async" />
+    <img width="1279" height="1054" src="{{ site.baseurl }}/2.cube/conception/10.2.webp" alt="A paper-cut city in magenta light" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1080" height="1920" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/2.cube/conception/10.3.mp4" type="video/mp4" /> </video>
@@ -409,7 +409,7 @@ next_project:
 <!-- 3.1 + 3.2 -->
 <div class="cs-grid film-grid cs-grid--left-heavy">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/2.cube/2d/3.1.webp" alt="The character in twelve material treatments" loading="lazy" decoding="async" />
+    <img width="1800" height="1046" src="{{ site.baseurl }}/2.cube/2d/3.1.webp" alt="The character in twelve material treatments" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
     <video width="952" height="1538" autoplay muted loop playsinline preload="none">
@@ -549,10 +549,10 @@ next_project:
 <!-- 3 + 3.1 grid -->
 <div class="cs-grid film-grid">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="Building the world: the paper model, the node graph, the lit set and the wireframe" loading="lazy" decoding="async" />
+    <img width="1800" height="1208" src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="Building the world: the paper model, the node graph, the lit set and the wireframe" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/2.cube/3d/3.1.webp" alt="The finished game world, seen from above" loading="lazy" decoding="async" />
+    <img width="1800" height="1012" src="{{ site.baseurl }}/2.cube/3d/3.1.webp" alt="The finished game world, seen from above" loading="lazy" decoding="async" />
   </div>
 </div>
 

@@ -89,7 +89,7 @@ next_project:
 </style>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/1.JPG" alt="Presenting an early illustrated panel at school" loading="eager" decoding="async" />
+  <img width="1600" height="1071" src="{{ site.baseurl }}/11.illu/1.JPG" alt="Presenting an early illustrated panel at school" loading="eager" decoding="async" />
 </div>
 
 <!-- SECTION: MUSIC ILLUSTRATIONS -->
@@ -104,25 +104,25 @@ next_project:
     <video width="1440" height="810" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/2.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/3.webp" alt="An essay about hearing the same song differently every time, set on a pink field" loading="lazy" decoding="async" />
+    <img width="1600" height="816" src="{{ site.baseurl }}/11.illu/3.webp" alt="An essay about hearing the same song differently every time, set on a pink field" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1280" height="720" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/4.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/5.1.webp" alt="The 11.2 km/s mark tattooed on a forearm" loading="lazy" decoding="async" />
+    <img width="1407" height="1410" src="{{ site.baseurl }}/11.illu/5.1.webp" alt="The 11.2 km/s mark tattooed on a forearm" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/5.2.webp" alt="The 11.2 km/s cube, drawn in white line on a field of coloured strokes" loading="lazy" decoding="async" />
+    <img width="1410" height="1410" src="{{ site.baseurl }}/11.illu/5.2.webp" alt="The 11.2 km/s cube, drawn in white line on a field of coloured strokes" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/6.webp" alt="Sixteen line drawings, each paired with a handwritten line" loading="lazy" decoding="async" />
+    <img width="1600" height="1572" src="{{ site.baseurl }}/11.illu/6.webp" alt="Sixteen line drawings, each paired with a handwritten line" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/7.1.webp" alt="Affection: an entwined figure drawn in one continuous line" loading="lazy" decoding="async" />
+    <img width="1600" height="1096" src="{{ site.baseurl }}/11.illu/7.1.webp" alt="Affection: an entwined figure drawn in one continuous line" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/7.2.webp" alt="Into the sun: a knot of scribbled line" loading="lazy" decoding="async" />
+    <img width="1600" height="1096" src="{{ site.baseurl }}/11.illu/7.2.webp" alt="Into the sun: a knot of scribbled line" loading="lazy" decoding="async" />
   </figure>
 </div>
 
@@ -134,31 +134,31 @@ next_project:
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Illustrative book.</em></p>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/8.1.webp" alt="There Will Come Soft Rains, the cover and spine" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/8.2.webp" alt="The opening spread: I have rewritten this story, Ray Bradbury has, I illustrated it" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1130" src="{{ site.baseurl }}/11.illu/8.1.webp" alt="There Will Come Soft Rains, the cover and spine" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1128" src="{{ site.baseurl }}/11.illu/8.2.webp" alt="The opening spread: I have rewritten this story, Ray Bradbury has, I illustrated it" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/9.webp" alt="A spread at 11:15 and 11:40, the house still setting the table" loading="lazy" decoding="async" />
+  <img width="1600" height="1200" src="{{ site.baseurl }}/11.illu/9.webp" alt="A spread at 11:15 and 11:40, the house still setting the table" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/10.1.webp" alt="A spread at 9:05, the forest and the lake" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/10.2.webp" alt="A spread at 10:15 and 10:30, the fire reaching the stairs" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1202" src="{{ site.baseurl }}/11.illu/10.1.webp" alt="A spread at 9:05, the forest and the lake" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1200" src="{{ site.baseurl }}/11.illu/10.2.webp" alt="A spread at 10:15 and 10:30, the fire reaching the stairs" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/11.1.webp" alt="A spread at 12:00 and 2:35, the house calling fire" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/11.2.webp" alt="A spread at 11:15 and 11:30, the mower still cutting the lawn" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1204" src="{{ site.baseurl }}/11.illu/11.1.webp" alt="A spread at 12:00 and 2:35, the house calling fire" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1202" src="{{ site.baseurl }}/11.illu/11.2.webp" alt="A spread at 11:15 and 11:30, the mower still cutting the lawn" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/12.1.webp" alt="A spread at 11:00, the animals coming through the window" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/12.2.webp" alt="A spread at 12:00, the last voice repeating the date" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1198" src="{{ site.baseurl }}/11.illu/12.1.webp" alt="A spread at 11:00, the animals coming through the window" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1200" src="{{ site.baseurl }}/11.illu/12.2.webp" alt="A spread at 12:00, the last voice repeating the date" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/13.webp" alt="A spread at 4:00 and 5:00, the nursery walls" loading="lazy" decoding="async" />
+  <img width="1600" height="1200" src="{{ site.baseurl }}/11.illu/13.webp" alt="A spread at 4:00 and 5:00, the nursery walls" loading="lazy" decoding="async" />
 </div>
 
 <!-- SECTION: AVATAR VISHNU -->
@@ -168,13 +168,13 @@ next_project:
 
 <div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Avatar Vishnu illustrations, scroll sideways">
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/14.png" alt="Dashavatara, the title" loading="lazy" decoding="async" />
+    <img width="1600" height="367" src="{{ site.baseurl }}/11.illu/14.png" alt="Dashavatara, the title" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/15.webp" alt="A single flame in a cloud of ash" loading="lazy" decoding="async" />
+    <img width="1600" height="1132" src="{{ site.baseurl }}/11.illu/15.webp" alt="A single flame in a cloud of ash" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/16.webp" alt="The Dashavatara explained as the ten incarnations of Vishnu, and as the evolution of consciousness" loading="lazy" decoding="async" />
+    <img width="1600" height="964" src="{{ site.baseurl }}/11.illu/16.webp" alt="The Dashavatara explained as the ten incarnations of Vishnu, and as the evolution of consciousness" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1040" height="936" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/17.1.mp4" type="video/mp4" /> </video>
@@ -183,13 +183,13 @@ next_project:
     <video width="1200" height="686" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/17.2.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/18.webp" alt="The ten avatars, each drawn as a gold medallion" loading="lazy" decoding="async" />
+    <img width="1600" height="802" src="{{ site.baseurl }}/11.illu/18.webp" alt="The ten avatars, each drawn as a gold medallion" loading="lazy" decoding="async" />
   </figure>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Mock-up of cards.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/19.webp" alt="Buddha, as a card and its explanation" loading="lazy" decoding="async" />
+  <img width="1600" height="1066" src="{{ site.baseurl }}/11.illu/19.webp" alt="Buddha, as a card and its explanation" loading="lazy" decoding="async" />
 </div>
 
 <!-- SECTION: ASTROLOGER IDENTITY -->
@@ -198,7 +198,7 @@ next_project:
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/b20.1.png" alt="Three geometric constructions used to build the cards" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="600" height="1150" src="{{ site.baseurl }}/11.illu/b20.1.png" alt="Three geometric constructions used to build the cards" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item">
     <video width="1400" height="1400" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/11.illu/b20.2.mp4" type="video/mp4" />
@@ -207,9 +207,9 @@ next_project:
 </div>
 
 <div class="cs-grid-3">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/20.1.webp" alt="Inside, outside" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/20.2.webp" alt="Kundali: the birth chart drawn as a geometric figure" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/20.3.webp" alt="Aankhein: the eye, drawn in gold line" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1864" src="{{ site.baseurl }}/11.illu/20.1.webp" alt="Inside, outside" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1868" src="{{ site.baseurl }}/11.illu/20.2.webp" alt="Kundali: the birth chart drawn as a geometric figure" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1866" src="{{ site.baseurl }}/11.illu/20.3.webp" alt="Aankhein: the eye, drawn in gold line" loading="lazy" decoding="async" /></div>
 </div>
 
 <!-- SECTION: REMINISCENCE -->
@@ -221,28 +221,28 @@ next_project:
 
 <div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Reminiscence typeface, scroll sideways">
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/b21.1.webp" alt="Cut paper letterforms laid out on the studio floor" loading="lazy" decoding="async" />
+    <img width="1600" height="900" src="{{ site.baseurl }}/11.illu/b21.1.webp" alt="Cut paper letterforms laid out on the studio floor" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/b21.2.webp" alt="The brief: use time, space and motion to create a font. Music for time, dreams for motion, thought for motion" loading="lazy" decoding="async" />
+    <img width="1600" height="392" src="{{ site.baseurl }}/11.illu/b21.2.webp" alt="The brief: use time, space and motion to create a font. Music for time, dreams for motion, thought for motion" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/21.1.webp" alt="Laying out the specimen sheets on the floor" loading="lazy" decoding="async" />
+    <img width="1054" height="1882" src="{{ site.baseurl }}/11.illu/21.1.webp" alt="Laying out the specimen sheets on the floor" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
     <video width="1440" height="810" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/21.2.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/22.1.png" alt="Reminiscence: the logic of the letterform, five bars of music and a circle for continuity" loading="lazy" decoding="async" />
+    <img width="1600" height="1113" src="{{ site.baseurl }}/11.illu/22.1.png" alt="Reminiscence: the logic of the letterform, five bars of music and a circle for continuity" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/22.2.webp" alt="Three letters from the typeface, set in white on black" loading="lazy" decoding="async" />
+    <img width="1600" height="884" src="{{ site.baseurl }}/11.illu/22.2.webp" alt="Three letters from the typeface, set in white on black" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/23.1.webp" alt="The full character set" loading="lazy" decoding="async" />
+    <img width="1600" height="2028" src="{{ site.baseurl }}/11.illu/23.1.webp" alt="The full character set" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <img src="{{ site.baseurl }}/11.illu/23.2.webp" alt="Bye bye, hello: the typeface animating between words" loading="lazy" decoding="async" />
+    <img width="1600" height="2582" src="{{ site.baseurl }}/11.illu/23.2.webp" alt="Bye bye, hello: the typeface animating between words" loading="lazy" decoding="async" />
   </figure>
 </div>
 
@@ -254,20 +254,20 @@ next_project:
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Made for an Indian small shop owner.</em></p>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/24.webp" alt="Apna Adda, in Devanagari on red" loading="lazy" decoding="async" />
+  <img width="1600" height="1032" src="{{ site.baseurl }}/11.illu/24.webp" alt="Apna Adda, in Devanagari on red" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/25.webp" alt="The shop the project is named after: after college we all used to eat here and it became our spot" loading="lazy" decoding="async" />
+  <img width="1600" height="998" src="{{ site.baseurl }}/11.illu/25.webp" alt="The shop the project is named after: after college we all used to eat here and it became our spot" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Settled on Apna Da, meaning my spot.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/26.webp" alt="The naming and concept board on a studio wall" loading="lazy" decoding="async" />
+  <img width="1600" height="1156" src="{{ site.baseurl }}/11.illu/26.webp" alt="The naming and concept board on a studio wall" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/27.1.webp" alt="The owner behind the counter: garma garam milega bhai" loading="lazy" decoding="async" />
+  <img width="1600" height="900" src="{{ site.baseurl }}/11.illu/27.1.webp" alt="The owner behind the counter: garma garam milega bhai" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
@@ -278,23 +278,23 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Ideating logo type.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/28.1.webp" alt="A drawing of the shopfront, with the menu beside it" loading="lazy" decoding="async" />
+  <img width="1240" height="1354" src="{{ site.baseurl }}/11.illu/28.1.webp" alt="A drawing of the shopfront, with the menu beside it" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/28.2.webp" alt="Logo exploration, from wordmarks to seals" loading="lazy" decoding="async" />
+  <img width="1188" height="1232" src="{{ site.baseurl }}/11.illu/28.2.webp" alt="Logo exploration, from wordmarks to seals" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/29.1.webp" alt="The mark applied to packaging cubes" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/11.illu/29.2.png" alt="Building the अ monogram" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="994" src="{{ site.baseurl }}/11.illu/29.1.webp" alt="The mark applied to packaging cubes" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="793" src="{{ site.baseurl }}/11.illu/29.2.png" alt="Building the अ monogram" loading="lazy" decoding="async" /></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Menu.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/30.1.webp" alt="The menu, in red" loading="lazy" decoding="async" />
+  <img width="1600" height="1174" src="{{ site.baseurl }}/11.illu/30.1.webp" alt="The menu, in red" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/11.illu/31.1.webp" alt="Packaging patterns, one per dish" loading="lazy" decoding="async" />
+  <img width="1600" height="1130" src="{{ site.baseurl }}/11.illu/31.1.webp" alt="Packaging patterns, one per dish" loading="lazy" decoding="async" />
 </div>

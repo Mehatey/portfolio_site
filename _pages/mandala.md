@@ -356,7 +356,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/10.2.webp" alt="Mandala light thrown across a darkened room" loading="lazy" decoding="async" />
+    <img width="1380" height="1838" src="{{ site.baseurl }}/4.mandala/10.2.webp" alt="Mandala light thrown across a darkened room" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -373,18 +373,18 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/12.2.webp" alt="An early projection test, a single lantern in a dark studio" loading="lazy" decoding="async" />
+    <img width="1800" height="2796" src="{{ site.baseurl }}/4.mandala/12.2.webp" alt="An early projection test, a single lantern in a dark studio" loading="lazy" decoding="async" />
   </div>
 </div>
 
 <div class="cs-bleed ai-contain">
-  <img src="{{ site.baseurl }}/4.mandala/9.2.webp" alt="Foil, candles and prisms on the desk, refracting the projection" loading="lazy" decoding="async" />
+  <img width="1800" height="2398" src="{{ site.baseurl }}/4.mandala/9.2.webp" alt="Foil, candles and prisms on the desk, refracting the projection" loading="lazy" decoding="async" />
 </div>
 
 <!-- 13.1 + 13.2 + 13.3 grid -->
 <div class="cs-grid-3">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The rig at night: lamps, glass and a mandala on the far wall" loading="lazy" decoding="async" />
+    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The rig at night: lamps, glass and a mandala on the far wall" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
     <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
@@ -392,7 +392,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="The installation lit in red, with the question What is the point on the panel" loading="lazy" decoding="async" />
+    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="The installation lit in red, with the question What is the point on the panel" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -410,7 +410,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Four channels, read live. The meditation score rising and drowsiness falling as attention settled.</em></p>
 <div class="cs-bleed bl-contain">
-  <img src="{{ site.baseurl }}/4.mandala/brainbit.jpg" alt="The Bloom operator view, with live audio levels and the session log" loading="lazy" decoding="async" />
+  <img width="2000" height="784" src="{{ site.baseurl }}/4.mandala/brainbit.jpg" alt="The Bloom operator view, with live audio levels and the session log" loading="lazy" decoding="async" />
 </div>
 
 <!-- SECTION: MANDALAS -->
@@ -420,11 +420,11 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Mandalas made on festival floors, then walked over and dissolved. This started from that memory.</em></p>
 <div class="cs-bleed ai-contain">
-  <img src="{{ site.baseurl }}/4.mandala/2.webp" alt="Painted mandalas on the studio wall, and one laid out in candles on the floor" loading="lazy" decoding="async" />
+  <img width="1800" height="1012" src="{{ site.baseurl }}/4.mandala/2.webp" alt="Painted mandalas on the studio wall, and one laid out in candles on the floor" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed ai-contain">
-  <img src="{{ site.baseurl }}/4.mandala/1.webp" alt="A card left outdoors: who are you, to you" loading="lazy" decoding="async" />
+  <img width="1800" height="1012" src="{{ site.baseurl }}/4.mandala/1.webp" alt="A card left outdoors: who are you, to you" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
@@ -464,7 +464,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/cover.jpg" alt="A projected mandala filling a wall, with candles along the floor" loading="lazy" decoding="async" />
+    <img width="1672" height="941" src="{{ site.baseurl }}/4.mandala/cover.jpg" alt="A projected mandala filling a wall, with candles along the floor" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -510,7 +510,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/j.webp" alt="Research: sketching the system, and interviews about what happiness is" loading="lazy" decoding="async" />
+    <img width="1800" height="994" src="{{ site.baseurl }}/4.mandala/j.webp" alt="Research: sketching the system, and interviews about what happiness is" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -521,7 +521,7 @@ next_project:
 
 <!-- Bloom logo hero -->
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/4.mandala/bloom-logo.jpeg" alt="The Bloom sticker, holographic on white" loading="lazy" decoding="async" />
+  <img width="1920" height="1080" src="{{ site.baseurl }}/4.mandala/bloom-logo.jpeg" alt="The Bloom sticker, holographic on white" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Experimenting with translucent acrylic shades and reflections.</em></p>
@@ -532,7 +532,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/bloom2.jpg" alt="A cut acrylic mandala catching daylight" loading="lazy" decoding="async" />
+    <img width="1600" height="1200" src="{{ site.baseurl }}/4.mandala/bloom2.jpg" alt="A cut acrylic mandala catching daylight" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -650,10 +650,10 @@ next_project:
 
 <div class="cs-grid cs-grid--native">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor at the installation, the mandala forming on their screen" loading="lazy" decoding="async" />
+    <img width="506" height="278" src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor at the installation, the mandala forming on their screen" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/p2.png" alt="A visitor working through the session" loading="lazy" decoding="async" />
+    <img width="506" height="293" src="{{ site.baseurl }}/4.mandala/p2.png" alt="A visitor working through the session" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -695,7 +695,7 @@ next_project:
     </button>
   </div>
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/cover.jpg" alt="Bloom projected across the installation wall" loading="lazy" decoding="async" />
+    <img width="1672" height="941" src="{{ site.baseurl }}/4.mandala/cover.jpg" alt="Bloom projected across the installation wall" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -706,7 +706,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>The spiral became a record of a person: memory, voice, movement, and the stories people share.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/2.webp" alt="Early mandala studies arranged across the studio wall and floor" loading="lazy" decoding="async" />
+    <img width="1800" height="1012" src="{{ site.baseurl }}/4.mandala/2.webp" alt="Early mandala studies arranged across the studio wall and floor" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
     <video width="1440" height="810" autoplay muted loop playsinline preload="none">
@@ -745,13 +745,13 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item ai-contain">
-    <img src="{{ site.baseurl }}/4.mandala/brainbit.jpg" alt="The Bloom operator view showing live EEG channels and session data" loading="lazy" decoding="async" />
+    <img width="2000" height="784" src="{{ site.baseurl }}/4.mandala/brainbit.jpg" alt="The Bloom operator view showing live EEG channels and session data" loading="lazy" decoding="async" />
   </div>
 </div>
 
 <div class="cs-grid-3">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The installation rig in the darkened studio" loading="lazy" decoding="async" />
+    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The installation rig in the darkened studio" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
     <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
@@ -759,7 +759,7 @@ next_project:
     </video>
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="Bloom lit in red with its central question visible" loading="lazy" decoding="async" />
+    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="Bloom lit in red with its central question visible" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -770,10 +770,10 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>Some visitors closed their eyes. The visual system worked, but the space carried the experience. Bloom became less about controlling attention and more about making room for it.</em></p>
 <div class="cs-grid cs-grid--native">
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor sitting with Bloom as the mandala forms" loading="lazy" decoding="async" />
+    <img width="506" height="278" src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor sitting with Bloom as the mandala forms" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <img src="{{ site.baseurl }}/4.mandala/p2.png" alt="A visitor moving through a Bloom session" loading="lazy" decoding="async" />
+    <img width="506" height="293" src="{{ site.baseurl }}/4.mandala/p2.png" alt="A visitor moving through a Bloom session" loading="lazy" decoding="async" />
   </div>
 </div>
 
