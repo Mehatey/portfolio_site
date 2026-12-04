@@ -648,7 +648,7 @@ next_project:
   <a href="https://mehatey.github.io/sid-mandala-camera-one/" target="_blank" rel="noopener">Try the Full Experience<span class="xarrow" aria-hidden="true"></span></a>
 </div>
 
-<div class="cs-grid">
+<div class="cs-grid cs-grid--native">
   <div class="cs-grid-item">
     <img src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor at the installation, the mandala forming on their screen" loading="lazy" decoding="async" />
   </div>
@@ -768,7 +768,7 @@ next_project:
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Some visitors closed their eyes. The visual system worked, but the space carried the experience. Bloom became less about controlling attention and more about making room for it.</em></p>
-<div class="cs-grid">
+<div class="cs-grid cs-grid--native">
   <div class="cs-grid-item">
     <img src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor sitting with Bloom as the mandala forms" loading="lazy" decoding="async" />
   </div>

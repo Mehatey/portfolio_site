@@ -128,6 +128,12 @@ next_project:
   main .case-story .cs-grid.grid-tall { height: clamp(420px, 64vh, 720px) !important; }
   main .case-story .cs-grid.grid-compact,
   main .case-story .cs-grid-3.grid-compact { height: clamp(260px, 34vh, 420px) !important; }
+  /* On phones a fixed row left two short landscape videos above two empty boxes. */
+  @media (max-width: 760px) {
+    main .case-story .cs-grid.grid-compact { height: auto !important; }
+    main .case-story .cs-grid.grid-compact .cs-grid-item { height: auto !important; }
+    main .case-story .cs-grid.grid-compact .cs-grid-item video { height: auto; aspect-ratio: 16 / 9; }
+  }
   .bl-story-open {
     margin-top: 40px !important;
     display: grid;

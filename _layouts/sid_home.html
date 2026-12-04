@@ -1378,6 +1378,7 @@
         width: 0.6em;
         height: 1.1em;
         margin-left: 1px;
+        margin-right: calc(-0.6em - 1px);
         vertical-align: -0.18em;
         background: currentColor;
         animation: ideCaret 1s steps(1) infinite;
@@ -2329,16 +2330,32 @@
         };
         var render = function (n) {
           var html = "",
-            used = 0;
-          for (var i = 0; i < toks.length && used < n; i++) {
+            used = 0,
+            caret = n < total;
+          /* Every token is always laid out, in its own colour span. What has not been typed yet is only hidden, so
+             the panel holds its final height while it types and nothing below it moves. */
+          var wrap = function (str, c) {
+            return c ? '<span class="' + c + '">' + str + "</span>" : str;
+          };
+          for (var i = 0; i < toks.length; i++) {
             var t = toks[i][0],
               c = toks[i][1];
-            var part = t.slice(0, Math.min(t.length, n - used));
-            html += c ? '<span class="' + c + '">' + esc(part) + "</span>" : esc(part);
-            used += part.length;
+            var cut = Math.max(0, Math.min(t.length, n - used));
+            used += t.length;
+            if (cut) html += wrap(esc(t.slice(0, cut)), c);
+            if (cut < t.length) {
+              if (caret) {
+                html += '<span class="cur"></span>';
+                caret = false;
+              }
+              html += '<span style="visibility: hidden">' + wrap(esc(t.slice(cut)), c) + "</span>";
+            }
           }
-          out.innerHTML = html + (n < total ? '<span class="cur"></span>' : "");
+          out.innerHTML = html;
         };
+        /* Swap the plain fallback for the coloured file straight away, while the section is still far below the
+           fold. The two wrap differently, and swapping on arrival moved everything underneath. */
+        render(total);
 
         var typing = false;
 
