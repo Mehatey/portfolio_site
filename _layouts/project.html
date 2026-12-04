@@ -1401,6 +1401,11 @@
         content-visibility: auto;
         contain-intrinsic-size: auto 600px;
       }
+      /* width and height attributes reserve an image's space before it loads. Zero specificity, so any rule that
+         sizes the image still wins; this only stops the height attribute being read as a fixed pixel height. */
+      :where(.proj-body img[width][height]) {
+        height: auto;
+      }
       .cs-bleed img, .cs-bleed video {
         width: 100%; height: 100%; object-fit: cover; display: block;
       }
@@ -7022,7 +7027,7 @@
         padding: 10px 16px;
         border-bottom: 1px solid var(--line, rgba(255, 255, 255, 0.1));
         font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 0.04em;
         /* The embed's ground is #0b0d12 in both themes, so the bar's type is a
            fixed light value. It used --ink-3, which turns dark ink in light
@@ -7074,7 +7079,7 @@
         padding: 9px 16px;
         color: var(--ink-2, rgba(198, 214, 236, 0.66));
         font-family: var(--font-mono);
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 0.05em;
         text-transform: uppercase;
         cursor: pointer;
@@ -8599,15 +8604,20 @@
       </div>
 
       <script>
-        /* Show the work before the reasoning. The decision cards used to sit straight under the cover, so the first
+        /* Show the problem and the work before the reasoning. The decision cards used to sit straight under the cover, so the first
            thing after the picture was a wall of text. They now follow the first visual section: cover, headline and
            proof, then the product, then why it looks that way. */
         (function () {
           var d = document.getElementById("case-decisions");
           var body = document.getElementById("case-archive");
           if (!d || !body) return;
-          var secs = body.querySelectorAll(".cs-section");
-          var next = secs[1];
+          var secs = Array.prototype.slice.call(body.querySelectorAll(".cs-section"));
+          /* A trade-off means nothing before the reader knows what was wrong, so the cards follow the problem
+             section where a page has one, and the first visual section where it does not. */
+          var at = secs.findIndex(function (s) {
+            return /problem/i.test(s.textContent);
+          });
+          var next = secs[at > -1 ? at + 1 : 1];
           if (!next || !next.parentNode) return;
           next.parentNode.insertBefore(d, next);
           d.classList.add("is-after-first");

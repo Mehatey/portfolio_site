@@ -86,6 +86,28 @@ next_project:
   desc: One review surface for a repository, a demo, evidence and a score.
 ---
 
+<style>
+  /* The cover is an interface, so it is shown from its top edge and never scaled past the frame. */
+  .proj-hero--artifact .hero-video {
+    transform: none !important;
+    object-position: 50% 0 !important;
+  }
+  @media (min-width: 761px) {
+    /* Starts the picture below the top bar, so the product's own header is not hidden behind the nav. */
+    .proj-hero--artifact .hero-video {
+      box-sizing: border-box;
+      padding-top: 70px;
+    }
+  }
+  .cs-compare__stage {
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+  }
+  .cs-compare__stage img {
+    object-fit: contain !important;
+  }
+</style>
+
 <div class="cs-intro">
   <p>Obin is a product I designed and built around one question: after an agent writes a credit memo, how does an analyst know what deserves attention? Every machine-written figure carries its evidence state. The review queue starts with the highest-risk unresolved claim.</p>
 </div>
@@ -109,60 +131,34 @@ next_project:
 <div class="cs-section"><span class="cs-section-label">The verification layer</span></div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>The interface makes authorship and evidence state legible at reading speed: human writing in serif, machine assertions in monospace, and an underline for proof, conflict, or missing support.</em></p>
-<div class="cs-zoom">
-  <div class="cs-zoom__frame">
-    <img
-      style="--zx: 30%; --zy: 74%; --zs: 1.7"
-      src="{{ site.baseurl }}/16.obin/01-figures.webp"
-      alt="A credit memo where every machine-asserted figure is set in monospace with a coloured underline: blue for proved, amber for conflict, red for unsupported, pushing in on a lien marked unsupported in red"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-  <p class="cs-zoom__label">The agent went to the Delaware registry uninvited and found a lien nobody in the data room disclosed.</p>
-</div>
-
-<div class="cs-zoom">
-  <div class="cs-zoom__frame">
-    <img
-      style="--zx: 30%; --zy: 29%; --zs: 1.7"
-      src="{{ site.baseurl }}/16.obin/02-risk-order.webp"
-      alt="The review queue, pushing in on the senior blanket lien now sitting first, marked unsupported"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-  <p class="cs-zoom__label">Sorted by risk, that lien moves to the first row an analyst sees. Toggle the order below to watch it happen.</p>
-</div>
-
 <div class="cs-compare" data-reveal>
   <div class="cs-compare__tabs" role="tablist" aria-label="Queue order">
     <button type="button" data-compare-tab="a" class="is-active">Document order</button>
     <button type="button" data-compare-tab="b">Risk order</button>
   </div>
   <div class="cs-compare__stage">
-    <img
+    <img width="2000" height="1250"
       class="is-active"
       data-compare-img="a"
-      src="{{ site.baseurl }}/16.obin/03-document-order.webp"
+      src="{{ site.baseurl }}/16.obin/03-document-order-full.webp"
       alt="The queue in the order the memo wrote it, lien buried at position nine"
       loading="lazy"
       decoding="async"
     />
-    <img
+    <img width="2000" height="1250"
       data-compare-img="b"
-      src="{{ site.baseurl }}/16.obin/02-risk-order.webp"
+      src="{{ site.baseurl }}/16.obin/02-risk-order-full.webp"
       alt="The same queue reordered by risk, the senior blanket lien now first"
       loading="lazy"
       decoding="async"
     />
   </div>
-  <p class="cs-compare__note" data-compare-note="a">The memo's own order. The blanket lien, the one fact that changes the recommendation, sits ninth.</p>
+  <p class="cs-compare__note" data-compare-note="a">The memo's own order. The blanket lien, found at the Delaware registry and missing from the data room, sits ninth.</p>
   <p class="cs-compare__note" data-compare-note="b" hidden>Sorted by risk instead. Same data, same agent, one toggle: the lien moves to first.</p>
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/16.obin/04-review.webp" alt="The verification pane showing the source record beside what the agent did with it" loading="lazy" decoding="async" />
+  <img width="2000" height="1253" src="{{ site.baseurl }}/16.obin/04-review.webp" alt="The verification pane showing the source record beside what the agent did with it" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section"><span class="cs-section-label">What I built</span></div>

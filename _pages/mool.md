@@ -216,7 +216,7 @@ next_project:
      Preserved in source. The recruiter path now shows the shipped product
      before the research and removes repeated interface boards. -->
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing, and the logo construction grid" loading="eager" decoding="async" />
+  <img width="2000" height="1108" src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing, and the logo construction grid" loading="eager" decoding="async" />
 </div>
 
 <div class="cs-section">
@@ -225,7 +225,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Customer segmentation to understand the diverse needs of users across the income spectrum.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segmentation: Survivor, Provider, Follower, Seekers, Independent, Influencers, mapped from low to high openness to digital tools" loading="lazy" decoding="async" />
+  <img width="1999" height="938" src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segmentation: Survivor, Provider, Follower, Seekers, Independent, Influencers, mapped from low to high openness to digital tools" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">
@@ -237,36 +237,36 @@ next_project:
      get their own full length image, till the grids." Each board takes the
      grid's whole width at its own ratio. -->
 <div class="cs-grid cs-grid--one">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/2.1.webp" alt="The Mool name set beside its meaning" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1012" src="{{ site.baseurl }}/5.mool/2.1.webp" alt="The Mool name set beside its meaning" loading="lazy" decoding="async" /></div>
 </div>
 <div class="cs-grid cs-grid--one">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four brand colours: Freedom Blue, Auspicious Red, Growth Green, Stability Blue" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="866" src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four brand colours: Freedom Blue, Auspicious Red, Growth Green, Stability Blue" loading="lazy" decoding="async" /></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Tone of voice: simple, direct, thoughtful, uplifting, human.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/3.webp" alt="The tone of voice page from the brand guidelines" loading="lazy" decoding="async" />
+  <img width="1800" height="602" src="{{ site.baseurl }}/5.mool/3.webp" alt="The tone of voice page from the brand guidelines" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Little design decisions along the way: the performance chart, the splash quote, a goal timeline card, the icon set, the debit card.</em></p>
 <div class="mool-scroll" aria-hidden="true">
   <div class="mool-scroll__track">
-    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
   </div>
 </div>
 
 <!-- HERO, moved after the brand section -->
 <div class="mool-hero">
-  <img src="{{ site.baseurl }}/5.mool/0.webp" alt="Mool 100k+ downloads" loading="lazy" decoding="async" />
+  <img width="1600" height="918" src="{{ site.baseurl }}/5.mool/0.webp" alt="Mool 100k+ downloads" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">
@@ -274,42 +274,42 @@ next_project:
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/4.jpg" alt="Monthly income and expenses, drawn as a ring and a bar chart" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/4.2.webp" alt="The Mool dashboard on a phone, bank balance and investment balance" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="2400" height="1416" src="{{ site.baseurl }}/5.mool/4.jpg" alt="Monthly income and expenses, drawn as a ring and a bar chart" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1920" height="1729" src="{{ site.baseurl }}/5.mool/4.2.webp" alt="The Mool dashboard on a phone, bank balance and investment balance" loading="lazy" decoding="async" /></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Easy management and consciousness of money: keep track of everyday spending, bills and expenses.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Bank account trends: expenses, incoming and monthly balance drawn as donut and bar charts" loading="lazy" decoding="async" />
+  <img width="1920" height="1188" src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Bank account trends: expenses, incoming and monthly balance drawn as donut and bar charts" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/5.webp" alt="The marketing site: be good with money" loading="lazy" decoding="async" />
+  <img width="1800" height="1170" src="{{ site.baseurl }}/5.mool/5.webp" alt="The marketing site: be good with money" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/6.webp" alt="Onboarding screens: bank where your roots are valued, prosper into the new world, finance a dream at your fingertips" loading="lazy" decoding="async" />
+  <img width="1800" height="1062" src="{{ site.baseurl }}/5.mool/6.webp" alt="Onboarding screens: bank where your roots are valued, prosper into the new world, finance a dream at your fingertips" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Goals are written as questions, in the words people already use for them. Can I send my kid to her dream school.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal screen phrased as a question" loading="lazy" decoding="async" />
+  <img width="1800" height="780" src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal screen phrased as a question" loading="lazy" decoding="async" />
 </div>
 
 <div class="mool-scroll" aria-hidden="true">
   <div class="mool-scroll__track">
-    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
   </div>
 </div>
 
@@ -317,15 +317,15 @@ next_project:
      composited into one board; at full bleed width each phone was
      oversized against the surrounding single screenshots. -->
 <div class="cs-bleed" style="max-width: 50%; margin-left: auto; margin-right: auto;">
-  <img src="{{ site.baseurl }}/5.mool/8.webp" alt="Bank account, balance and investments, and goals and plans" loading="lazy" decoding="async" />
+  <img width="1800" height="2390" src="{{ site.baseurl }}/5.mool/8.webp" alt="Bank account, balance and investments, and goals and plans" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed" style="text-align:center;">
-  <img src="{{ site.baseurl }}/5.mool/9.webp" alt="A home-ownership goal written as a question: can I buy a home in this city" loading="lazy" decoding="async" />
+  <img width="1800" height="782" src="{{ site.baseurl }}/5.mool/9.webp" alt="A home-ownership goal written as a question: can I buy a home in this city" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/10.webp" alt="Payments and transfers, debit card controls, and the card itself" loading="lazy" decoding="async" />
+  <img width="1800" height="1002" src="{{ site.baseurl }}/5.mool/10.webp" alt="Payments and transfers, debit card controls, and the card itself" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">
@@ -334,11 +334,11 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Out of home, the brand argues for three words rather than a product: Empathy, Equality, Freedom.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/13.jpg" alt="Out-of-home posters at a bus shelter" loading="lazy" decoding="async" />
+  <img width="1920" height="1133" src="{{ site.baseurl }}/5.mool/13.jpg" alt="Out-of-home posters at a bus shelter" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="One India unified by better banking: the Mool marketing site footer" loading="lazy" decoding="async" />
+  <img width="1919" height="2000" src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="One India unified by better banking: the Mool marketing site footer" loading="lazy" decoding="async" />
 </div>
 {% endcomment %}
 
@@ -348,27 +348,27 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>My remit: the visual system and product UI.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing and logo construction" loading="eager" decoding="async" />
+  <img width="2000" height="1108" src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing and logo construction" loading="eager" decoding="async" />
 </div>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/4.2.webp" alt="The Mool dashboard showing bank and investment balances" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal written as a question in everyday language" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1920" height="1729" src="{{ site.baseurl }}/5.mool/4.2.webp" alt="The Mool dashboard showing bank and investment balances" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="780" src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal written as a question in everyday language" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="mool-scroll mool-scroll--tall" role="img" aria-label="Mool screens: bank account, goals, investments and splash">
   <div class="mool-scroll__track">
-    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
   </div>
 </div>
 
@@ -378,7 +378,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Six kinds of users, with very different comfort around digital tools.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segments mapped by income and openness to digital tools" loading="lazy" decoding="async" />
+  <img width="1999" height="938" src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segments mapped by income and openness to digital tools" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="mool-system">
@@ -387,25 +387,25 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Folk art carries the brand. Money stays plain and precise.</em></p>
 <div class="cs-grid cs-grid--one">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four Mool brand colors and the meanings assigned to them" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="866" src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four Mool brand colors and the meanings assigned to them" loading="lazy" decoding="async" /></div>
 </div>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/3.webp" alt="Mool tone of voice and writing principles" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/6.webp" alt="Onboarding screens combining regional illustration with clear product language" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="602" src="{{ site.baseurl }}/5.mool/3.webp" alt="Mool tone of voice and writing principles" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1062" src="{{ site.baseurl }}/5.mool/6.webp" alt="Onboarding screens combining regional illustration with clear product language" loading="lazy" decoding="async" /></div>
 </div>
 
 <div class="mool-scroll mool-scroll--reverse" role="img" aria-label="Mool interface details: performance chart, splash line, goal card, icons and debit card">
   <div class="mool-scroll__track">
-    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
-    <img src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
   </div>
 </div>
 
@@ -415,10 +415,10 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Goals are written in the words people already use.</em></p>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Income, expenses, and monthly balance shown through clear charts" loading="lazy" decoding="async" />
+  <img width="1920" height="1188" src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Income, expenses, and monthly balance shown through clear charts" loading="lazy" decoding="async" />
 </div>
 <div class="cs-bleed">
-  <img src="{{ site.baseurl }}/5.mool/10.webp" alt="Payments, transfers, and debit card controls" loading="lazy" decoding="async" />
+  <img width="1800" height="1002" src="{{ site.baseurl }}/5.mool/10.webp" alt="Payments, transfers, and debit card controls" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="mool-outcome">
@@ -427,6 +427,6 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Out of home, the campaign speaks about empathy, equality and freedom.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/13.jpg" alt="Mool outdoor campaign at a bus shelter" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="Mool campaign closing statement about better banking" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1920" height="1133" src="{{ site.baseurl }}/5.mool/13.jpg" alt="Mool outdoor campaign at a bus shelter" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1919" height="2000" src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="Mool campaign closing statement about better banking" loading="lazy" decoding="async" /></div>
 </div>
