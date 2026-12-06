@@ -9339,6 +9339,49 @@
         }
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll, { passive: true });
+        /* Arriving at the end never navigates. Pushing on past a full panel does: about three more flicks of wheel or one more swipe. */
+        var push = 0,
+          pushAt = 0,
+          going = false;
+        function go() {
+          if (going) return;
+          going = true;
+          section.classList.add("is-leaving");
+          window.location.href = url;
+        }
+        function atEnd() {
+          return armed && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+        }
+        window.addEventListener(
+          "wheel",
+          function (e) {
+            if (!atEnd() || e.deltaY <= 0) {
+              push = 0;
+              return;
+            }
+            var now = Date.now();
+            if (now - pushAt > 700) push = 0;
+            pushAt = now;
+            push += e.deltaY;
+            if (push > 360) go();
+          },
+          { passive: true }
+        );
+        var ty = null;
+        window.addEventListener(
+          "touchstart",
+          function (e) {
+            ty = e.touches[0].clientY;
+          },
+          { passive: true }
+        );
+        window.addEventListener(
+          "touchmove",
+          function (e) {
+            if (ty !== null && atEnd() && ty - e.touches[0].clientY > 90) go();
+          },
+          { passive: true }
+        );
         /* Not on load: a restored scroll position at the foot of the page
            would navigate before the reader has done anything. The first
            genuine scroll event starts it. */
