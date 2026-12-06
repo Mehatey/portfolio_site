@@ -1,0 +1,492 @@
+{% comment %} Decisions, playable. Each tab drives the real prototype (same origin iframe) into the state where that decision can be seen and tried.
+Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps, frame size, readiness) before including this. Params: id, src, title.
+{% endcomment %}
+<div class="op" data-oplay id="{{ include.id }}-decisions" data-src="{{ site.baseurl }}{{ include.src }}">
+  <div class="op__tabs" role="tablist" aria-label="Design decisions">
+    {% for d in page.play_decisions %}
+    <button
+      type="button"
+      role="tab"
+      class="op__tab"
+      aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+      data-i="{{ forloop.index0 }}"
+    >
+      {{ d.title }}
+    </button>
+    {% endfor %}
+  </div>
+  {% for d in page.play_decisions %}
+  <p class="op__copy op__short" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>{{ d.short }}</p>
+  {% endfor %}
+  <div class="op__stage">
+    <iframe title="{{ include.title }}" loading="lazy"></iframe>
+    <i class="op__spot" aria-hidden="true"></i>
+    <span class="op__status" aria-live="polite"></span>
+  </div>
+  <div class="op__acts"></div>
+  {% for d in page.play_decisions %}
+  <details class="op__copy op__more" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+    <summary>Why, and the trade-off</summary>
+    <p>{{ d.why }}</p>
+    <p>{{ d.tradeoff }}</p>
+  </details>
+  {% endfor %}
+</div>
+
+<style>
+  .op {
+    margin: 24px 0 0;
+  }
+  .op__tabs,
+  .op__acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .op__tab,
+  .op__acts button {
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .op__tab[aria-selected="true"] {
+    background: var(--ink);
+    color: var(--bg, #f3f1ec);
+    border-color: var(--ink);
+  }
+  .op__acts button[aria-pressed="true"] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .op__tab:focus-visible,
+  .op__acts button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .op__short {
+    margin: 16px 0;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .op__stage {
+    position: relative;
+    overflow: hidden;
+    /* clip, not hidden: the product scrolling itself must never scroll this window. */
+    overflow: clip;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 12px;
+    background: var(--op-ground, #fff);
+  }
+  .op__stage iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+    transition: transform 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  /* The product stays out of sight until it is in the state the tab names, so it is never seen as a thumbnail. */
+  .op__stage iframe {
+    opacity: 0;
+  }
+  .op__stage.is-ready iframe {
+    opacity: 1;
+  }
+  .op__stage::before {
+    content: "Opening the prototype";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    color: var(--op-wait, #5c5a52);
+  }
+  .op__stage.is-ready::before {
+    display: none;
+  }
+  .op__spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 12px;
+    box-shadow: 0 0 0 2000px var(--op-dim, rgba(245, 243, 238, 0.68));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.4s ease,
+      transform 1.1s cubic-bezier(0.65, 0, 0.25, 1),
+      width 1.1s cubic-bezier(0.65, 0, 0.25, 1),
+      height 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .op__spot.is-solid {
+    box-shadow: 0 0 0 2000px var(--op-ground, #fff);
+  }
+  .op__spot.is-on {
+    opacity: 1;
+  }
+  .op__status {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #191811;
+    color: #fff;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+  }
+  @media (max-width: 760px) {
+    .op__status {
+      display: none;
+    }
+  }
+  .op__status:empty {
+    display: none;
+  }
+  .op__acts {
+    margin-top: 12px;
+  }
+  .op__more {
+    margin-top: 16px;
+    max-width: 38em;
+    font-family: var(--font-head, "Figtree", sans-serif);
+  }
+  @media (max-width: 760px) {
+    html body .op__more summary {
+      padding: 12px 0;
+    }
+  }
+  .op__more summary {
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .op__more p {
+    margin: 12px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  @media (max-width: 760px) {
+    /* One swipeable row, so the product stays close to the tab that drives it. */
+    .op__tabs {
+      flex-wrap: wrap;
+      padding: 4px 0;
+    }
+    .op__tab {
+      flex: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .op__stage iframe {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-oplay]");
+    if (!root) return;
+    var frame = root.querySelector("iframe");
+    var stage = root.querySelector(".op__stage");
+    var acts = root.querySelector(".op__acts");
+    var status = root.querySelector(".op__status");
+    var tabs = [].slice.call(root.querySelectorAll(".op__tab"));
+    var copies = [].slice.call(root.querySelectorAll(".op__copy"));
+    var current = 0;
+    var started = false;
+    var ready = false;
+    var clockTimer = 0;
+    var token = 0;
+
+    function win() {
+      return frame.contentWindow;
+    }
+    /* The prototype keeps its state in top level script variables, reachable on the same origin. */
+    function run(code) {
+      try {
+        return typeof code === "function" ? code(win(), win().document) : win().eval(code);
+      } catch (e) {
+        status.textContent = "This step could not run. Try Reset, or open it full screen.";
+      }
+    }
+    /* Inside the frame only. scrollIntoView would drag the case study along with it. */
+    function show(selector) {
+      var doc = win().document;
+      var el = doc.querySelector(selector);
+      if (!el) return;
+      for (var n = el.parentElement; n; n = n.parentElement) {
+        var s = win().getComputedStyle(n);
+        if (/auto|scroll/.test(s.overflowY) && n.scrollHeight > n.clientHeight) {
+          n.scrollTop += el.getBoundingClientRect().top - n.getBoundingClientRect().top - 80;
+          return;
+        }
+      }
+      win().scrollTo(0, el.getBoundingClientRect().top + win().scrollY - 80);
+    }
+
+    /* What differs between products: the steps, the frame size, and how to tell the product is ready. */
+    var cfg = window.csPlay;
+    var STEPS = cfg.steps;
+
+    var aim = null; /* what the camera is looking at */
+    var whole = false;
+    var camTimer = 0;
+    var VW = cfg.width;
+    var VH = cfg.height;
+    var k = 1;
+
+    function size() {
+      var w = stage.clientWidth;
+      k = w / VW;
+      frame.style.width = VW + "px";
+      frame.style.height = VH + "px";
+      stage.style.height = (w < 700 ? 440 : Math.min(Math.round(VH * k), Math.max(360, window.innerHeight - 256))) + "px";
+      camera();
+    }
+    /* Moves the whole live product under a fixed window, so nothing is redrawn or cropped to a bitmap.
+       A phone gets the same desktop product, framed closer. */
+    function camera() {
+      var sw = stage.clientWidth;
+      var sh = parseFloat(stage.style.height);
+      var narrow = sw < 700;
+      var scale = k;
+      var x = 0;
+      var y = (sh - VH * k) / 2;
+      var lit = null;
+      if (ready && aim && !whole) {
+        /* Products that scroll as a whole page are brought to the target first, inside the frame only. */
+        if (aim.page) bring(aim);
+        var found = [];
+        ((narrow && aim.phone) || aim.at).forEach(function (sel) {
+          var el = win().document.querySelector(sel);
+          if (el && el.getBoundingClientRect().width) found.push(el);
+        });
+        if (found.length) {
+          /* If the target is further down its own list, bring the list to it first. */
+          var shift = aim.scroll ? reveal(found[0]) : 0;
+          var rects = found.map(function (el) {
+            return el.getBoundingClientRect();
+          });
+          var l = Math.min.apply(
+            null,
+            rects.map(function (r) {
+              return r.left;
+            })
+          );
+          var t =
+            Math.min.apply(
+              null,
+              rects.map(function (r) {
+                return r.top;
+              })
+            ) - shift;
+          var r = Math.max.apply(
+            null,
+            rects.map(function (r) {
+              return r.right;
+            })
+          );
+          var bt =
+            Math.max.apply(
+              null,
+              rects.map(function (r) {
+                return r.bottom;
+              })
+            ) - shift;
+          var pad = narrow ? 24 : 96;
+          var most = narrow ? 1.05 : k * (aim.max || 1.9);
+          lit = [l, t, r, bt];
+          scale = Math.max(k, Math.min(most, sw / (r - l + pad), sh / (bt - t + pad)));
+          x = Math.min(0, Math.max(sw - VW * scale, sw / 2 - ((l + r) / 2) * scale));
+          /* Some targets are wider than a phone can read whole, so they keep a floor size and crop instead. */
+          if (narrow && aim.min && scale < aim.min) {
+            scale = aim.min;
+            var wide = (r - l) * scale > sw - 16;
+            var to = wide && aim.left ? 8 - l * scale : sw / 2 - ((l + r) / 2) * scale;
+            x = Math.min(0, Math.max(sw - VW * scale, to));
+          }
+          y = VH * scale <= sh ? (sh - VH * scale) / 2 : Math.min(0, Math.max(sh - VH * scale, sh / 2 - ((t + bt) / 2) * scale));
+          if (aim.solid) {
+            x = sw / 2 - ((l + r) / 2) * scale;
+            y = sh / 2 - ((t + bt) / 2) * scale;
+          }
+        }
+      }
+      frame.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+      var spot = root.querySelector(".op__spot");
+      spot.classList.toggle("is-on", !!lit);
+      spot.classList.toggle("is-solid", !!(lit && aim.solid));
+      if (lit) {
+        spot.style.width = (lit[2] - lit[0]) * scale + 16 + "px";
+        spot.style.height = (lit[3] - lit[1]) * scale + 16 + "px";
+        spot.style.transform = "translate(" + (x + lit[0] * scale - 8) + "px," + (y + lit[1] * scale - 8) + "px)";
+      }
+    }
+    function bring(target) {
+      var w = win();
+      var tops = [];
+      var bottoms = [];
+      target.at.forEach(function (sel) {
+        var el = w.document.querySelector(sel);
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        tops.push(r.top + w.scrollY);
+        bottoms.push(r.bottom + w.scrollY);
+      });
+      if (!tops.length) return;
+      var mid = (Math.min.apply(null, tops) + Math.max.apply(null, bottoms)) / 2;
+      w.scrollTo({ top: mid - VH / 2, behavior: "instant" });
+    }
+    /* Scrolls only inside the frame and reports how far, so the camera can aim where the target will end up. */
+    function reveal(el) {
+      for (var n = el.parentElement; n; n = n.parentElement) {
+        var st = win().getComputedStyle(n);
+        if (/auto|scroll/.test(st.overflowY) && n.scrollHeight > n.clientHeight) {
+          var want = n.scrollTop + el.getBoundingClientRect().top - n.getBoundingClientRect().top - n.clientHeight / 2;
+          var to = Math.max(0, Math.min(n.scrollHeight - n.clientHeight, want));
+          var by = to - n.scrollTop;
+          n.scrollTo({ top: to, behavior: "smooth" });
+          return by;
+        }
+      }
+      return 0;
+    }
+    function look(target, delay) {
+      clearTimeout(camTimer);
+      aim = target;
+      camTimer = setTimeout(function () {
+        camera();
+        /* Panels slide and lists scroll; look again once they have settled. */
+        if (aim) camTimer = setTimeout(camera, 900);
+      }, delay || 0);
+    }
+
+    /* A step may report something live, such as a clock. */
+    function watch(read) {
+      clearInterval(clockTimer);
+      clockTimer = setInterval(function () {
+        if (ready) status.textContent = run(read) || "";
+      }, 500);
+    }
+
+    function enter() {
+      var step = STEPS[current];
+      status.textContent = "";
+      clearInterval(clockTimer);
+      if (step.start) run(step.start);
+      if (step.watch) watch(step.watch);
+      if (step.cam) look(step.cam, 900);
+      var mine = token;
+      setTimeout(function () {
+        if (mine === token) stage.classList.add("is-ready");
+      }, 1000);
+    }
+
+    function load() {
+      ready = false;
+      stage.classList.remove("is-ready");
+      look(null);
+      var mine = ++token;
+      frame.onload = function () {
+        /* The product scrolls its own panels with scrollIntoView, which would drag this page along. Keep it inside. */
+        var w = frame.contentWindow;
+        w.Element.prototype.scrollIntoView = function () {
+          for (var n = this.parentElement; n; n = n.parentElement) {
+            var st = w.getComputedStyle(n);
+            if (/auto|scroll/.test(st.overflowY) && n.scrollHeight > n.clientHeight) {
+              var by = this.getBoundingClientRect().top - n.getBoundingClientRect().top - n.clientHeight / 2;
+              n.scrollTo({ top: n.scrollTop + by });
+              return;
+            }
+          }
+        };
+        (function wait(tries) {
+          setTimeout(function () {
+            if (mine !== token) return;
+            if (cfg.boot && !cfg.boot(w) && tries < 40) return wait(tries + 1);
+            setTimeout(function () {
+              if (mine !== token) return;
+              ready = true;
+              enter();
+            }, cfg.settle || 0);
+          }, 250);
+        })(0);
+      };
+      if (cfg.before) cfg.before();
+      frame.src = root.dataset.src + (root.dataset.src.indexOf("?") < 0 ? "?" : "&") + "play=" + mine;
+    }
+
+    function draw() {
+      var step = STEPS[current];
+      acts.textContent = "";
+      step.acts.forEach(function (a, i) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = a[0];
+        if (step.press !== undefined) b.setAttribute("aria-pressed", String(i === step.press));
+        b.addEventListener("click", function () {
+          if (!ready) return;
+          run(a[1]);
+          if (a[3]) look(a[3], a[2] ? 1500 : cfg.delay || 800);
+          if (step.press !== undefined)
+            [].forEach.call(acts.children, function (c) {
+              c.setAttribute("aria-pressed", String(c === b));
+            });
+          if (a[2])
+            setTimeout(function () {
+              show(a[2]);
+            }, 900);
+        });
+        acts.appendChild(b);
+      });
+    }
+
+    function select(i) {
+      current = i;
+      tabs.forEach(function (t, n) {
+        t.setAttribute("aria-selected", String(n === i));
+      });
+      var row = tabs[i].parentNode;
+      row.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft - 16, behavior: "smooth" });
+      copies.forEach(function (c) {
+        c.hidden = Number(c.dataset.i) !== i;
+      });
+      draw();
+      if (started) load();
+    }
+
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        select(i);
+      });
+    });
+    /* The column settles after the page grid applies, so size again whenever the width really changes. */
+    var lastWidth = 0;
+    new ResizeObserver(function () {
+      if (stage.clientWidth === lastWidth) return;
+      lastWidth = stage.clientWidth;
+      size();
+    }).observe(stage);
+    window.addEventListener("resize", size);
+    size();
+    draw();
+    /* The product is only fetched as the section comes near. */
+    var io = new IntersectionObserver(
+      function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        started = true;
+        load();
+      },
+      { rootMargin: "200px 0px" }
+    );
+    io.observe(root);
+  })();
+</script>

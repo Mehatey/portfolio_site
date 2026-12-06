@@ -159,7 +159,7 @@
         rel="stylesheet"
     /></noscript>
 
-    {% include design_tokens.html %}
+    {% include design_tokens.html %} {% include cs_system.html early=true %}
     <style>
       :root {
         --content-max: 1320px;
@@ -7544,6 +7544,18 @@
         max-width: 760px !important;
         padding: 0 !important;
       }
+      .refl-quote + .refl-attribution {
+        margin: 24px 0 0 !important;
+      }
+      .proj-reflection .refl-inner .refl-attribution + .refl-top {
+        margin-top: 56px !important;
+      }
+      /* The dot band is taller than the section padding on a phone; the label starts below it. */
+      @media (max-width: 600px) {
+        .proj-reflection {
+          padding-top: 128px !important;
+        }
+      }
       .refl-kicker {
         display: block;
         font-family: var(--font-head);
@@ -8261,7 +8273,16 @@
         class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}"
         {% if page.hero_image %}style="--cover-src: url('{{ site.baseurl }}/{{ page.hero_image }}'); --hero-pos: {{ page.hero_pos | default: '50% 8%' }};"{% endif %}
       >
-        {% if page.hero_image %}
+        {% if page.hero_frame %}
+        <!-- A cover that is drawn live, so it stays sharp at any width. hero_image is still used for sharing and the edge rails. -->
+        <iframe
+          class="hero-video hero-frame"
+          src="{{ site.baseurl }}/{{ page.hero_frame }}"
+          title="{{ page.hero_frame_title | default: page.project_title }}"
+          tabindex="-1"
+          scrolling="no"
+        ></iframe>
+        {% elsif page.hero_image %}
         <img
           class="hero-video"
           src="{{ site.baseurl }}/{{ page.hero_image }}"
@@ -8281,32 +8302,18 @@
           <img src="{{ site.baseurl }}/{{ page.award_image }}" alt="{{ page.award_badge }}" />
         </div>
         {% endif %}
-        {% unless page.hero_mode == 'artifact' %}
-        <div class="project-cover-copy">
-          <h1 class="project-cover-title">{{ page.project_title }}</h1>
-        </div>
-        {% endunless %}
       </header>
       <section class="project-brief" id="case-overview" aria-label="Project overview">
         <div class="project-brief__inner">
-          {% if page.hero_mode == 'artifact' %}
           <h1 class="project-brief__title">{{ page.project_title }}</h1>
-          {% endif %}
           <p class="project-brief__summary">{{ page.cover_summary | default: page.quick_read | default: page.tagline }}</p>
           {% comment %} The four things a reader needs before the story: what it is (above), the result, and then what Sid
           owned, for whom and when. A figure that only repeats the date or says Solo is left to the facts row. {% endcomment %}
           {% assign fact_year = "" %}{% assign fact_span = "" %}{% assign fact_role = "" %}
           {% for item in page.meta %}{% if item.label == "Year" %}{% assign fact_year = item.value | append: "" %}{% elsif item.label == "Duration" %}{% assign fact_span = item.value | append: "" %}{% elsif item.label == "Role" %}{% assign fact_role = item.value %}{% endif %}{% endfor %}
-          {% if page.highlights %}
-          <ul class="project-brief__proof" aria-label="Results">
-            {% for h in page.highlights %}{% assign figure = h.value | append: "" %}{% assign about = h.label | downcase %}
-            {% unless figure == "Solo" or figure == fact_year or figure == fact_span or about contains "timeline" %}<li><b>{{ h.value }}</b> <span>{{ h.label }}</span></li>{% endunless %}
-            {% endfor %}
-          </ul>
-          {% endif %}
           {% if page.meta %}
           <ul class="project-brief__facts" aria-label="Project facts">
-            {% assign fact_labels = "Role|Partner|Studio|Agency|Team|Context|Client|Year|Duration" | split: "|" %}
+            {% assign fact_labels = "Role|Client|Partner|Studio|Agency|Context|Team|Tools|Year|Duration" | split: "|" %}
             {% for label in fact_labels %}{% for item in page.meta %}{% if item.label == label %}
             {% assign skip = false %}{% if label == "Client" and fact_role == "Solo" and item.value == "Self Initiated" %}{% assign skip = true %}{% endif %}{% if label == "Duration" and fact_year != "" %}{% assign skip = true %}{% endif %}
             {% unless skip %}<li><span class="project-brief__label">{{ label }}</span> <span>{{ item.value }}</span></li>{% endunless %}
@@ -8385,17 +8392,6 @@
            show up"); the second screen now reads name, proof,
            year/client/role/tools, outcome. Same element, new place; the
            reveal and the count-up are untouched. -->
-      {% if page.highlights %}
-      <section class="proj-highlights proj-highlights--top" id="case-proof" aria-labelledby="project-highlights">
-        <h2 id="project-highlights" class="sr-only">Project highlights</h2>
-        {% for item in page.highlights %}
-        <div class="proj-highlight">
-          <p class="proj-highlight-value">{{ item.value }}</p>
-          <p class="proj-highlight-label">{{ item.label }}</p>
-        </div>
-        {% endfor %}
-      </section>
-      {% endif %}
       <script>
         /* Arriving from the quick look: land on the title, not the cover.
            Runs here, right after the title and proof exist in the DOM and
@@ -8612,7 +8608,6 @@
           <nav class="case-rail" aria-label="Case study path">
             <span class="case-rail-label">Visual story</span>
             <a href="#case-overview">Overview</a>
-            {% if page.highlights %}<a href="#case-proof">Proof</a>{% endif %}
             <a href="#case-archive">Visual story</a>
             <a href="#project-next-step">Next project</a>
           </nav>
@@ -8655,6 +8650,8 @@
              are not rendered; the water canvas below is the whole ground. -->
         <canvas class="refl-water-canvas" id="refl-water" aria-hidden="true"></canvas>
         <div class="refl-inner">
+          <span class="refl-kicker">{{ page.refl_type | default: "Reflection" }}</span>
+          <blockquote class="refl-quote">{{ page.reflection | markdownify }}</blockquote>
           {% if page.refl_source %}
           <div class="refl-attribution">
             {% if page.refl_avatar %}<img class="refl-avatar" src="{{ site.baseurl }}/{{ page.refl_avatar }}" alt="{{ page.refl_source }}" />{% endif
@@ -8663,8 +8660,6 @@
             {% if page.refl_role %}<span class="refl-role">{{ page.refl_role }}</span>{% endif %}
           </div>
           {% endif %}
-          <span class="refl-kicker">Reflection</span>
-          <blockquote class="refl-quote">{{ page.reflection | markdownify }}</blockquote>
           <a class="refl-top" href="#top" data-np-top>Back to top<i aria-hidden="true">&uarr;</i></a>
         </div>
       </section>
@@ -9186,7 +9181,7 @@
         }
         add(document.getElementById("case-overview"), "Overview");
         add(document.getElementById("case-proof"), "Proof");
-        var chapters = document.querySelectorAll(".proj-body .cs-section");
+        var chapters = document.querySelectorAll(".proj-body .cs-section, .proj-body .proj-decisions");
         if (chapters.length) {
           chapters.forEach(function (section, index) {
             var heading = section.querySelector(".cs-section-label, h2, h3");
@@ -10066,8 +10061,9 @@
         }
 
         function resize() {
-          canvas.width = Math.ceil(canvas.offsetWidth / SCALE);
-          canvas.height = Math.ceil(canvas.offsetHeight / SCALE);
+          /* A hidden canvas measures zero, and createImageData throws on zero. */
+          canvas.width = Math.max(1, Math.ceil(canvas.offsetWidth / SCALE));
+          canvas.height = Math.max(1, Math.ceil(canvas.offsetHeight / SCALE));
           tables();
         }
 
@@ -10494,6 +10490,6 @@
          filtered layer even at rest, and a resampled bitmap is a soft one;
          and the film grain sat over the page rather than under the work.
          The curve is for the play grid, where the media is decoration. On a
-         case study the media IS the argument, so it is left alone. --> {% include motion_stack.html %} {% include line_walker.html %}
+         case study the media IS the argument, so it is left alone. --> {% include motion_stack.html %} {% include line_walker.html %} {% include cs_system.html %}
   </body>
 </html>

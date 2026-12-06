@@ -127,7 +127,12 @@ next_project:
   /* Taller grid for the silence + disc pair */
   main .case-story .cs-grid.grid-tall { height: clamp(420px, 64vh, 720px) !important; }
   main .case-story .cs-grid.grid-compact,
-  main .case-story .cs-grid-3.grid-compact { height: clamp(260px, 34vh, 420px) !important; }
+  main .case-story .cs-grid-3.grid-compact { height: auto !important; }
+  main .case-story .cs-grid.grid-compact .cs-grid-item { height: auto !important; background: transparent !important; }
+  main .case-story .cs-grid.grid-compact .cs-grid-item video { display: block; width: 100%; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; }
+  @media (max-width: 760px) {
+    main .case-story .cs-grid.grid-compact { grid-template-columns: minmax(0, 1fr) !important; }
+  }
   /* On phones a fixed row left two short landscape videos above two empty boxes. */
   @media (max-width: 760px) {
     main .case-story .cs-grid.grid-compact { height: auto !important; }
@@ -249,7 +254,7 @@ next_project:
 
 <!-- SECTION: ATTENTION IS THE INTERFACE -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Attention is the interface</h2>
+  <h2 class="cs-section-label">Attention</h2>
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>It answers your gaze, not your tap. Look at a branch and it stills.</em></p>
@@ -304,7 +309,7 @@ next_project:
      at, which is not something this page can tell me — see the note to Sid. -->
 
 <p class="cube-cap cube-cap--above"><em>People sitting with it. The screen mirrored what the headset saw, so the room could watch too.</em></p>
-<div class="cs-grid grid-compact">
+<div class="cs-grid grid-compact cs-stack">
   <div class="cs-grid-item">
     <video width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/15.bloom-vp/exhibit-room.mp4" type="video/mp4" />

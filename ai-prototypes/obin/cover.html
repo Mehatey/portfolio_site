@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Obin cover motion</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(120% 100% at 50% 0%, #f4f6fb 0%, #e6eaf4 60%, #d9dfee 100%);
+    color: #0e1116;
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  /* The brand shows only on the works card and share card, where no page title sits beside it. */
+  #brand { display: none; position: absolute; left: 40px; top: 32px; align-items: center; gap: 12px; font-size: 28px; font-weight: 650; letter-spacing: -0.035em; }
+  .card #brand { display: flex; }
+  #brand i { width: 30px; height: 30px; border-radius: 8px; background: #0e1116; display: grid; place-items: center; }
+  #brand i::after { content: ""; width: 12px; height: 12px; border: 2.5px solid #fff; border-radius: 3px; }
+  .a { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  #line { white-space: nowrap; font-family: Charter, "Iowan Old Style", Georgia, serif; letter-spacing: -0.015em; text-align: center; }
+  #fig { display: inline-block; position: relative; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; letter-spacing: -0.05em; padding: 0 0.12em; border-radius: 0.12em; }
+  #mark { position: absolute; left: 0; right: 0; bottom: -0.06em; height: 0.075em; border-radius: 1em; transform-origin: 0 50%; }
+  #chip { font-size: 15px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+  .src { background: #fff; border-radius: 16px; padding: 18px 22px; box-shadow: 0 1px 2px rgba(14, 17, 22, 0.06), 0 18px 40px -18px rgba(14, 17, 22, 0.28); border: 2px solid transparent; }
+  .src small { display: block; font-size: 14px; color: #59616d; margin-bottom: 8px; }
+  .src b { display: block; font-size: 36px; font-weight: 600; letter-spacing: -0.03em; }
+  #gapline { height: 2px; background: repeating-linear-gradient(90deg, #ac231c 0 6px, transparent 6px 11px); transform-origin: 50% 50%; }
+  #gap { font-size: 15px; font-weight: 600; color: #ac231c; white-space: nowrap; text-align: center; }
+  #run { white-space: nowrap; font-size: 22px; background: #fff; border-radius: 999px; padding: 13px 24px; box-shadow: 0 18px 40px -20px rgba(14, 17, 22, 0.3); }
+  #run s { color: #8a919c; text-decoration-thickness: 2px; }
+  #run strong { font-weight: 650; }
+  .cap { white-space: nowrap; font-size: 19px; color: #3a414d; text-align: center; }
+  #dot { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(14, 17, 22, 0.82); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85); }
+  #ring { width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 2px solid #0e1116; }
+</style>
+<body>
+  <div id="stage">
+    <div id="brand"><i></i>Obin</div>
+    <div id="line" class="a">Monthly net burn is <span id="fig"><span id="num">$380k</span><span id="mark"></span></span></div>
+    <div id="chip" class="a mono"></div>
+    <div id="deck" class="a src"><small>Board deck, page 14</small><b class="mono">$380,000</b></div>
+    <div id="bank" class="a src"><small>Bank statements, April to July</small><b class="mono">$421,300</b></div>
+    <div id="gapline" class="a"></div>
+    <div id="gap" class="a mono">10.9% apart</div>
+    <div id="run" class="a">Runway after the loan <s class="mono">29</s> <strong class="mono">26 months</strong></div>
+    <div class="a cap">The memo looks finished.</div>
+    <div class="a cap">Obin checks where the number came from.</div>
+    <div class="a cap">Two sources disagree. It will not pick one.</div>
+    <div class="a cap">You decide once. What depends on it updates.</div>
+    <div id="ring" class="a"></div>
+    <div id="dot" class="a"></div>
+  </div>
+<script>
+  const D = 10;
+  const q = (s) => document.querySelector(s);
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const out = (x) => 1 - Math.pow(1 - x, 4);
+  const spring = (x) => (x >= 1 ? 1 : 1 - Math.exp(-6.8 * x) * Math.cos(7.2 * x));
+  const seg = (t, a, b, e = inOut) => e(clamp((t - a) / (b - a)));
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const mix = (a, b, p) => "rgb(" + a.map((v, i) => Math.round(lerp(v, b[i], p))).join(",") + ")";
+  const INK = [14, 17, 22], AMBER = [150, 89, 10], GREEN = [34, 110, 64];
+  const caps = [...document.querySelectorAll(".cap")];
+
+  /* Two compositions of the same story: wide for the page, tall for a phone. */
+  const WIDE = { w: 960, h: 436, font: 62, lineY: 84, chipY: 22, srcW: 290, srcY: 222, deck: [98, 214], bank: [572, 214], from: [335, 112], gap: [480, 266], gapW: 168, gapLabel: [480, 230], runY: 334, capY: 396 };
+  const TALL = { w: 390, h: 548, font: 38, lineY: 86, chipY: 22, srcW: 300, deck: [45, 192], bank: [45, 340], from: [45, 110], gap: [195, 314], gapW: 60, gapLabel: [195, 304], runY: 460, capY: 516, tall: true };
+  /* ?card draws the 4:3 composition that bin/motion/render.cjs films for the works page. */
+  const CARD = { w: 760, h: 570, font: 54, lineY: 168, chipY: 104, srcW: 270, srcY: 300, deck: [40, 292], bank: [450, 292], from: [235, 190], gap: [380, 346], gapW: 124, gapLabel: [380, 308], runY: 428, capY: 506 };
+  const card = new URLSearchParams(location.search).has("card");
+  if (card) document.documentElement.classList.add("card");
+  let L = WIDE;
+
+  function size() {
+    const inset = card ? 0 : innerWidth > 760 ? 64 : 56;
+    L = card ? CARD : innerWidth / innerHeight < 1.15 ? TALL : WIDE;
+    const room = innerHeight - inset;
+    const k = Math.min(innerWidth / L.w, room / L.h, card ? 2 : 1.35);
+    const s = q("#stage");
+    s.style.width = L.w + "px";
+    s.style.height = L.h + "px";
+    s.style.transform = `translate(${(innerWidth - L.w * k) / 2}px, ${inset + (room - L.h * k) / 2}px) scale(${k})`;
+    q("#line").style.cssText = `width:${L.w}px;font-size:${L.font}px;${L.tall ? "white-space:normal;line-height:1.2;" : ""}`;
+    q("#line").classList.toggle("tall", !!L.tall);
+    ["#deck", "#bank"].forEach((id) => (q(id).style.width = L.srcW + "px"));
+    caps.forEach((c) => {
+      c.style.width = L.w + "px";
+      c.style.fontSize = L.tall ? "16px" : card ? "22px" : "19px";
+    });
+    q("#run").style.fontSize = L.tall ? "16px" : "22px";
+    render(now);
+  }
+
+  function put(el, x, y, o, s = 1) {
+    el.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    el.style.opacity = o;
+  }
+
+  let now = 5.2;
+  function render(t) {
+    now = t;
+    const end = 1 - seg(t, 9.35, 9.85);
+    const enter = seg(t, 0.05, 0.9, out);
+    const check = seg(t, 1.5, 2.1);
+    const pull = seg(t, 2.1, 3.5, out);
+    const close = seg(t, 3.0, 4.0);
+    const clash = seg(t, 4.0, 4.7, spring);
+    const pick = seg(t, 6.35, 6.6, out);
+    const roll = seg(t, 6.6, 7.35);
+    const done = seg(t, 7.0, 7.6, out);
+
+    const line = q("#line");
+    put(line, 0, L.lineY + (1 - enter) * 22, enter * end);
+    const fig = q("#fig"), num = q("#num"), mark = q("#mark");
+    const amber = seg(t, 4.0, 4.4), green = seg(t, 7.0, 7.4);
+    const color = green > 0 ? mix(AMBER, GREEN, green) : mix(INK, AMBER, amber);
+    fig.style.color = color;
+    fig.style.background = green > 0.5 ? `rgba(34,110,64,${0.12 * green})` : `rgba(150,89,10,${0.13 * Math.max(amber, check * 0.35)})`;
+    fig.style.transform = `scale(${1 + 0.09 * Math.sin(Math.PI * clamp((t - 4.0) / 0.6))})`;
+    mark.style.background = color;
+    mark.style.transform = `scaleX(${check})`;
+    num.textContent = "$" + Math.round(lerp(380, 421, roll)) + "k";
+
+    const chip = q("#chip");
+    const isDone = t >= 7.0;
+    chip.textContent = isDone ? "Confirmed by you" : "Needs you";
+    chip.style.background = isDone ? "#e2f1e8" : "#fbefd9";
+    chip.style.color = isDone ? "rgb(34,110,64)" : "rgb(150,89,10)";
+    const chipIn = isDone ? seg(t, 7.0, 7.7, spring) : seg(t, 4.35, 5.05, spring) * (1 - seg(t, 6.85, 7.0));
+    put(chip, L.w / 2 - chip.offsetWidth / 2, L.chipY + (1 - chipIn) * 14, clamp(chipIn * 1.4) * end, 0.9 + 0.1 * chipIn);
+
+    /* The two sources come out of the number, then close on each other and stop short. */
+    const apart = L.tall ? 0 : 52 * (1 - close);
+    const shake = Math.sin((t - 4) * 34) * 5 * Math.max(0, 1 - clamp((t - 4) / 0.55)) * (t > 4 ? 1 : 0);
+    [["#deck", L.deck, -1], ["#bank", L.bank, 1]].forEach(([id, to, side]) => {
+      const el = q(id);
+      const x = lerp(L.from[0], to[0] + side * apart + side * shake, pull);
+      const y = lerp(L.from[1], to[1], pull);
+      const chosen = id === "#bank" ? pick : 0;
+      const dim = id === "#deck" ? 1 - 0.62 * pick : 1;
+      el.style.borderColor = chosen > 0 ? `rgba(34,110,64,${chosen})` : "transparent";
+      put(el, x, y, clamp(pull * 1.3) * dim * end, lerp(0.35, 1, pull) * (1 + 0.035 * Math.sin(Math.PI * clamp((t - 6.35) / 0.4)) * (side > 0)));
+    });
+
+    const gap = seg(t, 4.05, 4.6, out) * (1 - seg(t, 6.4, 6.8));
+    const gl = q("#gapline");
+    gl.style.width = L.gapW + "px";
+    gl.style.opacity = L.tall ? 0 : gap * end;
+    gl.style.transform = `translate(${L.gap[0] - L.gapW / 2}px, ${L.gap[1]}px) scaleX(${gap})`;
+    const label = q("#gap");
+    put(label, L.gapLabel[0] - label.offsetWidth / 2, L.gapLabel[1] + (1 - gap) * 8, gap * end);
+
+    const run = q("#run");
+    put(run, L.w / 2 - run.offsetWidth / 2, L.runY + (1 - done) * 26, done * end);
+
+    const windows = [[0.5, 1.7], [1.75, 3.9], [4.05, 6.5], [6.75, 9.5]];
+    caps.forEach((c, i) => {
+      const [a, b] = windows[i];
+      const o = seg(t, a, a + 0.35) * (1 - seg(t, b - 0.25, b));
+      put(c, 0, L.capY + (1 - o) * 8, o);
+    });
+
+    /* A single tap on the bank figure. */
+    const go = seg(t, 5.35, 6.3);
+    const tx = L.bank[0] + L.srcW * 0.72, ty = L.bank[1] + 66;
+    const seen = seg(t, 5.35, 5.6) * (1 - seg(t, 6.8, 7.1));
+    put(q("#dot"), lerp(tx + 120, tx, go), lerp(ty + 110, ty, go), seen, 1 - 0.28 * Math.sin(Math.PI * clamp((t - 6.25) / 0.25)));
+    const r = clamp((t - 6.35) / 0.55);
+    put(q("#ring"), tx, ty, t > 6.35 ? (1 - r) * 0.6 : 0, 0.25 + out(r));
+  }
+
+  window.DURATION = D;
+  window.OFFSET = card ? 5.2 : 0;
+  window.render = render;
+  const fixed = new URLSearchParams(location.search).get("t");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  addEventListener("resize", size);
+  size();
+  if (fixed !== null) render(Number(fixed));
+  else if (still) render(5.2);
+  else {
+    let on = true, start = null;
+    new IntersectionObserver((e) => (on = e[0].isIntersecting)).observe(document.body);
+    const tick = (ms) => {
+      if (start === null) start = ms;
+      if (on) render(((ms - start) / 1000) % D);
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
+</body>
+</html>

@@ -228,6 +228,9 @@ next_project:
      leaves this line honest whether or not it wins. */
   html[data-theme="light"] .enc-award-sub { color: rgba(7,9,15,0.66) !important; }
   html[data-theme="light"] .enc-artists { color: rgba(7,9,15,0.66) !important; }
+  @media (max-width: 760px) {
+    .enc-artists { margin-top: 16px !important; }
+  }
 </style>
 
 <!-- Awards
@@ -243,7 +246,7 @@ next_project:
      the link until Sid pastes the real one. The --static variant is styled to
      read as a statement rather than a dead control: no arrow, no hover, no
      pointer. Swap it back to an <a> the moment the URL is known. -->
-<div style="padding:0 var(--gutter);margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;">
+<div style="padding:0;margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;">
   <div class="enc-award-tile enc-award-tile--static" style="flex:1;min-width:240px;border:1px solid rgba(255,255,255,0.08);padding:20px 24px;">
     <p class="enc-award-kicker" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:rgba(178,214,255,0.9);margin-bottom:8px;">Webby Winner · 2026</p>
     <p class="enc-award-title" style="font-family:var(--font-head);font-size:15px;color:rgba(255,255,255,0.85);font-weight:500;margin-bottom:4px;">Best Use of Augmented Reality</p>
@@ -258,7 +261,7 @@ next_project:
 </div>
 
 <!-- Press -->
-<div style="display:flex;gap:0;margin:24px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
+<div style="display:flex;flex-wrap:wrap;gap:0;margin:24px 0 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
   <a href="https://news.artnet.com/art-world/unsanctioned-augmented-reality-indigenous-art-met-museum-2699689" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Artnet<span class="xarrow" aria-hidden="true"></span></a>
   <a href="https://agog.org/reframing-the-american-wing-encoded-at-the-metropolitan-museum-of-art/" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Agog<span class="xarrow" aria-hidden="true"></span></a>
   <a href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Webby Awards<span class="xarrow" aria-hidden="true"></span></a>
@@ -283,7 +286,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>My deployment work: turn imperfect phone scans into location-aware activations that hold to the artwork in a live gallery.</em></p>
 <div class="cs-bleed">
   <video width="1440" height="666" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/3.mp4" type="video/mp4" />
+    <source data-src="{{ site.baseurl }}/1.met/3-fixed.mp4" type="video/mp4" />
   </video>
 </div>
 
@@ -306,7 +309,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>AR activation over physical artworks.</em></p>
 <div class="cs-bleed">
   <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/6.mp4" type="video/mp4" />
+    <source data-src="{{ site.baseurl }}/1.met/6-fixed.mp4" type="video/mp4" />
   </video>
 </div>
 
@@ -335,9 +338,13 @@ next_project:
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Featured Artists</h2>
+  <h2 class="cs-section-label">Artists</h2>
 </div>
-<p class="enc-artists" style="font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,0.50);line-height:2;padding:0 var(--gutter);max-width:620px;margin-bottom:16px;letter-spacing:0.02em;">Amelia Winger-Bearskin · Bear Fox · Bird x Bird · Cannupa Hanska Luger · Cass Gardiner · Demian DinéYazhi´ · Lite Brite Neon · Flechas · Jarrette Werk · Jeremy Dennis · Josué Rivas · Katsitsionni Fox · Lokotah Sanborn · Mali Obomsawin · Mer Young · Nicholas Galanin · Priscilla Dobler Dzul · Skawennati</p>
+<p class="enc-artists" style="font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,0.50);line-height:2;padding:0;max-width:620px;margin-bottom:16px;letter-spacing:0.02em;">Amelia Winger-Bearskin · Bear Fox · Bird x Bird · Cannupa Hanska Luger · Cass Gardiner · Demian DinéYazhi´ · Lite Brite Neon · Flechas · Jarrette Werk · Jeremy Dennis · Josué Rivas · Katsitsionni Fox · Lokotah Sanborn · Mali Obomsawin · Mer Young · Nicholas Galanin · Priscilla Dobler Dzul · Skawennati</p>
+
+<div class="cs-section">
+  <h2 class="cs-section-label">The promo</h2>
+</div>
 
 <p class="cube-cap cube-cap--above"><em>Exhibition promo.</em></p>
 <div class="cs-bleed">

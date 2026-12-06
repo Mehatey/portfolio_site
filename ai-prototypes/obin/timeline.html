@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Obin timeline version</title>
+<style>
+:root{
+  --paper:#FAF9F5;--card:#FFFFFF;--ink:#191811;--mid:#5E594C;--faint:#6F6A5B;
+  --rule:#E7E3D8;--rule2:#F1EDE4;--wash:#F5F2EA;
+  --gold:#8E6A26;--blue:#33407A;--stop:#9A462A;--ok:#3D6647;--viol:#5B4B7A;
+  --disp:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  --ui:-apple-system,'Segoe UI',Inter,system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  
+  --gold-bg:#FCF9F0;
+  --gold-line:#E2D5B8;
+  --gold-tint:#F3E7C8;
+  --gold-lite:#C7A45E;
+  --stop-bg:#FCF6F3;
+  --stop-line:#E4CCC1;
+  --stop-lite:#D9A88F;
+  --ok-bg:#F5F9F5;
+  --ok-line:#CEDDD1;
+  --blue-bg:#F5F6FB;
+  --blue-line:#CFD4E6;
+  --viol-bg:#F6F4FA;
+  --viol-line:#C9C0DC;
+  --sunk:#FDFCF9;
+  --white:#FFFFFF;
+  --ink-hi:#332F22;
+  --on-dark:#EFEBE0;
+  --on-dark-2:#CFC8B8;
+  --on-dark-3:#A39C8D;
+  --mark:#F7EDD4;
+  --gold-soft:#FBF3E1;
+  --stop-soft:#FCEFEA;
+  --viol-soft:#EEEAF6;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:32px;--s8:48px;
+  --tl:140px;--lw:364px;--rw:404px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow:hidden}
+::selection{background:#EDE4CE}
+b,.num{font-variant-numeric:tabular-nums lining-nums}
+
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* ===== top ===== */
+.top{flex:none;border-bottom:1px solid var(--rule);background:var(--card);transition:background .5s,border-color .5s}
+.top.alert{background:#FCF7F1;border-bottom-color:#E4D0BB}
+.trow{height:56px;display:flex;align-items:center;padding:0 var(--s6);gap:var(--s4)}
+.logo{font-family:var(--disp);font-size:21px;padding-right:var(--s4);border-right:1px solid var(--rule)}
+.deal{font-size:13px;color:var(--mid)}
+.deal b{color:var(--ink);font-size:15px;font-weight:600}
+.sp{flex:1}
+.st{display:flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:11px;
+  letter-spacing:.08em;color:var(--mid);text-transform:uppercase}
+.pip{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.pip.w{background:var(--gold);animation:pl 1.4s infinite}
+.pip.n{background:var(--stop);animation:pl .8s infinite}
+@keyframes pl{0%,100%{opacity:1}50%{opacity:.2}}
+.clk{font-family:var(--mono);font-size:11px;color:var(--faint);border:1px solid var(--rule);
+  border-radius:8px;height:32px;padding:0 var(--s3);display:inline-flex;align-items:center}
+.tb{font:inherit;font-size:13px;height:32px;padding:0 var(--s3);border:1px solid var(--rule);background:none;
+  border-radius:8px;cursor:pointer;color:var(--mid);transition:background .14s,color .14s,border-color .14s;
+  display:inline-flex;align-items:center}
+.tb:hover{border-color:var(--ink);color:var(--ink)}
+.tb.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.intr{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.8,.25,1)}
+.top.alert .intr{max-height:84px}
+.irow{display:flex;align-items:center;gap:var(--s4);padding:0 var(--s6) var(--s4)}
+.ibg{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--stop);
+  border:1px solid var(--stop-line);background:var(--stop-bg);border-radius:4px;padding:var(--s1) var(--s2)}
+.itx{flex:1;font-size:15px;font-weight:600}
+.itx span{display:block;font-weight:400;font-size:13px;color:var(--mid);margin-top:2px}
+.ibtn{font:inherit;font-size:13px;font-weight:600;padding:var(--s2) var(--s4);border-radius:8px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer}
+.ibtn.g{background:none;color:var(--ink);border-color:var(--rule);font-weight:600}
+.ibtn.g:hover{border-color:var(--ink)}
+
+/* ===== ledger ===== */
+.led{flex:none;height:28px;border-bottom:1px solid var(--rule);background:var(--paper);display:flex;padding:0 var(--s6)}
+.led .l{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);
+  display:flex;align-items:center;padding-right:var(--s4)}
+.lg{display:flex;align-items:center;gap:var(--s2);padding:0 var(--s4);border-left:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;color:var(--mid)}
+.lg b{color:var(--ink);font-weight:400}
+.lg b.tick{animation:tk .35s cubic-bezier(.2,.8,.25,1)}
+@keyframes tk{0%{transform:translateY(-3px);opacity:.4}100%{transform:none;opacity:1}}
+.lg i{width:6px;height:6px;border-radius:2px;display:block}
+.lg.hot b{color:var(--stop);font-weight:600}
+.lgs{flex:1;border-left:1px solid var(--rule);display:flex;align-items:center;justify-content:flex-end;
+  gap:var(--s4);font-family:var(--mono);font-size:11px;color:var(--faint);padding-left:var(--s4);white-space:nowrap}
+
+/* ===== panes ===== */
+.body{flex:1;display:grid;grid-template-columns:var(--lw) minmax(0,1fr) 0;min-height:0;
+  transition:grid-template-columns .45s cubic-bezier(.2,.8,.25,1)}
+.body.side{grid-template-columns:var(--lw) minmax(0,1fr) var(--rw)}
+.pane{overflow-y:auto;min-width:0;padding-bottom:var(--tl)}
+.pane::-webkit-scrollbar{width:7px}
+.pane::-webkit-scrollbar-thumb{background:var(--rule);border-radius:4px;border:2px solid var(--paper)}
+
+/* --- left --- */
+.L{border-right:1px solid var(--rule);background:var(--card)}
+.lh{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);
+  padding:var(--s4) var(--s6) var(--s2)}
+
+/* operation stage: one canvas, a different drawing per operation */
+.op{margin:0 var(--s6) var(--s3);border:1px solid var(--rule);border-radius:8px;background:var(--sunk);overflow:hidden}
+.opcv{height:152px;display:block;width:100%}
+.opft{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s2) var(--s3);
+  border-top:1px solid var(--rule2);font-family:var(--mono);font-size:11px;color:var(--mid);letter-spacing:.06em;
+  text-align:right}
+.opft b{color:var(--gold);font-weight:400;text-transform:uppercase;letter-spacing:.12em;flex:none;text-align:left}
+
+/* file rail: always reachable */
+.rail{display:flex;flex-wrap:wrap;gap:var(--s2);padding:0 var(--s5) var(--s3)}
+.f{width:26px;height:32px;border:1px solid var(--rule);border-radius:4px;background:var(--card);cursor:pointer;
+  position:relative;transition:.14s;display:flex;align-items:flex-end;padding:3px}
+.f:hover{border-color:var(--ink);transform:translateY(-2px)}
+.f i{display:block;width:100%;height:3px;background:var(--rule2);border-radius:2px}
+.f.read i{background:var(--ok)}
+.f.now{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-tint)}
+.f.now i{background:var(--gold)}
+.f.gap{border-style:dashed;border-color:var(--stop-line)}
+.f.gap i{background:var(--stop)}
+.f::after{content:attr(data-k);position:absolute;top:3px;left:3px;font-family:var(--mono);font-size:9px;
+  color:var(--faint);letter-spacing:.04em}
+
+/* evidence grouped by where it came from */
+.grp{padding:0 var(--s6) var(--s3);transition:opacity .4s}
+.grp.dim{opacity:.32}
+.gl{font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--mid);
+  margin-bottom:var(--s2);display:flex;align-items:baseline;gap:var(--s2);padding-left:var(--s2);
+  border-left:2px solid var(--rule)}
+.gl span{letter-spacing:0;text-transform:none;font-size:9px;color:var(--faint)}
+.gl.k-room{border-left-color:var(--faint)}
+.gl.k-public{border-left-color:var(--gold)}
+.gl.k-firm{border-left-color:var(--blue)}
+.f.k-public{border-style:solid}
+.f.k-public.read{border-color:#DCC79A}
+.f.k-public.read i{background:var(--gold)}
+.f.k-firm.read{border-color:#C3CADF}
+.f.k-firm.read i{background:var(--blue)}
+.f.soon{opacity:.4}
+.f.now{animation:fnow 1.4s ease-in-out infinite}
+@keyframes fnow{0%,100%{box-shadow:0 0 0 2px var(--gold-tint)}50%{box-shadow:0 0 0 4px #F7EEDA}}
+
+/* step stream: call and result only */
+.stream{padding:0 var(--s6)}
+.s{padding:var(--s2) 0;border-bottom:1px solid var(--rule2);animation:si .3s ease}
+.s:last-child{border-bottom:0}
+@keyframes si{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.s .cl{font-family:var(--mono);font-size:11px;color:var(--ink);line-height:1.45}
+.s .cl em{font-style:normal;color:var(--faint)}
+.s .rs{font-size:13px;color:var(--mid);margin-top:var(--s1);display:flex;gap:var(--s2);align-items:baseline;
+  flex-wrap:wrap}
+.s.hi{background:var(--gold-bg);margin:var(--s2) calc(var(--s6)*-1);padding:var(--s3) var(--s6);
+  border-left:2px solid var(--gold);border-bottom:0}
+.s.bad{background:var(--stop-bg);margin:var(--s2) calc(var(--s6)*-1);padding:var(--s3) var(--s6);
+  border-left:2px solid var(--stop);border-bottom:0}
+.ch{font-family:var(--mono);font-size:9px;letter-spacing:.07em;text-transform:uppercase;padding:1px var(--s2);
+  border-radius:4px;border:1px solid var(--rule);color:var(--mid);white-space:nowrap;flex:none}
+.ch.g{border-color:var(--ok-line);color:var(--ok);background:var(--ok-bg)}
+.ch.r{border-color:var(--stop-line);color:var(--stop);background:var(--stop-bg)}
+.ch.a{border-color:var(--gold-line);color:var(--gold);background:var(--gold-bg)}
+.ch.b{border-color:var(--blue-line);color:var(--blue);background:var(--blue-bg)}
+
+/* --- centre --- */
+.C{padding:var(--s7) var(--s8) calc(var(--tl) + var(--s7));background:var(--paper);min-width:0}
+.memo{max-width:648px;margin:0 auto;background:var(--card);border:1px solid var(--rule);border-radius:12px;
+  padding:var(--s8) var(--s8) var(--s7);font-family:var(--disp);font-size:17px;line-height:1.72;min-height:34vh;
+  box-shadow:0 1px 2px rgba(40,32,10,.04),0 24px 48px -36px rgba(40,32,10,.32)}
+.memo h2{font-family:var(--disp);font-size:21px;font-weight:400}
+.memo .mt{font-family:var(--ui);font-size:13px;color:var(--faint);margin-bottom:var(--s6)}
+.mh{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+  margin:var(--s6) 0 var(--s3);padding-bottom:var(--s2);border-bottom:1px solid var(--rule2)}
+.memo p{margin-bottom:var(--s3)}
+.memo ul{margin:0 0 var(--s3) var(--s6)}
+.memo li{margin-bottom:var(--s2)}
+.bk{animation:bi .55s cubic-bezier(.2,.8,.25,1)}
+@keyframes bi{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.wr{color:var(--faint);opacity:.45;font-size:13px;font-family:var(--ui)}
+.cr{display:inline-block;width:6px;height:15px;background:var(--gold);vertical-align:-2px;
+  animation:bl .9s steps(2) infinite;margin-left:2px}
+@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+.c{font-family:var(--ui);font-size:15px;font-weight:600;border-bottom:2px solid;padding:0 1px;cursor:pointer;
+  transition:background .2s,border-color .5s}
+.c:hover{background:var(--wash)}
+.c.pend{border-color:var(--rule);color:var(--faint);
+  background:repeating-linear-gradient(90deg,var(--rule2) 0 3px,transparent 3px 7px)}
+.c.ver{border-color:var(--ok)}
+.c.con{border-color:var(--blue)}
+.c.cfl{border-color:var(--gold);background:var(--gold-soft)}
+.c.uns{border-color:var(--stop);background:var(--stop-soft)}
+.c.uns::after{content:'?';font-family:var(--mono);font-size:9px;color:var(--stop);vertical-align:super;font-weight:700}
+.c.cfl::after{content:'!';font-family:var(--mono);font-size:9px;color:var(--gold);vertical-align:super;font-weight:700}
+.c.sel{box-shadow:0 0 0 3px var(--wash);background:var(--wash)}
+.c.land{animation:ld .9s cubic-bezier(.2,.8,.25,1)}
+@keyframes ld{0%{background:#F0E2BE;transform:scale(1.06)}100%{background:transparent;transform:none}}
+.c.prop{animation:pr 1.1s ease}
+@keyframes pr{0%{background:#DCE3F2}60%{background:#DCE3F2}100%{background:transparent}}
+
+/* --- right --- */
+.R{border-left:1px solid var(--rule);background:var(--card);padding:var(--s6) var(--s5) calc(var(--tl) + var(--s6))}
+.rh{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:var(--s3);
+  border-bottom:1px solid var(--rule);margin-bottom:var(--s4)}
+.rh b{font-family:var(--disp);font-size:17px;font-weight:400}
+.rh button{background:none;border:0;font:inherit;font-size:13px;color:var(--faint);cursor:pointer}
+.bl{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);
+  margin:var(--s5) 0 var(--s2)}
+.bl:first-of-type{margin-top:0}
+.srcbtn{width:100%;text-align:left;font:inherit;border:1px solid var(--rule);border-radius:8px;background:var(--card);
+  padding:var(--s3);cursor:pointer;margin-bottom:var(--s2);transition:.14s;display:flex;gap:var(--s3);align-items:flex-start}
+.srcbtn:hover{border-color:var(--ink);background:var(--wash)}
+.srcbtn .fi{width:20px;height:25px;border:1px solid var(--rule);border-radius:2px;flex:none;background:var(--paper);
+  display:flex;align-items:flex-end;padding:2px}
+.srcbtn .fi i{width:100%;height:2px;background:var(--ok);display:block}
+.srcbtn .tx{flex:1;min-width:0}
+.srcbtn .tx b{display:block;font-size:13px;font-weight:600;margin-bottom:1px}
+.srcbtn .tx span{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.srcbtn .go{font-family:var(--mono);font-size:9px;color:var(--gold);letter-spacing:.1em;flex:none;padding-top:2px}
+.vf{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;padding:var(--s1) 0;border-bottom:1px dotted var(--rule)}
+.vf span{min-width:0;overflow-wrap:anywhere}
+.vf b{white-space:normal;flex:none;margin-left:auto;text-align:right}
+.vf:last-child{border-bottom:0}
+.vf span{color:var(--mid)}
+.vf b{font-weight:400}.vf b.p{color:var(--ok)}.vf b.f{color:var(--stop)}
+.say{font-size:13px;color:var(--mid);line-height:1.6}
+.opt{width:100%;text-align:left;font:inherit;font-size:13px;padding:var(--s3);border:1px solid var(--rule);
+  border-radius:8px;background:var(--card);cursor:pointer;margin-bottom:var(--s2);transition:.14s}
+.opt:hover{border-color:var(--ink);background:var(--wash)}
+.opt b{display:block;font-weight:600;margin-bottom:1px}
+.opt span{color:var(--mid);font-size:13px}
+.imp{border:1px solid var(--gold-line);background:var(--gold-bg);border-radius:8px;padding:var(--s3);margin-bottom:var(--s3);font-size:13px}
+.imp b{color:var(--ink);display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:var(--s2)}
+.imp .l{display:flex;justify-content:space-between;padding:var(--s1) 0;color:var(--mid)}
+.imp .l b{display:inline;font-family:var(--ui);font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink)}
+
+/* ===== source viewer overlay ===== */
+.ov{position:fixed;inset:0;background:rgba(25,24,17,.28);z-index:60;display:none;
+  align-items:center;justify-content:center;padding:var(--s8);backdrop-filter:blur(2px)}
+.ov.on{display:flex;animation:fi .2s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.viewer{background:var(--card);border-radius:12px;width:min(940px,94vw);height:min(680px,86vh);display:flex;
+  overflow:hidden;box-shadow:0 32px 80px -24px rgba(25,24,17,.5);animation:vu .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes vu{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.vnav{width:184px;flex:none;border-right:1px solid var(--rule);background:var(--paper);padding:var(--s4) 0;overflow-y:auto}
+.vnav .h{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);
+  padding:var(--s2) var(--s4)}
+.vnav button{display:block;width:100%;text-align:left;font:inherit;font-size:13px;background:none;border:0;
+  padding:var(--s2) var(--s4);cursor:pointer;color:var(--mid);border-left:2px solid transparent;
+  font-family:var(--mono);word-break:break-all;line-height:1.4}
+.vnav button:hover{background:var(--wash);color:var(--ink)}
+.vnav button.on{background:var(--card);color:var(--ink);border-left-color:var(--gold)}
+.vmain{flex:1;display:flex;flex-direction:column;min-width:0}
+.vtop{height:52px;flex:none;border-bottom:1px solid var(--rule);display:flex;align-items:center;
+  padding:0 var(--s5);gap:var(--s3)}
+.vtop b{font-family:var(--mono);font-size:13px;font-weight:400}
+.vtop .x{margin-left:auto;background:none;border:0;font:inherit;font-size:21px;color:var(--faint);cursor:pointer;
+  line-height:1;padding:0 var(--s2)}
+.vtop .x:hover{color:var(--ink)}
+.vbody{flex:1;overflow-y:auto;padding:var(--s6);background:var(--paper)}
+.sheet{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:var(--s6);
+  max-width:600px;margin:0 auto;font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--mid);
+  box-shadow:0 2px 8px -4px rgba(40,32,10,.18)}
+.sheet .ttl{font-family:var(--ui);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:var(--s4);
+  padding-bottom:var(--s2);border-bottom:1px solid var(--rule2)}
+.sheet .rw{display:flex;justify-content:space-between;gap:var(--s4);padding:var(--s1) var(--s2);border-radius:4px}
+.sheet .rw.hit{background:var(--mark);box-shadow:0 0 0 1px var(--gold);color:var(--ink);font-weight:600;
+  animation:hl 1.2s ease}
+@keyframes hl{0%{background:#F0E0B4}100%{background:var(--mark)}}
+.sheet p{margin-bottom:var(--s3)}
+.sheet .mark,.asheet .mark{background:var(--mark);box-shadow:0 0 0 1px var(--gold);color:var(--ink);padding:0 2px;font-weight:600}
+.vfoot{flex:none;border-top:1px solid var(--rule);padding:var(--s3) var(--s5);display:flex;gap:var(--s3);
+  align-items:center;font-size:13px;color:var(--mid)}
+.vfoot .k{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+/* ===== timeline: 4pt, aligned ===== */
+/* The left column is a reading column, not a fixed chrome width. Drag to size it. */
+.grip{position:fixed;top:0;bottom:0;width:11px;margin-left:-5px;left:var(--lw);z-index:60;
+  cursor:col-resize;background:none;border:0;padding:0}
+.grip::after{content:'';position:absolute;top:50%;left:5px;width:1px;height:44px;margin-top:-22px;
+  background:var(--rule);transition:background .14s,height .14s}
+.grip:hover::after,.grip:focus-visible::after{background:var(--gold);height:88px;margin-top:-44px}
+.grip:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.dragging,.dragging *{transition:none !important;user-select:none}
+.dragging .grip::after{background:var(--gold);height:88px;margin-top:-44px}
+.tl{position:fixed;left:var(--lw);right:0;bottom:0;height:var(--tl);background:var(--card);
+  border-top:1px solid var(--rule);z-index:20;
+  display:flex;align-items:center;padding:0 var(--s6)}
+/* deliberately not inset when the panel opens: see note above */
+.tlin{display:flex;align-items:center;gap:var(--s5);width:100%;max-width:1180px;margin:0 auto}
+.play{width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:var(--ink);color:var(--paper);
+  cursor:pointer;flex:none;font-size:11px;display:flex;align-items:center;justify-content:center;padding-left:2px}
+.play:hover{background:var(--ink-hi)}
+.play.p{padding-left:0}
+.trackw{flex:1;min-width:0;padding:var(--s8) 0 var(--s7)}
+.track{position:relative;height:5px;cursor:pointer}
+.trail{position:absolute;inset:0;background:var(--rule2);border-radius:2px}
+.fill{position:absolute;left:0;top:0;height:5px;background:var(--gold);border-radius:2px}
+.mk{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--card);
+  border:1.5px solid var(--rule);transform:translateX(-50%);transition:transform .16s,border-color .3s,background .3s;z-index:2}
+.mk.hit{border-color:var(--gold);background:var(--gold)}
+.mk.ev{border-color:var(--stop);top:-4px;width:12px;height:12px}
+.mk.ev.hit{background:var(--stop)}
+.mk:hover{transform:translateX(-50%) scale(1.3)}
+.ml{position:absolute;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:var(--mid);
+  white-space:nowrap;pointer-events:none;letter-spacing:.04em;opacity:.72;transition:opacity .3s,color .3s}
+.ml.up{top:-28px}
+.ml.up.far{top:-46px}
+.ml.dn{top:18px}
+.ml.dn.far{top:36px}
+.ml.hit{color:var(--ink);opacity:1}
+.track:hover~.ml,.trackw:hover .ml{opacity:.85}
+.tlt{font-family:var(--mono);font-size:12px;color:var(--mid);width:250px;text-align:right;flex:none;line-height:1.5}
+.tlt b{color:var(--ink);font-weight:400;display:block;text-transform:uppercase;letter-spacing:.08em;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spd{font:inherit;font-family:var(--mono);font-size:12px;padding:var(--s1) var(--s2);border:1px solid var(--rule);
+  border-radius:4px;background:none;cursor:pointer;color:var(--mid);flex:none}
+.spd:hover{border-color:var(--ink);color:var(--ink)}
+
+.note{position:fixed;right:var(--s6);bottom:calc(var(--tl) + var(--s4));width:min(430px,38vw);max-height:56vh;overflow-y:auto;
+  background:var(--ink);color:var(--on-dark);border-radius:12px;padding:var(--s5);z-index:40;display:none;
+  box-shadow:0 20px 50px -18px rgba(0,0,0,.5)}
+.note.on{display:block}
+.note h4{font-family:var(--mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lite);
+  margin-bottom:var(--s3);font-weight:400}
+.note p{font-size:13px;line-height:1.6;color:var(--on-dark)}
+.note p+p{margin-top:var(--s3)}
+.note b{color:var(--white)}
+
+
+/* ── verification gutter: the shape of the document's trust ── */
+.memowrap{max-width:700px;margin:0 auto;display:grid;grid-template-columns:8px minmax(0,1fr);gap:var(--s3);align-items:start}
+.memowrap .memo{max-width:none;margin:0}
+.gut{position:sticky;top:var(--s4);display:flex;flex-direction:column;gap:2px;padding-top:var(--s7)}
+.gs{position:relative;height:26px;min-height:12px;border:0;border-radius:4px;background:var(--rule2);cursor:pointer;padding:0;
+  transition:background .4s,transform .14s,width .14s;display:block;width:100%}
+/* scaleX stretched the label inside it. A ring says hover without distorting type. */
+.gs:hover{box-shadow:0 0 0 2px var(--ink)}
+.gs.off{background:var(--rule2);opacity:.35;cursor:default}
+.gs.ver{background:#BFD4C3}
+.gs.con{background:#B9C2DC}
+.gs.cfl{background:#E0C67F}
+.gs.uns{background:var(--stop-lite)}
+.gs span{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);
+  background:var(--card);border:1px solid var(--rule);border-radius:4px;padding:2px 8px;white-space:nowrap;
+  opacity:0;transition:opacity .14s;pointer-events:none;box-shadow:0 2px 8px -4px rgba(40,32,10,.3)}
+.gs:hover span{opacity:1}
+.gs.uns::after,.gs.cfl::after{content:'';position:absolute;left:-8px;top:8px;
+  width:5px;height:5px;border-radius:50%;background:var(--stop)}
+.gs.cfl::after{background:var(--gold)}
+
+/* ── readiness: an answer, not a count ── */
+.rdy{display:flex;align-items:center;padding:0 var(--s4);margin-left:var(--s4);border-left:1px solid var(--rule);
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:color .4s}
+.rdy.no{color:var(--stop)}
+.rdy.yes{color:var(--ok)}
+
+/* ── which agent emitted the step ── */
+.who{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:4px;
+  background:var(--wash);border:1px solid var(--rule);font-size:9px;color:var(--mid);margin-right:var(--s2);
+  vertical-align:1px;letter-spacing:0;cursor:help}
+
+/* ── claims that cite a document ── */
+.cb{font:inherit;font-family:var(--mono);font-size:11px;padding:2px var(--s2);border:1px solid var(--rule);
+  border-radius:4px;background:var(--card);color:var(--gold);cursor:pointer;transition:.14s}
+.cb:hover{border-color:var(--gold);background:var(--gold-bg)}
+
+/* ── keyboard triage hint ── */
+.kb{font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--faint);flex:none;
+  display:flex;gap:var(--s1);align-items:center;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.kb kbd{border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;padding:1px 4px;
+  background:var(--card);color:var(--mid);font-family:inherit}
+.kb.hide{opacity:0}
+@media (max-width:1180px){.kb{display:none}}
+
+/* ── one fact, three places: hovering any of them lights the others ── */
+.c.lit{box-shadow:0 0 0 4px var(--gold-tint);background:var(--gold-soft);border-radius:2px}
+.c.dim{opacity:.32}
+.gs.lit{transform:scaleX(2);transform-origin:right;box-shadow:0 0 0 2px var(--gold-tint)}
+.f.lit{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-tint);transform:translateY(-2px)}
+.c,.gs,.f{transition:box-shadow .16s,opacity .16s,transform .16s,background .3s,border-color .16s}
+
+/* ── keyboard focus, on everything that takes it ── */
+button:focus-visible,.c:focus-visible,.rw:focus-visible,textarea:focus-visible,.f:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.gs:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ── every control depresses ── */
+.tb:active,.opt:active,.srcbtn:active,.apick:active,.adjbtn:active,.rerun:active,
+.spot:active,.addread:active,.proceedbtn:active,.ibtn:active,.cb:active,.ntabs button:active{
+  transform:scale(.985)}
+.c.you:hover{background:var(--viol-soft)}
+
+/* ── the play head carries its own progress ── */
+.play{position:relative;--p:0}
+.play::after{content:'';position:absolute;inset:-4px;border-radius:50%;
+  background:conic-gradient(var(--gold) calc(var(--p) * 1%), transparent 0);
+  -webkit-mask:radial-gradient(circle, transparent 18px, #000 19px);
+  mask:radial-gradient(circle, transparent 18px, #000 19px);pointer-events:none}
+
+/* ── the analyst's clock, in the chrome ── */
+.cost{display:inline-flex;align-items:center;gap:var(--s2);cursor:pointer;height:32px;padding:0 var(--s3);
+  font-family:var(--mono);transition:background .14s,border-color .14s;border:1px solid var(--rule);
+  border-radius:8px;background:none}
+.cost:hover{border-color:var(--ink)}
+.cost.on{background:var(--ink);border-color:var(--ink)}
+.cost.on .cl1{color:var(--paper)}
+.cost.on .cl2{color:var(--on-dark-3)}
+.cl1{font-size:13px;color:var(--ink)}
+.cl2{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.cdiv{width:1px;height:12px;background:var(--rule)}
+.m-note{right:auto;left:50%;transform:translateX(-50%);width:min(380px,44vw)}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;padding:var(--s2) 0;gap:var(--s3)}
+.mrow span{font-size:13px;color:var(--on-dark-2)}
+.mrow b{font-family:var(--disp);font-size:21px;font-weight:400;color:var(--white)}
+.mrow.sub{padding-top:0}
+.mrow.sub span,.mrow.sub b{font-size:11px;color:var(--on-dark-3);font-family:var(--mono)}
+.mrow.big b{font-size:30px;color:var(--gold-lite)}
+.mrow b.r{color:var(--stop-lite)}.mrow b.g{color:#9DBFA6}
+.mbar{height:3px;background:rgba(255,255,255,.12);border-radius:2px;position:relative;margin-bottom:var(--s2)}
+.mbar i{display:block;height:100%;background:var(--gold-lite);border-radius:2px;transition:width .5s}
+.mbar em{position:absolute;top:-2px;transform:translateX(-100%);font-family:var(--mono);font-size:9px;
+  color:var(--on-dark-3);font-style:normal;padding-right:var(--s2)}
+.mnote{font-size:11px;line-height:1.5;color:var(--on-dark-3);padding-bottom:var(--s3);border-bottom:1px solid rgba(255,255,255,.08)}
+.mdiv{height:var(--s3)}
+
+/* ── adjudication: both documents, side by side, the conflict marked ── */
+.adj{display:flex;flex-direction:column;width:100%;height:100%}
+.atop{padding:var(--s4) var(--s5);border-bottom:1px solid var(--rule);display:flex;align-items:baseline;gap:var(--s3)}
+.atop b{font-family:var(--disp);font-size:17px;font-weight:400}
+.atop span{font-size:13px;color:var(--mid)}
+.atop .x{margin-left:auto;background:none;border:0;font-size:21px;color:var(--faint);cursor:pointer;line-height:1}
+.abody{flex:1;display:flex;min-height:0;background:var(--paper)}
+.apane{flex:1;display:flex;flex-direction:column;min-width:0;padding:var(--s4);gap:var(--s3)}
+.ah2{display:flex;align-items:center;gap:var(--s2);font-family:var(--mono);font-size:11px}
+.ah2 b{font-weight:400}
+.asheet{flex:1;overflow-y:auto;background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  padding:var(--s4);font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--mid)}
+.attl{font-family:var(--ui);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:var(--s3);
+  padding-bottom:var(--s2);border-bottom:1px solid var(--rule2)}
+.asheet .rw{display:flex;justify-content:space-between;gap:var(--s3);padding:2px var(--s2);border-radius:4px}
+.asheet .rw.hit{background:var(--mark);box-shadow:0 0 0 1px var(--gold);color:var(--ink);font-weight:600}
+.asheet p{margin-bottom:var(--s3);font-family:var(--ui);font-size:13px;line-height:1.6}
+.agap{width:96px;flex:none;display:flex;align-items:center;justify-content:center;position:relative}
+.agap::before{content:'';position:absolute;top:56px;bottom:56px;left:50%;width:1px;
+  background:repeating-linear-gradient(var(--stop) 0 4px,transparent 4px 8px)}
+.adelta{background:var(--stop-bg);border:1px solid var(--stop-line);border-radius:8px;padding:var(--s2) var(--s3);
+  text-align:center;font-family:var(--disp);font-size:17px;color:var(--stop);position:relative;z-index:1}
+.adelta span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--faint);margin-top:2px}
+.apick{font:inherit;font-size:13px;font-weight:600;padding:var(--s3);border-radius:8px;
+  border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;transition:.14s}
+.apick:hover{background:var(--ink);color:var(--paper)}
+.afoot{padding:var(--s3) var(--s5);border-top:1px solid var(--rule);display:flex;gap:var(--s3);
+  align-items:center;font-size:13px;color:var(--mid)}
+.afoot .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.adjbtn{width:100%;font:inherit;font-size:13px;font-weight:600;padding:var(--s3);border-radius:8px;
+  border:1px solid var(--gold);background:var(--gold-bg);color:var(--gold);cursor:pointer;margin-top:var(--s4);
+  transition:.14s;text-align:left}
+.adjbtn:hover{background:var(--gold);color:var(--white)}
+.upd{color:var(--ok);display:block;margin-bottom:2px}
+
+/* ── executable computation ── */
+.calc{border:1px solid var(--rule);border-radius:8px;padding:var(--s3);background:var(--sunk)}
+.calc code{display:block;font-family:var(--mono);font-size:11px;line-height:1.5;color:var(--ink);
+  background:var(--wash);border-radius:4px;padding:var(--s2);word-break:break-word}
+.calcrow{display:flex;flex-direction:column;gap:2px;padding:var(--s2) 0 0}
+.calcrow span{font-family:var(--mono);font-size:11px;color:var(--faint);width:100%;
+  overflow-wrap:break-word}
+.calcrow b{font-family:var(--disp);font-size:17px;font-weight:400;color:var(--ok);line-height:1.2}
+.rerun{width:100%;font:inherit;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  padding:var(--s2);margin-top:var(--s3);border:1px solid var(--rule);border-radius:8px;
+  background:var(--card);color:var(--mid);cursor:pointer;transition:.14s}
+.rerun:hover{border-color:var(--ink);color:var(--ink)}
+.rerun:disabled{opacity:.5;cursor:default}
+.rr .ok{font-family:var(--mono);font-size:11px;color:var(--ok);padding-top:var(--s2);text-align:center}
+.tiny{font-size:11px;color:var(--faint);line-height:1.5;margin-top:var(--s2)}
+.spot{font:inherit;font-family:var(--mono);font-size:11px;letter-spacing:.05em;padding:2px var(--s3);
+  border:1px solid var(--rule);border-radius:4px;background:var(--card);color:var(--gold);cursor:pointer;
+  margin-left:var(--s3);align-self:center;transition:background .14s,border-color .14s}
+.spot:hover{border-color:var(--gold);background:var(--gold-bg)}
+
+/* ── ui notes: the decisions, on the thing they describe ── */
+.pins{position:fixed;inset:0;z-index:50;pointer-events:none;display:none}
+.pins.on{display:block}
+.ring{position:absolute;border:1.5px solid var(--gold);border-radius:8px;background:rgba(142,106,38,.05);
+  animation:ringIn .3s ease backwards}
+@keyframes ringIn{from{opacity:0}to{opacity:1}}
+.pin{position:absolute;pointer-events:auto;display:flex;align-items:flex-start;gap:var(--s2);
+  animation:ringIn .35s ease backwards}
+.pin.r{flex-direction:row-reverse}
+.pn{width:22px;height:22px;flex:none;border-radius:50%;background:var(--gold);color:var(--white);
+  font-family:var(--mono);font-size:11px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px -1px rgba(40,32,10,.4);cursor:default}
+.pc{width:236px;background:var(--ink);color:var(--on-dark);border-radius:8px;padding:var(--s3);
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.5)}
+.pc b{display:block;font-size:13px;color:var(--white);margin-bottom:3px;line-height:1.35}
+.pc span{display:block;font-size:11px;line-height:1.5;color:var(--on-dark-2)}
+
+/* ── sources panel ── */
+/* one panel, three tabs */
+.ntabs{display:flex;gap:var(--s1);margin-bottom:var(--s4);border-bottom:1px solid rgba(255,255,255,.1);
+  padding-bottom:var(--s3)}
+.ntabs button{font:inherit;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  padding:var(--s1) var(--s2);border:0;border-radius:4px;background:none;color:var(--on-dark-3);cursor:pointer;transition:.14s}
+.ntabs button:hover{color:var(--on-dark)}
+.ntabs button.on{background:rgba(255,255,255,.1);color:var(--white)}
+
+.cite{padding:var(--s3) 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.cite:last-child{border-bottom:0}
+.cite b{display:block;color:var(--white);font-size:13px;margin-bottom:var(--s1)}
+.cite span{display:block;font-size:13px;line-height:1.55;color:var(--on-dark-2)}
+.cite.dim b{color:var(--gold-lite)}
+.cite.tight{padding:var(--s2) 0}
+.cite.tight b{margin:0;font-size:13px}
+
+/* ── the layer the memo was written to cross ── */
+.qa{border:1px solid var(--rule);border-radius:8px;padding:var(--s3) var(--s4);margin-bottom:var(--s2);
+  background:var(--sunk);font-family:var(--ui)}
+.qa.stop{border-color:var(--stop-line);background:var(--stop-bg)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--s2)}
+.qh span:first-child{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em}
+.qa p{font-family:var(--disp);font-size:15px;margin-bottom:var(--s2);color:var(--ink)}
+.an{font-size:13px;color:var(--mid);line-height:1.55;padding-top:var(--s2);border-top:1px solid var(--rule2)}
+
+/* ── consequence: what a figure decides, and how much room the test has ── */
+.feed{border:1px solid var(--rule);border-radius:8px;padding:var(--s3);background:var(--sunk)}
+.feed.tight{border-color:var(--gold-line);background:var(--gold-bg)}
+.feed.failing{border-color:var(--stop-line);background:var(--stop-bg)}
+.feed.uncovered{border-color:var(--viol-line);background:var(--viol-bg)}
+.fl{display:flex;justify-content:space-between;gap:var(--s3);align-items:baseline;margin-bottom:var(--s2)}
+.fl span{font-size:13px;color:var(--mid)}
+.fl b{font-family:var(--disp);font-size:17px;font-weight:400}
+.feed.failing .fl b{color:var(--stop)}
+.feed.tight .fl b{color:var(--gold)}
+.feed.uncovered .fl b{color:var(--viol)}
+.fh{font-size:11px;color:var(--faint);line-height:1.5}
+.dn{color:var(--faint);font-family:var(--mono);font-size:11px}
+
+/* ── the analyst's own judgment: a claim class no document can check ── */
+.c.you{border-bottom:2px dotted var(--viol);background:var(--viol-bg);font-family:var(--ui);font-size:15px;
+  font-weight:600;padding:0 2px;cursor:pointer;line-height:1.6}
+.c.you::after{content:'you';font-family:var(--mono);font-size:9px;color:var(--viol);vertical-align:super;
+  margin-left:3px;letter-spacing:.06em}
+.addread{font:inherit;font-family:var(--ui);font-size:13px;color:var(--viol);background:none;
+  border:1px dashed var(--viol-line);border-radius:8px;padding:var(--s2) var(--s3);cursor:pointer;
+  margin-top:var(--s2);transition:background .14s,border-color .14s}
+.addread:hover{background:var(--viol-bg);border-color:var(--viol)}
+.ta{width:100%;min-height:118px;font:inherit;font-size:13px;line-height:1.6;padding:var(--s3);
+  border:1px solid var(--rule);border-radius:8px;background:var(--card);resize:vertical;font-family:var(--ui)}
+.ta:focus{outline:none;border-color:var(--viol)}
+.proceedbtn{width:100%;font:inherit;font-size:15px;font-weight:600;padding:var(--s3);border-radius:8px;
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;margin-top:var(--s3)}
+.proceedbtn:hover{background:var(--ink-hi)}
+.opt.sel{border-color:var(--viol);background:var(--viol-bg)}
+.ch.v{border-color:var(--viol-line);color:var(--viol);background:var(--viol-bg)}
+
+/* ── calibration: measured accuracy by source class ── */
+.cal{border:1px solid var(--rule);border-radius:8px;padding:var(--s3);background:var(--sunk)}
+.cal.weak{border-color:var(--gold-line);background:var(--gold-bg)}
+.cbar{height:4px;background:var(--rule2);border-radius:2px;overflow:hidden;margin-bottom:var(--s2)}
+.cbar i{display:block;height:100%;background:var(--ok);border-radius:2px;
+  transition:width .7s cubic-bezier(.2,.8,.25,1)}
+.cal.weak .cbar i{background:var(--gold)}
+.cnum{display:flex;align-items:baseline;gap:var(--s2);margin-bottom:var(--s2)}
+.cnum b{font-family:var(--disp);font-size:21px;font-weight:400;color:var(--ok)}
+.cal.weak .cnum b{color:var(--gold)}
+.cnum span{font-size:13px;color:var(--mid)}
+.cfoot{font-size:11px;color:var(--faint);line-height:1.5}
+
+/* ── microinteractions ── */
+.s{transition:background .14s}
+.s:not(.hi):not(.bad):hover{background:var(--wash);margin:0 calc(var(--s6)*-1);padding-left:var(--s6);padding-right:var(--s6)}
+.c{position:relative}
+.c::before{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;
+  transform:scaleX(0);transform-origin:left;transition:transform .22s cubic-bezier(.2,.8,.25,1);opacity:.35}
+.c:hover::before{transform:scaleX(1)}
+.srcbtn .go{opacity:0;transform:translateX(-4px);transition:.16s}
+.srcbtn:hover .go{opacity:1;transform:none}
+.opt{position:relative;overflow:hidden}
+.opt::after{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);
+  transform:scaleY(0);transition:transform .18s cubic-bezier(.2,.8,.25,1)}
+.opt:hover::after{transform:scaleY(1)}
+.f{transition:transform .16s cubic-bezier(.2,.8,.25,1),border-color .16s,box-shadow .3s}
+.mk{cursor:pointer}
+.play{transition:transform .12s,background .14s}
+.play:active{transform:scale(.93)}
+.lg b{transition:color .3s}
+.ibtn{transition:transform .12s,background .14s}
+.ibtn:active{transform:scale(.97)}
+.viewer .sheet .rw{transition:background .14s}
+.viewer .sheet .rw:not(.hit):hover{background:var(--wash)}
+.top.alert .irow{animation:iup .5s cubic-bezier(.2,.8,.25,1)}
+@keyframes iup{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.op{transition:border-color .4s}
+.tlt b{transition:color .3s}
+
+/* ── narrow viewports: the artifact pane, a split screen, a small laptop ── */
+@media (max-width:1400px){
+  :root{--lw:332px;--rw:360px}
+  .C{padding:var(--s6) var(--s6) calc(var(--tl) + var(--s6))}
+  .memo{padding:var(--s7) var(--s7) var(--s6)}
+}
+@media (max-width:1180px){
+  :root{--lw:308px;--rw:330px}
+  .memowrap{grid-template-columns:8px minmax(0,1fr);gap:var(--s2)}
+  .memo{padding:var(--s6);font-size:15px}
+  .memo h2{font-size:21px}
+  .C{padding:var(--s5) var(--s5) calc(var(--tl) + var(--s5))}
+  .trow{padding:0 var(--s4);gap:var(--s3)}
+  .deal{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:460px}
+  .led,.irow{padding-left:var(--s4);padding-right:var(--s4)}
+  .lg{padding:0 var(--s3)}
+  .kb{display:none}
+  .tlin{gap:var(--s4)}
+  .tlt{width:232px}
+}
+@media (max-width:1180px){
+  .note{width:min(360px,42vw)}
+}
+@media (max-width:1100px){
+  .ml{display:none}
+  .tl{--tl:72px}
+  .trackw{padding:var(--s5) 0}
+}
+@media (max-width:980px){
+  :root{--lw:200px;--rw:300px;--tl:76px}
+  .note{width:min(320px,52vw);max-height:44vh}
+  .m-note{width:min(320px,52vw)}
+  .viewer{width:96vw;height:90vh}
+  .abody{flex-direction:column;overflow-y:auto}
+  .agap{width:auto;height:56px}
+  .agap::before{top:0;bottom:0;left:0;right:0;width:auto;height:1px;top:50%;
+    background:repeating-linear-gradient(90deg,var(--stop) 0 4px,transparent 4px 8px)}
+  .logo{font-size:17px;padding-right:var(--s3)}
+  .deal{max-width:150px;font-size:13px}
+  .deal b{font-size:13px}
+  .gut{display:none}
+  .memowrap{grid-template-columns:0 minmax(0,1fr);gap:0}
+  .lg:nth-of-type(n+3){display:none}
+  .op .opcv{height:116px}
+  .memo{padding:var(--s5)}
+}
+/* the interrupt stacks rather than crushing its buttons */
+@media (max-width:1180px){
+  .irow{flex-wrap:wrap}
+  .itx{flex-basis:100%;order:-1;margin-bottom:var(--s2)}
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top" id="top">
+    <div class="trow">
+      <div class="logo">Obin</div>
+      <div class="deal"><b>Northwind Systems</b> &nbsp;·&nbsp; $6.0M growth facility &nbsp;·&nbsp; <span class="dn">deal 41 this quarter</span></div>
+      <div class="sp"></div>
+      <div class="st" id="state"></div>
+      <button class="clk cost" id="cost" onclick="tm()"></button>
+      <div class="clk" id="clk"></div>
+    </div>
+    <div class="intr"><div class="irow" id="irow"></div></div>
+  </div>
+  <div class="led" id="led"></div>
+  <div class="body" id="grid">
+    <div class="pane L" id="L"></div>
+    <div class="pane C" id="C"></div>
+    <div class="pane R" id="R"></div>
+  </div>
+</div>
+
+<button class="grip" id="grip" aria-label="Resize the left column"></button>
+<div class="tl" id="tl">
+  <div class="tlin">
+    <button class="play" id="play" onclick="tog()">▶</button>
+    <div class="trackw"><div class="track" id="track" onclick="scrub(event)">
+      <div class="trail"></div><div class="fill" id="fill"></div><div id="marks"></div>
+    </div></div>
+    <button class="spd" id="spd" onclick="cyc()">1×</button>
+    <div class="tlt" id="tlt"></div>
+  </div>
+</div>
+
+<div class="ov" id="ov" onclick="if(event.target===this)closeV()">
+  <div class="viewer" id="viewer"></div>
+</div>
+
+<div class="note m-note" id="mpanel"></div>
+<div class="pins" id="pins"></div>
+<div class="note" id="note">
+  <div class="ntabs">
+    <button onclick="tab='now';uiOn=false;drawPins();draw()" id="tb-now">This moment</button>
+    <button onclick="tab='src';uiOn=false;drawPins();draw()" id="tb-src">Sources</button>
+    <button onclick="tab='ui';uiOn=true;drawPins();draw()" id="tb-ui">UI decisions</button>
+  </div>
+  <div id="nbody"></div>
+</div>
+
+<script>
+/* ── resizable left column ───────────────────────────────────────────────
+   The evidence column holds file names and firm labels of unpredictable
+   length, so a fixed width guarantees a wrap somewhere. Let it be sized. */
+/* Labels used to alternate rows by index, which put two adjacent labels on the
+   same row whenever their indices shared a parity. propagate and circulated
+   overlapped every run. This measures instead of guessing. */
+window.restagger=function(){
+  var root=document.getElementById('marks'); if(!root) return;
+  ['up','dn'].forEach(function(side){
+    var els=[].slice.call(root.querySelectorAll('.ml.'+side));
+    els.forEach(function(e){ e.classList.remove('far'); e.style.marginLeft=''; });
+    els.sort(function(a,b){ return a.getBoundingClientRect().left-b.getBoundingClientRect().left; });
+    var nearEnd=-1e9, farEnd=-1e9;
+    els.forEach(function(e){
+      var r=e.getBoundingClientRect();
+      if(r.left>nearEnd+10){ nearEnd=r.right; return; }
+      e.classList.add('far');
+      var f=e.getBoundingClientRect();
+      if(f.left>farEnd+10){ farEnd=f.right; return; }
+      /* Neither row clears. Nudge it along the axis instead of printing two
+         words on top of each other. A label a few pixels off its dot still
+         reads; two overlapping labels read as a rendering fault. */
+      var shift=(farEnd+10)-f.left;
+      e.style.marginLeft=Math.round(shift)+'px';
+      farEnd=f.right+shift;
+    });
+  });
+};
+(function(){
+  var MIN=280, MAX=640, DEF=364, root=document.documentElement;
+  function set(px){ root.style.setProperty('--lw', Math.max(MIN,Math.min(MAX,Math.round(px)))+'px'); }
+  document.addEventListener('DOMContentLoaded', function(){
+    var g=document.getElementById('grip'); if(!g) return;
+    var drag=false;
+    g.addEventListener('pointerdown', function(e){
+      drag=true; g.setPointerCapture(e.pointerId);
+      document.body.classList.add('dragging'); e.preventDefault();
+    });
+    g.addEventListener('pointermove', function(e){ if(drag) set(e.clientX); });
+    function end(e){ if(!drag)return; drag=false;
+      try{g.releasePointerCapture(e.pointerId)}catch(x){}
+      document.body.classList.remove('dragging');
+      if(window.restagger) window.restagger();
+    }
+    g.addEventListener('pointerup', end);
+    g.addEventListener('pointercancel', end);
+    g.addEventListener('dblclick', function(){ set(DEF); if(window.restagger) window.restagger(); });
+    g.addEventListener('keydown', function(e){
+      var cur=parseInt(getComputedStyle(root).getPropertyValue('--lw'))||DEF, step=e.shiftKey?32:8;
+      if(e.key==='ArrowLeft'){ set(cur-step); e.preventDefault(); }
+      if(e.key==='ArrowRight'){ set(cur+step); e.preventDefault(); }
+      if(e.key==='Home'){ set(DEF); e.preventDefault(); }
+      if(window.restagger) window.restagger();
+    });
+    window.addEventListener('resize', function(){ if(window.restagger) window.restagger(); });
+  });
+})();
+
+/* ═══════════════ ONE RUN, SCRUBBED ═══════════════ */
+const DUR=300;
+let T=0,playing=false,sel=null,notesOn=false,decided={},speed=1,openDoc=null;
+let mine=[], drafting=null, showMine=null;
+const SUGGEST=[
+ ['The sales hiring story checks out','I met the CEO on 4 Aug. The Q1 hires are all named in the org chart and two came from a company I know well. I think the burn multiple is a trailing artefact and the forward rate is closer to 1.7x.'],
+ ['Meridian will subordinate','We have done this with them twice. They took a 40bp fee both times and it took about two weeks.'],
+ ['I am not comfortable with the top customer','The CFO would not put me in touch with them. That is the second time on this deal that access has been declined.']];
+
+const MARKS=[{t:3,l:'plan'},{t:20,l:''},{t:56,l:'cross check'},{t:86,l:'conflict',e:1},
+ {t:100,l:'',e:1},{t:120,l:'',e:1},{t:134,l:'',e:1},
+ {t:162,l:'lien',e:1},{t:182,l:'precedent'},{t:204,l:'needs you',e:1},
+ {t:226,l:''},{t:240,l:'credit box'},{t:262,l:'circulated'},{t:284,l:'',e:1}];
+
+/* ═══ documents ═══ */
+const CLS={room:['Data room','self reported by the company'],
+ public:['Public record','the company did not give us this'],
+ firm:['Your firm','how you have decided this before']};
+const DOCS=[
+ {cls:'room',k:'XLS',id:'arr',n:'arr-schedule-jul.xlsx',t0:20,t1:36,
+  ttl:'Contracted ARR schedule · to 31 Jul',kind:'table',
+  rows:[['May 2026','$8,104,000'],['Jun 2026','$8,268,500'],['Jul 2026','$8,412,000'],
+        ['Jul 2025','$5,224,000'],['contracts counted','241'],['unstarted excluded','yes']],hit:2},
+ {cls:'room',k:'CSV',id:'bill',n:'billing-export.csv',t0:36,t1:56,
+  ttl:'Billing export · 4,118 rows',kind:'table',
+  rows:[['rows parsed','4,118'],['MRR sum × 12','$8,409,400'],['top account','$2,608,600'],
+        ['top account share','31.0%'],['currency','USD only'],['period','1 Jul to 31 Jul']],hit:1},
+ {cls:'room',k:'PDF',id:'bank',n:'bank-stmts-apr-jul.pdf',t0:56,t1:72,
+  ttl:'Operating account · Apr to Jul',kind:'table',
+  rows:[['Apr net outflow','$408,900'],['May net outflow','$427,100'],['Jun net outflow','$419,800'],
+        ['Jul net outflow','$429,400'],['mean','$421,300'],['closing cash 31 Jul','$9,140,220']],hit:4},
+ {cls:'room',k:'PDF',id:'deck',n:'board-deck-q2.pdf',t0:72,t1:86,
+  ttl:'Board deck Q2 · page 14',kind:'prose',
+  para:['Operating discipline held through the quarter as we completed the sales hiring cycle begun in Q1.',
+        'Net burn of <span class="mark">$380,000 per month</span> gives us comfortable runway into the next raise.',
+        'Headcount closed at 84 against a plan of 81.']},
+ {cls:'room',k:'PDF',id:'pitch',n:'pitch-deck.pdf',t0:86,t1:100,
+  ttl:'Pitch deck · page 9',kind:'prose',
+  para:['Customers expand fast once deployed across a second team.',
+        'Net dollar retention of <span class="mark">112%</span>.',
+        'Logo retention 94%.']},
+ {cls:'room',k:'PDF',id:'msa',n:'msa-topaccount.pdf',t0:104,t1:126,
+  ttl:'Master services agreement · §9',kind:'prose',
+  para:['9.1 Term. This Agreement continues for thirty six (36) months from the Effective Date.',
+        '9.2 Termination for cause. Either party may terminate on material breach uncured for thirty (30) days.',
+        '9.3 Change of control. <span class="mark">Customer may terminate on sixty (60) days written notice upon a change of control of Vendor.</span>']},
+ {cls:'room',k:'XLS',id:'cap',n:'cap-table.xlsx',t0:0,t1:0,ttl:'Capitalisation · post Series B',kind:'table',
+  rows:[['Series B lead','21.4%'],['Series A','14.1%'],['founders','38.2%'],['option pool','12.0%']],hit:0},
+ {cls:'room',k:'PDF',id:'sb',n:'series-b-docs.pdf',t0:0,t1:0,ttl:'Series B · signature page',kind:'prose',
+  para:['Closed 14 months prior. Institutional lead with pro rata rights.']},
+ {cls:'room',k:'GAP',id:'coh',n:'cohort-retention.xlsx',t0:0,t1:0,gap:1,ttl:'Not provided',kind:'gap'},
+ {cls:'public',k:'UCC',id:'ucc',n:'ucc-de-filings.gov',t0:140,t1:162,
+  ttl:'Delaware Secretary of State · UCC-1 financing statements',kind:'table',
+  rows:[['debtor','Northwind Systems Inc'],['filing 2024-1180934','Meridian Credit Partners'],
+        ['collateral','all assets, blanket lien'],['filed','11 months ago'],
+        ['amount stated','not disclosed'],['status','active, not terminated']],hit:2},
+ {cls:'public',k:'SEC',id:'formd',n:'sec-edgar-formd.gov',t0:146,t1:160,
+  ttl:'SEC EDGAR · Form D, Rule 506(b) · filed 14 months ago',kind:'table',
+  rows:[['issuer','Northwind Systems Inc'],['total offering amount','$24,000,000'],
+        ['total amount sold','<span class="mark">$18,500,000</span>'],['remaining to be sold','$5,500,000'],
+        ['investors','9'],['date of first sale','14 months ago']],hit:2},
+ {cls:'public',k:'REG',id:'good',n:'de-good-standing.gov',t0:134,t1:140,
+  ttl:'Delaware · entity status',kind:'table',
+  rows:[['entity','Northwind Systems Inc'],['status','Good Standing'],
+        ['franchise tax','current'],['incorporated','Mar 2021']],hit:1},
+ {cls:'firm',k:'MEM',id:'prec',n:'precedent-concentration.memo',t0:180,t1:198,
+  ttl:'Your firm · 3 prior deals above the 20% concentration ceiling',kind:'prose',
+  para:['<b>Cortlandt Data, Feb 2025.</b> Top account 27%. Approved with a springing covenant: the facility amortises early if that account gives notice.',
+        '<b>Halyard Logistics, Aug 2024.</b> Top account 34%. <span class="mark">Declined.</span> The contract carried a convenience termination clause.',
+        '<b>Ferrous Labs, Nov 2024.</b> Top account 24%. Approved. The customer was investment grade and the term ran past the facility.',
+        'Pattern: this committee approves concentration when the contract cannot be exited early, and declines when it can.']}
+];
+
+/* ═══ agents ═══ */
+const AGN={S:'Supervisor',D:'Documents',F:'Financials',C:'Contracts',P:'Public record',B:'Credit box'};
+const AG=[{n:'Supervisor',lead:1,t0:0,td:244},{n:'Documents',t0:18,td:130,c:'6 files'},
+ {n:'Financials',t0:38,td:150,c:'11 checks'},{n:'Credit box',t0:180,td:236,c:'9 tests'},
+ {n:'Contracts',t0:104,td:130,c:'unplanned',sp:1},
+ {n:'Public record',t0:134,td:198,c:'3 registries',sp:2}];
+
+/* ═══ steps: call + result, nothing else ═══ */
+const ST=[
+ {a:'S',t:3,c:'plan.<em>draft</em>(concept_vd_v4)',r:'6 sections · 38 figures',x:['b','planned']},
+ {a:'D',t:18,c:'docs.<em>index</em>(data_room)',r:'9 files · 1 absent',x:['a','1 gap']},
+ {a:'S',t:8,c:'prior.<em>recall</em>(this analyst, 40 deals)',r:'you read the MSA yourself every time',x:['b','remembered']},
+ {a:'S',t:12,c:'prior.<em>recall</em>(counterparties)',r:'Meridian on 1 in 3 of your deals',x:['b','remembered']},
+ {a:'S',t:172,c:'prior.<em>outcome</em>(Meridian)',r:'subordinated twice · passed once',x:['b','remembered']},
+ {a:'D',t:30,c:'arr.<em>extract</em>(arr-schedule)',r:'$8,412,000',x:['g','ok']},
+ {a:'F',t:58,c:'arr.<em>recompute</em>(billing-export)',r:'$8,409,400 · 0.03% apart',x:['g','verified']},
+ {a:'F',t:62,c:'arr.<em>reject</em>(pitch-deck $8.6M)',r:'unstarted contracts included',x:['r','rejected']},
+ {a:'D',t:70,c:'burn.<em>extract</em>(bank-stmts)',r:'$421,300 /mo',x:['g','ok']},
+ {a:'D',t:84,c:'burn.<em>extract</em>(board-deck p14)',r:'$380,000 /mo',x:['g','ok']},
+ {a:'F',t:88,c:'verify.<em>sources_agree</em>(burn)',r:'10.9% apart',x:['r','fail'],hi:'bad'},
+ {a:'S',t:92,c:'plan.<em>amend</em>(+reconcile_burn)',r:'step added by me',x:['a','self-amended']},
+ {a:'F',t:96,c:'burn.<em>reconcile</em>(payroll_capex)',r:'deck does not define the term',x:['a','open']},
+ {a:'D',t:98,c:'ndr.<em>extract</em>(pitch-deck p9)',r:'112% · no methodology',x:['a','1 source']},
+ {a:'F',t:104,c:'ndr.<em>second_source</em>()',r:'none in data room',x:['r','empty'],hi:'bad'},
+ {a:'F',t:108,c:'ndr.<em>recompute</em>()',r:'no field for expansion versus new revenue',x:['r','unsupported']},
+ {a:'F',t:120,c:'conc.<em>recompute</em>(billing-export)',r:'31.0% · ceiling 20%',x:['r','exception']},
+ {a:'C',t:126,c:'contracts.<em>read</em>(msa §9)',r:'36mo term · 14 remaining',x:['g','ok']},
+ {a:'C',t:130,c:'contracts.<em>flag</em>(§9.3)',r:'60 day exit on change of control',x:['a','unprompted'],hi:'hi'},
+ {a:'P',t:134,c:'search.<em>public_record</em>(DE SoS)',r:'left the data room · unprompted',x:['a','external'],hi:'hi'},
+ {a:'P',t:140,c:'registry.<em>status</em>(Northwind)',r:'good standing · tax current',x:['g','ok']},
+
+ {a:'P',t:148,c:'edgar.<em>form_d</em>(Northwind Systems)',r:'Rule 506(b) filing found',x:['g','public']},
+ {a:'F',t:156,c:'verify.<em>round_size</em>(claimed vs filed)',r:'deck says $24M raised · Form D says $18.5M sold',x:['r','discrepancy'],hi:'bad'},
+ {a:'P',t:162,c:'ucc.<em>lien_search</em>(debtor)',r:'blanket lien · Meridian Credit · 11mo',x:['r','senior claim'],hi:'bad'},
+ {a:'S',t:168,c:'structure.<em>reassess</em>(collateral)',r:'this facility would sit behind it',x:['r','changes the ask']},
+ {a:'S',t:182,c:'firm.<em>precedent</em>(concentration > 20%)',r:'3 prior deals · 2 approved, 1 declined',x:['b','your history'],hi:'hi'},
+ {a:'S',t:198,c:'firm.<em>pattern</em>()',r:'approved when the contract cannot be exited early',x:['b','institutional']},
+ {a:'S',t:204,c:'escalate.<em>to_human</em>(4)',r:'burn · round size · §9.3 · the lien',x:['r','waiting'],hi:'bad'},
+ {a:'S',t:226,c:'propagate.<em>recalc</em>(burn)',r:'runway 29mo → 26mo · 4 figures',x:['b','you decided']},
+ {a:'B',t:236,c:'box.<em>eval</em>(credit-box-gold-v3)',r:'6 pass · 2 exceptions · 1 unverified · 1 uncovered',x:['a','2 exceptions']},
+ {a:'S',t:246,c:'memo.<em>hold</em>()',r:'not circulated',x:['a','your move']},
+ {a:'S',t:262,c:'memo.<em>circulate</em>(IC pre read)',r:'signed by you · 1 figure still marked',x:['b','sent']},
+ {a:'S',t:272,c:'inbound.<em>challenge</em>(R. Okafor)',r:'3 figures questioned',x:['a','partner']},
+ {a:'F',t:280,c:'answer.<em>from_record</em>(growth, burn)',r:'2 of 3 · you were not needed',x:['g','resolved']},
+ {a:'S',t:284,c:'route.<em>to_human</em>(concentration)',r:'a judgement, not a provenance question',x:['a','yours']}];
+
+/* ═══ claims ═══ */
+const CL={
+ arr:{lab:'ARR $8.4M',at:58,st:'ver',
+  calc:['SUM(billing.mrr WHERE period = 2026-07) * 12','$8,409,400','billing-export.csv · 4,118 rows'],
+  calc2:['arr_schedule.contracted[2026-07]','$8,412,000','arr-schedule-jul.xlsx · row 3'],
+  src:[['arr-schedule-jul.xlsx','row 3 · $8,412,000','arr'],['billing-export.csv','MRR × 12 · $8,409,400','bill']],
+  ck:[['two_sources_agree','pass · 0.03%'],['unstarted_excluded','pass']],
+  say:'Not the pitch deck figure of $8.6M, which counted two signed but unstarted contracts.'},
+ lead:{lab:'institutional lead',at:64,st:'ver',
+  src:[['cap-table.xlsx','Series B lead holds 21.4%','cap'],['series-b-docs.pdf','closed 14 months ago, pro rata rights','sb']],
+  ck:[['credit_box_lead_test','pass'],['pro_rata_rights','present']],
+  say:'The credit box requires an institutional lead willing to follow. This one has pro rata rights and used them at the B.'},
+ growth:{lab:'61% YoY',at:40,st:'ver',
+  calc:['(arr[2026-07] / arr[2025-07]) - 1','61.2%','arr-schedule-jul.xlsx'],
+  src:[['arr-schedule-jul.xlsx','Jul 25 to Jul 26','arr']],
+  ck:[['recomputed_from_raw','pass'],['not_annualised','pass']],
+  say:'The deck says 64%, measured from a trough month.'},
+ burn:{lab:'monthly burn',at:88,st:'cfl',
+  src:[['bank-stmts-apr-jul.pdf','4 month mean · $421,300','bank'],['board-deck-q2.pdf','p14 · $380,000','deck']],
+  ck:[['sources_agree','fail · 10.9%'],['deck_defines_net_burn','fail']],
+  say:'Capitalised payroll would explain the gap, but the deck never defines the term.',
+  opt:[['Use the bank figure','Runway drops to 26 months.'],
+       ['Use the deck figure','Rests on an undefined term.'],
+       ['Ask the company','Two days.']],
+  imp:[['Post draw runway','29mo → 26mo'],['Credit box runway','still passes'],['Figures downstream','4']]},
+ ndr:{lab:'112% NDR',at:104,st:'uns',
+  src:[['pitch-deck.pdf','p9 · no methodology','pitch'],['cohort-retention.xlsx','not provided','coh']],
+  ck:[['second_source_exists','fail'],['recomputable','fail']],
+  say:'Appears once, in a document written to sell the deal. Nothing here can check it.',
+  opt:[['Circulate with the flag','Stays marked to committee.'],
+       ['Request the cohort file','Draft ready.'],
+       ['Cut it','Retention test then has no input.']]},
+ conc:{lab:'31% top customer',at:128,st:'ver',
+  calc:['MAX(GROUP BY account: SUM(mrr)) * 12 / arr','31.0%','billing-export.csv'],
+  src:[['billing-export.csv','$2,608,600 of $8,409,400','bill'],['msa-topaccount.pdf','§9.1 · 36mo term','msa']],
+  ck:[['recomputed_from_raw','pass'],['convenience_termination','none found']],
+  say:'Exception against the 20% ceiling. See §9.3, which changes what the term is worth.'},
+ runway:{lab:'26 months',at:234,st:'ver',
+  src:[['bank-stmts-apr-jul.pdf','cash $9,140,220','bank']],
+  ck:[['arithmetic_recheck','pass'],['burn_input','your decision']],
+  say:'Moved when you resolved burn. At the deck figure it read 29 months.'},
+ round:{lab:'Series B size',at:158,st:'cfl',
+  src:[['pitch-deck.pdf','p2 · $24M Series B, 14 months ago','pitch'],
+       ['sec-edgar-formd.gov','total amount sold $18.5M of $24M offered','formd']],
+  ck:[['form_d_filed','pass · within the 15 day window'],['claimed_matches_sold','fail · $5.5M apart'],
+      ['offering_still_open','true']],
+  say:'The Form D says they offered $24M and sold $18.5M. The deck reports the round as $24M. Either the offering is still open and they expect the rest, or the round was undersubscribed and the deck is quoting the target. That changes how much sponsor support you are actually underwriting.',
+  opt:[['Ask for the closing set','Definitive. Two days.'],
+       ['Treat it as $18.5M','Conservative. Weakens the sponsor support argument.'],
+       ['Accept the deck figure','I would not, and I have told you why.']]},
+ lien:{lab:'senior lien',at:164,st:'ver',
+  src:[['ucc-de-filings.gov','filing 2024-1180934 · blanket lien','ucc'],['de-good-standing.gov','entity active, tax current','good']],
+  src2:1,
+  ck:[['entity_in_good_standing','pass'],['public_record','authoritative'],['was_in_data_room','false'],['terminated','no']],
+  say:'Meridian Credit has a blanket lien filed 11 months ago, still active. Nobody put this in the data room. Your facility sits behind it unless it is subordinated or paid off.',
+  imp:[['Position','second, behind Meridian'],['The ask changes','subordination or payoff'],['Credit box','no test covers this']],
+  opt:[['Ask for subordination','Meridian agrees to sit behind. Adds two weeks.'],
+       ['Size the facility to pay it off','Changes the ask and the economics.'],
+       ['Pass on the deal','Second position is outside what this fund does.']]},
+ prec:{lab:'three prior deals',at:200,st:'con',
+  src:[['precedent-concentration.memo','3 deals above the ceiling','prec']],
+  ck:[['deals_matched','3'],['same_committee','yes'],['pattern_extracted','yes']],
+  say:'Approved twice where the contract could not be exited early. Declined once where it could. Given §9.3, this resembles the one you declined.'},
+ spotcheck:{lab:'spot check',at:236,st:'con',
+  src:[['billing-export.csv','gross margin · recomputed 74.1%','bill'],
+       ['bank-stmts-apr-jul.pdf','closing cash · recomputed $9,140,220','bank']],
+  ck:[['sampled_from','28 unreviewed figures'],['selection','random, weighted by consequence'],
+      ['both_reproduce','pass']],
+  calc:['SUM(revenue) - SUM(cogs) / SUM(revenue)','74.1%','billing-export.csv'],
+  say:'You are not going to check 28 figures and you should not. So two are pulled at random, weighted toward the ones that feed a test. If a sampled figure fails, I stop trusting the whole batch and surface all 28. This is how audit works and it is the only honest answer to a set you cannot read.'},
+ prior:{lab:'what I remember',at:172,st:'con',
+  src:[['40 prior deals, this quarter','your own runs, not the company\u2019s','prec']],
+  ck:[['deals_indexed','40'],['relevant_here','3'],['learned_from_you','2 behaviours']],
+  say:'Meridian appears on one deal in three of yours. You subordinated twice and passed once. Separately, you have opened the MSA yourself on all 40, so I read it and stopped flagging the routine clauses. That is why §9.3 is the only contract item I raised.'},
+ coc:{lab:'§9.3 change of control',at:130,st:'con',
+  src:[['msa-topaccount.pdf','§9.3 verbatim','msa']],
+  ck:[['extracted_verbatim','pass'],['in_original_task','false']],
+  say:'Found while confirming concentration. If Northwind is acquired, 31% of ARR can leave on 60 days notice.',
+  opt:[['Springing covenant','Facility amortises early if that customer gives notice. This is what Cortlandt got.'],
+       ['Argue it as immaterial','A change of control is unlikely inside the facility term.'],
+       ['Treat it as disqualifying','This is how Halyard was declined.']]}};
+
+/* ═══════════════ OPERATION STAGE ═══════════════
+   Each operation draws its own shape. The motion identifies the stage. */
+const GOLD='#8E6A26',BLUE='#33407A',FAINT='#D3CCBA',STOP='#9A462A',INK='#191811',OK='#3D6647';
+let cv,ctx,W,H,raf=0;
+function initCv(){
+  cv=document.getElementById('opcv'); if(!cv)return;
+  ctx=cv.getContext('2d');const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+}
+function opNow(){
+  if(T<8) return['plan','structuring the memo'];
+  if(T<20) return['recall','what I know from your last 40 deals'];
+  if(T>=204&&T<226&&!decided.burn) return['wait','stopped, waiting on you'];
+  if(T>=226&&T<236) return['prop','propagating your decision'];
+  if(T>=272&&T<300) return['answer','the partner is asking'];
+  if(T>=236) return['eval','running the credit box'];
+  if(T>=86&&T<98) return['xfail','two sources disagree'];
+  if(T>=56&&T<66) return['xpass','cross checking sources'];
+  if(T>=100&&T<112) return['empty','searching for a second source'];
+  if(T>=120&&T<134) return['find','reading beyond the task'];
+  if(T>=134&&T<162) return['fetch','SEC EDGAR, Delaware registry, UCC'];
+  if(T>=162&&T<182) return['stack','where this facility would sit'];
+  if(T>=182&&T<204) return['prec','searching your own memos'];
+  const d=DOCS.find(x=>x.t1&&T>=x.t0&&T<x.t1);
+  if(d) return['read','extracting · '+d.n];
+  return['idle','between steps'];
+}
+function paint(ts){
+  raf=requestAnimationFrame(paint);
+  if(!ctx)return;
+  const a=ts/1000, [op]=opNow();
+  ctx.clearRect(0,0,W,H);
+  const P=(x,y,r,c,al)=>{ctx.globalAlpha=al==null?1:al;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();ctx.globalAlpha=1};
+  const L=(x1,y1,x2,y2,c,w,al)=>{ctx.globalAlpha=al==null?1:al;ctx.strokeStyle=c;ctx.lineWidth=w||1;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.globalAlpha=1};
+  const R=(x,y,w,h,c,al)=>{ctx.globalAlpha=al==null?1:al;ctx.fillStyle=c;ctx.fillRect(x,y,w,h);ctx.globalAlpha=1};
+  const TX=(t,x,y,c,s,al)=>{ctx.globalAlpha=al==null?1:al;ctx.fillStyle=c;
+    ctx.font=(s||10)+'px ui-monospace,Menlo,monospace';ctx.textAlign='center';ctx.fillText(t,x,y);ctx.globalAlpha=1};
+
+  switch(op){
+  /* PLAN: a document skeleton assembling section by section */
+  case'plan':{const k=(a*.5)%1.6;
+    for(let i=0;i<6;i++){const y=H*.16+i*13,born=k>i*.2,e=Math.min(1,Math.max(0,(k-i*.2)*4));
+      R(W*.22,y,W*.14*e,3,born?GOLD:FAINT,born?.9:.2);
+      R(W*.38,y+.5,W*.4*e,2,born?INK:FAINT,born?.35:.12);}
+    L(W*.18,H*.12,W*.18,H*.86,FAINT,1,.5);break;}
+
+  /* ANSWER: three challenges, two of which the record settles by itself */
+  case'answer':{const k=(a*.45)%2.2;
+    P(W*.16,H*.5,5,INK);TX('partner',W*.16,H*.24,FAINT,9);
+    P(W*.84,H*.5,5,FAINT,.7);TX('you',W*.84,H*.24,FAINT,9);
+    ctx.setLineDash([3,5]);L(W*.16,H*.5,W*.84,H*.5,FAINT,1,.35);ctx.setLineDash([]);
+    R(W*.44,H*.34,W*.12,H*.32,'#F5F9F5',.9);
+    ctx.strokeStyle=OK;ctx.globalAlpha=.5;ctx.strokeRect(W*.44,H*.34,W*.12,H*.32);ctx.globalAlpha=1;
+    TX('record',W*.5,H*.24,OK,9);
+    [0,1,2].forEach(i=>{const ph=Math.min(1,Math.max(0,(k-i*.3)*1.6));
+      if(ph<=0)return;
+      if(i<2){const x=W*.16+(W*.34)*Math.min(1,ph*2);
+        P(x,H*.42+i*16,3,ph>.5?OK:BLUE);
+        if(ph>.55){const bx=W*.5-(W*.34)*Math.min(1,(ph-.55)*3);P(bx,H*.42+i*16,3,OK)}}
+      else{const x=W*.16+(W*.68)*ph;P(x,H*.66,3.4,STOP)}});
+    if(k>1.4)TX('2 answered by the record · 1 is yours',W*.5,H*.92,INK,9);break;}
+
+  /* RECALL: forty prior runs, three of which are relevant to this one */
+  case'recall':{const k=(a*.5)%2;
+    for(let i=0;i<40;i++){const x=W*.1+(i%20)*(W*.8/19), y=H*.32+Math.floor(i/20)*16;
+      const hot=[7,19,33].includes(i), on=k>.6&&hot;
+      P(x,y,on?3.4:1.8,on?BLUE:FAINT,on?1:.3);
+      if(on){ctx.strokeStyle=BLUE;ctx.globalAlpha=.3;ctx.lineWidth=1;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(W*.5,H*.74);ctx.stroke();ctx.globalAlpha=1}}
+    if(k>.6)P(W*.5,H*.74,4,BLUE);
+    TX(k>.6?'3 of 40 are relevant':'40 prior deals',W*.5,H*.92,k>.6?BLUE:FAINT,9);break;}
+
+  /* READ: a page with a band moving down it, values lifting out to the right */
+  case'read':{const d=DOCS.find(x=>x.t1&&T>=x.t0&&T<x.t1);
+    const p=d?(T-d.t0)/(d.t1-d.t0):0, by=H*.14+p*H*.68;
+    for(let i=0;i<11;i++){const y=H*.14+i*6.6,near=Math.abs(y-by)<7;
+      R(W*.14,y,W*.34*(.55+((i*31)%40)/100),2.5,near?GOLD:FAINT,near?1:.45);}
+    R(W*.12,by-1,W*.42,2,GOLD,.85);
+    P(W*.12,by,2.6,GOLD);P(W*.54,by,2.6,GOLD);
+    const lifted=Math.floor(p*3);
+    for(let i=0;i<3;i++){if(i>=lifted)continue;
+      const yy=H*.28+i*20, o=Math.min(1,(p*3-i)*2);
+      L(W*.56,by,W*.66,yy,GOLD,1,.25*o);
+      R(W*.66,yy-6,W*.2,12,'#FCF9F0',o);
+      ctx.strokeStyle=GOLD;ctx.globalAlpha=.5*o;ctx.strokeRect(W*.66,yy-6,W*.2,12);ctx.globalAlpha=1;
+      R(W*.68,yy-2,W*.16*.7,2,GOLD,.8*o);}
+    break;}
+
+  /* CROSS CHECK PASS: two values slide together and merge */
+  case'xpass':{const k=Math.min(1,((a*.6)%2)/1.2);
+    const lx=W*.2+(W*.28)*k, rx=W*.8-(W*.28)*k, y=H*.5;
+    R(lx-24,y-9,48,18,'#F5F9F5',1);ctx.strokeStyle=OK;ctx.globalAlpha=.5;ctx.strokeRect(lx-24,y-9,48,18);ctx.globalAlpha=1;
+    R(rx-24,y-9,48,18,'#F5F9F5',1);ctx.strokeStyle=OK;ctx.globalAlpha=.5;ctx.strokeRect(rx-24,y-9,48,18);ctx.globalAlpha=1;
+    TX('8,412,000',lx,y+3.5,OK,9);TX('8,409,400',rx,y+3.5,OK,9);
+    if(k>.94){TX('0.03% apart · agree',W*.5,H*.84,OK,9);
+      ctx.strokeStyle=OK;ctx.globalAlpha=.35;ctx.beginPath();ctx.arc(W*.5,y,34,0,7);ctx.stroke();ctx.globalAlpha=1;}
+    else{L(lx+26,y,rx-26,y,FAINT,1,.5);}
+    TX('two sources',W*.5,H*.2,FAINT,9);break;}
+
+  /* CROSS CHECK FAIL: they converge, stop short, and the gap is measured */
+  case'xfail':{const k=Math.min(1,((a*.5)%2.4)/1.1);
+    const lx=W*.2+(W*.2)*k, rx=W*.8-(W*.2)*k, y=H*.48;
+    R(lx-24,y-9,48,18,'#FCF6F3',1);ctx.strokeStyle=STOP;ctx.globalAlpha=.55;ctx.strokeRect(lx-24,y-9,48,18);ctx.globalAlpha=1;
+    R(rx-24,y-9,48,18,'#FCF6F3',1);ctx.strokeStyle=STOP;ctx.globalAlpha=.55;ctx.strokeRect(rx-24,y-9,48,18);ctx.globalAlpha=1;
+    TX('380,000',lx,y+3.5,STOP,9);TX('421,300',rx,y+3.5,STOP,9);
+    if(k>.9){const g=(a*3)%1;
+      ctx.setLineDash([3,3]);L(lx+26,y,rx-26,y,STOP,1,.6);ctx.setLineDash([]);
+      L(lx+26,y-7,lx+26,y+7,STOP,1.4);L(rx-26,y-7,rx-26,y+7,STOP,1.4);
+      TX('10.9% apart',W*.5,y-14,STOP,9);
+      TX('will not pick one',W*.5,H*.86,STOP,9,.5+Math.sin(a*3)*.3);}
+    break;}
+
+  /* EMPTY: a sweep across an empty field that returns nothing */
+  case'empty':{const k=(a*.42)%1.8;
+    for(let i=0;i<7;i++)for(let j=0;j<12;j++){
+      const x=W*.14+j*(W*.72/11), y=H*.2+i*10;
+      P(x,y,1.4,FAINT,.35);}
+    const sx=W*.14+((k%1))*W*.72;
+    L(sx,H*.14,sx,H*.78,STOP,1.2,.55);
+    if(k>1.1)TX('no second source',W*.5,H*.92,STOP,9);
+    else TX('searching 9 files',W*.5,H*.92,FAINT,9);break;}
+
+  /* FIND: reading past the task, one line lights up off to the side */
+  case'find':{const k=(a*.4)%2;
+    for(let i=0;i<10;i++){const y=H*.16+i*7.4, task=i<6;
+      R(W*.14,y,W*.4*(.5+((i*23)%40)/100),2.5,task?FAINT:(k>1?GOLD:FAINT),task?.4:(k>1?1:.3));}
+    if(k>1.05){const o=Math.min(1,(k-1.05)*3);
+      const y=H*.16+8*7.4;
+      L(W*.56,y,W*.68,y,GOLD,1,.5*o);
+      R(W*.68,y-8,W*.2,16,'#FCF9F0',o);
+      ctx.strokeStyle=GOLD;ctx.globalAlpha=.6*o;ctx.strokeRect(W*.68,y-8,W*.2,16);ctx.globalAlpha=1;
+      TX('§9.3',W*.78,y+3,GOLD,9,o);
+      TX('outside the task',W*.5,H*.93,GOLD,9,o);}
+    else TX('reading for concentration',W*.5,H*.93,FAINT,9);
+    break;}
+
+  /* WAIT: the run held, a pulse going out and nothing returning */
+  case'wait':{P(W*.24,H*.5,5,INK);P(W*.76,H*.5,5,FAINT,.8);
+    ctx.setLineDash([3,5]);L(W*.24,H*.5,W*.76,H*.5,FAINT,1,.5);ctx.setLineDash([]);
+    const r=(a*.55)%1;
+    ctx.strokeStyle=STOP;ctx.globalAlpha=(1-r)*.55;ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(W*.76,H*.5,5+r*22,0,7);ctx.stroke();ctx.globalAlpha=1;
+    for(let i=0;i<2;i++)R(W*.2+i*10,H*.72,6,10,STOP,.5);
+    TX('2 items held',W*.5,H*.92,STOP,9);break;}
+
+  /* PROPAGATE: one change washing through dependent figures */
+  case'prop':{const k=(a*.7)%1.7;
+    const nodes=[[W*.2,H*.5],[W*.42,H*.28],[W*.42,H*.72],[W*.64,H*.5],[W*.84,H*.32],[W*.84,H*.68]];
+    const edges=[[0,1],[0,2],[1,3],[2,3],[3,4],[3,5]];
+    edges.forEach(([i,j])=>L(nodes[i][0],nodes[i][1],nodes[j][0],nodes[j][1],FAINT,1,.5));
+    nodes.forEach((n,i)=>{const d=[0,1,1,2,3,3][i]*.28, on=k>d;
+      P(n[0],n[1],on?4.4:3.4,on?BLUE:FAINT,on?1:.5);
+      if(on&&k-d<.3){ctx.strokeStyle=BLUE;ctx.globalAlpha=(1-(k-d)/.3)*.5;ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.arc(n[0],n[1],5+(k-d)*30,0,7);ctx.stroke();ctx.globalAlpha=1;}});
+    TX('burn → runway → 4 figures',W*.5,H*.93,BLUE,9);break;}
+
+  /* EVAL: nine tests resolving, two failing */
+  case'eval':{const k=((a*.55)%2.4)*9, bad=[0,1];
+    for(let i=0;i<9;i++){const x=W*.14+i*(W*.72/8), on=k>i, f=bad.includes(i);
+      R(x-7,H*.32,14,H*.3,on?(f?'#FCF6F3':'#F5F9F5'):'#F5F2EA',1);
+      ctx.strokeStyle=on?(f?STOP:OK):FAINT;ctx.globalAlpha=on?.7:.3;
+      ctx.strokeRect(x-7,H*.32,14,H*.3);ctx.globalAlpha=1;
+      if(on&&!f){L(x-3,H*.47,x-1,H*.51,OK,1.6);L(x-1,H*.51,x+4,H*.42,OK,1.6);}
+      if(on&&f){L(x-3.5,H*.42,x+3.5,H*.52,STOP,1.6);L(x+3.5,H*.42,x-3.5,H*.52,STOP,1.6);}}
+    TX('credit-box-gold-v3',W*.5,H*.22,FAINT,9);
+    if(k>9)TX('7 pass · 2 exceptions',W*.5,H*.86,INK,9);break;}
+
+  /* FETCH: leaving the closed room for the public record */
+  case'fetch':{const k=(a*.4)%2;
+    ctx.setLineDash([2,4]);ctx.strokeStyle=FAINT;ctx.globalAlpha=.6;ctx.lineWidth=1;
+    ctx.strokeRect(W*.08,H*.22,W*.28,H*.56);ctx.globalAlpha=1;ctx.setLineDash([]);
+    TX('data room',W*.22,H*.16,FAINT,9);
+    for(let i=0;i<4;i++)R(W*.12+i*13,H*.4,7,H*.22,FAINT,.4);
+    ctx.strokeStyle=GOLD;ctx.globalAlpha=.75;ctx.lineWidth=1.4;
+    ctx.strokeRect(W*.64,H*.22,W*.28,H*.56);ctx.globalAlpha=1;
+    TX('public record',W*.78,H*.16,GOLD,9);
+    const tv=Math.min(1,k),x=W*.38+(W*.24)*tv;
+    ctx.setLineDash([3,4]);L(W*.38,H*.5,W*.62,H*.5,FAINT,1,.45);ctx.setLineDash([]);
+    P(x,H*.5,3.6,GOLD);
+    for(let i=1;i<4;i++)P(x-i*7,H*.5,2.2,GOLD,.3-i*.06);
+    if(k>1.1){const o=Math.min(1,(k-1.1)*3);
+      for(let i=0;i<3;i++)R(W*.68+i*14,H*.4,9,H*.22,i===1?STOP:GOLD,(i===1?.9:.45)*o);
+      TX(T>=160?'3 filings':'searching',W*.78,H*.92,STOP,9,o);}
+    break;}
+
+  /* STACK: the capital structure redrawn with someone already ahead of you */
+  case'stack':{const k=(a*.45)%2.2;
+    const bars=[['Meridian · blanket lien',STOP,1],['this facility · $6.0M',GOLD,0],['equity',FAINT,0]];
+    bars.forEach((b,i)=>{
+      const born=k>i*.4, e=Math.min(1,Math.max(0,(k-i*.4)*3));
+      const y=H*.26+i*20, w=(W*.5)*e;
+      R(W*.24,y,w,14,b[1],born?(i===0?.85:.5):0);
+      ctx.strokeStyle=b[1];ctx.globalAlpha=born?.7:0;ctx.strokeRect(W*.24,y,w,14);ctx.globalAlpha=1;
+      TX(b[0],W*.24+w/2,y+9.5,i===0?'#FFF':INK,8.5,born?(i===0?1:.85):0);
+      if(i===0&&born){TX('senior',W*.24-24,y+9.5,STOP,8,1)}});
+    if(k>1.2)TX('you would be second',W*.5,H*.9,STOP,9,Math.min(1,(k-1.2)*3));
+    break;}
+
+  /* PRECEDENT: the firm's own prior decisions sorting into approved and declined */
+  case'prec':{const k=(a*.45)%2.2;
+    TX('approved',W*.26,H*.18,OK,9);TX('declined',W*.74,H*.18,STOP,9);
+    L(W*.5,H*.24,W*.5,H*.8,FAINT,1,.4);
+    [[0,'27%'],[1,'34%'],[0,'24%']].forEach((d,i)=>{
+      const born=k>i*.34,e=Math.min(1,Math.max(0,(k-i*.34)*3));
+      const sx=W*.5,tx=d[0]?W*.74:W*.26,x=sx+(tx-sx)*e,y=H*.36+i*14;
+      R(x-18,y-6,36,12,d[0]?'#FCF6F3':'#F5F9F5',born?1:0);
+      ctx.strokeStyle=d[0]?STOP:OK;ctx.globalAlpha=born?.6:0;ctx.strokeRect(x-18,y-6,36,12);ctx.globalAlpha=1;
+      TX(d[1],x,y+3,d[0]?STOP:OK,8.5,born?1:0);});
+    if(k>1.3)TX('this one resembles the decline',W*.5,H*.92,STOP,9,Math.min(1,(k-1.3)*3));
+    break;}
+
+  default:{L(W*.14,H*.5,W*.86,H*.5,FAINT,1,.5);
+    P(W*.14+((a*.2)%1)*W*.72,H*.5,3,GOLD);}
+  }
+}
+raf=requestAnimationFrame(paint);
+
+/* section map: each memo section carries the state of its weakest claim */
+const SECS=[['ask','The ask',12,[]],['co','Company',50,['arr','growth','lead','ndr','round']],
+ ['cash','Cash and burn',74,['burn','runway']],['risk','Key risks',130,['conc','coc','lien','ndr','round']],
+ ['prec','Precedent',200,['prec','prior']],['rec','Recommendation',240,[]],['ic','IC pre read',272,[]]];
+const RANK={pend:0,ver:1,con:2,cfl:3,uns:4};
+/* measured against the last 214 memos this firm produced, where an analyst's own
+   figure exists to compare against. This is the accuracy half of the metric. */
+const CAL={
+ recompute:[312,315,'recomputed from a raw export'],
+ doc:[188,201,'read from a source document'],
+ deck:[41,53,'taken from a deck or a narrative'],
+ public:[96,96,'read from a public filing'],
+ firm:[74,77,'matched from your own prior memos']};
+function calOf(id){return {spotcheck:'recompute',arr:'recompute',growth:'recompute',conc:'recompute',runway:'recompute',
+ burn:'deck',ndr:'deck',lead:'doc',coc:'doc',lien:'public',prec:'firm',prior:'firm',round:'public'}[id]}
+function calPct(k){const c=CAL[k];return Math.round(c[0]/c[1]*100)}
+/* what each figure feeds, and how close that test sits to its threshold.
+   uncertainty says where I am weak. this says what being wrong would cost. */
+const FEEDS={
+ arr:['facility to ARR ceiling 1.0x','0.71x','29%','wide'],
+ growth:['growth floor 40%','61%','52%','wide'],
+ burn:['burn multiple ceiling 1.5x','2.4x','breached','failing'],
+ ndr:['NRR step up trigger 110%','112%','2pp','tight'],
+ round:['sponsor support test','Series B size','disputed','tight'],
+ conc:['concentration ceiling 20%','31%','breached','failing'],
+ runway:['runway floor 18 months','26mo','44%','wide'],
+ lien:['no test covers this','second position','none','uncovered'],
+ lead:['institutional lead required','present','pass','wide'],
+ coc:['no test covers this','60 day exit','none','uncovered'],
+ prec:['committee pattern','2 of 3 approved','n/a','wide']};
+const RISKW={failing:0,uncovered:1,tight:2,wide:3};
+function consequence(id){return FEEDS[id]||['not tied to a test','','','wide']}
+function secState(ids){
+  const live=ids.filter(i=>T>=CL[i].at);
+  if(!live.length)return 'ver';
+  return live.map(i=>decided[i]||CL[i].st).sort((a,b)=>RANK[b]-RANK[a])[0];
+}
+function gutter(){
+  return `<div class="gut">${SECS.map(x=>{
+    const live=T>=x[2], st=live?secState(x[3]):'pend';
+    return `<button class="gs ${live?st:'off'}" data-id="${x[0]}" data-sec="${x[3].join(' ')}"
+      onmouseenter="liteSec('${x[3].join(' ')}')" onmouseleave="lite(null)" onclick="jump('${x[0]}')">
+      <span>${x[1]}</span></button>`}).join('')}</div>`;
+}
+function lite(id){
+  document.querySelectorAll('.c[data-claim],.gs[data-sec],.f[data-doc]').forEach(e=>e.classList.remove('lit','dim'));
+  if(!id)return;
+  const el=document.querySelector(`.c[data-claim="${id}"]`); if(!el)return;
+  const docs=(el.dataset.docs||'').split(' ').filter(Boolean);
+  el.classList.add('lit');
+  docs.forEach(d=>{const t=document.querySelector(`.f[data-doc="${d}"]`); if(t)t.classList.add('lit')});
+  document.querySelectorAll('.gs[data-sec]').forEach(g=>{
+    if((g.dataset.sec||'').split(' ').includes(id))g.classList.add('lit')});
+}
+function liteSec(ids){
+  document.querySelectorAll('.c[data-claim]').forEach(e=>e.classList.remove('lit','dim'));
+  const set=ids.split(' ').filter(Boolean);
+  document.querySelectorAll('.c[data-claim]').forEach(e=>{
+    e.classList.add(set.includes(e.dataset.claim)?'lit':'dim')});
+}
+function liteDoc(d){
+  document.querySelectorAll('.c[data-claim]').forEach(e=>{
+    e.classList.add((e.dataset.docs||'').split(' ').includes(d)?'lit':'dim')});
+}
+function alignGutter(){
+  const wrap=document.querySelector('.memowrap'); if(!wrap)return;
+  const memo=wrap.querySelector('.memo'); if(!memo)return;
+  const base=memo.getBoundingClientRect();
+  SECS.forEach(x=>{
+    const pill=document.querySelector(`.gs[data-id="${x[0]}"]`);
+    const head=document.getElementById('sec-'+x[0]);
+    if(!pill)return;
+    if(!head){pill.style.height='10px';pill.style.opacity='.25';return}
+    const r=head.getBoundingClientRect();
+    const next=SECS[SECS.indexOf(x)+1];
+    const nh=next?document.getElementById('sec-'+next[0]):null;
+    const end=nh?nh.getBoundingClientRect().top:base.bottom;
+    pill.style.opacity='';
+    pill.style.height=Math.max(12,end-r.top-4)+'px';
+    pill.style.marginTop=(SECS.indexOf(x)===0?Math.max(0,r.top-base.top):0)+'px';
+  });
+}
+function jump(id){const el=document.getElementById('sec-'+id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ═══════════════ MEMO ═══════════════ */
+function memo(){
+  const P=[];
+  P.push(`<h2>Northwind Systems</h2><div class="mt">Concept memo · growth facility · 16 Aug</div>`);
+  if(T>=12)P.push(`<div id="sec-ask" class="mh bk">The ask</div><p class="bk">$6.0M growth facility, 36 months, interest only for twelve. 0.71x current ARR.</p>`);
+  if(T>=50)P.push(`<div id="sec-co" class="mh bk">Company</div><p class="bk">Infrastructure monitoring for mid market engineering teams. Contracted ARR of ${cc('arr','$8.4M')} at 31 July, growing ${cc('growth','61%')} year on year. Gross margin 74%.${T>=64?` Backed by an ${cc('lead','institutional lead')} with pro rata rights.`:''}${T>=158?` The ${cc('round','Series B')} is reported as $24M, though the Form D shows $18.5M sold against a $24M offering.`:''}${T>=104?` The company reports ${cc('ndr','112% net dollar retention')}.`:''}</p>`);
+  if(T>=74)P.push(`<div id="sec-cash" class="mh bk">Cash and burn</div><p class="bk">Cash of $9.14M against monthly net burn of ${cc('burn','$420k')}. On the facility this gives ${T>=234?cc('runway','26 months'):'<span class="c pend">pending</span>'} of post draw runway.</p>`);
+  if(T>=130)P.push(`<div id="sec-risk" class="mh bk">Key risks</div><ul class="bk">
+    <li><b>Concentration.</b> Top account ${cc('conc','31%')} of ARR against a 20% ceiling.</li>
+    <li><b>Contract fragility.</b> ${cc('coc','§9.3')} lets that customer exit on 60 days notice if Northwind is acquired.</li>
+    ${T>=158?`<li><b>Round size does not reconcile.</b> The ${cc('round','Form D')} shows $18.5M sold against a $24M offering. If the round was undersubscribed, the sponsor support argument is weaker than the deck implies.</li>`:''}
+    ${T>=164?`<li><b>Existing secured debt.</b> A ${cc('lien','blanket lien')} in favour of Meridian Credit, filed 11 months ago and still active. This facility sits behind it.</li>`:''}
+    <li><b>Retention unverified.</b> The ${cc('ndr','112%')} figure could not be recomputed.</li>
+    ${mine.map((m,i)=>`<li><b>${m.t}.</b> <span class="c you" onclick="pkMine(${i})">${m.b}</span></li>`).join('')}
+    </ul>
+    <button class="addread" onclick="startDraft()">+ add what only you know</button>`);
+  if(T>=200)P.push(`<div id="sec-prec" class="mh bk">How we decided this before</div>
+    <p class="bk">${cc('prior','Across your last 40 deals')} Meridian has come up on a third of them, and you subordinated twice. ${cc('prec','Three prior deals')} came to this committee above the concentration ceiling. Two approved where the contract could not be exited early, one declined where it could. Given §9.3, this resembles the decline.</p>`);
+  if(T>=272)P.push(`<div id="sec-ic" class="mh bk">IC pre read · Thursday</div>
+    <div class="qa bk"><div class="qh"><span>R. Okafor</span><span class="ch g">answered by the record</span></div>
+      <p>Is the 61% off a clean base, or are we annualising a good quarter?</p>
+      <div class="an">Recomputed across 24 months of the billing export, not annualised. The deck figure of 64% was measured from a trough month and was not used.</div></div>
+    ${T>=280?`<div class="qa bk"><div class="qh"><span>R. Okafor</span><span class="ch g">answered by the record</span></div>
+      <p>Where is the burn number from? I have $380k in my head.</p>
+      <div class="an">Both are in the record. Bank statements give $421k, the deck gives $380k and does not define net burn. You took the conservative one, which is what makes runway 26 months rather than 29.</div></div>`:''}
+    ${T>=284?`<div class="qa bk stop"><div class="qh"><span>R. Okafor</span><span class="ch r">needs you</span></div>
+      <p>I am not taking 112% on a pitch deck. Does the concentration risk get worse if that number is soft?</p>
+      <div class="an">Not answerable from the record. How two exceptions compound is a judgement, and it is yours. Everything either figure rests on is attached.</div></div>`:''}`);
+  if(T>=240)P.push(`<div id="sec-rec" class="mh bk">Recommendation</div><p class="bk">Proceed subject to the cohort file and a subordination discussion with Meridian. Two credit box exceptions, and one risk no test covers.</p>`);
+  if(T<246&&T>=12)P.push(`<p class="wr">${T<50?'company':T<74?'cash and burn':T<130?'reading contracts':T<164?'checking public record':T<200?'searching your memos':'recommendation'}<span class="cr"></span></p>`);
+  return `<div class="memowrap">${gutter()}<div class="memo">${P.join('')}</div></div>`;
+}
+function cc(id,tx){
+  const k=CL[id]; let st=T>=k.at?(decided[id]||k.st):'pend';
+  const fresh=T>=k.at&&T<k.at+2.5?' land':'';
+  const pr=(id==='runway'&&T>=234&&T<237)?' prop':'';
+  const src=(k.src||[]).map(x=>x[2]).join(' ');
+  return `<span class="c ${st}${sel===id?' sel':''}${fresh}${pr}" data-claim="${id}" data-docs="${src}"
+    role="button" tabindex="0" aria-label="${k.lab}, ${st==='uns'?'unsupported':st==='cfl'?'sources conflict':st==='con'?'you confirmed':st==='pend'?'pending':'verified'}"
+    onfocus="lite('${id}')" onblur="lite(null)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pk('${id}')}"
+    onmouseenter="lite('${id}')" onmouseleave="lite(null)" onclick="pk('${id}')">${tx}</span>`;
+}
+function pk(id){if(T<CL[id].at)return;sel=id;playing=false;draw()}
+
+/* ═══════════════ SOURCE VIEWER ═══════════════ */
+function openV(docId,hitIdx){
+  if(uiOn)requestAnimationFrame(drawPins);
+  requestAnimationFrame(()=>trapFocus(true));
+  openDoc=docId; playing=false;
+  const d=DOCS.find(x=>x.id===docId)||DOCS[0];
+  document.getElementById('ov').classList.add('on');
+  document.getElementById('viewer').innerHTML=`
+    <div class="vnav">
+      ${['room','public','firm'].map(c=>`<div class="h">${CLS[c][0]}</div>`+
+        DOCS.filter(x=>x.cls===c).map(x=>
+          `<button class="${x.id===docId?'on':''}" onclick="openV('${x.id}')">${x.n}</button>`).join('')).join('')}
+    </div>
+    <div class="vmain">
+      <div class="vtop"><b>${d.n}</b>
+        <span class="ch ${d.cls==='public'?'a':d.cls==='firm'?'b':'g'}">${CLS[d.cls][0]}</span>
+        <span class="ch ${d.gap?'r':'g'}">${d.gap?'not provided':'read at t+'+(d.t0||0)+'s'}</span>
+        <button class="x" onclick="closeV()">×</button></div>
+      <div class="vbody">${
+        d.kind==='gap'
+        ? `<div class="sheet"><div class="ttl">Not in the data room</div>
+           <p>Requested 16 Aug. Without it, net dollar retention cannot be recomputed and one credit box test has no input.</p></div>`
+        : `<div class="sheet"><div class="ttl">${d.ttl}</div>${
+            d.kind==='table'
+            ? d.rows.map((r,i)=>`<div class="rw ${i===d.hit?'hit':''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')
+            : d.para.map(p=>`<p>${p}</p>`).join('')}</div>`}
+      </div>
+      <div class="vfoot"><span class="k">${d.cls}</span>
+        <span>${CLS[d.cls][1]}</span>
+        <span style="margin-left:auto" class="k">cited by</span>
+        ${Object.keys(CL).filter(c=>CL[c].src.some(x=>x[2]===docId)&&T>=CL[c].at)
+          .map(c=>`<button class="cb" onclick="closeV();pk('${c}')">${CL[c].lab}</button>`).join('')||
+          '<span style="color:var(--faint)">nothing yet</span>'}</div>
+    </div>`;
+}
+let adj=null, calAdj=0;
+function openAdj(id){adj=id;playing=false;
+  requestAnimationFrame(()=>trapFocus(true));
+  const k=CL[id];
+  const L=DOCS.find(d=>d.id===k.src[0][2]), R=DOCS.find(d=>d.id===k.src[1][2]);
+  const pane=(d,side)=>`<div class="apane" id="ap-${side}">
+      <div class="ah2"><b>${d.n}</b><span class="ch ${d.cls==='public'?'a':'g'}">${CLS[d.cls][0]}</span></div>
+      <div class="asheet">
+        <div class="attl">${d.ttl}</div>
+        ${d.kind==='table'
+          ? d.rows.map((r,i)=>`<div class="rw ${i===d.hit?'hit':''}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')
+          : d.para.map(p=>`<p>${p}</p>`).join('')}
+      </div>
+      <button class="apick" onclick="pickSide('${id}','${side}')">Use this one</button>
+    </div>`;
+  document.getElementById('ov').classList.add('on');
+  document.getElementById('viewer').innerHTML=`<div class="adj">
+    <div class="atop"><b>Two sources disagree · ${k.lab}</b>
+      <span>Both are highlighted. Pick the one you would defend at committee.</span>
+      <button class="x" onclick="closeV()">×</button></div>
+    <div class="abody">${pane(L,'l')}<div class="agap"><div class="adelta">10.9%<span>apart</span></div></div>${pane(R,'r')}</div>
+    <div class="afoot">
+      <span class="k">what happens next</span>
+      <span>Your choice is recorded against my track record for figures taken from a deck. It is currently 41 of 53.</span>
+    </div>
+  </div>`}
+function pickSide(id,side){
+  decided[id]='con'; calAdj=1; adj=null; trapFocus(false);
+  if(T<226)T=226;
+  document.getElementById('ov').classList.remove('on');
+  sel=id; draw();
+  setTimeout(()=>{const b=document.querySelector('.cbar i'); if(b){b.style.width=calPct(calOf(id))+'%'}},60);
+}
+function trapFocus(on){
+  const ov=document.getElementById('ov');
+  document.querySelectorAll('.app').forEach(e=>{
+    if(on){e.setAttribute('inert','');e.setAttribute('aria-hidden','true')}
+    else{e.removeAttribute('inert');e.removeAttribute('aria-hidden')}});
+  if(on){const f=ov.querySelector('button');if(f)f.focus()}
+}
+function closeV(){adj=null;trapFocus(false);setTimeout(()=>{if(uiOn)drawPins()},30);openDoc=null;document.getElementById('ov').classList.remove('on')}
+
+/* ═══════════════ RENDER ═══════════════ */
+function counts(){let v=0,c=0,u=0,f=0;
+  Object.keys(CL).filter(k=>T>=CL[k].at).forEach(k=>{const s=decided[k]||CL[k].st;
+    s==='ver'?v++:s==='con'?c++:s==='uns'?u++:f++});
+  const named=v+c+u+f+mine.length;
+  const b=Math.max(0,Math.min(38-named,Math.floor(T/DUR*27)));
+  return[b+v,c,u,f,Math.min(38,b+named)]}
+
+const _last={};
+function put(id,html){const el=document.getElementById(id);
+  if(_last[id]===html)return false; _last[id]=html; el.innerHTML=html; return true}
+function draw(){
+  put('clk','t + '+Math.floor(T/60)+':'+String(Math.floor(T%60)).padStart(2,'0'));
+  put('cost',costNow());
+  const alert=T>=204&&T<226&&!decided.burn;
+  const s=T>=284?['n','needs you']:T>=262?['','circulated']:T>=246?['','held']:alert?['n','needs you']:['w','working'];
+  put('state',`<i class="pip ${s[0]}"></i>${s[1]}`);
+  document.getElementById('top').classList.toggle('alert',alert);
+  put('irow',alert?`<span class="ibg">stopped</span>
+    <div class="itx">Four things are mine to raise and yours to decide.
+      <span>a senior lien · a round that does not reconcile · a burn figure · a termination clause</span></div>
+    <button class="ibtn g" onclick="pk('round')">Series B</button>
+    <button class="ibtn g" onclick="pk('coc')">§9.3</button>
+    <button class="ibtn g" onclick="pk('lien')">The lien</button>
+    <button class="ibtn" onclick="pk('burn')">Start with burn</button>`:'');
+
+  const[v,c,u,f,tot]=counts();
+  put('led',tot===0
+    ?`<div class="l">Claim ledger</div><div class="lgs">nothing asserted</div>`
+    :`<div class="l">Claim ledger</div>
+      <div class="lg"><i style="background:var(--ok)"></i>recomputed <b class="tick">${v}</b></div>
+      <div class="lg"><i style="background:var(--blue)"></i>confirmed <b>${c}</b></div>
+      <div class="lg ${u?'hot':''}"><i style="background:var(--stop)"></i>unsupported <b>${u}</b></div>
+      <div class="lg"><i style="background:var(--gold)"></i>conflicting <b>${f}</b></div>
+      ${mine.length?`<div class="lg"><i style="background:var(--viol)"></i>yours <b>${mine.length}</b></div>`:''}
+      <div class="lgs">${tot} of 38 sourced</div>
+      ${T>=236?`<button class="spot" onclick="pk('spotcheck')">2 of 28 sampled for you</button>`:''}
+      <div class="rdy ${u||T<244?'no':'yes'}">${T<246?'still running':u?'not ready to circulate':'ready'}</div>`);
+
+  const[op,cap]=opNow();
+  const ags=AG.filter(a=>T>=a.t0).map(a=>{
+    const cls=a.lead?'lead':'sub', s=(a.td&&T>=a.td)?'done':'on';
+    return `<div class="s" style="border:0;padding:2px 0"><div class="rs" style="margin:0">
+      <i style="width:6px;height:6px;border-radius:50%;background:${s==='done'?'var(--ok)':'var(--gold)'};flex:none;display:block"></i>
+      <span style="${a.lead?'font-weight:650;color:var(--ink)':'color:var(--mid);padding-left:8px'}">${a.n}</span>
+      ${a.sp===1?'<span class="ch a">spawned itself</span>':a.sp===2?'<span class="ch a">left the data room</span>':''}
+      <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--faint)">${a.c||''}</span>
+    </div></div>`}).join('');
+
+  const grp=c=>DOCS.filter(d=>d.cls===c).map(d=>{
+    const now=d.t1&&T>=d.t0&&T<d.t1, read=d.t1&&T>=d.t1, unseen=d.t0>T&&d.t1;
+    return `<div class="f k-${c} ${d.gap?'gap':''} ${now?'now':''} ${read?'read':''} ${unseen?'soon':''}"
+      data-k="${d.k}" data-doc="${d.id}" title="${d.n}"
+      onmouseenter="liteDoc('${d.id}')" onmouseleave="lite(null)" onclick="openV('${d.id}')"><i></i></div>`}).join('');
+  const files=['room','public','firm'].map(c=>{
+    const any=DOCS.some(d=>d.cls===c&&(!d.t0||T>=d.t0));
+    return `<div class="grp ${any?'':'dim'}"><div class="gl k-${c}">${CLS[c][0]}
+      <span>${CLS[c][1]}</span></div><div class="rail">${grp(c)}</div></div>`}).join('');
+
+  const steps=ST.filter(x=>T>=x.t).slice(-12).reverse().map(x=>
+    `<div class="s ${x.hi||''}"><div class="cl"><span class="who" title="${AGN[x.a]}">${x.a}</span>${x.c}</div>
+     <div class="rs">${x.r}<span class="ch ${x.x[0]}" style="margin-left:auto">${x.x[1]}</span></div></div>`).join('');
+
+  const changed=put('L',
+    `<div class="lh">Now</div>
+     <div class="op"><canvas class="opcv" id="opcv"></canvas>
+       <div class="opft"><b>${op}</b><span>${cap}</span></div></div>
+     <div class="lh">Evidence</div>${files}
+     <div class="lh">Agents</div><div class="stream">${ags}</div>
+     <div class="lh">Execution</div><div class="stream">${steps}</div>`);
+  if(changed)initCv();
+
+  const C=document.getElementById('C');const keep=C.scrollTop;
+  const memoChanged=put('C',memo());
+  requestAnimationFrame(alignGutter);
+  if(playing&&memoChanged){const live=SECS.filter(x=>T>=x[2]&&T<x[2]+7).slice(-1)[0];
+    if(live){const el=document.getElementById('sec-'+live[0]);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}}
+  else if(!memoChanged)C.scrollTop=keep;
+
+  const show=sel!==null;
+  const anyR=show||drafting!==null||showMine!==null;
+  document.getElementById('grid').classList.toggle('side',anyR);
+  document.getElementById('tl').classList.toggle('n',anyR);
+  if(drafting!==null){
+    put('R',`<div class="rh"><b>Your read</b><button onclick="drafting=null;draw()">close</button></div>
+      <p class="say">I cannot check any of this. It goes in marked as yours, and it stays marked when the memo circulates.</p>
+      <div class="bl">What you know that no document says</div>
+      <textarea class="ta" id="ta">${SUGGEST[drafting][1]}</textarea>
+      <div class="bl">Or start from one of these</div>
+      ${SUGGEST.map((x,i)=>`<button class="opt ${i===drafting?'sel':''}" onclick="drafting=${i};draw()"><b>${x[0]}</b></button>`).join('')}
+      <button class="proceedbtn" onclick="commitMine()">Add to the memo as yours</button>`);
+  } else if(showMine!==null){
+    const m=mine[showMine];
+    put('R',`<div class="rh"><b>Your read</b><button onclick="showMine=null;draw()">close</button></div>
+      <span class="ch v">asserted by you</span>
+      <div class="bl">Source</div>
+      <div class="srcbtn" style="cursor:default"><span class="fi" style="background:#F2EFF7"><i style="background:var(--viol)"></i></span>
+        <span class="tx"><b>You, 16 Aug</b><span>not in any document</span></span></div>
+      <div class="bl">Checks</div>
+      <div class="vf"><span>recomputable</span><b class="f">no</b></div>
+      <div class="vf"><span>second_source</span><b class="f">none</b></div>
+      <div class="vf"><span>attributed</span><b class="p">to you, by name</b></div>
+      <div class="bl">Note</div>
+      <p class="say">I cannot verify this and I will not pretend to. It circulates attributed to you, which is the only thing that makes it worth anything to whoever reads it.</p>`);
+  } else if(show){const k=CL[sel],st=decided[sel]||k.st;
+    const L={ver:['verified','g'],con:['you confirmed','b'],uns:['unsupported','r'],cfl:['sources conflict','a']}[st];
+    put('R',`
+      <div class="rh"><b>${k.lab}</b><button onclick="sel=null;draw()">close</button></div>
+      <span class="ch ${L[1]}">${L[0]}</span>
+      <div class="bl">Sources</div>
+      ${k.src.map(x=>`<button class="srcbtn" onclick="openV('${x[2]}')">
+        <span class="fi"><i></i></span><span class="tx"><b>${x[0]}</b><span>${x[1]}</span></span>
+        <span class="go">open ›</span></button>`).join('')}
+      ${k.calc?`<div class="bl">The computation, not a description of it</div>
+        <div class="calc"><code>${k.calc[0]}</code>
+          <div class="calcrow"><span>${k.calc[2]}</span><b>${k.calc[1]}</b></div>
+          ${k.calc2?`<code style="margin-top:var(--s2)">${k.calc2[0]}</code>
+            <div class="calcrow"><span>${k.calc2[2]}</span><b>${k.calc2[1]}</b></div>`:''}
+          <button class="rerun" onclick="rerun(this)">Re-run against the file</button>
+          <div class="rr"></div>
+        </div>
+        <p class="tiny">I did not read this number. A deterministic engine computed it and I wrote down the result. If I had invented it, re-running would disagree.</p>`:''}
+      <div class="bl">Checks</div>
+      ${k.ck.map(x=>`<div class="vf"><span>${x[0]}</span><b class="${/pass|none|false/.test(x[1])?'p':'f'}">${x[1]}</b></div>`).join('')}
+      <div class="bl">What this figure decides</div>
+      ${(()=>{const f=consequence(sel);
+        return `<div class="feed ${f[3]}">
+          <div class="fl"><span>${f[0]}</span><b>${f[1]}</b></div>
+          <div class="fh">${f[3]==='failing'?'Already outside the box. This figure is the exception you have to argue.':
+            f[3]==='uncovered'?'No test covers this. If it matters, it matters because a person says so.':
+            f[3]==='tight'?'Headroom of '+f[2]+'. A small error here changes the answer.':
+            'Headroom of '+f[2]+'. You could be wrong here and the test still passes.'}</div>
+        </div>`})()}
+      <div class="bl">My track record on this kind of figure</div>
+      ${(()=>{const kk=calOf(sel),c=CAL[kk],pct=calPct(kk);
+        const worst=Object.keys(CAL).sort((a,b)=>calPct(a)-calPct(b))[0];
+        const moved=calAdj&&kk==='deck';
+        return `<div class="cal ${pct<85?'weak':''}">
+          <div class="cbar"><i style="width:${pct}%"></i></div>
+          <div class="cnum"><b>${pct}%</b><span>${c[2]}</span></div>
+          <div class="cfoot">${moved?`<b class="upd">Updated by your call · now ${c[0]+1} of ${c[1]+1}.</b> `:''}${c[0]} of ${c[1]} figures matched the analyst, across 214 prior memos.${
+            pct<85?` This is my weakest source class, so it is worth your time.`:
+                   ` Check it if you want to, but I would spend your time on ${CAL[worst][2]}.`}</div>
+        </div>`})()}
+      <div class="bl">Note</div><p class="say">${k.say}</p>
+      ${k.imp&&!decided[sel]?`<div class="imp" style="margin-top:var(--s5)"><b>If you take the bank figure</b>
+        ${k.imp.map(i=>`<div class="l"><span>${i[0]}</span><b>${i[1]}</b></div>`).join('')}</div>`:''}
+      ${k.src.length>1&&(decided[sel]||CL[sel].st)==='cfl'?
+        `<button class="adjbtn" onclick="openAdj('${sel}')">Put both documents side by side ›</button>`:''}
+      ${k.opt&&!decided[sel]?`<div class="bl">Your call</div>`+
+        k.opt.map(o=>`<button class="opt" onclick="dec('${sel}')"><b>${o[0]}</b><span>${o[1]}</span></button>`).join(''):''}
+      ${decided[sel]?`<div class="imp" style="margin-top:var(--s5)"><b>Propagated</b>
+        <div class="l"><span>Figures updated</span><b>4</b></div>
+        <div class="l"><span>Credit box re-run</span><b>yes</b></div></div>`:''}`);
+  }else put('R','');
+
+  document.getElementById('fill').style.width=(T/DUR*100)+'%';
+  put('marks',MARKS.map((m,i)=>{
+    const h=T>=m.t;
+    return `<div class="mk ${m.e?'ev':''} ${h?'hit':''}" style="left:${m.t/DUR*100}%"
+      onclick="event.stopPropagation();T=${m.t};playing=false;draw()"></div>
+      ${m.l?`<div class="ml ${m.e?'up':'dn'}${h?' hit':''}" style="left:${m.t/DUR*100}%">${m.l}</div>`:''}`}).join(''));
+  restagger();
+  const[nop,ncap]=opNow();
+  put('tlt',`<b>${nop==='idle'?'between steps':ncap.split(' · ')[0]}</b>${Math.floor(T)}s of ${DUR}s`);
+  const pb=document.getElementById('play');pb.textContent=playing?'❚❚':'▶';pb.classList.toggle('p',playing);
+  pb.style.setProperty('--p',(T/DUR*100).toFixed(1));
+
+  const nt=document.getElementById('note');nt.classList.toggle('on',notesOn);
+  ['now','src','ui'].forEach(x=>{const b=document.getElementById('tb-'+x);
+    if(b)b.classList.toggle('on',tab===x)});
+  put('nbody', tab==='now'?nf() : tab==='src'?srcBody() : uiBody());
+  if(mOn)drawM();
+  if(uiOn)requestAnimationFrame(drawPins);
+  function srcBody(){return `<h4>Where these numbers come from</h4>
+   <div class="cite"><b>Facility sizing, 0.5x to 1.0x ARR</b>
+     <span>Hercules Capital, Trinity Capital and TriplePoint Venture Growth size loans as a multiple of ARR in this range and peg covenants to it. Northwind is asking for 0.71x.</span></div>
+   <div class="cite"><b>NRR step up trigger at 110%</b>
+     <span>2026 performance based structures step the rate up 200 to 300bp when net revenue retention drops below 110%. Northwind claims 112%, which is 2pp of headroom on a figure that cannot be verified.</span></div>
+   <div class="cite"><b>Burn multiple ceiling 1.5x</b>
+     <span>Burn multiple has moved from a diligence metric to a hard covenant. Above 1.5x for two consecutive quarters the lender takes board observer rights. Northwind is at 2.4x.</span></div>
+   <div class="cite"><b>Minimum cash, 3 to 6 months tested monthly</b>
+     <span>Lenders open at six months of operating cash; three months with a cure period is the negotiated landing spot.</span></div>
+   <div class="cite"><b>Lien perfection as a closing condition</b>
+     <span>Hercules' own 10-K treats IP lien perfection as a critical closing condition. A prior blanket lien is not a footnote, it is a gate.</span></div>
+   <div class="cite"><b>Form D, Rule 506(b)</b>
+     <span>Filed with the SEC within 15 days of first sale and public on EDGAR immediately. It discloses the amount offered and the amount actually sold. A 2024 Lehigh study found over half of private issuers never file one, so its absence is evidence too.</span></div>
+   <div class="cite"><b>Delaware UCC-1 financing statements</b>
+     <span>Public at the Secretary of State. A blanket lien filed there is authoritative and the borrower has no say in whether you see it.</span></div>
+   <div class="cite dim"><b>Still assumed</b>
+     <span>The exact composition of your credit box, what arrives in your data room, and who signs off after this. I have used market practice as a stand in.</span></div>`}
+  function uiBody(){return `<h4>Nine decisions</h4><div class="cite"><span>They are marked on the interface itself. Each numbered ring outlines the region it describes.</span></div>`+
+    PINS.map(([sel,n,t])=>`<div class="cite tight"><b>${n} · ${t}</b></div>`).join('')}
+}
+function startDraft(){drafting=0;sel=null;showMine=null;playing=false;draw()}
+function commitMine(){const el=document.getElementById('ta');
+  const body=(el&&typeof el.value==='string'&&el.value.trim())||SUGGEST[drafting][1];
+  mine.push({t:SUGGEST[drafting][0],b:body,at:T});
+  drafting=null;showMine=mine.length-1;draw()}
+function pkMine(i){showMine=i;drafting=null;sel=null;playing=false;draw()}
+function rerun(b){const box=b.parentElement.querySelector('.rr');
+  b.disabled=true;b.textContent='running';
+  setTimeout(()=>{box.innerHTML=`<div class="ok">identical · 4,118 rows re-read · 240ms</div>`;
+    b.textContent='Re-run against the file';b.disabled=false},700)}
+function dec(id){decided[id]='con';if(T<234)T=234;sel=id;draw()}
+function tog(){if(T>=DUR)T=0;playing=!playing;draw()}
+function cyc(){speed=speed===1?2:speed===2?.5:1;document.getElementById('spd').textContent=speed+'×'}
+function scrub(e){const r=document.getElementById('track').getBoundingClientRect();
+  T=Math.max(0,Math.min(DUR,(e.clientX-r.left)/r.width*DUR));playing=false;draw()}
+let mOn=false;
+/* the analyst's clock, which is the only clock the firm cares about */
+function costNow(){
+  const human = T<246 ? Math.round(T/246*82) : 82;      /* minutes a person spent */
+  const mach  = Math.round(T/60);                        /* minutes the agent ran */
+  return `<span class="cl1">${human}m</span><span class="cl2">you</span>
+          <span class="cdiv"></span>
+          <span class="cl1">${mach}m</span><span class="cl2">agent</span>`;
+}
+function tm(){mOn=!mOn;document.getElementById('cost').classList.toggle('on',mOn);
+  document.getElementById('mpanel').classList.toggle('on',mOn);drawM()}
+function drawM(){
+  const decidedN=Object.keys(decided).length, open=openClaims().length;
+  const humanMin = T<246 ? Math.round(T/246*82) : 82;
+  put('mpanel',`<h4>What this is costing, and saving</h4>
+    <div class="mrow"><span>Analyst minutes, this deal</span><b>${humanMin}</b></div>
+    <div class="mbar"><i style="width:${Math.min(100,humanMin/360*100)}%"></i>
+      <em style="left:100%">by hand · 360m</em></div>
+    <div class="mnote">Six hours by hand on the last comparable. Most of that was assembling, not deciding.</div>
+
+    <div class="mrow"><span>Figures you personally checked</span><b>${decidedN + 2}</b></div>
+    <div class="mrow sub"><span>of 38 in the memo</span><b>${Math.round((decidedN+2)/38*100)}%</b></div>
+    <div class="mnote">The other 36 are recomputed and sampled. Not hidden, just not your problem.</div>
+
+    <div class="mrow"><span>Still open</span><b class="${open?'r':'g'}">${open}</b></div>
+    <div class="mrow"><span>IC rounds so far</span><b>${T>=284?'1':T>=262?'0':'not sent'}</b></div>
+    <div class="mnote">Three by hand is typical. Two of this round's three challenges were answered by the record.</div>
+
+    <div class="mdiv"></div>
+    <div class="mrow big"><span>Deals this quarter</span><b>41</b></div>
+    <div class="mnote">Twenty six in the same quarter last year, same headcount. Throughput is the number the firm buys.</div>`);
+}
+let uiOn=false;
+/* the decisions worth defending, anchored to the thing they describe */
+const PINS=[
+ ['.top','1','The chrome is a state machine','Calm while it works. It opens and carries the ask when it stops. The interrupt is not a modal.'],
+ ['.led','2','An answer, not a count','Ends in ready or not ready to circulate. The analyst asks can I send this, and a row of numbers never answers it.'],
+ ['.op','3','Each operation draws its own shape','Nine of them. Reading, cross checking, failing, finding. You name the stage without reading the caption.'],
+ ['.grp','4','Evidence grouped by who gave it to you','Data room is self reported. Public record is authoritative. Your firm is institutional. Different trust, different treatment.'],
+ ['.memo','5','State is carried in the artifact','Green recomputed, amber sources disagree, red no second source. Fluency is what lets a bad number through, so verified and unverified can never look alike.'],
+ ['.gut','6','The trust shape of the document','One pill per section, coloured by its weakest claim. Scan it and you know where the trouble is. Verification is a sweep, not a read.'],
+ ['.tl','7','Time is the axis, not navigation','One run, scrubbed. There are no pages, because an agent is a thing that happens over time.'],
+ ['.addread','8','The analyst asserts too','What they know that no document contains, marked as theirs, unverifiable, attributed by name. Without it the memo is not theirs.'],
+ ['.R','9','Consequence before calibration','What this figure decides, then how often I am right about this kind of figure. J and K order by both.']];
+let tab='now';
+function tp(){notesOn=!notesOn;document.getElementById('nb').classList.toggle('on',notesOn);
+  if(!notesOn){uiOn=false;drawPins()} else if(tab==='ui'){uiOn=true;drawPins()}
+  document.getElementById('note').classList.toggle('on',notesOn);draw()}
+function drawPins(){
+  const w=document.getElementById('pins');
+  const modalOpen=document.getElementById('ov').classList.contains('on');
+  w.classList.toggle('on',uiOn&&!modalOpen);
+  if(!uiOn||modalOpen){w.innerHTML='';return}
+  w.innerHTML=PINS.map(([sel,n,t,b],i)=>{
+    const el=document.querySelector(sel); if(!el)return '';
+    const r=el.getBoundingClientRect(); if(!r.width)return '';
+    const right=r.left>window.innerWidth*0.5;
+    const top=Math.min(window.innerHeight-180,Math.max(8,r.top+10));
+    return `<div class="ring" style="left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${Math.min(r.height,window.innerHeight)}px"></div>
+      <div class="pin ${right?'r':''}" style="left:${right?r.left-14:r.right-14}px;top:${top}px">
+        <span class="pn">${n}</span>
+        <div class="pc"><b>${t}</b><span>${b}</span></div>
+      </div>`}).join('');
+}
+addEventListener('resize',()=>{if(uiOn)drawPins()});
+
+
+function nf(){let h,p;
+ if(T<24){h='Time is the axis';p=`One run, scrubbed. Everything is derived from the playhead: which file is open, what the agents are doing, which sentences exist. <b>Drag backwards and the memo un-writes itself.</b>`}
+ else if(T<86){h='The stage tells you the operation';p=`The panel top left draws whatever is happening, and each operation has its own shape. Reading is a band moving down a page with values lifting out. Cross checking is two figures sliding together.<p><b>You should be able to name the stage without reading a word.</b></p>`}
+ else if(T<100){h='Two numbers that will not meet';p=`They converge, stop short, and the gap gets measured. 10.9% apart.<p>Then at t+68 it <b>adds a step to its own plan</b> to test whether capitalised payroll explains it, fails to close the question, and says so rather than picking one.</p>`}
+ else if(T<120){h='A search that returns nothing';p=`The sweep crosses an empty field. Retention exists in one document, written to sell the deal, with nothing to check it against.<p><b>Unsupported is not the same as wrong.</b> It writes the figure and marks it.</p>`}
+ else if(T<134){h='It read past the task';p=`Opened the MSA for the concentration number and kept reading. §9.3 lifts out of the page, off to the side, because it was <b>outside what it was asked to do.</b><p>The customer can exit on 60 days if Northwind is acquired. That changes what the 14 month term is worth.</p>`}
+ else if(T<164){h='It left the room';p=`Every document so far was handed over by the company. <b>Self reported evidence.</b> At t+134 it goes to the Delaware registry and the UCC filings, which nobody put in the data room.<p>It finds a blanket lien in favour of Meridian Credit, filed 11 months ago, still active. <b>This facility would sit behind it.</b> No credit box test covers that, which is exactly why a human needs to see it.</p>`}
+ else if(T<204){h='Your own memos are evidence';p=`Obin says the alpha lives in your firm's IP. This is that, made literal: three prior deals came to this committee above the concentration ceiling.<p>Two approved where the contract could not be exited early. One declined where it could. <b>Given §9.3, this one resembles the decline.</b> The agent is not recommending, it is showing the analyst how their own firm has reasoned before.</p>`}
+ else if(T<226){h='The interrupt is the chrome';p=`The bar is calm while it works and opens to carry the ask when it stops. Two items raised, neither decided.<p>The runway sentence stays pending. <b>It will not write a number that depends on a choice you have not made.</b></p>`}
+ else if(T<246){h='One decision washes through';p=`The graph animation is the propagation. Burn moves runway, runway moves four figures, the credit box test re-runs.<p><b>The memo is a projection of the claims</b>, so a decision propagates rather than requiring a rewrite.</p>`}
+ else if(T<262){h='The accuracy half of the metric';p=`Provenance says where a figure came from. It does not say whether the agent tends to be right.<p>So every claim carries <b>a measured track record for its kind of figure</b>, scored against 214 prior memos where an analyst's own number exists to compare against. Recomputed from a raw export: 99%. Taken from a deck: 77%.</p><p>That is what makes verification a sweep rather than a read. <b>J and K walk the open figures weakest source class first</b>, so the analyst spends their attention where the agent is measurably worst rather than where the document happens to put it.</p>`}
+ else if(T<284){h='The layer it was written to cross';p=`The partner did none of the work and will not open the data room. They challenge three figures.<p><b>Two are provenance questions and the record answers them without the analyst present.</b> One is a judgement about how two exceptions compound, and it correctly comes back to a person.</p>`}
+ else{h='Throughput is rounds, not drafting speed';p=`Three challenges, one round. A memo that answers its own first round moves in one pass instead of three, and the analyst spends the week on deal 42.<p><b>The tool cannot stop a bad number. It can stop one from looking like a good one</b>, and it can stop the same question being asked three times.</p>`}
+ return `<h4>${h}</h4><p>${p}</p>`}
+
+setInterval(()=>{if(!playing)return;T+=0.4*speed;
+  if(T>=DUR){T=DUR;playing=false}
+  if(T>=204&&T<226&&!decided.burn){T=204;playing=false}
+  draw()},100);
+function riskOf(id){return RISKW[consequence(id)[3]]*100 + calPct(calOf(id))}
+function openClaims(){return Object.keys(CL).filter(k=>T>=CL[k].at&&!decided[k]&&(['uns','cfl'].includes(CL[k].st)||['lien','coc'].includes(k)))
+  .sort((a,b)=>riskOf(a)-riskOf(b))}
+function nextOpen(d){const o=openClaims();if(!o.length)return;
+  const i=o.indexOf(sel);sel=o[(i+ (d>0?1:o.length-1) + (i<0?(d>0?0:1):0))%o.length];playing=false;draw()}
+addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeV();
+  if(e.key==='j'||e.key==='J'){nextOpen(1);return}
+  if(e.key==='k'||e.key==='K'){nextOpen(-1);return}
+  if(e.key===' '){e.preventDefault();tog()}
+  if(e.key==='ArrowRight'){T=Math.min(DUR,T+4);playing=false;draw()}
+  if(e.key==='ArrowLeft'){T=Math.max(0,T-4);playing=false;draw()}});
+addEventListener('resize',initCv);
+draw();
+</script>
+</body>
+</html>

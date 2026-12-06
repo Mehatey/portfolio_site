@@ -1,0 +1,157 @@
+{% comment %} Motion lab: the first version's drawings, live. Drawing code in assets/js/obin-ops.js. {% endcomment %}
+<div class="ol" data-ol>
+  <div class="ol__stage">
+    <canvas role="img" aria-label="A looping drawing of one step the agent takes"></canvas>
+    <p class="ol__cap" aria-live="polite"><strong></strong><span></span></p>
+  </div>
+  <div class="ol__list" role="tablist" aria-label="Agent steps">
+    <button type="button" role="tab" data-op="read" data-d="A band moves down the page and values lift out.">Read</button>
+    <button type="button" role="tab" data-op="xfail" data-d="They stop short. The gap is measured and neither is picked.">Disagree</button>
+    <button type="button" role="tab" data-op="empty" data-d="A search that comes back with nothing.">Nothing found</button>
+    <button type="button" role="tab" data-op="fetch" data-d="It leaves the data room for the public record.">Go outside</button>
+    <button type="button" role="tab" data-op="wait" data-d="The run holds. A pulse goes out and nothing returns.">Wait</button>
+    <button type="button" role="tab" data-op="prop" data-d="One decision washes through the figures that depend on it.">Propagate</button>
+  </div>
+</div>
+
+<style>
+  .ol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin: 24px 0 0;
+  }
+  .ol__stage {
+    background: #fbf8f1;
+    border: 1px solid rgba(20, 24, 30, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ol canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 313 / 152;
+    max-width: min(100%, calc((100vh - 232px) * 2.06));
+    margin: auto;
+  }
+  .ol__cap {
+    margin: 0;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(20, 24, 30, 0.1);
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    line-height: 1.5;
+    color: #191811;
+    min-height: 54px;
+  }
+  .ol__cap strong {
+    margin-right: 8px;
+    font-weight: 600;
+  }
+  .ol__list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    order: -1;
+  }
+  .ol__list button {
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 4px;
+    cursor: pointer;
+  }
+  .ol__list button[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg, #f3f1ec);
+  }
+  .ol__list button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  @media (max-width: 760px) {
+    .ol {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ol__list {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+<script src="{{ site.baseurl }}/assets/js/obin-ops.js"></script>
+<script>
+  (function () {
+    var root = document.querySelector("[data-ol]");
+    var cv = root.querySelector("canvas");
+    var ctx = cv.getContext("2d");
+    var name = root.querySelector(".ol__cap strong");
+    var desc = root.querySelector(".ol__cap span");
+    var tabs = [].slice.call(root.querySelectorAll("[data-op]"));
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* The drawings were made for a small side panel, so they are scaled up from that size. */
+    var W = 313;
+    var H = 152;
+    var current = 1;
+    var t0 = 0;
+    var raf = 0;
+    var seen = false;
+    var touched = false;
+
+    function size() {
+      var w = cv.clientWidth;
+      var d = window.devicePixelRatio || 1;
+      cv.width = Math.round(w * d);
+      cv.height = Math.round(((w * H) / W) * d);
+    }
+    function frame(ts) {
+      if (!t0) t0 = ts;
+      /* Untouched, it walks through the steps by itself. */
+      if (!touched && !reduce && ts - t0 > 5200) {
+        pick((current + 1) % tabs.length);
+        t0 = ts;
+      }
+      var k = cv.width / W;
+      ctx.setTransform(k, 0, 0, k, 0, 0);
+      window.obinOps(ctx, W, H, reduce ? 3.4 : (ts - t0) / 1000, tabs[current].dataset.op);
+      raf = seen && !reduce ? requestAnimationFrame(frame) : 0;
+    }
+    function run() {
+      cancelAnimationFrame(raf);
+      t0 = 0;
+      raf = requestAnimationFrame(frame);
+    }
+    function pick(i) {
+      current = i;
+      tabs.forEach(function (x, n) {
+        x.setAttribute("aria-selected", String(n === i));
+      });
+      name.textContent = tabs[i].textContent.trim();
+      desc.textContent = tabs[i].dataset.d;
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        touched = true;
+        pick(i);
+        run();
+      });
+    });
+    pick(current);
+    size();
+    window.addEventListener("resize", function () {
+      size();
+      run();
+    });
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting;
+      if (seen) run();
+    }).observe(root);
+  })();
+</script>

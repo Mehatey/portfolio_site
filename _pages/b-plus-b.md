@@ -396,7 +396,7 @@ next_project:
 
 <!-- SECTION: STREET INTERVIEWS -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Street Interviews</h2>
+  <h2 class="cs-section-label">Interviews</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Fifteen strangers. One question. Here are four of them.</em></p>

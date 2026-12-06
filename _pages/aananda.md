@@ -104,7 +104,7 @@ next_project:
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Where it started</h2>
+  <h2 class="cs-section-label">Origins</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Learning Jainism from my father, who is pursuing a PhD in the subject.</em></p>
@@ -239,7 +239,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="aananda-source">
-  <h2 class="cs-section-label">Starting from the source</h2>
+  <h2 class="cs-section-label">Source</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>Conversations with my father, who studies Jain philosophy, shaped the structure before any visual decisions were made.</em></p>
 <div class="cs-grid">
@@ -262,7 +262,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="aananda-product">
-  <h2 class="cs-section-label">The learning experience</h2>
+  <h2 class="cs-section-label">Learning</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>Teachers and learners could move between stories, classes, events, temples, and conversation without turning the philosophy into a feed.</em></p>
 <div class="cs-bleed">
@@ -273,7 +273,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="aananda-physical">
-  <h2 class="cs-section-label">Beyond the screen</h2>
+  <h2 class="cs-section-label">Off screen</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>The same system carried into a book and cards placed where people encountered the philosophy in person.</em></p>
 <div class="cs-grid">

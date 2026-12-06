@@ -1,0 +1,252 @@
+{% comment %} Ledger's decisions on the live prototype. The product is React, so the steps press its own buttons. {% endcomment %}
+<style>
+  #ledger-decisions {
+    --op-dim: rgba(12, 14, 20, 0.44);
+    --op-wait: #c9cddb;
+    --op-ground: #14161d;
+  }
+  /* While the product opens, show a still of it instead of a black box. */
+  #ledger-decisions .op__stage::before {
+    background:
+      linear-gradient(rgba(20, 22, 29, 0.55), rgba(20, 22, 29, 0.55)),
+      url("{{ site.baseurl }}/17.ledger/00-review-desktop-900.webp") center top / cover no-repeat;
+    color: #f2f3f8;
+  }
+</style>
+<script>
+  (function () {
+    function all(d, s) {
+      return d.querySelectorAll(s);
+    }
+    function press(el) {
+      if (el) el.click();
+    }
+    function score(d, crit, n) {
+      var row = all(d, ".crit")[crit];
+      if (row) press(row.querySelectorAll(".seg button")[n]);
+    }
+    /* Candidates, in the order of the showcase tiles. */
+    function open(w, i, then) {
+      var d = w.document;
+      var back = d.querySelector(".backbtn");
+      if (back) back.click();
+      setTimeout(function () {
+        press(all(d, ".tile")[i]);
+        if (then) setTimeout(then, 900, d);
+      }, 500);
+    }
+    function section(d, name) {
+      return [].filter.call(all(d, ".main .card"), function (c) {
+        var h = c.querySelector(".hd");
+        return h && h.textContent.indexOf(name) > -1;
+      })[0];
+    }
+    /* Marks a section so the camera can find it, and opens it if it is folded. */
+    function mark(d, name) {
+      all(d, "[data-cam]").forEach(function (x) {
+        x.removeAttribute("data-cam");
+      });
+      var c = section(d, name);
+      if (!c) return;
+      if (c.classList.contains("collapsed")) press(c.querySelector(".collapsebtn"));
+      c.setAttribute("data-cam", "1");
+    }
+    var RUBRIC = { at: [".rail .railcard:has(.meter)", ".rubric .crit:nth-child(2)"], max: 1.5, page: true, phone: [".rail .railcard:has(.meter)"] };
+    var TWO = { at: [".rubric .crit:nth-child(1)", ".rubric .crit:nth-child(2)"], max: 1.8, page: true };
+    var GATE = { at: [".rail .decide"], max: 1.5, page: true };
+    var PREVIEW = { at: [".main .card"], max: 1.2, page: true, min: 0.72, left: true };
+    var MARKED = { at: ["[data-cam]"], max: 1.35, page: true, min: 0.6 };
+    var STACK = { at: ["[data-cam]"], max: 1.35, page: true, min: 0.72, left: true };
+    var UNDO = { at: [".rail .decide", ".toast"], max: 1.2, page: true, phone: [".toast"] };
+
+    function complete(w) {
+      [3, 3, 2, 3].forEach(function (n, i) {
+        score(w.document, i, n);
+      });
+    }
+
+    var STEPS = [
+      {
+        cam: RUBRIC,
+        acts: [
+          [
+            "All five materials",
+            function (w) {
+              open(w, 0, function () {
+                complete(w);
+              });
+            },
+            null,
+            RUBRIC,
+          ],
+          [
+            "No live demo",
+            function (w) {
+              open(w, 2, function () {
+                complete(w);
+              });
+            },
+            null,
+            RUBRIC,
+          ],
+        ],
+        press: 0,
+        start: function (w) {
+          complete(w);
+        },
+      },
+      {
+        cam: TWO,
+        start: function (w) {
+          score(w.document, 1, 3);
+        },
+        acts: [
+          [
+            "Give craft a 1",
+            function (w, d) {
+              score(d, 1, 1);
+            },
+            null,
+            TWO,
+          ],
+          [
+            "Give craft a 4",
+            function (w, d) {
+              score(d, 1, 4);
+            },
+            null,
+            TWO,
+          ],
+        ],
+        press: -1,
+      },
+      {
+        cam: TWO,
+        start: function (w, d) {
+          [0, 3, 3, 3].forEach(function (n, i) {
+            score(d, i, n);
+          });
+        },
+        acts: [
+          [
+            "Score a 0",
+            function (w, d) {
+              score(d, 0, 0);
+            },
+            null,
+            TWO,
+          ],
+          [
+            "Try to submit",
+            function (w, d) {
+              press(d.querySelector(".dbtn.hold"));
+            },
+            null,
+            GATE,
+          ],
+        ],
+        press: 0,
+      },
+      {
+        cam: PREVIEW,
+        start: function (w) {
+          open(w, 3);
+        },
+        acts: [
+          [
+            "Broken build",
+            function (w) {
+              open(w, 3);
+            },
+            null,
+            PREVIEW,
+          ],
+          [
+            "Never deployed",
+            function (w) {
+              open(w, 2);
+            },
+            null,
+            PREVIEW,
+          ],
+          [
+            "No walkthrough",
+            function (w) {
+              open(w, 1, function (d) {
+                mark(d, "Walkthrough");
+              });
+            },
+            null,
+            MARKED,
+          ],
+        ],
+        press: 0,
+      },
+      {
+        cam: STACK,
+        start: function (w, d) {
+          mark(d, "Stack");
+        },
+        acts: [
+          [
+            "Open the stack",
+            function (w, d) {
+              mark(d, "Stack");
+            },
+            null,
+            STACK,
+          ],
+        ],
+      },
+      {
+        cam: UNDO,
+        start: function (w, d) {
+          complete(w);
+          press(d.querySelector(".dbtn.go"));
+          setTimeout(function () {
+            press(d.querySelector(".submitbtn"));
+          }, 400);
+        },
+        watch: function (w) {
+          var d = w.document;
+          if (d.querySelector(".toast .undo")) return "Undo is open";
+          var button = d.querySelector(".submitbtn");
+          return button && /submitted/i.test(button.textContent) ? "Six seconds passed. The verdict stands." : "Verdict withdrawn";
+        },
+        acts: [
+          [
+            "Undo",
+            function (w, d) {
+              press(d.querySelector(".toast .undo"));
+            },
+            null,
+            GATE,
+          ],
+          [
+            "Submit again",
+            function () {
+              document.querySelector("#ledger-decisions .op__tab[data-i='5']").click();
+            },
+            null,
+            null,
+          ],
+        ],
+      },
+    ];
+
+    window.csPlay = {
+      width: 1280,
+      height: 820,
+      delay: 1900,
+      settle: 1500,
+      steps: STEPS,
+      boot: function (w) {
+        var tile = w.document.querySelector(".tile");
+        if (!tile) return false;
+        tile.click();
+        return true;
+      },
+    };
+  })();
+</script>
+{% include cs_play.html id="ledger" src="/ai-prototypes/ledger/?fresh" title="Ledger, the live review prototype" %}

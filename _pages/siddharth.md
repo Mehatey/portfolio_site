@@ -98,7 +98,7 @@ description: Everything Siddharth Mehta makes, in one scroll. Product, brand, sp
   </div>
   <div class="reel-grid">
     <div class="reel-plate reel-plate--wide" style="--ar: 21/9"><img src="{{ B }}/1.met/0.jpg" alt="Encoded at The Met" loading="lazy" decoding="async" /></div>
-    <div class="reel-plate"><video muted loop playsinline preload="none" data-lazy-play><source src="{{ B }}/1.met/6.mp4" type="video/mp4" /></video></div>
+    <div class="reel-plate"><video muted loop playsinline preload="none" data-lazy-play><source src="{{ B }}/1.met/6-fixed.mp4" type="video/mp4" /></video></div>
     <div class="reel-plate"><img src="{{ B }}/1.met/12.webp" alt="Visitors activating Encoded" loading="lazy" decoding="async" /></div>
     <div class="reel-plate reel-plate--8"><video muted loop playsinline preload="none" data-lazy-play poster="{{ B }}/15.bloom-vp/cover.jpg"><source src="{{ B }}/15.bloom-vp/visitor-1.mp4" type="video/mp4" /></video></div>
     <div class="reel-plate reel-plate--tall" style="--ar: 3/4"><img src="{{ B }}/6.mindu/7.1.webp" alt="Mind Your Feelings kiosk" loading="lazy" decoding="async" /></div>
@@ -183,7 +183,7 @@ description: Everything Siddharth Mehta makes, in one scroll. Product, brand, sp
     <ul class="reel-ch__from"><li><a href="{{ B }}/illustrations/">Illustrations</a></li><li><a href="{{ B }}/cube-guy/">Cube of Creations</a></li></ul>
   </div>
   <div class="reel-grid">
-    <div class="reel-plate reel-plate--8"><img src="{{ B }}/11.illu/12.1.webp" alt="Illustration" loading="lazy" decoding="async" /></div>
+    <div class="reel-plate reel-plate--8"><img src="{{ B }}/11.illu/12.1-fixed.webp" alt="Illustration" loading="lazy" decoding="async" /></div>
     <div class="reel-plate reel-plate--tall" style="--ar: 3/4"><img src="{{ B }}/11.illu/31.1.webp" alt="Chaat" loading="lazy" decoding="async" /></div>
     <div class="reel-plate reel-plate--third"><img src="{{ B }}/2.cube/conception/6.1.webp" alt="Sketchbook" loading="lazy" decoding="async" /></div>
     <div class="reel-plate reel-plate--third"><img src="{{ B }}/11.illu/13.webp" alt="Illustration" loading="lazy" decoding="async" /></div>
@@ -251,3 +251,12 @@ description: Everything Siddharth Mehta makes, in one scroll. Product, brand, sp
     <a href="{{ B }}/works/">All 16 projects</a>
   </div>
 </section>
+
+<style>
+  @media (max-width: 760px) {
+    html body .reel-ch__from li a {
+      display: inline-block;
+      padding: 8px 0;
+    }
+  }
+</style>

@@ -62,8 +62,8 @@ next_project:
 
 <div class="cs-section"><span class="cs-section-label">The problem</span></div>
 
-<div class="cs-bleed"><img width="2400" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c1-why-waste.webp" alt="Why I chose waste: India generates 62 million tonnes a year, half of it dumped into landfill sites" loading="lazy" decoding="async" /></div>
-<div class="cs-bleed"><img width="2400" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c3-no-data.webp" alt="For the last five years, no segregation data from the 191 villages was shown to the government" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed ph-hide"><img width="2400" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c3-no-data.webp" alt="For the last five years, no segregation data from the 191 villages was shown to the government" loading="lazy" decoding="async" /></div>
+<div class="ph-only"><img width="900" height="844" src="{{ site.baseurl }}/assets/img/collectio/deck/c3-phone.webp" alt="" loading="lazy" decoding="async" /><p>For the last 5 years, no segregation data from the 191 village wards was shown to the government.</p></div>
 
 <div class="cs-section"><span class="cs-section-label">Research</span></div>
 
@@ -72,25 +72,20 @@ next_project:
   <div class="cs-grid-item"><img width="2308" height="1562" src="{{ site.baseurl }}/assets/img/collectio/deck/c5-interviews.webp" alt="A call with Clinton Vaz, and the podcast and press coverage of his work at vRecycle" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/founder-interview-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4" type="video/mp4" /></video></div>
 </div>
-<div class="cs-bleed"><img width="2400" height="1319" src="{{ site.baseurl }}/assets/img/collectio/deck/c7-matrix.webp" alt="Feature, benefit and action mapped for GWMC, collectors and segregators" loading="lazy" decoding="async" /></div>
-
 <div class="cs-section"><span class="cs-section-label">The product</span></div>
-
-<div class="cs-bleed"><img width="2400" height="1163" src="{{ site.baseurl }}/assets/img/collectio/deck/c8-ia.webp" alt="The information architecture: how GWMC, collectors, segregators and the waste stream connect" loading="lazy" decoding="async" /></div>
 
 <p class="cube-cap cube-cap--above"><em>The collector's day: confirm a pickup, report an issue, weigh the load, sign off. Nothing typed twice.</em></p>
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4" type="video/mp4" /></video></div>
-<div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c15-ward-assign-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c15-ward-assign.mp4" type="video/mp4" /></video></div>
-
 <p class="cube-cap cube-cap--above"><em>A six category classifier, 95,006 parameters, trained from scratch in PyTorch on TrashNet.</em></p>
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4" type="video/mp4" /></video></div>
 
-<p class="cube-cap cube-cap--above"><em>Same model, real conveyor footage. Studio photographs are not what a truck sees.</em></p>
+<p class="cube-cap cube-cap--above"><em>Same model on a conveyor. This footage is concept footage generated for the prototype, because studio photographs are not what a truck sees.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4" type="video/mp4" /></video></div>
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4" type="video/mp4" /></video></div>
 </div>
-<div class="cs-bleed"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
+{% include collectio_results.html %}
 
 <p class="cube-cap cube-cap--above"><em>Below 55% confidence it stops guessing and asks a person.</em></p>
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4" type="video/mp4" /></video></div>
@@ -102,4 +97,25 @@ next_project:
   <div class="cs-grid-item"><img width="1688" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c23-3-truck.webp" alt="A Collectio branded collection truck" loading="lazy" decoding="async" /></div>
 </div>
 
-<div class="cs-bleed"><img width="2000" height="1098" src="{{ site.baseurl }}/assets/img/collectio/deck/c24-feedback.webp" alt="Collectio feedback: pull quotes from Clinton Vaz of vRecycle and Nicholas of GWMC, and twelve raw notes from both" loading="lazy" decoding="async" /></div>
+<div class="ph-only ph-quotes">
+  <blockquote>This app can help bridge the gap between the panchayats and government.<cite>Clinton V., Goan collector</cite></blockquote>
+  <blockquote>This app has potential to make real change in Goa, hopefully remove us as the leaders in waste generation in India<cite>Nicholas, GWMC rep</cite></blockquote>
+</div>
+<div class="cs-bleed"><picture><source media="(max-width: 760px)" width="1029" height="1818" srcset="{{ site.baseurl }}/assets/img/collectio/deck/c24-feedback-phone.webp" /><img width="2000" height="1098" src="{{ site.baseurl }}/assets/img/collectio/deck/c24-feedback.webp" alt="Collectio feedback: pull quotes from Clinton Vaz of vRecycle and Nicholas of GWMC, and twelve raw notes from both" loading="lazy" decoding="async" /></picture></div>
+
+<style>
+  /* Reserve the feedback board's real shape before it loads, so the page does not jump at the end. */
+  .cs-bleed picture {
+    display: block;
+  }
+  .cs-bleed picture img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2000 / 1098;
+  }
+  @media (max-width: 760px) {
+    .cs-bleed picture img {
+      aspect-ratio: 1029 / 1818;
+    }
+  }
+</style>

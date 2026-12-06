@@ -190,7 +190,7 @@ next_project:
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1314" src="{{ site.baseurl }}/10.alpha/11.1.webp" alt="Situational trading, taught as the cheetah: quick, agile, volatile" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1800" height="1314" src="{{ site.baseurl }}/10.alpha/11.1-fixed.webp" alt="Situational trading, taught as the cheetah: quick, agile, volatile" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1800" height="1268" src="{{ site.baseurl }}/10.alpha/11.2.webp" alt="Stock market indicators, as a chaptered module with unemployment and interest rates" loading="lazy" decoding="async" /></div>
 </div>
 

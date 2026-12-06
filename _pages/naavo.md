@@ -233,7 +233,7 @@ next_project:
 {% endcomment %}
 
 <div class="cs-section" id="naavo-finished">
-  <h2 class="cs-section-label">The finished system</h2>
+  <h2 class="cs-section-label">The system</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>A botanical identity built to work across packaging, retail, and a guided product experience.</em></p>
 <div class="cs-bleed breathe">
@@ -245,27 +245,29 @@ next_project:
 </div>
 
 <div class="cs-section" id="naavo-foundation">
-  <h2 class="cs-section-label">Five elements, three doshas</h2>
+  <h2 class="cs-section-label">The elements</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>The core Ayurvedic model became the organizing principle rather than surface decoration.</em></p>
-<div class="cs-bleed">
+<div class="cs-bleed cs-pan" style="--pan: 760px">
   <img width="1800" height="1008" src="{{ site.baseurl }}/7.naavo/2.webp" alt="Five elements combining into the three Ayurvedic doshas" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="naavo-mark">
-  <h2 class="cs-section-label">Building the mark</h2>
+  <h2 class="cs-section-label">Mark build</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>Overlapping forms reduced the elements and doshas into one flexible symbol and pattern language.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1744" src="{{ site.baseurl }}/7.naavo/4.2.webp" alt="Logo exploration and the dosha color system" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img width="1800" height="694" src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the Naavo mark and its component forms" loading="lazy" decoding="async" /></div>
+{% include cs_board.html src="7.naavo/4.2.webp" w="1800" h="1744" bg="#f6f4dc"
+  alt="Logo development: the five elements reduced to overlapping circles, with sketch exploration and the dosha colour set"
+  views="Elements to mark:90,95,760,950|Dosha colours:90,1110,750,520|Early sketches:1040,100,670,960|Mark studies:1040,1060,670,560" %}
+<div class="cs-bleed">
+  <img width="1800" height="694" src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the Naavo mark and its component forms" loading="lazy" decoding="async" />
 </div>
 <div class="cs-bleed">
   <video width="1400" height="800" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/7.naavo/7.1.mp4" type="video/mp4" /></video>
 </div>
 
 <div class="cs-section" id="naavo-packaging">
-  <h2 class="cs-section-label">Packaging the range</h2>
+  <h2 class="cs-section-label">Packaging</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>Color, material, and pattern distinguish each product while keeping the family recognizable at shelf distance.</em></p>
 <div class="cs-grid">
@@ -291,7 +293,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="naavo-world">
-  <h2 class="cs-section-label">Out in the world</h2>
+  <h2 class="cs-section-label">In the world</h2>
 </div>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" /></div>

@@ -3,7 +3,7 @@
 the finished page. Must be included before motion.html. {%- endcomment -%} {% include text_rise.html %}
 <style>
   .cm [data-cm="ink"] .cm-w {
-    opacity: 0.16;
+    opacity: 0.28;
     transition: opacity 0.25s linear;
   }
   .cm [data-cm="ink"] .cm-w.cm-on {
@@ -19,12 +19,10 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
     if (!window.sidRise) return;
 
     window.sidRise(".proj-why", 40, 150);
-    window.sidRise(".project-brief__summary", 36);
     window.sidRise(".proj-decisions__eyebrow", 60);
-    window.sidRise(".proj-body .cs-section-label", 90);
     window.sidRise(".proj-body .cube-cap", 38, 120);
     window.sidRise(".proj-close__line", 45);
-    /* The section wrapper stays put so only its label moves. */
+    /* Names and the opening never animate: they are what a reader looks for first. */
     Array.prototype.forEach.call(document.querySelectorAll(".proj-body .cs-section"), function (el) {
       el.setAttribute("data-mo", "words");
     });
@@ -78,7 +76,7 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
       var vh = window.innerHeight;
       ink.forEach(function (item) {
         var top = item.el.getBoundingClientRect().top;
-        var p = Math.max(0, Math.min(1, (vh * 0.92 - top) / (vh * 0.5)));
+        var p = Math.max(0, Math.min(1, (vh * 0.98 - top) / (vh * 0.22)));
         var n = Math.round(p * item.words.length);
         item.words.forEach(function (w, i) {
           w.classList.toggle("cm-on", i < n);
@@ -92,6 +90,163 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    /* Late media moves the text without a scroll event. */
+    if (window.ResizeObserver) new ResizeObserver(onScroll).observe(document.body);
     sweep();
   })();
 </script>
+
+<style>
+  /* Text versions of dense boards, shown only where the board itself cannot be read. */
+  .ph-only {
+    display: none;
+  }
+  @media (max-width: 760px) {
+    html body .proj-body .ph-hide.ph-hide {
+      display: none !important;
+    }
+    html body .proj-body .ph-only {
+      display: block;
+      margin: 24px 0;
+      font: 16px/1.5 var(--font-head, "Figtree", sans-serif);
+      color: var(--ink);
+    }
+    html body .proj-body .ph-only h3 {
+      margin: 32px 0 8px;
+      font: 600 20px/1.3 var(--font-head, "Figtree", sans-serif);
+    }
+    html body .proj-body .ph-only h3:first-child {
+      margin-top: 0;
+    }
+    html body .proj-body .ph-only p,
+    html body .proj-body .ph-only dd {
+      margin: 0 0 8px;
+      font: 16px/1.5 var(--font-head, "Figtree", sans-serif);
+    }
+    .ph-only dt {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--ink-3);
+    }
+    .ph-only dd {
+      margin-left: 0 !important;
+    }
+    .ph-bar {
+      margin-bottom: 16px;
+    }
+    .ph-bar b {
+      display: block;
+      font-size: 20px;
+    }
+    .ph-bar i {
+      display: block;
+      height: 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #36784f var(--v), rgba(127, 127, 127, 0.2) var(--v));
+    }
+    .ph-bar--bad i {
+      background: linear-gradient(90deg, #a02d20 var(--v), rgba(127, 127, 127, 0.2) var(--v));
+    }
+    html body .proj-body .ph-only table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 2px;
+      margin: 0 0 8px;
+      font: 12px/1 var(--font-head, "Figtree", sans-serif);
+    }
+    html body .proj-body .ph-only :is(th, td) {
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 400;
+      color: var(--ink);
+    }
+    html body .proj-body .ph-only td {
+      background: rgba(127, 127, 127, 0.1);
+    }
+    html body .proj-body .ph-only td.hit {
+      background: #36784f;
+      color: #fff;
+    }
+    html body .proj-body .ph-only td.worst {
+      background: #a02d20;
+      color: #fff;
+    }
+    html body .proj-body .ph-only > img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-bottom: 12px;
+      border-radius: 12px;
+    }
+    .ph-quotes blockquote {
+      margin: 0 0 16px;
+      padding: 0;
+      border: 0;
+    }
+    .ph-quotes cite {
+      display: block;
+      margin-top: 4px;
+      font-size: 14px;
+      font-style: normal;
+      color: var(--ink-3);
+    }
+  }
+</style>
+<style>
+  /* ══ ON A PHONE, A BOARD IS PANNED RATHER THAN SHRUNK ═══════════════════
+     A wide board squeezed to 350px is a picture of text. These keep a width that can be read and scroll sideways;
+     cs-stack puts side by side figures one under another. Desktop is untouched. */
+  @media (max-width: 760px) {
+    html body .proj-body .cs-stack.cs-stack {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+      height: auto !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    html body .proj-body .cs-pan.cs-pan {
+      aspect-ratio: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      display: block !important;
+      overflow-x: auto !important;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    html body .proj-body .cs-pan.cs-pan img {
+      min-width: var(--pan, 760px) !important;
+      max-height: none !important;
+      aspect-ratio: auto !important;
+      object-fit: contain !important;
+      width: var(--pan, 760px) !important;
+      max-width: none !important;
+      height: auto !important;
+      transform: none !important;
+    }
+    html body .proj-body .cs-pan.cs-pan::after {
+      content: "Swipe to read \2192";
+      position: sticky;
+      left: 0;
+      display: block;
+      width: max-content;
+      padding-top: 8px;
+      font: 14px/1.5 var(--font-head, "Figtree", sans-serif);
+      color: var(--ink);
+    }
+  }
+  @media (max-width: 760px) {
+    html body .proj-body .cs-stack.cs-stack > .cs-grid-item {
+      flex: none !important;
+      align-self: stretch !important;
+      height: auto !important;
+      max-width: 100% !important;
+      aspect-ratio: auto !important;
+      display: block !important;
+      width: 100% !important;
+    }
+  }
+</style>

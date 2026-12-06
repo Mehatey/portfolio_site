@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Ledger cover</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      body { background: radial-gradient(120% 90% at 50% 20%, #232838, #11131b 70%); color: #e9eaf0; font-family: Manrope, system-ui, sans-serif; }
+      #s { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; }
+      .a { position: absolute; left: 0; top: 0; box-sizing: border-box; will-change: transform, opacity; }
+      .tab { display: flex; align-items: center; justify-content: center; height: 44px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; background: #1c2030; font-size: 14px; white-space: nowrap; overflow: hidden; }
+      .card { border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: #191d2a; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+      .name { font: 40px/1 "Instrument Serif", Georgia, serif; white-space: nowrap; }
+      .sm { font-size: 14px; color: #9aa0b4; white-space: nowrap; }
+      .crit { display: flex; align-items: center; justify-content: space-between; height: 32px; font-size: 14px; white-space: nowrap; }
+      .crit b { display: flex; gap: 4px; }
+      .crit i { width: 22px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,.16); }
+      .crit i.on { background: #8fabe8; border-color: #8fabe8; }
+      .pill { display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 10px; background: #e9e5dc; color: #14161d; font-weight: 600; font-size: 14px; white-space: nowrap; }
+      .toast { display: flex; align-items: center; justify-content: center; gap: 16px; height: 48px; border-radius: 12px; background: #e9eaf0; color: #14161d; font-size: 14px; white-space: nowrap; }
+      .toast u { font-weight: 600; text-underline-offset: 3px; }
+      .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+      .bar i { display: block; height: 100%; background: #8fabe8; transform-origin: 0 50%; }
+      .cap { text-align: center; font-size: 16px; color: #c9cddb; }
+    </style>
+  </head>
+  <body>
+    <div id="s" role="img" aria-label="Five loose tabs become one review surface. Completeness fills on its own, four scores follow, the candidate is advanced, and the verdict can be undone."></div>
+    <script>
+      (function () {
+        "use strict";
+        var NAMES = ["Prototype", "Repository", "README", "Walkthrough", "Screenshots"];
+        var CRIT = ["Product judgment", "Craft", "Implementation", "Communication"];
+        var SCORE = [3, 4, 3, 3];
+        var WIDE = { w: 960, h: 436, card: [150, 40, 660, 286], loose: [[96, 58], [606, 40], [250, 190], [690, 214], [130, 320]], lw: 150, row: [174, 64, 120, 6], name: [174, 130], work: [174, 208, 300], rail: [520, 130, 266], pill: [174, 266, 300], toast: [330, 340, 300], capY: 398 };
+        var TALL = { w: 390, h: 572, card: [18, 42, 354, 464], loose: [[24, 60], [214, 100], [60, 210], [206, 280], [40, 370]], lw: 150, row: [34, 58, 102, 8], name: [34, 162], work: [34, 236, 322], rail: [34, 296, 322], pill: [34, 444, 322], toast: [45, 506, 300], capY: 516 };
+        var stage = document.getElementById("s");
+        var G, el = {};
+        function div(cls, html) { var d = document.createElement("div"); d.className = "a " + cls; d.innerHTML = html || ""; stage.appendChild(d); return d; }
+        function build() {
+          var tall = innerWidth / innerHeight < 1.1;
+          G = tall ? TALL : WIDE;
+          stage.innerHTML = "";
+          stage.style.width = G.w + "px";
+          stage.style.height = G.h + "px";
+          el.card = div("card");
+          el.card.style.cssText += "width:" + G.card[2] + "px;height:" + G.card[3] + "px";
+          el.tabs = NAMES.map(function (n) { return div("tab", n); });
+          el.name = div("", '<div class="name">Maya Chen</div><div class="sm">Design Engineer</div>');
+          el.work = div("", '<div class="sm" style="display:flex;justify-content:space-between;margin-bottom:8px"><span>Completeness</span><span id="n">0/5</span></div><div class="bar"><i></i></div>');
+          el.work.style.width = G.work[2] + "px";
+          el.rail = div("", CRIT.map(function (c) { return '<div class="crit"><span>' + c + "</span><b><i></i><i></i><i></i><i></i><i></i></b></div>"; }).join(""));
+          el.rail.style.width = G.rail[2] + "px";
+          el.pill = div("pill", "Advance");
+          el.pill.style.width = G.pill[2] + "px";
+          el.toast = div("toast", "Review saved for Maya Chen <u>Undo</u>");
+          el.toast.style.width = G.toast[2] + "px";
+          el.cap = div("cap");
+          el.cap.style.cssText += "width:" + G.w + "px";
+          fit();
+        }
+        function fit() {
+          var k = Math.min(innerWidth / G.w, innerHeight / G.h, 1.5);
+          stage.style.transform = "scale(" + k + ") translate(-50%,-50%)";
+        }
+        function c(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+        function ease(x) { x = c(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+        function span(t, a, b) { return ease((t - a) / (b - a)); }
+        function put(e, x, y, o, s) { e.style.transform = "translate(" + x + "px," + y + "px) scale(" + (s || 1) + ")"; e.style.opacity = o === undefined ? 1 : o; }
+        function render(t) {
+          var gather = span(t, 1.2, 2.6);
+          var out = 1 - span(t, 9.4, 10);
+          var show = span(t, 2.2, 3) * out;
+          el.tabs.forEach(function (tab, i) {
+            var m = span(t, 1.2 + i * 0.07, 2.4 + i * 0.07);
+            var col = G.row[3] === 6 ? i : i % 3;
+            var line = G.row[3] === 6 ? 0 : Math.floor(i / 3);
+            var tx = G.row[0] + col * (G.row[2] + G.row[3]);
+            var ty = G.row[1] + line * 44;
+            var drift = Math.sin(t * 1.6 + i * 1.7) * 5 * (1 - m);
+            tab.style.width = G.lw + (G.row[2] - G.lw) * m + "px";
+            tab.style.height = 44 - 8 * m + "px";
+            tab.style.fontSize = 14 - 2 * m + "px";
+            put(tab, G.loose[i][0] + (tx - G.loose[i][0]) * m, G.loose[i][1] + (ty - G.loose[i][1]) * m + drift, span(t, i * 0.1, 0.4 + i * 0.1) * out);
+          });
+          put(el.card, G.card[0], G.card[1], gather * out, 0.96 + 0.04 * gather);
+          el.card.style.transformOrigin = "50% 50%";
+          put(el.name, G.name[0], G.name[1] + 12 * (1 - show), show);
+          put(el.work, G.work[0], G.work[1] + 12 * (1 - show), show);
+          var fill = span(t, 3, 4.2);
+          el.work.querySelector(".bar i").style.transform = "scaleX(" + fill + ")";
+          el.work.querySelector("#n").textContent = Math.round(fill * 5) + "/5";
+          put(el.rail, G.rail[0], G.rail[1] + 12 * (1 - show), show);
+          [].forEach.call(el.rail.querySelectorAll(".crit"), function (row, r) {
+            var n = Math.floor(span(t, 4.4 + r * 0.45, 4.9 + r * 0.45) * SCORE[r] + 0.001);
+            [].forEach.call(row.querySelectorAll("i"), function (box, b) { box.classList.toggle("on", t > 4.4 + r * 0.45 && b === n); });
+          });
+          var press = t > 7 && t < 7.25 ? 0.96 : 1;
+          el.pill.style.transformOrigin = "50% 50%";
+          put(el.pill, G.pill[0], G.pill[1], show * (t > 6.4 ? 1 : 0.35), press);
+          var toast = span(t, 7.3, 7.8) * out;
+          put(el.toast, G.toast[0], G.toast[1] + 16 * (1 - toast), toast);
+          var say = t < 1.4 ? "One candidate, five tabs." : t < 4.3 ? "What was attached is counted first." : t < 7.2 ? "Quality is scored separately." : "A verdict can be taken back.";
+          if (el.cap.textContent !== say) el.cap.textContent = say;
+          put(el.cap, 0, G.capY, out * (G === TALL && t >= 7.2 ? 0 : 1));
+        }
+        /* ?rec: the card version. Cropped to the card so it reads at thumbnail size, and driven frame by frame by the recorder. */
+        if (/[?&]rec\b/.test(location.search)) {
+          fit = function () {
+            stage.style.transform = "scale(" + innerWidth / 720 + ") translate(-50%,-50%)";
+          };
+          var cs = document.createElement("style");
+          cs.textContent = ".cap{font-size:21px;color:#e9eaf0}";
+          document.head.appendChild(cs);
+          build();
+          window.__r = render;
+          return;
+        }
+        build();
+        addEventListener("resize", build);
+        var still = new URLSearchParams(location.search).get("t");
+        if (still !== null || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var at = still !== null ? Number(still) : 8.2;
+          render(at);
+          addEventListener("resize", function () { render(at); });
+          return;
+        }
+        var t0 = 0;
+        requestAnimationFrame(function tick(ts) {
+          if (!t0) t0 = ts;
+          render(((ts - t0) / 1000) % 10);
+          requestAnimationFrame(tick);
+        });
+      })();
+    </script>
+  </body>
+</html>

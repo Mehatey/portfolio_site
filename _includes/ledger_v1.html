@@ -1,0 +1,365 @@
+{% comment %} Ledger, first build beside the current one. Two real prototypes (same origin iframes) opened on a sample submission; the camera looks at
+the same part of each. Nothing here redraws them. {% endcomment %}
+<div class="lv" data-lv>
+  <div class="lv__tabs" role="tablist" aria-label="What changed after the first build"></div>
+  <div class="lv__stage">
+    <iframe data-side="0" data-src="{{ site.baseurl }}/ai-prototypes/ledger/first.html" title="The first build of Ledger" tabindex="-1"></iframe>
+    <iframe data-side="1" data-src="{{ site.baseurl }}/ai-prototypes/ledger/?fresh" title="Ledger now" tabindex="-1"></iframe>
+  </div>
+  <div class="lv__bar">
+    <div class="lv__sides" role="group" aria-label="Version">
+      <button type="button" data-to="0" aria-pressed="true">First build</button>
+      <button type="button" data-to="1" aria-pressed="false">Now</button>
+    </div>
+    <p class="lv__say" aria-live="polite"></p>
+  </div>
+</div>
+
+<style>
+  .lv {
+    margin: 24px 0 0;
+    font-family: var(--font-head, "Figtree", sans-serif);
+  }
+  .lv__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .lv button {
+    font: 14px var(--font-head, "Figtree", sans-serif);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .lv button[aria-selected="true"],
+  .lv button[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg, #f3f1ec);
+  }
+  .lv button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .lv__stage {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 12px;
+    background: #14161c;
+  }
+  .lv__stage::before {
+    content: "Opening both builds";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    color: #c9cddb;
+  }
+  .lv__stage.is-ready::before {
+    display: none;
+  }
+  .lv__stage iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: opacity 0.5s ease;
+  }
+  .lv__stage.is-ready iframe.is-on {
+    opacity: 1;
+  }
+  .lv__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 16px;
+  }
+  .lv__sides {
+    display: flex;
+    gap: 8px;
+  }
+  .lv .lv__say {
+    flex: 1 1 280px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  @media (max-width: 760px) {
+    .lv__tabs {
+      flex-wrap: wrap;
+    }
+    .lv__tabs button {
+      flex: none;
+    }
+    .lv .lv__say {
+      flex-basis: 100%;
+      min-height: 3em;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-lv]");
+    if (!root) return;
+    var stage = root.querySelector(".lv__stage");
+    var tabs = root.querySelector(".lv__tabs");
+    var say = root.querySelector(".lv__say");
+    var frames = [].slice.call(root.querySelectorAll("iframe"));
+    var sides = [].slice.call(root.querySelectorAll("[data-to]"));
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var WIDE = 1280;
+    var VW = WIDE;
+    var VH = 1500;
+
+    function all(d, sel) {
+      return [].slice.call(d.querySelectorAll(sel));
+    }
+    function materials(d) {
+      return all(d, ".main .card, .main .walkthrough-section").filter(function (el) {
+        return /^\s*0?[345]?\s*(Screenshots|Walkthrough|Stack)/i.test(el.innerText);
+      });
+    }
+    function pick(sel) {
+      return function (d) {
+        return all(d, sel);
+      };
+    }
+    var MOMENTS = [
+      {
+        name: "Verdict",
+        only: true,
+        flush: true,
+        say: ["It called the work a strong signal before anyone had scored it.", "Now it only counts what is attached."],
+        at: pick(".verdict .cell:nth-child(2), .verdict .cell:nth-child(3)"),
+        phone: pick(".verdict .cell:nth-child(3)"),
+        max: 2.2,
+      },
+      {
+        name: "Preview",
+        say: ["The demo was a drawing of a demo.", "Now a recording of the work plays inside the review."],
+        at: pick(".demoframe"),
+        max: 1.7,
+      },
+      {
+        name: "Links",
+        only: true,
+        say: ["Three large buttons competed with the work.", "Now they are quiet links under the summary."],
+        at: pick(".main .lede, .main .links, .main .resource-links"),
+        phone: pick(".main .lede, .main .links > *, .main .resource-links > *"),
+        max: 2,
+      },
+      {
+        name: "Length",
+        fill: true,
+        say: ["Every material sat open, in one long scroll.", "Screenshots, walkthrough and stack now start closed."],
+        at: materials,
+        max: 1.5,
+      },
+    ];
+
+    var m = 0;
+    var side = 0;
+    var ready = false;
+    var touched = false;
+    var seen = false;
+    var timer = 0;
+
+    function height() {
+      var w = stage.clientWidth;
+      return w < 700 ? 360 : Math.min(Math.round((w * 820) / WIDE), Math.max(340, window.innerHeight - 280));
+    }
+
+    /* Both builds are framed on the same moment, so switching between them is a fair comparison. */
+    function camera() {
+      var sw = stage.clientWidth;
+      var sh = height();
+      var narrow = sw < 700;
+      /* A phone gets the products at a small width, so they reflow and stay readable instead of shrinking. */
+      VW = narrow ? 390 : WIDE;
+      stage.style.height = sh + "px";
+      frames.forEach(function (f) {
+        f.style.width = VW + "px";
+        f.style.height = VH + "px";
+        if (!ready) return;
+        var w = f.contentWindow;
+        var d = w.document;
+        var aim = MOMENTS[m];
+        var find = (narrow && aim.phone) || aim.at;
+        var els = find(d);
+        if (!els.length) return;
+        w.scrollTo({ top: Math.max(0, els[0].getBoundingClientRect().top + w.scrollY - 120), behavior: "instant" });
+        var r = els.map(function (el) {
+          return el.getBoundingClientRect();
+        });
+        var l = Math.min.apply(
+          null,
+          r.map(function (x) {
+            return x.left;
+          })
+        );
+        var t = Math.min.apply(
+          null,
+          r.map(function (x) {
+            return x.top;
+          })
+        );
+        var wide =
+          Math.max.apply(
+            null,
+            r.map(function (x) {
+              return x.right;
+            })
+          ) - l;
+        var tall =
+          Math.max.apply(
+            null,
+            r.map(function (x) {
+              return x.bottom;
+            })
+          ) - t;
+        var pad = narrow ? 16 : 48;
+        var k = sw / VW;
+        var most = narrow ? 1.15 : k * aim.max;
+        /* On a phone a long list is framed by its width and read from the top, so it fills the screen. */
+        var fits = narrow && aim.fill ? sh : tall + pad;
+        var scale = Math.max(narrow ? aim.floor || 0.6 : k, Math.min(most, sw / (wide + pad), sh / fits));
+        var x = wide * scale > sw ? 8 - l * scale : sw / 2 - (l + wide / 2) * scale;
+        var y = tall * scale > sh ? 8 - t * scale : sh / 2 - (t + tall / 2) * scale;
+        x = Math.min(0, Math.max(sw - VW * scale, x));
+        y = Math.min(0, Math.max(sh - VH * scale, y));
+        f.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+        f.style.clipPath = aim.only
+          ? "inset(" +
+            (t - 12) +
+            "px " +
+            (VW - l - wide - 12) +
+            "px " +
+            (VH - t - tall - 12) +
+            "px " +
+            (aim.flush && !narrow ? l + 1 : l - 12) +
+            "px round 12px)"
+          : "none";
+      });
+    }
+
+    function show(nextM, nextSide) {
+      var moved = nextM !== m;
+      m = nextM;
+      side = nextSide;
+      [].forEach.call(tabs.children, function (b, i) {
+        b.setAttribute("aria-selected", String(i === m));
+      });
+      sides.forEach(function (b, i) {
+        b.setAttribute("aria-pressed", String(i === side));
+      });
+      frames.forEach(function (f, i) {
+        f.classList.toggle("is-on", i === side);
+      });
+      say.textContent = MOMENTS[m].say[side];
+      var chosen = tabs.children[m];
+      tabs.scrollTo({ left: chosen.offsetLeft - tabs.children[0].offsetLeft - 16, behavior: "smooth" });
+      if (moved) camera();
+    }
+
+    /* Left alone it walks through itself: first build, then the same spot now. */
+    function walk() {
+      clearTimeout(timer);
+      if (!ready || !seen || touched || still) return;
+      timer = setTimeout(function () {
+        if (side === 0) show(m, 1);
+        else show((m + 1) % MOMENTS.length, 0);
+        walk();
+      }, 3400);
+    }
+
+    MOMENTS.forEach(function (x, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.textContent = x.name;
+      b.addEventListener("click", function () {
+        touched = true;
+        clearTimeout(timer);
+        show(i, 0);
+      });
+      tabs.appendChild(b);
+    });
+    sides.forEach(function (b) {
+      b.addEventListener("click", function () {
+        touched = true;
+        clearTimeout(timer);
+        show(m, Number(b.dataset.to));
+      });
+    });
+    show(0, 0);
+
+    function open(f, done) {
+      f.onload = function () {
+        var w = f.contentWindow;
+        w.Element.prototype.scrollIntoView = function () {};
+        var style = w.document.createElement("style");
+        style.textContent =
+          ".reveal{animation:none!important;opacity:1!important;transform:none!important}.tourfab,.scrollprog,.mobile-review-dock{display:none!important}.topbar{visibility:hidden}";
+        w.document.head.appendChild(style);
+        var tries = 0;
+        (function wait() {
+          var tile = w.document.querySelector(".tile");
+          if (!tile) {
+            if (++tries < 60) setTimeout(wait, 150);
+            return;
+          }
+          setTimeout(function () {
+            tile.click();
+            setTimeout(done, 1600);
+          }, 500);
+        })();
+      };
+      f.src = f.dataset.src;
+    }
+
+    var loaded = false;
+    new IntersectionObserver(
+      function (entries) {
+        seen = entries[0].isIntersecting;
+        if (seen && !loaded) {
+          loaded = true;
+          var left = frames.length;
+          frames.forEach(function (f) {
+            open(f, function () {
+              if (--left) return;
+              ready = true;
+              camera();
+              stage.classList.add("is-ready");
+              setTimeout(camera, 900);
+              walk();
+            });
+          });
+        }
+        if (seen) walk();
+        else clearTimeout(timer);
+      },
+      { threshold: 0.25 }
+    ).observe(stage);
+
+    var lastWidth = 0;
+    new ResizeObserver(function () {
+      if (stage.clientWidth === lastWidth) return;
+      lastWidth = stage.clientWidth;
+      camera();
+    }).observe(stage);
+    window.addEventListener("resize", camera);
+  })();
+</script>

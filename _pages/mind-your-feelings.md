@@ -137,11 +137,6 @@ next_project:
   <img width="874" height="2081" src="{{ site.baseurl }}/6.mindu/1.webp" alt="The kiosk: a lit brain on a stand above a touchscreen" class="brain-sway" decoding="async" />
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Our supporters.</em></p>
-<div class="cs-bleed">
-  <img width="1800" height="864" src="{{ site.baseurl }}/6.mindu/2.0.webp" alt="Funders and partners, from the ArtsBergen initiative to Johnson Public Library" loading="lazy" decoding="async" />
-</div>
-
 <div class="cs-bleed">
   <video width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/6.mindu/2.1.mp4" type="video/mp4" />
@@ -175,7 +170,7 @@ next_project:
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">In the library</h2>
+  <h2 class="cs-section-label">The library</h2>
 </div>
 
 <div class="cs-bleed">
@@ -189,4 +184,9 @@ next_project:
 
 <div class="cs-bleed">
   <img width="1800" height="912" src="{{ site.baseurl }}/6.mindu/gg.webp" alt="The full emotion set, and the note that it received over 250 responses in three weeks" loading="lazy" decoding="async" />
+</div>
+
+<p class="cube-cap cube-cap--above"><em>Our supporters.</em></p>
+<div class="cs-bleed">
+  <img width="1800" height="864" src="{{ site.baseurl }}/6.mindu/2.0.webp" alt="Funders and partners, from the ArtsBergen initiative to Johnson Public Library" loading="lazy" decoding="async" />
 </div>

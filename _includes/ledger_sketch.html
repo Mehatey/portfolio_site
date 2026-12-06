@@ -1,0 +1,175 @@
+{% comment %} The three layouts sketched before building, redrawn so one morphs into the next. {% endcomment %}
+<div class="lk" data-lk data-v="a">
+  <div class="lk__tabs" role="tablist" aria-label="Layouts I sketched">
+    <button type="button" role="tab" data-v="a" aria-selected="true">Queue first</button>
+    <button type="button" role="tab" data-v="b" aria-selected="false">Story first</button>
+    <button type="button" role="tab" data-v="c" aria-selected="false">Work first</button>
+  </div>
+  <p class="lk__say" aria-live="polite">The candidate’s work shrinks into one widget among many.</p>
+  <div class="lk__board" aria-hidden="true">
+    <i class="lk__q"><span>Queue</span></i>
+    <i class="lk__w"><span>Candidate work</span></i>
+    <i class="lk__s"><span>Score</span></i>
+  </div>
+</div>
+
+<style>
+  .lk {
+    margin: 24px 0 0;
+    font-family: var(--font-head, "Figtree", sans-serif);
+  }
+  .lk__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .lk__tabs button {
+    font: 14px var(--font-head, "Figtree", sans-serif);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .lk__tabs button[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg, #f3f1ec);
+  }
+  .lk__say {
+    margin: 16px 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .lk__board {
+    position: relative;
+    aspect-ratio: 16 / 7;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 12px;
+    background-color: #fbf8f1;
+    background-image: linear-gradient(rgba(25, 24, 17, 0.06) 1px, transparent 1px);
+    background-size: 100% 24px;
+  }
+  .lk__board i {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid #191811;
+    border-radius: 8px;
+    background: #fbf8f1;
+    color: #191811;
+    font-style: normal;
+    font-size: 14px;
+    transition: all 0.8s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .lk__board .lk__w {
+    border-color: #2f549c;
+    background: #dbe5f8;
+  }
+  .lk[data-v="a"] .lk__q {
+    left: 4%;
+    top: 9%;
+    width: 30%;
+    height: 82%;
+  }
+  .lk[data-v="a"] .lk__w {
+    left: 37%;
+    top: 9%;
+    width: 29%;
+    height: 38%;
+  }
+  .lk[data-v="a"] .lk__s {
+    left: 37%;
+    top: 53%;
+    width: 59%;
+    height: 38%;
+  }
+  .lk[data-v="b"] .lk__q {
+    left: 14%;
+    top: 9%;
+    width: 72%;
+    height: 14%;
+  }
+  .lk[data-v="b"] .lk__w {
+    left: 14%;
+    top: 29%;
+    width: 72%;
+    height: 40%;
+  }
+  .lk[data-v="b"] .lk__s {
+    left: 14%;
+    top: 75%;
+    width: 72%;
+    height: 16%;
+  }
+  .lk[data-v="c"] .lk__q {
+    left: 4%;
+    top: 9%;
+    width: 92%;
+    height: 14%;
+  }
+  .lk[data-v="c"] .lk__w {
+    left: 4%;
+    top: 29%;
+    width: 63%;
+    height: 62%;
+  }
+  .lk[data-v="c"] .lk__s {
+    left: 70%;
+    top: 29%;
+    width: 26%;
+    height: 62%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lk__board i {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-lk]");
+    var say = root.querySelector(".lk__say");
+    var tabs = [].slice.call(root.querySelectorAll("button"));
+    var SAY = {
+      a: "The candidate’s work shrinks into one widget among many.",
+      b: "A rich story, but slow to scan and hard to compare.",
+      c: "Chosen. The work stays central and the score stays beside it.",
+    };
+    var at = 0;
+    var touched = false;
+    var timer = 0;
+    function pick(i) {
+      at = i;
+      var v = tabs[i].dataset.v;
+      root.dataset.v = v;
+      say.textContent = SAY[v];
+      tabs.forEach(function (t, n) {
+        t.setAttribute("aria-selected", String(n === i));
+      });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        touched = true;
+        clearInterval(timer);
+        pick(i);
+      });
+    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return pick(2);
+    /* Untouched, it walks to the choice once and stays there. */
+    new IntersectionObserver(
+      function (e, io) {
+        if (!e[0].isIntersecting || touched) return;
+        io.disconnect();
+        timer = setInterval(function () {
+          if (at >= 2) return clearInterval(timer);
+          pick(at + 1);
+        }, 2600);
+      },
+      { threshold: 0.6 }
+    ).observe(root);
+  })();
+</script>

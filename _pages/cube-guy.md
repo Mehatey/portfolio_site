@@ -6,8 +6,8 @@ project_title: Cube of Creations
 proj_num: "01"
 tagline: A character built since 2018. A square in an unfamiliar world, collecting insights, adding sides, becoming a cube.
 quick_read: >
-  Cube of Creations is a character world developed over six years through a short film, game, and interactive build. I created the character, visual language, and technical world across each format.
-cover_summary: "A six-year character world told through a short film, game, and interactive build."
+  Cube of Creations is a character world developed since 2018 through a short film, game, and interactive build. I created the character, visual language, and technical world across each format.
+cover_summary: "A character world told through a short film, game, and interactive build."
 category: Film · Game · Character
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 35% 55%, #0d1a1a 0%, #060d0d 50%, #020505 100%)"
@@ -24,7 +24,7 @@ meta:
     value: Unreal Engine
 highlights:
   - value: 2018-2025
-    label: six-year character world
+    label: character world
   - value: "3"
     label: film · game · character
   - value: Unreal
@@ -35,7 +35,7 @@ decisions:
     cost: "Each format's problems had to be solved around him."
     choice: "Kept the character and its idea constant across film, game, and interactive build instead of redesigning it per format"
     why: >
-      The medium kept shifting, from six minutes of film to a playable game to an interactive build in Unreal, and the character did not need to change to survive any of it. That stability is what let six years of work read as one world rather than three separate experiments.
+      The medium kept shifting, across a six minute film, a playable game and an interactive build in Unreal, and the character did not need to change to survive any of it. That stability is what let years of work read as one world rather than three separate experiments.
     tradeoff: >
       Staying faithful to the original idea meant the hard problems each format raised had to be solved around the character rather than by changing it.
   - title: "Built interactivity from scratch"
@@ -47,7 +47,7 @@ decisions:
     tradeoff: >
       It cost real versions. I lost work and rebuilt sections more than once getting there.
 reflection: >
-  The film was the first time it felt finished. Years of sketching finally became six minutes of something I could actually share, and that alone made it one of the most fulfilling things I had made.
+  Years of sketching became six minutes of film, something finished that I could actually share, and that alone made it one of the most fulfilling things I had made.
 
   The game was harder. Building interactivity from scratch meant learning by breaking things. I lost versions, rebuilt sections, and came out understanding the work in a way I could not have otherwise. What surprised me most was how little the idea needed to change through all of it. The medium kept shifting. The character did not.
 refl_bg: "2.cube/5.mp4"
@@ -205,7 +205,7 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">Short Film · 2022</span>
   <div class="cs-body">
-    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Six minutes. The first time years of sketches became something you could actually watch.</p>
+    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Six minutes. Years of sketches, made into something you can actually watch.</p>
   </div>
 </div>
 
@@ -567,7 +567,7 @@ next_project:
 </div>
 
 <!-- TEXT: gameplay begins -->
-<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>The game begins. Six years of a character, now something you can move through.</em></p>
+<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>The game begins. A character years in the making, now something you can move through.</em></p>
 
 <!-- 6 standalone -->
 <div class="cs-bleed cs-bleed--no-fade">

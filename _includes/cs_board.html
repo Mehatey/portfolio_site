@@ -1,0 +1,175 @@
+{% comment %} A detailed board, readable. Tabs fly the camera to one part at a time; pressing the picture moves on. Params: src (site path), w, h
+(pixels), alt, views ("Label:x,y,w,h|Label:x,y,w,h" in image pixels), bg. {% endcomment %}
+<div class="bd" data-bd data-views="{{ include.views | escape }}">
+  <div class="bd__tabs" role="tablist" aria-label="Parts of this board"></div>
+  <div class="bd__stage" style="background: {{ include.bg | default: '#fff' }}">
+    <img
+      src="{{ site.baseurl }}/{{ include.src }}"
+      width="{{ include.w }}"
+      height="{{ include.h }}"
+      alt="{{ include.alt | escape }}"
+      loading="lazy"
+      decoding="async"
+    />
+    <i class="bd__spot" aria-hidden="true"></i>
+  </div>
+  <a class="bd__full" href="{{ site.baseurl }}/{{ include.src }}" target="_blank" rel="noopener">Open full size &#8599;</a>
+</div>
+
+{% unless cs_board_loaded %} {% assign cs_board_loaded = true %}
+<style>
+  .bd {
+    margin: 16px 0 40px;
+    font-family: var(--font-head, "Figtree", sans-serif);
+  }
+  .bd__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .bd__tabs button {
+    font: 14px var(--font-head, "Figtree", sans-serif);
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 14px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .bd__tabs button[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg, #f3f1ec);
+  }
+  .bd__stage {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.14));
+    border-radius: 12px;
+    cursor: zoom-in;
+  }
+  .bd .bd__stage img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    transform-origin: 0 0;
+  }
+  .proj-body .bd .bd__stage img {
+    transform: var(--bd-at) !important;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.25, 1) !important;
+  }
+  .bd__spot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 8px;
+    box-shadow: 0 0 0 2000px rgba(10, 10, 12, 0.42);
+    pointer-events: none;
+    transition:
+      opacity 0.4s ease,
+      transform 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+      width 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+      height 0.9s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  @media (max-width: 760px) {
+    html body .bd a.bd__full {
+      padding: 8px 0;
+    }
+  }
+  .bd__full {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proj-body .bd .bd__stage img {
+      transition: none !important;
+    }
+  }
+</style>
+<script>
+  (function () {
+    function setup(root) {
+      var stage = root.querySelector(".bd__stage");
+      var img = stage.querySelector("img");
+      var row = root.querySelector(".bd__tabs");
+      var W = +img.getAttribute("width");
+      var H = +img.getAttribute("height");
+      var views = [];
+      root.dataset.views.split("|").forEach(function (v) {
+        var p = v.split(":");
+        views.push(p[1].split(",").map(Number));
+        var b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("role", "tab");
+        b.setAttribute("aria-selected", "false");
+        b.textContent = p[0].trim();
+        row.appendChild(b);
+      });
+      /* It opens on a part that can be read. The whole sheet is there for orientation, last. */
+      views.push([0, 0, W, H]);
+      var all = document.createElement("button");
+      all.type = "button";
+      all.setAttribute("role", "tab");
+      all.textContent = "Whole board";
+      row.appendChild(all);
+      var tabs = [].slice.call(row.children);
+      var at = 0;
+      function draw() {
+        var sw = stage.clientWidth;
+        if (!sw) return;
+        var natural = (sw * H) / W;
+        var most = window.innerWidth <= 760 ? 420 : Math.max(360, window.innerHeight - 248);
+        var sh = Math.round(Math.min(most, Math.max(natural, window.innerWidth <= 760 ? 300 : 400)));
+        stage.style.height = sh + "px";
+        img.style.width = W + "px";
+        img.style.height = H + "px";
+        var v = views[at];
+        var part = at < views.length - 1;
+        var pad = part ? 32 : 0;
+        var k = Math.min((sw - pad) / v[2], (sh - pad) / v[3], 1.4);
+        img.style.setProperty(
+          "--bd-at",
+          "translate(" + (sw / 2 - (v[0] + v[2] / 2) * k) + "px," + (sh / 2 - (v[1] + v[3] / 2) * k) + "px) scale(" + k + ")"
+        );
+        /* Neighbouring notes that fall inside the window step back, so a part never reads as a slice of the next. */
+        var spot = stage.querySelector(".bd__spot");
+        spot.style.opacity = part ? 1 : 0;
+        spot.style.width = v[2] * k + 16 + "px";
+        spot.style.height = v[3] * k + 16 + "px";
+        spot.style.transform = "translate(" + (sw / 2 - (v[2] * k) / 2 - 8) + "px," + (sh / 2 - (v[3] * k) / 2 - 8) + "px)";
+        stage.style.cursor = "pointer";
+      }
+      function pick(i) {
+        at = i;
+        tabs.forEach(function (t, n) {
+          t.setAttribute("aria-selected", String(n === i));
+        });
+        row.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft - 16, behavior: "smooth" });
+        draw();
+      }
+      pick(0);
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () {
+          pick(i);
+        });
+      });
+      stage.addEventListener("click", function () {
+        pick((at + 1) % views.length);
+      });
+      new ResizeObserver(draw).observe(stage);
+    }
+    function all() {
+      [].forEach.call(document.querySelectorAll("[data-bd]"), setup);
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", all);
+    else all();
+  })();
+</script>
+{% endunless %}

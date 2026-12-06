@@ -329,7 +329,7 @@ next_project:
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Out in the world</h2>
+  <h2 class="cs-section-label">In the world</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Out of home, the brand argues for three words rather than a product: Empathy, Equality, Freedom.</em></p>
@@ -343,7 +343,7 @@ next_project:
 {% endcomment %}
 
 <div class="cs-section" id="mool-shipped">
-  <h2 class="cs-section-label">The shipped product</h2>
+  <h2 class="cs-section-label">Shipped</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>My remit: the visual system and product UI.</em></p>
@@ -377,12 +377,13 @@ next_project:
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Six kinds of users, with very different comfort around digital tools.</em></p>
-<div class="cs-bleed">
+<div class="cs-bleed ph-hide">
   <img width="1999" height="938" src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segments mapped by income and openness to digital tools" loading="lazy" decoding="async" />
 </div>
+{% include mool_segments.html %}
 
 <div class="cs-section" id="mool-system">
-  <h2 class="cs-section-label">A local visual system</h2>
+  <h2 class="cs-section-label">Visual system</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Folk art carries the brand. Money stays plain and precise.</em></p>
@@ -410,7 +411,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="mool-decisions">
-  <h2 class="cs-section-label">Designing for trust</h2>
+  <h2 class="cs-section-label">Trust</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Goals are written in the words people already use.</em></p>
@@ -422,7 +423,7 @@ next_project:
 </div>
 
 <div class="cs-section" id="mool-outcome">
-  <h2 class="cs-section-label">Out in the world</h2>
+  <h2 class="cs-section-label">In the world</h2>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Out of home, the campaign speaks about empathy, equality and freedom.</em></p>

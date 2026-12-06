@@ -36,10 +36,7 @@ quick_read: >
   I designed SPOG, a single pane of glass employee application that unified daily operations, reservations and loyalty enrolment across 9,000+ Marriott properties. The shipped system increased employee usage and customer satisfaction by 17%.
 cover_summary: One staff dashboard across 9,000+ Marriott properties, with a 17% lift in employee usage and customer satisfaction.
 reflection: >
-  A busy associate had to understand the shift during a front desk conversation. The dashboard carries live arrivals, departures, occupancy, room status, cases and events, with the most urgent information visible first.
-
-
-  The same system works on a tablet at the desk and in a browser in the back office. A warm neutral base, one accent and a strict hierarchy keep the operational states distinct.
+  The hardest trade was colour. Warm neutrals and one gold let an alert feel like an alert, but they give up quick colour coding, so shape, weight and position have to carry the meaning.
 decisions:
   - title: "The shift on one screen"
     short: "Arrivals, rooms and cases sit on a single overview."
@@ -71,62 +68,60 @@ next_project:
   desc: A waste system that holds uncertain sorting calls instead of guessing.
 ---
 
-<style>
-  @keyframes mkBreathe { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.006) translateY(-2px);} }
-</style>
-
-<!-- ── ONE CAPTION PER GROUP, NOT PER PICTURE ──────────────────────────
-     Sid: "see that we're not using captions for every single divider page,
-     because that increases more vertical spacing and we have a longer scroll
-     in general." And: "we don't need a dash which says Loyalty Enrollment and
-     then another number which says Loyalty Enrollment below it."
-
-     Counted, this page captioned every image it had. Consecutive runs then
-     said the same thing three ways -- the dashboard, then the dashboard
-     specified, then the dashboard's occupancy, then the dashboard's
-     reservations -- and each caption costs a 24px margin plus its own line
-     before the picture it introduces.
-
-     What survives is the caption that carries a DESIGN point: what the screen
-     is for, or what was decided. What goes is the caption that names what a
-     reader can already see. The pictures still read in sequence because they
-     are in sequence; they did not each need announcing. -->
-<p class="cube-cap cube-cap--above">An employee app for Marriott staff, across every Bonvoy property.</p>
-<div class="cs-bleed" data-zoom><img width="1500" height="1220" src="{{ site.baseurl }}/assets/img/marriott/01-what.webp" alt="What we did, Marriott Bonvoy employee app" loading="lazy" decoding="async" /></div>
-
-<p class="cube-cap cube-cap--above">UX: the annotation system used across every spec, and how the dashboard scales from tablet to desktop.</p>
-<div class="cs-grid cs-grid--fit">
-  <div class="cs-grid-item" data-zoom><img width="1614" height="1238" src="{{ site.baseurl }}/assets/img/marriott/11-annotation-legend.webp" alt="Annotation examples: functional requirement, functionality, interaction, micro-interaction, transition, animation" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item" data-zoom><img width="1800" height="773" src="{{ site.baseurl }}/assets/img/marriott/12-responsive.webp" alt="The dashboard's responsive states, tablet through desktop, with the notifications panel open" loading="lazy" decoding="async" /></div>
+<div class="cs-section">
+  <h2 class="cs-section-label">The problem</h2>
 </div>
 
-<div class="cs-bleed" data-zoom><img width="1440" height="900" src="{{ site.baseurl }}/assets/img/marriott/00-spog.webp" alt="Marriott Bonvoy SPOG: a whole shift in one place, read the day, watch what needs attention, help the guest" loading="lazy" decoding="async" /></div>
+<p class="cube-cap cube-cap--above">Marriott staff ran daily hotel operations across a scatter of disconnected tools.</p>
 
 <div class="cs-section">
   <h2 class="cs-section-label">The dashboard</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">The specification. Every element mapped to a requirement.</p>
-<div class="cs-bleed" data-zoom><img width="1535" height="2000" src="{{ site.baseurl }}/assets/img/marriott/03-spec.webp" alt="Annotated dashboard specification" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="466" height="1435" srcset="{{ site.baseurl }}/assets/img/marriott/00-spog-phone.webp" /><img width="1440" height="708" src="{{ site.baseurl }}/assets/img/marriott/00-spog-v2.webp" alt="Marriott Bonvoy SPOG: a whole shift in one place, read the day, watch what needs attention, help the guest" loading="lazy" decoding="async" /></picture></div>
+
+<p class="cube-cap cube-cap--above">One screen for the whole shift, recorded from the product.</p>
 
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-poster.jpg" aria-label="The dashboard, screen recorded"><source data-src="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec.mp4" type="video/mp4" /></video></div>
 
-<div class="cs-grid cs-grid--fit">
+<div class="cs-grid cs-grid--fit cs-stack">
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/04-overview-poster.jpg" aria-label="Operational overview metrics"><source data-src="{{ site.baseurl }}/assets/img/marriott/04-overview.mp4" type="video/mp4" /></video></div>
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/05-flow-poster.jpg" aria-label="Peak reservation flow and cases"><source data-src="{{ site.baseurl }}/assets/img/marriott/05-flow.mp4" type="video/mp4" /></video></div>
 </div>
 
-<p class="cube-cap cube-cap--above">Notifications, broken down: the banner, the bell, and every state in the panel.</p>
-<div class="cs-bleed" data-zoom><img width="2000" height="1929" src="{{ site.baseurl }}/assets/img/marriott/10-notifspec.webp" alt="Annotated notifications specification: banner, bell icon, panel states, key functionality and user interaction" loading="lazy" decoding="async" /></div>
+<p class="cube-cap cube-cap--above">Every element on it was mapped to a requirement.</p>
+
+{% include cs_board.html src="assets/img/marriott/03-spec.webp" w="1535" h="2000" bg="#eaeaea"
+  alt="Annotated dashboard specification"
+  views="Arrivals and departures:138,420,690,400|Rooms:138,850,690,300|Cases:590,1030,240,400|Interactions:1010,1140,525,820" %}
+
+<p class="cube-cap cube-cap--above">Notifications, from the banner to every state in the panel.</p>
+
+{% include cs_board.html src="assets/img/marriott/10-notifspec.webp" w="2000" h="1929" bg="#1c1c1c"
+  alt="Annotated notifications specification: banner, bell icon, panel states, key functionality and user interaction"
+  views="Banners:40,200,690,500|Banner rules:775,140,1180,570|Panel:365,835,605,960|Panel behaviour:1010,898,920,920" %}
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Loyalty enrolment</h2>
+  <h2 class="cs-section-label">Enrolment</h2>
 </div>
 
 <p class="cube-cap cube-cap--above">Loyalty enrolment, without leaving the desk.</p>
-<div class="cs-grid cs-grid--fit">
+
+<div class="cs-grid cs-grid--fit cs-stack">
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/06-enroll-poster.jpg" aria-label="Bonvoy loyalty enrolment carousel"><source data-src="{{ site.baseurl }}/assets/img/marriott/06-enroll.mp4" type="video/mp4" /></video></div>
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/08-enrollmodal-poster.jpg" aria-label="Enroll new member modal"><source data-src="{{ site.baseurl }}/assets/img/marriott/08-enrollmodal.mp4" type="video/mp4" /></video></div>
 </div>
 
-<div class="cs-bleed" data-zoom><img width="1999" height="1186" src="{{ site.baseurl }}/assets/img/marriott/07-enrollspec.webp" alt="Loyalty enrolment key functionality" loading="lazy" decoding="async" /></div>
+{% include cs_board.html src="assets/img/marriott/07-enrollspec.webp" w="1999" h="1186" bg="#161616"
+  alt="Loyalty enrolment key functionality"
+  views="Cards and tabs:330,250,1060,420|Benefits and sign up:330,620,1060,430|Notes:1475,150,480,920" %}
+
+<div class="cs-section">
+  <h2 class="cs-section-label">Outcome</h2>
+</div>
+
+<p class="cube-cap cube-cap--above">Employee usage and customer satisfaction rose 17%.</p>
+
+<p class="cube-cap cube-cap--above">The same system scales from a tablet at the desk to a browser in the back office.</p>
+
+<div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states, tablet through desktop, with the notifications panel open" loading="lazy" decoding="async" /></div>

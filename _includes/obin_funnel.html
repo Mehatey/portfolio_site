@@ -1,0 +1,314 @@
+{% comment %} One scroll moment: 38 figures narrow to the 12 an analyst sees. Scrolling is never captured; the panel just stays put while its own
+section passes. Without script or with reduced motion it shows the final state and all four sentences. {% endcomment %}
+<div class="ofn" data-ofn>
+  <div class="ofn__pin">
+    <p class="ofn__count" aria-hidden="true"><b>12</b> <span>rows in your queue</span></p>
+    <ol class="ofn__steps">
+      <li>The agent writes a memo with 38 figures in it.</li>
+      <li>28 can be proved without a person, so they step back.</li>
+      <li>10 it could not close. Those are yours.</li>
+      <li class="is-on">2 proved figures return at random. Now you check 12, and you cannot tell which two.</li>
+    </ol>
+    <div class="ofn__field" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .ofn__count {
+    display: none !important;
+  }
+  .ofn {
+    margin: 24px 0 0;
+  }
+  .ofn__pin {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 0;
+  }
+  .ofn__count {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+  }
+  .ofn__count b {
+    min-width: 2ch;
+    font-family: var(--font-display, "Doto", monospace);
+    font-size: 40px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ofn__field {
+    position: relative;
+  }
+  .ofn__cell {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.3));
+    border-radius: 4px;
+    background: var(--bg, #f3f1ec);
+    transition:
+      transform 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+      width 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+      height 0.9s cubic-bezier(0.65, 0, 0.25, 1),
+      opacity 0.6s ease,
+      background-color 0.6s ease,
+      border-color 0.6s ease;
+  }
+  .ofn__cell::after {
+    content: "";
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 22%;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.35;
+  }
+  .ofn__cell.is-proved {
+    border-color: #3d6647;
+    background: rgba(61, 102, 71, 0.16);
+    color: #3d6647;
+  }
+  .ofn__cell.is-open {
+    border-color: #9a462a;
+    background: rgba(154, 70, 42, 0.14);
+    color: #9a462a;
+  }
+  .ofn__cell.is-queued {
+    border-color: var(--ink);
+    background: var(--bg, #f3f1ec);
+    color: var(--ink);
+  }
+  .ofn__cell.is-named::after {
+    display: none;
+  }
+  .ofn__cell span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-style: normal;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .ofn__cell.is-named span {
+    opacity: 1;
+    transition-delay: 0.45s;
+  }
+  @media (max-width: 760px) {
+    .ofn__cell span {
+      padding: 0 8px;
+      font-size: 12px;
+    }
+  }
+  .ofn__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .ofn__steps li {
+    margin: 0 0 8px;
+    max-width: 52ch;
+  }
+  .ofn.is-live {
+    height: 200vh;
+  }
+  .ofn.is-live .ofn__pin {
+    position: sticky;
+    top: max(88px, calc(50vh - 224px));
+    padding: 0;
+  }
+  .ofn.is-live .ofn__steps {
+    display: grid;
+    min-height: 3em;
+  }
+  .ofn.is-live .ofn__steps li {
+    grid-area: 1 / 1;
+    margin: 0;
+    opacity: 0;
+    translate: 0 12px;
+    transition:
+      opacity 0.45s ease,
+      translate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ofn.is-live .ofn__steps li.is-on {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @media (max-width: 760px) {
+    .ofn.is-live .ofn__pin {
+      top: 88px;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-ofn]");
+    if (!root) return;
+    var field = root.querySelector(".ofn__field");
+    var num = root.querySelector(".ofn__count b");
+    var label = root.querySelector(".ofn__count span");
+    var steps = [].slice.call(root.querySelectorAll(".ofn__steps li"));
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var LABELS = ["figures in the memo", "proved without a person", "left for you", "rows in your queue"];
+    var COUNTS = [38, 28, 10, 12];
+    /* Positions in the memo of the ten the agent could not close, and of the two sampled back. Illustrative only. */
+    var OPEN = [2, 5, 9, 13, 16, 20, 23, 27, 31, 36];
+    var SAMPLE = [11, 29];
+    /* The queue as the prototype lists it. The two spot checks sit among the ten once they come back. */
+    var QUEUE = [
+      "Senior blanket lien",
+      "§9.3 change of control",
+      "Monthly net burn",
+      "Net dollar retention",
+      "Prior committee decisions",
+      "Top customer concentration",
+      "Contracted ARR",
+      "Year on year growth",
+      "Gross margin",
+      "Post draw runway",
+      "Institutional lead",
+      "Closing cash",
+    ];
+    var SPOT = ["Gross margin", "Closing cash"];
+    var openNames = QUEUE.filter(function (n) {
+      return SPOT.indexOf(n) < 0;
+    });
+    var cells = [];
+    for (var i = 0; i < 38; i++) {
+      var c = document.createElement("i");
+      c.className = "ofn__cell";
+      c.appendChild(document.createElement("span"));
+      var o = OPEN.indexOf(i);
+      var sp = SAMPLE.indexOf(i);
+      c.firstChild.textContent = o > -1 ? openNames[o] : sp > -1 ? SPOT[sp] : "";
+      field.appendChild(c);
+      cells.push(c);
+    }
+    var step = still ? 3 : 0;
+
+    function draw() {
+      var w = field.clientWidth;
+      var small = w < 700;
+      var gap = small ? 6 : 10;
+      var cols = small ? 8 : 13;
+      var cw = Math.min(64, Math.floor((w - gap * (cols - 1)) / cols));
+      var ch = Math.round(cw * (small ? 0.62 : 0.72));
+      var qcols = small ? 2 : 3;
+      var qw = Math.floor((Math.min(w, 880) - gap * (qcols - 1)) / qcols);
+      var qh = small ? 36 : 44;
+      var rows = Math.ceil(28 / cols);
+      var qtall = (12 / qcols) * (qh + gap) + 16;
+      field.style.height = qtall + rows * (ch + gap) + "px";
+      /* Rows keep the prototype's order, so the spot checks give nothing away by where they land. */
+      var line = cells
+        .filter(function (c, i) {
+          return (step >= 2 && OPEN.indexOf(i) > -1) || (step === 3 && SAMPLE.indexOf(i) > -1);
+        })
+        .sort(function (a, b) {
+          return QUEUE.indexOf(a.textContent) - QUEUE.indexOf(b.textContent);
+        });
+      var tallField = qtall + rows * (ch + gap);
+      var bcols = small ? 6 : 8;
+      var bw = Math.floor((Math.min(w, 880) - gap * (bcols - 1)) / bcols);
+      var brows = Math.ceil(38 / bcols);
+      var bh = Math.min(Math.floor(bw * 0.72), Math.floor((tallField - gap * (brows - 1)) / brows));
+      var rest = 0;
+      cells.forEach(function (c, i) {
+        var open = OPEN.indexOf(i) > -1;
+        var n = line.indexOf(c);
+        var x, y;
+        var wide = cw;
+        var tall = ch;
+        var fade = 1;
+        c.className = "ofn__cell";
+        if (n > -1) {
+          x = (n % qcols) * (qw + gap);
+          y = Math.floor(n / qcols) * (qh + gap);
+          wide = qw;
+          tall = qh;
+          /* Once the samples are back every row looks the same. That is the point. */
+          c.className += " is-named " + (step === 3 ? "is-queued" : "is-open");
+        } else if (step < 2) {
+          x = (i % bcols) * (bw + gap);
+          y = Math.floor(i / bcols) * (bh + gap);
+          wide = bw;
+          tall = bh;
+          if (step === 1) c.className += open ? " is-open" : " is-proved";
+        } else {
+          var at = rest++;
+          x = (at % cols) * (cw + gap);
+          y = Math.floor(at / cols) * (ch + gap);
+          y += qtall;
+          if (!open) {
+            c.className += " is-proved";
+            fade = 0.4;
+          }
+        }
+        c.style.width = wide + "px";
+        c.style.height = tall + "px";
+        c.style.opacity = fade;
+        c.style.transform = "translate(" + x + "px," + y + "px)";
+      });
+      num.textContent = COUNTS[step];
+      label.textContent = LABELS[step];
+      steps.forEach(function (s, n) {
+        s.classList.toggle("is-on", n === step);
+      });
+    }
+
+    function read() {
+      var r = root.getBoundingClientRect();
+      var run = r.height - field.parentElement.offsetHeight;
+      var p = Math.max(0, Math.min(0.999, ((parseFloat(getComputedStyle(field.parentElement).top) || 88) - r.top) / run));
+      var next = Math.floor(p * 4);
+      if (next !== step) {
+        step = next;
+        draw();
+      }
+    }
+
+    if (!still) {
+      root.classList.add("is-live");
+      var queued = false;
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(function () {
+            queued = false;
+            read();
+          });
+        },
+        { passive: true }
+      );
+      read();
+    }
+    /* The column width settles after the page grid is applied, so measure whenever it changes. */
+    var lastWidth = 0;
+    new ResizeObserver(function () {
+      if (field.clientWidth === lastWidth) return;
+      lastWidth = field.clientWidth;
+      draw();
+    }).observe(field);
+    draw();
+  })();
+</script>

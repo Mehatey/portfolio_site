@@ -1094,6 +1094,203 @@ title: Play · Sid Mehta
         .play-caption, .play-index__bar::after, .play-lightbox, .play-lightbox button { transition-duration: 1ms !important; }
       }
     </style>
+    <!-- The wall's rules, in force before its pictures are drawn, so the page does not jump. -->
+    <style>
+      @font-face {
+        font-family: "Doto";
+        src: url("{{ site.baseurl }}/assets/fonts/Doto.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      body.play-page .play-header h1 {
+        font-family: "Doto", "Departure Mono", monospace !important;
+        font-size: clamp(40px, 4.4vw, 64px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: 0;
+      }
+      body.play-page .play-header h1 * {
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        font-variation-settings: normal !important;
+        letter-spacing: inherit !important;
+      }
+      /* ── THE LAB WALL ─────────────────────────────────────────────────────
+         Play used to open on a grid of cards that looked exactly like Works and each one led to another page.
+         Now it is one wall: eight pieces at different sizes, shown as lit dots in grey until the pointer
+         arrives, when colour is revealed under it. Title and focus sit on the picture, no caption below, so the
+         shape is nothing like the Works index. The archive keeps drifting underneath. */
+      .lab {
+        margin: 0 0 clamp(40px, 7vw, 88px);
+      }
+      .lab__wall {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-auto-rows: clamp(84px, 9.4vw, 150px);
+        gap: 10px;
+      }
+      .lab__tile {
+        position: relative;
+        min-width: 0;
+        border-radius: 14px;
+        overflow: hidden;
+        grid-column: span 4;
+        grid-row: span 2;
+        background: #0b0e14;
+        isolation: isolate;
+      }
+      .lab__tile:nth-child(1) { grid-column: span 7; grid-row: span 4; }
+      .lab__tile:nth-child(2) { grid-column: span 5; grid-row: span 4; }
+      .lab__tile:nth-child(n + 6) { grid-column: span 3; }
+      .lab__tile:nth-child(n + 6) .lab__title { font-size: clamp(15px, 1.25vw, 20px); text-wrap: balance; }
+      .lab__link {
+        position: absolute;
+        inset: 0;
+        display: block;
+        color: #f4f7f8;
+        text-decoration: none;
+        --mx: 50%;
+        --my: 50%;
+        --r: 0px;
+        transition: --r 700ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @property --r {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0px;
+      }
+      .lab__img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .lab__img--mono {
+        filter: grayscale(1) contrast(1.1) brightness(0.8);
+      }
+      .lab__img--color {
+        -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
+        mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
+      }
+      .lab__link:hover,
+      .lab__link:focus-visible {
+        --r: 300px;
+      }
+      .lab__tile:hover .lab__img {
+        transform: scale(1.035);
+      }
+      /* a dot screen over everything, so the grey state reads as lit pixels and the colour as the screen warming up */
+      .lab__dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1.4px);
+        background-size: 5px 5px;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        opacity: 0.8;
+        transition: opacity 500ms ease;
+      }
+      .lab__link:hover .lab__dots {
+        opacity: 0.35;
+      }
+      .lab__link::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(5, 7, 12, 0.55) 0%, transparent 28%, transparent 55%, rgba(5, 7, 12, 0.82) 100%);
+        pointer-events: none;
+      }
+      .lab__top,
+      .lab__bottom {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .lab__top { top: 16px; }
+      .lab__bottom { bottom: 16px; align-items: flex-end; }
+      .lab__n,
+      .lab__focus,
+      .lab__go {
+        font-family: var(--font-mono, "Departure Mono", monospace) !important;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: rgba(244, 247, 248, 0.86);
+      }
+      .lab__title {
+        font-family: "Doto", "Departure Mono", monospace !important;
+        font-size: clamp(22px, 2.4vw, 36px);
+        font-weight: 900;
+        line-height: 1.08;
+        letter-spacing: 0;
+        color: #fff;
+      }
+      .lab__tile:nth-child(n + 3) .lab__title {
+        font-size: clamp(18px, 1.5vw, 28px);
+        text-wrap: balance;
+      }
+      .lab__go {
+        flex: none;
+        opacity: 0;
+        transform: translateX(-6px);
+        transition: opacity 300ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .lab__link:hover .lab__go,
+      .lab__link:focus-visible .lab__go {
+        opacity: 1;
+        transform: none;
+      }
+      .lab__link:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: -4px;
+      }
+      @media (hover: none), (pointer: coarse) {
+        .lab__img--mono,
+        .lab__dots { display: none; }
+        .lab__img--color { -webkit-mask-image: none; mask-image: none; }
+        .lab__go { opacity: 1; transform: none; }
+      }
+      @media (max-width: 800px) {
+        .lab__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 38vw; gap: 8px; }
+        .lab__tile,
+        .lab__tile:nth-child(n) { grid-column: span 1; grid-row: span 1; }
+        .lab__tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        /* One lead tile plus seven leaves the last one alone on a row of two. It takes the whole row. */
+        .lab__tile:nth-child(8):last-child { grid-column: span 2; }
+        .lab__go { display: none; }
+        .lab__wall { grid-auto-rows: 44vw; }
+        .lab__title,
+        .lab__tile:nth-child(n + 3) .lab__title { font-size: 17px; }
+        .lab__tile:nth-child(1) .lab__title { font-size: 28px; }
+        .lab__tile:nth-child(n + 2) .lab__focus { display: none; }
+        .lab__top, .lab__bottom { left: 12px; right: 12px; }
+        .lab__bottom { bottom: 12px; }
+      }
+      /* The cursor already says "Open" over a tile, so on a fine pointer the corner label is a second copy. */
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .lab__go { display: none; }
+      }
+      /* One tile to a row on a phone: two made most titles run to three lines and the pictures too small to read. */
+      @media (max-width: 520px) {
+        html body .lab__wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 60vw; }
+        html body .lab__wall .lab__tile { grid-column: 1 !important; grid-row: auto !important; }
+        html body .lab__wall .lab__tile .lab__title { font-size: 20px !important; text-wrap: balance; }
+        html body .lab__img--mono { filter: grayscale(1) contrast(1.1) brightness(0.8); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .lab__link, .lab__img { transition: none; }
+      }
+    </style>
   </head>
 
   <body class="play-page">
@@ -2500,195 +2697,6 @@ title: Play · Sid Mehta
          items through a MutationObserver rather than at parse time. -->
     {% include scroll_curve.html selector=".play-grid img, .play-grid video" %}
     {% include text_rise.html targets=".play-header h1" %} {% include media_unmask.html targets=".play-project__media" %}
-    <style>
-      @font-face {
-        font-family: "Doto";
-        src: url("{{ site.baseurl }}/assets/fonts/Doto.woff2") format("woff2");
-        font-weight: 100 900;
-        font-display: swap;
-      }
-      body.play-page .play-header h1 {
-        font-family: "Doto", "Departure Mono", monospace !important;
-        font-size: clamp(40px, 4.4vw, 64px);
-        font-weight: 900;
-        line-height: 1.1;
-        letter-spacing: 0;
-      }
-      body.play-page .play-header h1 * {
-        font-family: inherit !important;
-        font-weight: inherit !important;
-        font-variation-settings: normal !important;
-        letter-spacing: inherit !important;
-      }
-      /* ── THE LAB WALL ─────────────────────────────────────────────────────
-         Play used to open on a grid of cards that looked exactly like Works and each one led to another page.
-         Now it is one wall: eight pieces at different sizes, shown as lit dots in grey until the pointer
-         arrives, when colour is revealed under it. Title and focus sit on the picture, no caption below, so the
-         shape is nothing like the Works index. The archive keeps drifting underneath. */
-      .lab {
-        margin: 0 0 clamp(40px, 7vw, 88px);
-      }
-      .lab__wall {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        display: grid;
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        grid-auto-rows: clamp(84px, 9.4vw, 150px);
-        gap: 10px;
-      }
-      .lab__tile {
-        position: relative;
-        min-width: 0;
-        border-radius: 14px;
-        overflow: hidden;
-        grid-column: span 4;
-        grid-row: span 2;
-        background: #0b0e14;
-        isolation: isolate;
-      }
-      .lab__tile:nth-child(1) { grid-column: span 7; grid-row: span 4; }
-      .lab__tile:nth-child(2) { grid-column: span 5; grid-row: span 4; }
-      .lab__tile:nth-child(6) { grid-column: span 3; }
-      .lab__tile:nth-child(7) { grid-column: span 5; }
-      .lab__tile:nth-child(8) { grid-column: span 4; }
-      .lab__link {
-        position: absolute;
-        inset: 0;
-        display: block;
-        color: #f4f7f8;
-        text-decoration: none;
-        --mx: 50%;
-        --my: 50%;
-        --r: 0px;
-        transition: --r 700ms cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      @property --r {
-        syntax: "<length>";
-        inherits: true;
-        initial-value: 0px;
-      }
-      .lab__img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .lab__img--mono {
-        filter: grayscale(1) contrast(1.15) brightness(0.62);
-      }
-      .lab__img--color {
-        -webkit-mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
-        mask-image: radial-gradient(circle var(--r) at var(--mx) var(--my), #000 0%, #000 55%, transparent 100%);
-      }
-      .lab__link:hover,
-      .lab__link:focus-visible {
-        --r: 300px;
-      }
-      .lab__tile:hover .lab__img {
-        transform: scale(1.035);
-      }
-      /* a dot screen over everything, so the grey state reads as lit pixels and the colour as the screen warming up */
-      .lab__dots {
-        position: absolute;
-        inset: 0;
-        background-image: radial-gradient(rgba(0, 0, 0, 0.55) 1px, transparent 1.4px);
-        background-size: 5px 5px;
-        mix-blend-mode: multiply;
-        pointer-events: none;
-        opacity: 0.8;
-        transition: opacity 500ms ease;
-      }
-      .lab__link:hover .lab__dots {
-        opacity: 0.35;
-      }
-      .lab__link::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(to bottom, rgba(5, 7, 12, 0.55) 0%, transparent 28%, transparent 55%, rgba(5, 7, 12, 0.82) 100%);
-        pointer-events: none;
-      }
-      .lab__top,
-      .lab__bottom {
-        position: absolute;
-        left: 18px;
-        right: 18px;
-        z-index: 2;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 12px;
-      }
-      .lab__top { top: 16px; }
-      .lab__bottom { bottom: 16px; align-items: flex-end; }
-      .lab__n,
-      .lab__focus,
-      .lab__go {
-        font-family: var(--font-mono, "Departure Mono", monospace) !important;
-        font-size: 12px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: rgba(244, 247, 248, 0.86);
-      }
-      .lab__title {
-        font-family: "Doto", "Departure Mono", monospace !important;
-        font-size: clamp(22px, 2.4vw, 36px);
-        font-weight: 900;
-        line-height: 1.08;
-        letter-spacing: 0;
-        color: #fff;
-      }
-      .lab__tile:nth-child(n + 3) .lab__title {
-        font-size: clamp(20px, 1.8vw, 28px);
-      }
-      .lab__go {
-        flex: none;
-        opacity: 0;
-        transform: translateX(-6px);
-        transition: opacity 300ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .lab__link:hover .lab__go,
-      .lab__link:focus-visible .lab__go {
-        opacity: 1;
-        transform: none;
-      }
-      .lab__link:focus-visible {
-        outline: 2px solid #fff;
-        outline-offset: -4px;
-      }
-      @media (hover: none), (pointer: coarse) {
-        .lab__img--mono,
-        .lab__dots { display: none; }
-        .lab__img--color { -webkit-mask-image: none; mask-image: none; }
-        .lab__go { opacity: 1; transform: none; }
-      }
-      @media (max-width: 800px) {
-        .lab__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 38vw; gap: 8px; }
-        .lab__tile,
-        .lab__tile:nth-child(n) { grid-column: span 1; grid-row: span 1; }
-        .lab__tile:nth-child(1) { grid-column: span 2; grid-row: span 2; }
-        /* One lead tile plus seven leaves the last one alone on a row of two. It takes the whole row. */
-        .lab__tile:nth-child(8):last-child { grid-column: span 2; }
-        .lab__go { display: none; }
-        .lab__wall { grid-auto-rows: 44vw; }
-        .lab__title,
-        .lab__tile:nth-child(n + 3) .lab__title { font-size: 17px; }
-        .lab__tile:nth-child(1) .lab__title { font-size: 28px; }
-        .lab__tile:nth-child(n + 2) .lab__focus { display: none; }
-        .lab__top, .lab__bottom { left: 12px; right: 12px; }
-        .lab__bottom { bottom: 12px; }
-      }
-      /* The cursor already says "Open" over a tile, so on a fine pointer the corner label is a second copy. */
-      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        .lab__go { display: none; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .lab__link, .lab__img { transition: none; }
-      }
-    </style>
     <script>
       (function () {
         var tiles = document.querySelectorAll(".lab__link");

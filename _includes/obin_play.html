@@ -1,0 +1,75 @@
+{% comment %} Obin's five decisions on the live prototype. The shared player is cs_play.html. {% endcomment %}
+<script>
+  (function () {
+    var PANEL = { at: ["#proof .two", "#proof .vd"], max: 1.8, solid: true };
+    var LIEN = { at: ['.rail .row[data-id="lien"]'], max: 1.9, scroll: true };
+    var STEPS = [
+      {
+        start: "pick('burn')",
+        cam: PANEL,
+        acts: [
+          ["Two sources disagree", "pick('burn')", null, PANEL],
+          ["Nothing supports it", "pick('ndr')", null, PANEL],
+          ["Missing from the data room", "pick('lien')", null, PANEL],
+        ],
+        press: 0,
+      },
+      {
+        start: "setSort('read')",
+        cam: LIEN,
+        acts: [
+          ["Document order", "setSort('read')", null, LIEN],
+          ["Risk order", "setSort('risk')", null, LIEN],
+        ],
+        press: 0,
+        watch: function (w) {
+          var rows = [].slice.call(w.document.querySelectorAll(".rail .row"));
+          var at = rows.findIndex(function (r) {
+            return r.dataset.id === "lien";
+          });
+          return at < 0 ? "" : "The lien is " + (at ? "number " + (at + 1) : "first") + " in the queue";
+        },
+      },
+      {
+        cam: { at: [".rail .rhd"], max: 1.7 },
+        acts: [["Accept gross margin", "pick('gm'); setTimeout(function () { act('gm', 0); }, 350)", ".probe", { at: [".probe"], max: 1.8 }]],
+      },
+      {
+        start: "pick('burn'); openCalibration(CLAIMS.burn.cls)",
+        cam: { at: ["#sheet"], max: 1.35, phone: ["#sheet h3", "#sheet .calsum"], min: 0.78, left: true },
+        acts: [
+          [
+            "Accuracy record",
+            "pick('burn'); openCalibration(CLAIMS.burn.cls)",
+            null,
+            { at: ["#sheet"], max: 1.35, phone: ["#sheet h3", "#sheet .calsum"], min: 0.78, left: true },
+          ],
+          ["Past decisions", "closeOv(); pick('prec')", null, PANEL],
+        ],
+        press: 0,
+      },
+      {
+        cam: { at: ["#clock"], max: 2.2, phone: ["#clock", ".rail .rhd h3"] },
+        acts: [
+          ["Walk away for 45 seconds", "lastTouch = Date.now() - 45000", null, { at: ["#clock"], max: 2.2, phone: ["#clock", ".rail .rhd h3"] }],
+        ],
+        watch: function (w) {
+          var clock = w.document.getElementById("clock");
+          if (!clock) return "";
+          var idle = w.eval("Math.floor((Date.now() - lastTouch) / 1000)");
+          return idle >= 45 ? "Paused at " + clock.textContent + " · idle time is not counted" : "Counting · " + clock.textContent;
+        },
+      },
+    ];
+
+    window.csPlay = {
+      width: 1360,
+      height: 820,
+      steps: STEPS,
+      boot: function (w) {
+        return typeof w.pick === "function";
+      },
+    };
+  })();
+</script>
+{% include cs_play.html id="obin" src="/ai-prototypes/obin/" title="Obin, the live verification prototype" %}

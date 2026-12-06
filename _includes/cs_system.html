@@ -1,0 +1,765 @@
+{% comment %} ── THE CASE STUDY SYSTEM ───────────────────────────────────────────────────────────────────────────────────────────── One grid, one
+type scale, one rhythm for every case study. Loaded last so it settles older per-section rules. GRID a page edge 40px in from the vertical rule. From
+1000px up: a 192px rail (section name, project facts) and one content column. Text and media share the content column's left edge. Below 1000px: one
+column, same edge. TYPE five sizes only: 40 title, 22 section and lead, 17 sentences, 14 controls and captions, 12 labels. SPACE 8pt steps: 16 inside
+a group, 24 between text and media, 72 between sections. Nothing here moves elements in the document, so live frames are never reloaded. {% endcomment
+%}
+<style>
+  /* A drawn cover starts below the top bar. */
+  html body .proj-hero--artifact iframe.hero-frame.hero-video {
+    box-sizing: border-box !important;
+    padding-top: 64px !important;
+  }
+  /* Whatever opens a section sits level with the section's name. */
+  @media (min-width: 1000px) {
+    html body .proj-body#case-archive > .cs-first:not(.cube-cap) {
+      margin-top: 72px !important;
+      padding-top: 16px !important;
+    }
+  }
+  /* ── drawn covers (hero_frame) ── */
+  /* The drawn cover needs no darkening veil, and the screenshot strips beside the page would bring the old cover back. */
+  .proj-hero--artifact:has(.hero-frame) .hero-overlay,
+  .proj-hero--artifact:has(.hero-frame)::before,
+  .proj-hero--artifact:has(.hero-frame) ~ .cover-rail,
+  body:has(.hero-frame) .cover-rail {
+    display: none !important;
+  }
+  .proj-hero--artifact iframe.hero-frame {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border: 0;
+    pointer-events: none;
+  }
+  /* The cover is an interface, so it is shown from its top edge and never scaled past the frame. */
+  .proj-hero--artifact .hero-frame.hero-video {
+    transform: none !important;
+    object-position: 50% 0 !important;
+  }
+  @media (min-width: 761px) {
+    /* Starts the picture below the top bar, so the product's own header is not hidden behind the nav. */
+    .proj-hero--artifact .hero-frame.hero-video {
+      box-sizing: border-box;
+      padding-top: 70px;
+    }
+  }
+  html body {
+    --t-title: 40px;
+    --t-lead: 22px;
+    --t-body: 17px;
+    --t-ui: 14px;
+    --t-label: 12px;
+    --cs-edge: calc(var(--grid-left) + clamp(0px, 3.4vw, 40px));
+    --cs-end: var(--cs-edge);
+    --cs-rail: 192px;
+    --cs-gap: 32px;
+    --cs-col: 880px;
+    --cs-rule: color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  @media (max-width: 760px) {
+    html body {
+      --cs-edge: max(20px, var(--grid-left));
+      --cs-end: 20px;
+      --t-title: 34px;
+      --t-lead: 20px;
+      --t-body: 16px;
+    }
+  }
+
+  /* ── opening: title, then facts in the rail and the summary beside them ── */
+  html body .project-brief {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--cs-end) 0 var(--cs-edge);
+    border: 0;
+  }
+  html body .project-brief .project-brief__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html body .project-brief .project-brief__title,
+  html body .project-brief .project-brief__title * {
+    margin: 0;
+    font-size: var(--t-title) !important;
+    line-height: 1.1;
+  }
+  html body .project-brief .project-brief__summary.project-brief__summary {
+    max-width: 34em;
+    margin: 0;
+    font-size: var(--t-lead) !important;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  html body .project-brief .project-brief__summary * {
+    font-size: inherit !important;
+  }
+  html body .project-brief .project-brief__facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 16px 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html body .project-brief .project-brief__facts li {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html body .project-brief .project-brief__facts .project-brief__label {
+    font-family: var(--font-mono);
+    font-size: var(--t-label);
+    color: var(--ink-3);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  html body .project-brief .project-brief__facts li > span:not(.project-brief__label) {
+    font-size: var(--t-ui);
+    line-height: 1.45;
+  }
+  html body .project-brief .project-brief__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html body .project-brief__links a,
+  html body .cs-try .cs-try__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 20px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-size: var(--t-ui);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  html body .project-brief__links a:hover,
+  html body .cs-try .cs-try__link:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  html body .cs-try__link::after,
+  html body .cs-try__link::before {
+    display: none;
+  }
+  html body .proj-highlights,
+  html body .project-brief__proof {
+    display: none;
+  }
+  @media (min-width: 1000px) {
+    html body .project-brief .project-brief__inner {
+      grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+      column-gap: var(--cs-gap);
+    }
+    html body .project-brief .project-brief__title {
+      grid-column: 1 / -1;
+    }
+    html body .project-brief .project-brief__facts {
+      grid-column: 1;
+      grid-row: 2 / span 2;
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+    html body .project-brief .project-brief__summary.project-brief__summary,
+    html body .project-brief .project-brief__links {
+      grid-column: 2;
+      align-self: start;
+    }
+  }
+
+  /* ── the story ── */
+  html body .case-study-layout,
+  html body .case-story {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  html body .proj-body#case-archive {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--cs-end) 0 var(--cs-edge);
+  }
+  html body .proj-body > .cs-section {
+    display: block;
+    height: auto;
+    min-height: 0;
+    width: auto;
+    max-width: none;
+    margin: 72px 0 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--cs-rule);
+    text-align: left;
+  }
+  html body[data-pillar] .case-story .proj-body#case-archive > .cs-section {
+    padding: 16px 0 0 !important;
+  }
+  html body[data-pillar] .case-story .proj-body#case-archive > .cs-section .cs-section-label {
+    display: block;
+    font-size: var(--t-lead) !important;
+    line-height: 1.2 !important;
+  }
+  html body .proj-body > .cs-section::before,
+  html body .proj-body > .cs-section::after {
+    display: none;
+  }
+  html body .proj-body > .cs-section .cs-section-label,
+  html body .proj-body > .cs-section .cs-section-label * {
+    margin: 0;
+    padding: 0;
+    font-size: var(--t-lead);
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-align: left;
+    text-wrap: balance;
+  }
+  html body .proj-body > .cs-intro {
+    width: auto;
+    max-width: none;
+    margin: 16px 0 0;
+    padding: 0;
+    text-align: left;
+  }
+  html body .proj-body > .cs-intro p,
+  html body .proj-body > .cs-intro .cs-body {
+    max-width: 38em;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: var(--t-body);
+    line-height: 1.6;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  /* narrow media and bare link rows keep the same left edge */
+  html body .proj-body#case-archive > .cs-bleed {
+    justify-self: start;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  html body .proj-body#case-archive > div:not([class]),
+  html body .proj-body#case-archive > :is(.bb-process-link-bar, .m-watch-link) {
+    justify-self: start;
+    width: auto;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  /* small print joins the two smallest sizes */
+  html body .proj-body :is(.cs-compare__note, .cs-zoom__label, .enc-award-title, .enc-artists, .bl-story-open-copy p) {
+    font-size: var(--t-ui) !important;
+  }
+  html body .proj-body :is(.cs-watch-link, .m-watch-link a, .bb-process-link-bar a, .interview-name, .enc-award-kicker),
+  html body .proj-reflection .refl-role {
+    font-size: var(--t-label) !important;
+  }
+  html body .proj-body .bl-story-open-copy h2 {
+    font-size: var(--t-title) !important;
+  }
+  html body .proj-body > .cube-cap,
+  html body .proj-body > .cube-cap * {
+    font-size: var(--t-ui);
+    line-height: 1.5;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  html body .proj-body > .cube-cap {
+    width: auto;
+    max-width: 44em;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  /* media sits on the content edge, the width of the column */
+  html
+    body
+    .proj-body
+    > :is(
+      .cs-bleed,
+      .cs-bleed-full,
+      .cs-wide,
+      .cs-grid,
+      .cs-grid-3,
+      .cs-row,
+      .cs-split,
+      .cs-pair,
+      .cs-embed,
+      .cs-compare,
+      .cs-stats,
+      .cs-links,
+      .cs-artists,
+      .cs-meta-below,
+      .cs-idea
+    ) {
+    left: auto;
+    right: auto;
+    width: auto;
+    max-width: 100%;
+    margin: 24px 0 0;
+    padding-left: 0;
+    padding-right: 0;
+    translate: none;
+    transform: none;
+  }
+  html body .proj-body > .cs-intro + *,
+  html body .proj-body > .cs-section + .cube-cap,
+  html body .proj-body > .cs-section + .cs-intro {
+    margin-top: 16px;
+  }
+  /* decisions: the same two columns as everything else, one quiet row each, no numbers or eyebrows */
+  html body[data-pillar] .case-story .proj-body#case-archive > section.proj-decisions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 var(--cs-gap);
+    width: auto;
+    max-width: none;
+    margin: 72px 0 0 !important;
+    padding: 16px 0 0 !important;
+    border: 0;
+    border-top: 1px solid var(--cs-rule);
+    background: none;
+  }
+  html body .proj-decisions .proj-decisions__head {
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+  html body .proj-decisions .proj-decisions__eyebrow {
+    margin: 0;
+    padding: 0;
+    font-family: "Doto", "Departure Mono", monospace !important;
+    font-size: var(--t-lead) !important;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+  html body .proj-decisions .decision-list {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  html body .proj-decisions .decision-list > li.decision {
+    display: block;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--cs-rule) !important;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  html body .proj-decisions .decision-list > li.decision:first-child {
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+  html body .proj-decisions :is(.decision__n, .decision__cost) {
+    display: none !important;
+  }
+  html body .proj-decisions .decision__choice {
+    margin: 0 0 4px;
+    font-size: var(--t-body) !important;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  html body .proj-decisions .decision__short {
+    max-width: 38em;
+    margin: 0;
+    font-size: var(--t-body) !important;
+    line-height: 1.6;
+  }
+  html body .proj-decisions .decision__more {
+    margin: 8px 0 0;
+    padding: 0;
+    border: 0;
+  }
+  html body .proj-decisions .decision__more summary {
+    font-size: var(--t-ui) !important;
+  }
+  html body .proj-decisions .decision__full p {
+    max-width: 38em;
+    margin: 12px 0 0;
+    font-size: var(--t-body) !important;
+    line-height: 1.6;
+  }
+  @media (min-width: 1000px) {
+    html body .proj-body#case-archive:has(> .cs-section) {
+      display: grid;
+      grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+      column-gap: var(--cs-gap);
+      align-content: start;
+    }
+    html body .proj-body#case-archive:has(> .cs-section) > * {
+      grid-column: 2;
+      min-width: 0;
+    }
+    /* The section name holds the left column and travels with its section, so the eye always knows where it is.
+       The script below lets the next name push the last one out. */
+    html body .proj-body#case-archive > .cs-section {
+      grid-column: 1;
+      position: sticky;
+      top: 80px;
+      height: max-content;
+      align-self: start;
+      margin-top: 72px;
+    }
+    html body .proj-body#case-archive > .cs-section + * {
+      margin-top: 72px;
+      padding-top: 16px;
+      border-top: 1px solid var(--cs-rule);
+    }
+    html body[data-pillar] .case-story .proj-body#case-archive > section.proj-decisions {
+      grid-column: 1 / -1;
+      grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+    }
+  }
+
+  /* ── reflection: a clearly different ground, so the ending announces itself ── */
+  html body .proj-reflection {
+    position: relative;
+    margin: 120px 0 0;
+    padding: 152px var(--cs-end) 96px var(--cs-edge);
+    background-color: #bfd0f0 !important;
+    color: #101a33;
+    text-align: left;
+    overflow: hidden;
+  }
+  html body .proj-reflection::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    width: auto;
+    height: 104px !important;
+    display: block;
+    opacity: 1 !important;
+    background: radial-gradient(circle, #2f549c 2.4px, transparent 2.8px) 0 0 / 8px 8px !important;
+    -webkit-mask-image: linear-gradient(#000 8%, transparent) !important;
+    mask-image: linear-gradient(#000 8%, transparent) !important;
+    pointer-events: none;
+  }
+  html body .proj-reflection .cm-w:not(.cm-on) {
+    opacity: 0.4;
+  }
+  html[data-theme="dark"] body .proj-reflection {
+    background-color: #14264d !important;
+    color: #e8eefc;
+  }
+  html body .proj-reflection .refl-water-canvas {
+    display: none;
+  }
+  html body .proj-reflection .refl-inner {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+  html body .proj-reflection .refl-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--t-label);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  html body .proj-reflection .refl-quote,
+  html body .proj-reflection .refl-quote * {
+    max-width: 34em;
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: var(--t-lead);
+    line-height: 1.5;
+    text-align: left;
+    text-wrap: pretty;
+  }
+  html body .proj-reflection .refl-top {
+    margin: 0;
+    font-size: var(--t-ui);
+  }
+  @media (min-width: 1000px) {
+    html body .proj-reflection .refl-inner {
+      grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+      column-gap: var(--cs-gap);
+    }
+    html body .proj-reflection .refl-inner > * {
+      grid-column: 2;
+    }
+    html body .proj-reflection .refl-kicker {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    html body .proj-reflection .refl-quote {
+      grid-row: 1;
+    }
+  }
+
+  /* ── the close and the hand-over share the same edge ── */
+  html body .proj-close {
+    width: auto;
+    max-width: none;
+    margin-left: var(--cs-edge);
+    margin-right: var(--cs-end);
+  }
+  html body .proj-close :is(.proj-close__inner, .proj-close__list) {
+    width: 100%;
+    max-width: none;
+  }
+  html body aside.proj-close {
+    padding-right: 0;
+  }
+  html body .nextscroll .nextscroll__pin {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  html body .proj-close .proj-close__line {
+    font-size: var(--t-lead);
+    line-height: 1.4;
+    max-width: 32em;
+  }
+  html body .proj-close .pc-row {
+    padding-left: 0;
+  }
+  html body .proj-close .pc-row__t {
+    font-size: var(--t-lead);
+  }
+  html body .nextscroll {
+    box-sizing: border-box;
+    padding-left: var(--cs-edge) !important;
+    padding-right: var(--cs-end) !important;
+  }
+
+  html body .proj-pop,
+  html body .proj-pop.is-on {
+    display: none !important;
+  }
+  /* On a phone the tools button steps aside while reading down and returns on the way up. */
+  @media (max-width: 760px) {
+    html body #cube-chat-fab,
+    html body #theme-toggle {
+      transition:
+        opacity 0.25s ease,
+        visibility 0.25s;
+    }
+    html body.cs-reading #cube-chat-fab,
+    html body.cs-reading #theme-toggle {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  /* ── what the reviewer caught ── */
+  html body .proj-hero .hero-overlay,
+  html body .proj-hero::before {
+    display: none !important;
+  }
+  html body .cm [data-cm="rise"] .cm-w {
+    filter: none !important;
+  }
+  html body .proj-body > .cube-cap.cube-cap--above,
+  html body .proj-body > .cube-cap.cube-cap--above * {
+    font-size: var(--t-body) !important;
+    line-height: 1.6;
+    font-style: normal;
+  }
+  html body .proj-body#case-archive > .cube-cap.cube-cap {
+    padding: 0 !important;
+  }
+  html body .proj-body#case-archive > .cs-section + .cube-cap.cube-cap {
+    padding-top: 16px !important;
+  }
+  html body .proj-decisions .decision::before,
+  html body .proj-decisions .decision::after {
+    display: none !important;
+  }
+  html body aside.proj-close .pc-row__v,
+  html body aside.proj-close .pc-copy {
+    font-size: var(--t-ui) !important;
+  }
+  @media (max-width: 760px) {
+    html body .lgrid {
+      display: none;
+    }
+  }
+
+  /* the opening is readable the moment it is on screen */
+  html body .project-brief,
+  html body .project-brief * {
+    animation: none !important;
+    filter: none !important;
+  }
+  html body .project-brief :is(.project-brief__facts li, .project-brief__links, .project-brief__title, .project-brief__summary) {
+    opacity: 1 !important;
+  }
+  html body .cs-try__link span::after {
+    display: none !important;
+  }
+  html body .cs-compare__tabs {
+    gap: 8px;
+  }
+  html body .cs-compare__tabs button {
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-family: var(--font-head);
+    font-size: var(--t-ui);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ── the nav: no water, and the reader's cube starts just right of the rule ── */
+  html body .nav-water {
+    display: none;
+  }
+  /* He walks the lower edge of the bar, below the links, never through them. */
+  html body .line-walker.line-walker {
+    left: calc(var(--grid-left) + 8px + var(--prog, 0) * (100vw - var(--grid-left) - 40px)) !important;
+    top: 70px !important;
+  }
+  /* The close above already says how to reach me. */
+  html body aside.proj-close ~ section.proj-close {
+    display: none;
+  }
+  html body .nextscroll :is(.nextscroll__visual, .nextscroll__meter, .nextscroll__row) {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    justify-self: stretch;
+  }
+  /* Playable parts read at the phone body size, so a phone page holds five sizes. */
+  @media (max-width: 760px) {
+    .proj-body .ov1 .ov1__say,
+    .proj-body .ob-table .ob-row span[role="cell"],
+    .proj-body .ofn .ofn__steps,
+    .proj-body .op .op__copy,
+    .proj-body .op .op__copy p,
+    .proj-body .lk .lk__say {
+      font-size: 16px !important;
+    }
+  }
+</style>
+{%- comment -%} `early` is the copy in the head: the same rules in force at first paint, so the page does not jump when the end copy arrives. {%-
+endcomment -%} {% unless include.early %}
+<script>
+  /* Each section name stays beside its section. All of them are held at the same height, so the arriving name pushes the
+     one before it up and out instead of printing over it. Nothing is moved in the document. */
+  (function () {
+    var body = document.getElementById("case-archive");
+    if (!body) return;
+    var labels = [].slice.call(body.querySelectorAll(":scope > .cs-section"));
+    if (!labels.length) return;
+    function rows() {
+      var label = null;
+      var n = 0;
+      function close() {
+        if (label) label.style.gridRow = "span " + Math.max(1, n);
+      }
+      [].forEach.call(body.children, function (el) {
+        if (/^(STYLE|SCRIPT)$/.test(el.tagName)) return;
+        var st = getComputedStyle(el);
+        if (st.display === "none" || st.position === "fixed" || st.position === "absolute") return;
+        if (el.classList.contains("cs-section")) {
+          close();
+          label = el;
+          n = 0;
+        } else if (el.classList.contains("proj-decisions")) {
+          close();
+          label = null;
+        } else {
+          if (label && !n) el.classList.add("cs-first");
+          n++;
+        }
+      });
+      close();
+    }
+    function push() {
+      if (window.innerWidth < 1000) {
+        labels.forEach(function (l) {
+          l.style.translate = "";
+          l.style.opacity = "";
+        });
+        return;
+      }
+      /* Where each section really begins: the top of the first thing beside the name. */
+      var starts = labels.map(function (l) {
+        var next = l.nextElementSibling;
+        while (next && (/^(STYLE|SCRIPT)$/.test(next.tagName) || !next.getBoundingClientRect().height)) next = next.nextElementSibling;
+        return next ? next.getBoundingClientRect().top : Infinity;
+      });
+      labels.forEach(function (l, i) {
+        var h = l.offsetHeight;
+        var end = i + 1 < labels.length ? starts[i + 1] : body.getBoundingClientRect().bottom;
+        var d = body.querySelector(":scope > .proj-decisions");
+        if (d && l.compareDocumentPosition(d) & 4) end = Math.min(end, d.getBoundingClientRect().top);
+        var over = Math.min(0, end - 24 - (80 + h));
+        l.style.translate = "0 " + over + "px";
+        l.style.opacity = over < -h * 0.6 || end < 80 + h + 120 ? 0 : "";
+      });
+    }
+    var queued = false;
+    function later() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        push();
+      });
+    }
+    function all() {
+      rows();
+      push();
+    }
+    all();
+    new MutationObserver(all).observe(body, { childList: true });
+    window.addEventListener("load", all);
+    window.addEventListener("resize", all);
+    window.addEventListener("scroll", later, { passive: true });
+  })();
+</script>
+<script>
+  (function () {
+    var last = window.scrollY;
+    window.addEventListener(
+      "scroll",
+      function () {
+        var y = window.scrollY;
+        if (Math.abs(y - last) < 8) return;
+        document.body.classList.toggle("cs-reading", y > last && y > 400);
+        last = y;
+      },
+      { passive: true }
+    );
+  })();
+</script>
+{% endunless %}

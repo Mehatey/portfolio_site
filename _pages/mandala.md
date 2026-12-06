@@ -80,7 +80,7 @@ next_steps: >
 next_project:
   title: "Cube of Creations"
   url: /cube-guy/
-  desc: A six year character world told through film and game.
+  desc: A character world built since 2018, told through film and game.
 ---
 
 <style>

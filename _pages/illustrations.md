@@ -94,7 +94,7 @@ next_project:
 
 <!-- SECTION: MUSIC ILLUSTRATIONS -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Music Illustrations</h2>
+  <h2 class="cs-section-label">Music</h2>
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>30 songs illustrated.</em></p>
@@ -153,7 +153,7 @@ next_project:
 </div>
 
 <div class="cs-grid">
-  <div class="cs-grid-item"><img width="1600" height="1198" src="{{ site.baseurl }}/11.illu/12.1.webp" alt="A spread at 11:00, the animals coming through the window" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><img width="1600" height="1198" src="{{ site.baseurl }}/11.illu/12.1-fixed.webp" alt="A spread at 11:00, the animals coming through the window" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1600" height="1200" src="{{ site.baseurl }}/11.illu/12.2.webp" alt="A spread at 12:00, the last voice repeating the date" loading="lazy" decoding="async" /></div>
 </div>
 
@@ -163,7 +163,7 @@ next_project:
 
 <!-- SECTION: AVATAR VISHNU -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Avatar Vishnu Illustrations</h2>
+  <h2 class="cs-section-label">Avatar Vishnu</h2>
 </div>
 
 <div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Avatar Vishnu illustrations, scroll sideways">
@@ -194,7 +194,7 @@ next_project:
 
 <!-- SECTION: ASTROLOGER IDENTITY -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Astrologer Identity</h2>
+  <h2 class="cs-section-label">Astrologer</h2>
 </div>
 
 <div class="cs-grid">
@@ -248,7 +248,7 @@ next_project:
 
 <!-- SECTION: ILLUSTRATIVE IDENTITY -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Illustrative Identity</h2>
+  <h2 class="cs-section-label">Identity</h2>
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Made for an Indian small shop owner.</em></p>
@@ -261,7 +261,7 @@ next_project:
   <img width="1600" height="998" src="{{ site.baseurl }}/11.illu/25.webp" alt="The shop the project is named after: after college we all used to eat here and it became our spot" loading="lazy" decoding="async" />
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Settled on Apna Da, meaning my spot.</em></p>
+<p class="cube-cap cube-cap--above"><em>Settled on Apna Adda, meaning my spot.</em></p>
 <div class="cs-bleed">
   <img width="1600" height="1156" src="{{ site.baseurl }}/11.illu/26.webp" alt="The naming and concept board on a studio wall" loading="lazy" decoding="async" />
 </div>

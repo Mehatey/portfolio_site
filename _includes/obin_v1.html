@@ -1,0 +1,351 @@
+{% comment %} Obin version one, playable. Drives the real first version (same origin iframe): chapters jump the playhead, the slider rewinds it, and
+the camera follows. Nothing here redraws it. {% endcomment %}
+<div class="ov1" data-ov1 data-src="{{ site.baseurl }}/ai-prototypes/obin/timeline.html">
+  <div class="ov1__tabs" role="group" aria-label="Moments in the first version"></div>
+  <div class="ov1__stage" style="background-image: url('{{ site.baseurl }}/16.obin/07-first-version.jpg')">
+    <iframe title="Obin version one, a scrubbable run of the agent"></iframe>
+  </div>
+  <p class="ov1__say" aria-live="polite"></p>
+  <div class="ov1__bar">
+    <button type="button" class="ov1__play">Play</button>
+    <input class="ov1__range" type="range" min="0" max="300" step="1" value="0" aria-label="Rewind or skip through the run" />
+    <button type="button" class="ov1__decide" hidden>Take the bank figure</button>
+  </div>
+</div>
+
+<style>
+  .ov1 {
+    margin: 24px 0 0;
+  }
+  .ov1__tabs {
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ov1 button {
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 14px;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 999px;
+    padding: 10px 14px;
+    cursor: pointer;
+  }
+  .ov1 button[aria-pressed="true"],
+  .ov1 .ov1__decide {
+    background: var(--ink);
+    color: var(--bg, #f3f1ec);
+    border-color: var(--ink);
+  }
+  .ov1 button:focus-visible,
+  .ov1__range:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .ov1__say {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    font-family: var(--font-head, "Figtree", sans-serif);
+    font-size: 17px;
+    line-height: 1.45;
+  }
+  .ov1__stage {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
+    border-radius: 12px;
+    background: #fff center / cover no-repeat;
+  }
+  .ov1__stage iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    opacity: 0;
+    transform-origin: 0 0;
+    transition: transform 1.1s cubic-bezier(0.65, 0, 0.25, 1);
+  }
+  .ov1__stage iframe.is-on {
+    opacity: 1;
+  }
+  .ov1__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 0;
+  }
+  .ov1 .ov1__play {
+    min-width: 88px;
+  }
+  .ov1__range {
+    flex: 1 1 180px;
+    accent-color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ov1__stage iframe {
+      transition: none;
+    }
+  }
+  @media (max-width: 760px) {
+    .ov1 .ov1__tabs {
+      flex-wrap: wrap;
+    }
+    .ov1 .ov1__tabs button {
+      flex: none;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.querySelector("[data-ov1]");
+    if (!root) return;
+    var frame = root.querySelector("iframe");
+    var stage = root.querySelector(".ov1__stage");
+    var tabs = root.querySelector(".ov1__tabs");
+    var say = root.querySelector(".ov1__say");
+    var playBtn = root.querySelector(".ov1__play");
+    var range = root.querySelector(".ov1__range");
+    var decide = root.querySelector(".ov1__decide");
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var DRAWING = { at: [".op"], wide: [".op", ".memo"], max: 1.8 };
+    var MOMENTS = [
+      { t: 3, name: "Plans", say: "It writes a plan, and the memo starts filling in underneath.", cam: DRAWING },
+      { t: 86, name: "Disagrees", say: "Two sources give different numbers. It measures the gap and refuses to pick one.", cam: DRAWING },
+      { t: 134, name: "Goes outside", say: "It checks public filings and finds a lien nobody uploaded.", cam: DRAWING },
+      {
+        t: 204,
+        name: "Needs you",
+        say: "The run stops. It will not write a number that depends on your call.",
+        cam: { at: [".logo", "#irow .itx"], wide: [".logo", ".memo"], phone: ["#irow .itx"], max: 1.5 },
+      },
+      { t: 234, name: "Updates", say: "One decision changes every figure that depends on it, and the credit box runs again.", cam: DRAWING },
+      {
+        t: 272,
+        name: "Challenged",
+        say: "A partner pushes back. Two questions are answered by the record, one comes back to you.",
+        cam: { at: ["#C .qa"], scroll: "#sec-ic", column: ".memo", max: 1.5 },
+      },
+    ];
+
+    var VW = 1360;
+    var VH = 820;
+    var k = 1;
+    var ready = false;
+    var whole = false;
+    var visible = false;
+    var wanted = !still; /* the visitor's wish, kept while the section is off screen */
+    var current = -1;
+    var settle = 0;
+    var beats = 0;
+
+    function run(code) {
+      try {
+        return frame.contentWindow.eval(code);
+      } catch (e) {
+        say.textContent = "This could not run here. Open it full screen.";
+      }
+    }
+
+    function size() {
+      var w = stage.clientWidth;
+      k = w / VW;
+      frame.style.width = VW + "px";
+      frame.style.height = VH + "px";
+      stage.style.height = (w < 700 ? 440 : Math.min(Math.round(VH * k), Math.max(340, window.innerHeight - 264))) + "px";
+      camera();
+    }
+
+    function camera() {
+      var sw = stage.clientWidth;
+      var sh = parseFloat(stage.style.height);
+      var narrow = sw < 700;
+      var aim = current < 0 ? null : MOMENTS[current].cam;
+      /* A phone cannot read the whole screen, so the opening moment looks at the drawing there. */
+      if (narrow && !aim) aim = DRAWING;
+      var scale = k;
+      var x = 0;
+      var y = Math.min(0, (sh - VH * k) / 2);
+      if (!narrow && VH * k > sh) {
+        scale = sh / VH;
+        x = (sw - VW * scale) / 2;
+        y = 0;
+      }
+      if (ready && aim && !whole) {
+        var rects = [];
+        var head = aim.scroll && frame.contentWindow.document.querySelector(aim.scroll);
+        if (head) head.scrollIntoView();
+        /* A wider screen shows the whole width, so nothing beside the drawing is cut off. */
+        var across = !narrow && !!aim.wide;
+        ((narrow && aim.phone) || (across && aim.wide) || aim.at).forEach(function (sel) {
+          [].forEach.call(frame.contentWindow.document.querySelectorAll(sel), function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.width && r.height) rects.push(r);
+          });
+        });
+        if (rects.length) {
+          var side = function (key, pick) {
+            return pick.apply(
+              null,
+              rects.map(function (r) {
+                return r[key];
+              })
+            );
+          };
+          var l = side("left", Math.min);
+          var t = Math.max(0, side("top", Math.min));
+          var wide = side("right", Math.max) - l;
+          var tall = Math.max(1, Math.min(VH, side("bottom", Math.max)) - t);
+          var pad = narrow ? 24 : 96;
+          var most = narrow ? 1.15 : k * aim.max;
+          /* A phone never goes so far out that the words stop being words. */
+          var least = narrow ? 0.7 : scale;
+          scale = Math.max(least, Math.min(most, sw / (wide + pad), sh / (tall + pad)));
+          var mid = wide * scale > sw ? 12 - l * scale : sw / 2 - (l + wide / 2) * scale;
+          x = Math.min(0, Math.max(sw - VW * scale, mid));
+          y = VH * scale <= sh ? (sh - VH * scale) / 2 : Math.min(0, Math.max(sh - VH * scale, sh / 2 - (t + tall / 2) * scale));
+          if (y > -80 * scale) y = Math.max(y, 0);
+          if (across) {
+            scale = k;
+            x = 0;
+            y = 0;
+          }
+        }
+      }
+      /* The partner questions live in the memo, so a wider screen shows that column alone, whole and large. */
+      var clip = "none";
+      var col = ready && !narrow && !whole && aim && aim.column && frame.contentWindow.document.querySelector(aim.column);
+      if (col) {
+        var c = col.getBoundingClientRect();
+        var q = frame.contentWindow.document.querySelector(aim.at[0]);
+        var bar = frame.contentWindow.document.querySelector("#tl");
+        var foot = bar ? Math.max(0, VH - bar.getBoundingClientRect().top) : 0;
+        var mid = q ? q.getBoundingClientRect().top + 120 : VH / 2;
+        scale = sw / (c.width + 32);
+        x = sw / 2 - (c.left + c.width / 2) * scale;
+        y = Math.min(0, Math.max(sh - (VH - foot) * scale, sh / 2 - mid * scale));
+        clip = "inset(0 " + (VW - c.right - 8) + "px " + foot + "px " + (c.left - 8) + "px)";
+      }
+      frame.style.clipPath = clip;
+      frame.style.transform = "translate(" + x + "px," + y + "px) scale(" + scale + ")";
+    }
+
+    function mark(i) {
+      if (i === current) return;
+      current = i;
+      [].forEach.call(tabs.children, function (b, n) {
+        b.setAttribute("aria-pressed", String(n === i));
+      });
+      say.textContent = MOMENTS[i].say;
+      var chosen = tabs.children[i];
+      tabs.scrollTo({ left: chosen.offsetLeft - tabs.children[0].offsetLeft - 16, behavior: "smooth" });
+      camera();
+      clearTimeout(settle);
+      settle = setTimeout(camera, 1200);
+    }
+
+    function sync() {
+      if (!ready) return;
+      var s = run("[T, playing, !!decided.burn]");
+      if (!s) return;
+      var t = s[0];
+      var i = 0;
+      MOMENTS.forEach(function (m, n) {
+        if (t >= m.t) i = n;
+      });
+      mark(i);
+      if (++beats % 4 === 0) camera();
+      if (document.activeElement !== range) range.value = Math.floor(t);
+      playBtn.textContent = s[1] ? "Pause" : "Play";
+      decide.hidden = !(t >= 204 && t < 226 && !s[2]);
+    }
+
+    function go(t) {
+      if (!ready) return;
+      run("if (" + t + " < 204) decided = {}; T = " + t + "; playing = " + (wanted && visible) + "; draw()");
+      sync();
+    }
+
+    MOMENTS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = m.name;
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        wanted = !still;
+        go(m.t);
+      });
+      tabs.appendChild(b);
+    });
+    say.textContent = MOMENTS[0].say;
+
+    playBtn.addEventListener("click", function () {
+      if (!ready) return;
+      wanted = !run("playing");
+      run("if (T >= DUR) { T = 0; decided = {}; } playing = " + wanted + "; draw()");
+      sync();
+    });
+    range.addEventListener("input", function () {
+      wanted = false;
+      go(Number(range.value));
+    });
+    decide.addEventListener("click", function () {
+      wanted = true;
+      run("dec('burn'); playing = true; draw()");
+      sync();
+    });
+    /* The column settles after the page grid applies, so size again whenever the width really changes. */
+    var lastWidth = 0;
+    new ResizeObserver(function () {
+      if (stage.clientWidth === lastWidth) return;
+      lastWidth = stage.clientWidth;
+      size();
+    }).observe(stage);
+    window.addEventListener("resize", size);
+    size();
+
+    function load() {
+      frame.onload = function () {
+        var w = frame.contentWindow;
+        /* The run scrolls its own memo with scrollIntoView, which would drag this page along. Keep it inside. */
+        w.Element.prototype.scrollIntoView = function () {
+          for (var n = this.parentElement; n; n = n.parentElement) {
+            var st = w.getComputedStyle(n);
+            if (/auto|scroll/.test(st.overflowY) && n.scrollHeight > n.clientHeight) {
+              var by = this.getBoundingClientRect().top - n.getBoundingClientRect().top - n.clientHeight / 2;
+              n.scrollTo({ top: n.scrollTop + by });
+              return;
+            }
+          }
+        };
+        ready = true;
+        frame.classList.add("is-on");
+        setTimeout(function () {
+          stage.style.backgroundImage = "none";
+        }, 600);
+        go(3);
+        setInterval(sync, 250);
+      };
+      frame.src = root.dataset.src;
+    }
+
+    var loaded = false;
+    new IntersectionObserver(
+      function (entries) {
+        visible = entries[0].isIntersecting;
+        if (visible && !loaded) {
+          loaded = true;
+          load();
+        } else if (ready) {
+          run("playing = " + (visible && wanted) + " && T < DUR; draw()");
+        }
+      },
+      { threshold: 0.25 }
+    ).observe(stage);
+  })();
+</script>
