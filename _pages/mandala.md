@@ -294,14 +294,14 @@ next_project:
 <!-- KINECT EXPERIENCE - opening clips -->
 <p class="cube-cap cube-cap--above"><em>The world I was asking people to step away from. Loud, lit, everything at once.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/final-walking.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/4.mandala/final-walking.mp4" type="video/mp4" />
   </video>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>The guided sit begins.</em></p>
 <div class="cs-bleed" style="position: relative;">
-  <video width="1440" height="810" id="k1-vid" autoplay muted loop playsinline preload="metadata" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/k1.jpg" width="1440" height="810" id="k1-vid" autoplay muted loop playsinline preload="metadata" style="width: 100%; display: block;">
     <source src="{{ site.baseurl }}/4.mandala/k1.mp4" type="video/mp4" />
   </video>
   <button class="grid-audio-btn muted" id="k1-audio-btn" aria-label="Toggle audio">
@@ -312,14 +312,14 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Spiral concept of evolution interested me.</em></p>
 <div class="f-vid-wrap">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/first.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/first.mp4" type="video/mp4" />
   </video>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>I wanted to combine the spiral shape with the stories of shared human experience.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/people.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/people.mp4" type="video/mp4" />
   </video>
 </div>
@@ -331,19 +331,19 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>The lit room. Brighter, more reflective. People found it harder to settle.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/8.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/8.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/9.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/9.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/a1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/a1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -351,7 +351,7 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/10.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/10.1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -361,14 +361,14 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/11.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/11.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/12.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/12.1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -387,7 +387,7 @@ next_project:
     <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The rig at night: lamps, glass and a mandala on the far wall" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/13.2.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/13.2.mp4" type="video/mp4" />
     </video>
   </div>
@@ -403,7 +403,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>An EEG headband recorded each visitor's response instead of relying on a mood claim.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="814" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/brainbit.jpg" width="1440" height="814" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/4.mandala/brainbit.mp4" type="video/mp4" />
   </video>
 </div>
@@ -428,7 +428,7 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/3.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/3.2.mp4" type="video/mp4" />
   </video>
 </div>
@@ -436,17 +436,17 @@ next_project:
 <p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>Sid's record. A brain scan, a name in binary, a voice. Inspired by the Voyager golden record.</em></p>
 <div class="cs-grid-3">
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/2.1.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/2.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/2.2.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/2.2.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/2.3.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/2.3.mp4" type="video/mp4" />
     </video>
   </div>
@@ -459,7 +459,7 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/6.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/6.mp4" type="video/mp4" />
     </video>
   </div>
@@ -470,12 +470,12 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ab.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/ab.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/abc.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/abc.mp4" type="video/mp4" />
     </video>
   </div>
@@ -483,7 +483,7 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item" style="position:relative;">
-    <video width="1280" height="720" id="mandala-compiled-vid" autoplay muted loop playsinline preload="auto">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/mandala-shorter.jpg" width="1280" height="720" id="mandala-compiled-vid" autoplay muted loop playsinline preload="auto">
       <source src="{{ site.baseurl }}/4.mandala/mandala-shorter.mp4" type="video/mp4" />
     </video>
     <button class="grid-audio-btn muted" id="mandala-audio-btn" aria-label="Toggle audio">
@@ -492,7 +492,7 @@ next_project:
     </button>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/m1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/m1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -505,7 +505,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>Most people needed a prompt to begin. Without direction, reflection stayed on the surface.</em></p>
 <div class="cs-grid g-cover">
   <div class="cs-grid-item">
-    <video width="1440" height="788" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/g.jpg" width="1440" height="788" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/g.mp4" type="video/mp4" />
     </video>
   </div>
@@ -527,7 +527,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>Experimenting with translucent acrylic shades and reflections.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/bloom1.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/bloom1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -543,13 +543,13 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>An earlier experiment. A 2D pixel art game asking if play could make you more still.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/g1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/g1.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/g2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/g2.mp4" type="video/mp4" />
   </video>
 </div>
@@ -557,19 +557,19 @@ next_project:
 <!-- g3 + g4 side-by-side -->
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/g3.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/g3.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/g4.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/g4.mp4" type="video/mp4" />
     </video>
   </div>
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/g5.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/g5.mp4" type="video/mp4" />
   </video>
 </div>
@@ -589,58 +589,58 @@ next_project:
      story beat would not, and for how it cuts this page's video load. -->
 <div class="cs-rail" tabindex="0" role="group" aria-label="Mandala style explorations, scroll sideways">
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma1.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma1.mp4" type="video/mp4" /></video>
     <figcaption>The goal was for people to not use the cursor. The coin is a distraction.</figcaption>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ripple-web.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ripple-web.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ripple-web.mp4" type="video/mp4" /></video>
     <figcaption>When you shake your hand, the mandala ripples.</figcaption>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma2.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma2.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma3.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma3.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma3.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma11.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma11.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma11.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma14.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma14.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma14.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma15.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma15.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma15.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma17.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma17.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma17.mp4" type="video/mp4" /></video>
   </figure>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Going beyond mandalas and playing with different eye tracking forms.</em></p>
 <div class="cs-rail" tabindex="0" role="group" aria-label="Eye tracking forms, scroll sideways">
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma21.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma21.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma21.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma23.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma23.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma23.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma30.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma30.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma30.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma31.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma31.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma31.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma33.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma33.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma33.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma34.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma34.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma34.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma36.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma36.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/ma36.mp4" type="video/mp4" /></video>
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/blobs.mp4" type="video/mp4" /></video>
+    <video poster="{{ site.baseurl }}/4.mandala/posters/blobs.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/4.mandala/blobs.mp4" type="video/mp4" /></video>
   </figure>
 </div>
 
@@ -659,13 +659,13 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top:40px;"><em>A report of what you stayed with, and what that might say about you.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/ma37.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/ma37.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/5.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/5.2.mp4" type="video/mp4" />
   </video>
 </div>
@@ -679,14 +679,14 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>A visitor enters a dark room, sits, and meets one question: who are you?</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/4.mandala/posters/final-walking.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/4.mandala/final-walking.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-grid">
   <div class="cs-grid-item" style="position: relative">
-    <video width="1280" height="720" id="mandala-compiled-vid" autoplay muted loop playsinline preload="metadata">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/mandala-shorter.jpg" width="1280" height="720" id="mandala-compiled-vid" autoplay muted loop playsinline preload="metadata">
       <source src="{{ site.baseurl }}/4.mandala/mandala-shorter.mp4" type="video/mp4" />
     </video>
     <button class="grid-audio-btn muted" id="mandala-audio-btn" aria-label="Play the installation audio">
@@ -709,7 +709,7 @@ next_project:
     <img width="1800" height="1012" src="{{ site.baseurl }}/4.mandala/2.webp" alt="Early mandala studies arranged across the studio wall and floor" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/people.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/people.mp4" type="video/mp4" />
     </video>
   </div>
@@ -722,12 +722,12 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>TouchDesigner shaped the mandala. Body tracking changed it slowly enough to be felt without turning the room into a game.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ma1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/ma1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/ripple-web.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/ripple-web.mp4" type="video/mp4" />
     </video>
   </div>
@@ -740,7 +740,7 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>The EEG readings showed that darkness, fewer people and quieter sound produced the strongest sessions.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="814" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/brainbit.jpg" width="1440" height="814" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/brainbit.mp4" type="video/mp4" />
     </video>
   </div>
@@ -754,7 +754,7 @@ next_project:
     <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The installation rig in the darkened studio" loading="lazy" decoding="async" />
   </div>
   <div class="cs-grid-item">
-    <video width="1080" height="1920" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/4.mandala/posters/13.2.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/4.mandala/13.2.mp4" type="video/mp4" />
     </video>
   </div>
