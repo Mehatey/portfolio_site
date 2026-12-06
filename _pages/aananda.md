@@ -107,7 +107,7 @@ next_project:
   <h2 class="cs-section-label">Origins</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Learning Jainism from my father, who is pursuing a PhD in the subject.</em></p>
+<p class="cube-cap cube-cap--above"><em>Early notebook pages, before any visual decisions.</em></p>
 <div class="cs-bleed">
   <img width="1800" height="1040" src="{{ site.baseurl }}/9.aananda/3.webp" alt="Early notebook pages working out the structure of the app" loading="lazy" decoding="async" />
 </div>
@@ -241,10 +241,9 @@ next_project:
 <div class="cs-section" id="aananda-source">
   <h2 class="cs-section-label">Source</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>Conversations with my father, who studies Jain philosophy, shaped the structure before any visual decisions were made.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1040" src="{{ site.baseurl }}/9.aananda/3.webp" alt="Early notebook pages defining the product structure" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research connecting Jain stories, symbols, sculpture, and painting" loading="lazy" decoding="async" /></div>
+<p class="cube-cap cube-cap--above"><em>Research connecting Jain stories, symbols, sculpture and painting.</em></p>
+<div class="cs-bleed">
+  <img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research connecting Jain stories, symbols, sculpture, and painting" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-zoom">
