@@ -7141,7 +7141,7 @@
       // project tiles, the vinyl, case-study pictures and the next-project panel, not every link.
       const CUE_MAP = [
         [".nextscroll__pin", "Next project"],
-        [".wk-card, .play-project", "View project"],
+        [".wk-card, .play-project, .lab__tile, .sid-tile", "Open project"],
         ['.pc-row[href^="mailto"]', "Email"],
         [".pc-row", "Open"],
         [".vinyl__disc", () => (document.querySelector(".vinyl.is-playing") ? "Pause" : "Play")],
@@ -7163,7 +7163,8 @@
         for (const [sel, label] of CUE_MAP) {
           if (el.matches(sel)) return typeof label === "function" ? label() : label;
         }
-        return "Click me";
+        /* Never a vague prompt: a link says Open, anything else says nothing. */
+        return el.closest("a[href]") ? "Open" : "";
       }
       const HOVER_SELECTOR =
         'a, button, [role="button"], [data-cursor-action], .work-card, .nav-icon, .card, video, .filter-btn, .footer-cta, .site-footer-cta, .about-resume-link, .desk-play-reel, .meta-item';
@@ -7172,7 +7173,7 @@
         (e) => {
           if (e.target.closest && e.target.closest(HOVER_SELECTOR)) dot.classList.add("is-hover");
           const actionTarget = cueTarget(e.target);
-          if (actionTarget && actionCue) {
+          if (actionTarget && actionCue && cueText(actionTarget)) {
             actionCue.textContent = cueText(actionTarget);
             actionCue.classList.add("is-visible");
             dot.classList.add("is-action");

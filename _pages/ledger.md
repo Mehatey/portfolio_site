@@ -21,7 +21,7 @@ meta:
   - label: Year
     value: "2026"
   - label: Context
-    value: Product concept
+    value: Interview design exercise
   - label: Role
     value: Design · Front end
   - label: Tools
@@ -87,7 +87,7 @@ next_project:
 
 {% include ledger_before.html %}
 
-<div class="cs-section"><span class="cs-section-label">How a review goes</span></div>
+<div class="cs-section"><span class="cs-section-label">The review</span></div>
 
 {% include ledger_flow.html %}
 

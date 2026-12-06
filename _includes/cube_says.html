@@ -732,7 +732,20 @@ include cube_says.html line="..." %}{% endraw %} Keep lines under about twelve w
     function showHues(card) {
       if (!hueEl) return;
       hueFor = card;
-      var img = window.SidHue && window.SidHue.pictureIn(card);
+      /* hue.js is otherwise loaded when the footer scrolls into view, so on a fresh page the first hovers had no reader. Ask for it now and run again when it lands. */
+      if (!window.SidHue) {
+        if (!showHues.asked) {
+          showHues.asked = true;
+          var hs = document.createElement("script");
+          hs.src = "{{ site.baseurl }}/assets/js/hue.js";
+          hs.onload = function () {
+            if (hueFor === card) showHues(card);
+          };
+          document.body.appendChild(hs);
+        }
+        return;
+      }
+      var img = window.SidHue.pictureIn(card);
       /* ── WAIT FOR THE PICTURE, THEN ASK AGAIN ──────────────────────────
          The other half of why the squares were missing. For a tile whose
          media is a video, pictureIn hands back a freshly created <img> for
@@ -823,7 +836,7 @@ include cube_says.html line="..." %}{% endraw %} Keep lines under about twelve w
     var ON_PROJECT = !!document.querySelector(".case-study-layout");
     var PIC_SEL = ON_PROJECT
       ? ".wk-card, .sid-tile, .wcube__face"
-      : ".wk-card, .sid-tile, .cs-grid-item, .cs-bleed, .cs-bleed-full, .gal-item, .wcube__face, .proj-cover, figure.cs-fig, .kts__item, .proto__media";
+      : ".wk-card, .sid-tile, .lab__tile, .cs-grid-item, .cs-bleed, .cs-bleed-full, .gal-item, .wcube__face, .proj-cover, figure.cs-fig, .kts__item, .proto__media";
     /* .contact-desk: two plates crossfading under a moving lens, so every
        pointer move re-read a different picture and the chips by the mark
        never settled. Sid: "the pixel colors show up on the top left but they
@@ -1090,6 +1103,8 @@ room, so they get nothing. {% endcomment %}
       var cube = document.getElementById("cube-says");
       if (cube && (cube.classList.contains("is-in") || cube.classList.contains("is-hues") || cube.classList.contains("is-out"))) return true;
       if (document.body.classList.contains("nav-titled")) return true;
+      /* A case study owns the whole bar: back link, title, then the next project. The ticker never shares it. */
+      if (document.querySelector(".studio-nav .studio-back")) return true;
       if (document.body.classList.contains("nav-away")) return true;
       if (document.documentElement.classList.contains("is-onboarding")) return true;
       if (document.hidden) return true;

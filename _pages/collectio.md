@@ -4,7 +4,7 @@ permalink: /collectio/
 why: "I designed it around where the classifier fails, so each part only claims what it can actually know."
 project_title: Collectio
 proj_num: "17"
-tagline: A municipal waste system for Panaji, Goa, designed around where its classifier fails rather than where it works. The truck delivers a weight. The belt says what was in it. The ward sees both. Each part only claims what it can actually know.
+tagline: A waste system for Panaji, Goa that holds uncertain sorting decisions for a person instead of guessing.
 quick_read: >
   A municipal waste system for Panaji: a driver's route, a sorting camera running a network I trained from scratch, and a ward queue that holds what the model cannot vouch for.
 cover_summary: "A Panaji waste system that holds uncertain sorting decisions instead of guessing."
@@ -50,9 +50,8 @@ decisions:
     tradeoff: >
       That gap is why the next version has to start with the belt, not the lab. The 29% on a raw crop off a real belt is the number that matters more, and it is the one still unresolved.
 reflection: >
-  72% is not a good number. That is why the product is built around abstention. A softmax always answers. The product should not. Before anything is sent, the belt asks two more questions, have you seen this before and how sure are you, and fails either one to a person.
+  72% is not a good number, so the belt is built to say "I don't know". The next version starts with a real belt, not the lab.
 
-  What is still wrong is named openly. The belt footage is generated reference footage; the tracking and every classification on it are real, but a real camera will bring dirt, glare and overlap the training set never saw. The next version starts with the belt, not the lab.
 refl_bg: "assets/img/collectio/flow-fail.webp"
 next_project:
   title: "Obin"
