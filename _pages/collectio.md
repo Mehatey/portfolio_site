@@ -85,6 +85,7 @@ next_project:
 </div>
 <div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
 {% include collectio_results.html %}
+{% include collectio_probe.html %}
 
 <p class="cube-cap cube-cap--above"><em>Below 55% confidence it stops guessing and asks a person.</em></p>
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4" type="video/mp4" /></video></div>

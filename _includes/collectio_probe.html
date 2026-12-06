@@ -1,0 +1,136 @@
+{% comment %} Pick a material, read what the model did with it. Every number is read from the confusion matrix already on this page (rows are truth),
+so nothing here is a separate claim. {% endcomment %}
+<div class="cprobe" id="cprobe" hidden>
+  <p class="cprobe__q">Pick a material</p>
+  <div class="cprobe__chips" role="group" aria-label="Material"></div>
+  <p class="cprobe__a" aria-live="polite"></p>
+  <div class="cprobe__bar" aria-hidden="true"><i></i></div>
+</div>
+<style>
+  .cprobe {
+    margin: 24px 0 0;
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(20, 24, 30, 0.14);
+  }
+  .cprobe[hidden] {
+    display: none;
+  }
+  .cprobe__q {
+    margin: 0 0 12px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .cprobe__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cprobe__chips button {
+    font: inherit;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(20, 24, 30, 0.22);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .cprobe__chips button[aria-pressed="true"] {
+    background: #14181e;
+    color: #fff;
+    border-color: #14181e;
+  }
+  .cprobe__a {
+    margin: 16px 0 12px;
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 52px;
+  }
+  .cprobe__bar {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(20, 24, 30, 0.1);
+    overflow: hidden;
+  }
+  .cprobe__bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #2f7d57;
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+</style>
+<script>
+  (function () {
+    var box = document.getElementById("cprobe");
+    var table = document.querySelector(".ph-results table");
+    if (!box || !table) return;
+    var rows = table.querySelectorAll("tr");
+    var names = [].map
+      .call(rows[0].querySelectorAll("th"), function (t) {
+        return t.textContent.trim();
+      })
+      .slice(1);
+    var full = { Plast: "plastic" };
+    var data = [];
+    for (var i = 1; i < rows.length; i++) {
+      var cells = [].map.call(rows[i].querySelectorAll("td"), function (c) {
+        return parseInt(c.textContent, 10) || 0;
+      });
+      data.push(cells);
+    }
+    var chips = box.querySelector(".cprobe__chips");
+    var ans = box.querySelector(".cprobe__a");
+    var fill = box.querySelector(".cprobe__bar i");
+    function label(n) {
+      return (full[n] || n).toLowerCase();
+    }
+    function show(i) {
+      var row = data[i];
+      var total = row.reduce(function (a, b) {
+        return a + b;
+      }, 0);
+      var right = row[i];
+      var worst = -1;
+      row.forEach(function (v, j) {
+        if (j !== i && v > 0 && (worst < 0 || v > row[worst])) worst = j;
+      });
+      var pct = Math.round((right / total) * 100);
+      ans.textContent =
+        "Of " +
+        total +
+        " " +
+        label(names[i]) +
+        " items, it got " +
+        right +
+        " right (" +
+        pct +
+        "%)." +
+        (worst >= 0
+          ? " Its most common mistake was calling " + (right === total ? "" : "them ") + label(names[worst]) + ", " + row[worst] + " times."
+          : "");
+      fill.style.width = pct + "%";
+      [].forEach.call(chips.children, function (b, j) {
+        b.setAttribute("aria-pressed", j === i ? "true" : "false");
+      });
+    }
+    names.forEach(function (n, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = (full[n] || n).replace(/^./, function (c) {
+        return c.toUpperCase();
+      });
+      b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", function () {
+        show(i);
+      });
+      chips.appendChild(b);
+    });
+    box.hidden = false;
+    show(2);
+  })();
+</script>
