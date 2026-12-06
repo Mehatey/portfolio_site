@@ -141,7 +141,10 @@
     on = false,
     loading = false;
   var coach = null,
-    coachDone = null;
+    coachDone = null,
+    txt = null,
+    scrollVel = 0,
+    lastT = 0;
 
   /* Sid: "we show the instructions, but once the camera mode is on, it
      goes away." It did: three of four steps done fully hid the panel,
@@ -199,7 +202,9 @@
   var SCROLL_GAIN = 2.6;
   var pinched = false;
   var lastX = 0,
-    lastY = 0;
+    lastY = 0,
+    lastXprev = 0,
+    lastYprev = 0;
 
   /* ── SCROLL MOVED OFF THE PINCH ───────────────────────────────────────
      Sid: "the pinch and pull-to-scroll is not working... very janky.
@@ -253,22 +258,16 @@
        someone had left open on top of the page. They are one panel now: the
        preview is the head of the card, the steps are its body, and the
        privacy line is its foot, all inside one edge. */
+    /* One small pill: a round camera, one line of words. Nothing else. The privacy promise lives in the title. */
     wrap.innerHTML =
-      '<div class="hand-hud__panel">' +
-      '<canvas class="hand-hud__cv" width="160" height="120"></canvas>' +
-      '<div class="hand-coach" id="hand-coach">' +
-      '<span class="hand-coach__step" data-step="see"><b></b>show your hand</span>' +
-      '<span class="hand-coach__step" data-step="point"><b></b>point to move</span>' +
-      '<span class="hand-coach__step" data-step="pinch"><b></b>pinch to click</span>' +
-      '<span class="hand-coach__step" data-step="pull"><b></b>open hand to scroll</span>' +
-      "</div>" +
-      '<span class="hand-hud__tag">camera on · nothing leaves this device</span>' +
+      '<div class="hand-hud__panel" title="Camera on. Nothing leaves this device.">' +
+      '<canvas class="hand-hud__cv" width="96" height="96"></canvas>' +
+      '<span class="hand-hud__txt" id="hand-txt">Show your hand</span>' +
       "</div>";
     document.body.appendChild(wrap);
     preview = wrap.querySelector("canvas");
     pctx = preview.getContext("2d");
-    coach = wrap.querySelector("#hand-coach");
-    coachDone = { see: false, point: false, pinch: false, pull: false };
+    txt = wrap.querySelector("#hand-txt");
   }
 
   /* The site is driven entirely by pointer events, so the cleanest way in is
@@ -307,6 +306,15 @@
     if (!landmarker || !video || video.readyState < 2) return;
 
     var now = performance.now();
+    var gdt = Math.min(0.05, Math.max(0.008, (now - (frame.t || now)) / 1000));
+    frame.t = now;
+    if (Math.abs(scrollVel) > 8) {
+      window.scrollBy(0, scrollVel * gdt);
+      scrollVel *= Math.pow(0.03, gdt);
+    } else {
+      scrollVel = 0;
+      if (wrap) wrap.classList.remove("is-scroll");
+    }
     var res;
     try {
       res = landmarker.detectForVideo(video, now);
@@ -319,15 +327,17 @@
     if (pctx) {
       pctx.save();
       pctx.scale(-1, 1);
-      pctx.drawImage(video, -160, 0, 160, 120);
+      pctx.drawImage(video, 20, 0, 120, 120, -96, 0, 96, 96);
       pctx.restore();
     }
 
     var hands = res && res.landmarks;
     if (!hands || !hands.length) {
       wrap.classList.remove("is-tracking");
+      if (txt && txt.textContent !== "Show your hand") txt.textContent = "Show your hand";
       return;
     }
+    if (txt && txt.textContent !== "Pinch to click · flick to scroll") txt.textContent = "Pinch to click · flick to scroll";
     wrap.classList.add("is-tracking");
     step("see");
     var lm = hands[0];
@@ -352,7 +362,7 @@
 
     if (pctx) {
       pctx.beginPath();
-      pctx.arc(160 - tip.x * 160, tip.y * 120, 5, 0, Math.PI * 2);
+      pctx.arc(96 - ((tip.x * 160 - 20) / 120) * 96, ((tip.y * 120) / 120) * 96, 4, 0, Math.PI * 2);
       pctx.fillStyle = pinched ? "#ff9db0" : "#8fd0ff";
       pctx.fill();
     }
@@ -363,28 +373,22 @@
     lastX = x;
     lastY = y;
 
-    /* ── OPEN HAND SCROLLS ─────────────────────────────────────────────
-       See the note above fingerOut(): scrolling is a held pose now, not a
-       held pinch. Raise an open hand and move it vertically; put the
-       fingers back down (or pinch, to click instead) and it stops. Gated
-       on !pinched so a click in progress cannot also drag the page. */
-    if (handOpen && !pinched) {
-      var wny = Math.min(1, Math.max(0, (wrist.y - 0.15) / 0.7));
-      var wy = fScroll.filter(wny * innerHeight, now);
-      if (scrolling) {
-        var sdy = wy - scrollLastY;
-        if (Math.abs(sdy) > 0.4) {
-          window.scrollBy(0, -sdy * SCROLL_GAIN);
-          step("pull");
-        }
-      }
-      scrollLastY = wy;
-      scrolling = true;
+    /* ── ONE FINGER FLICKS THE PAGE ────────────────────────────────────
+       No open hand, no second pose. Point with one finger; a quick vertical
+       flick of that fingertip pushes the page, and it keeps gliding and
+       settles by itself. Slow movement is just pointing, so the same finger
+       aims and scrolls. The speed of the flick sets the speed of the page. */
+    var fdt = Math.max(0.008, (now - (lastT || now)) / 1000);
+    lastT = now;
+    var vy = (y - lastYprev) / fdt;
+    var vx = (x - lastXprev) / fdt;
+    var pointing = fingerOut(lm[8], lm[5], wrist) && !fingerOut(lm[12], lm[9], wrist) && !fingerOut(lm[16], lm[13], wrist);
+    if (pointing && !pinched && Math.abs(vy) > 650 && Math.abs(vy) > 1.4 * Math.abs(vx)) {
+      scrollVel = scrollVel * 0.6 + -vy * 0.9 * 0.4;
       wrap.classList.add("is-scroll");
-    } else {
-      scrolling = false;
-      wrap.classList.remove("is-scroll");
     }
+    lastXprev = x;
+    lastYprev = y;
 
     /* ── PINCH TO CLICK ────────────────────────────────────────────────
        Held rather than instantaneous, so a hand that drifts slightly while
