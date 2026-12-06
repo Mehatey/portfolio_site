@@ -8669,6 +8669,120 @@
            A case study ended on "Next project" and nothing else. A reader who
            has just been convinced had no way to act: no email, no résumé, no
            sign that Sid is looking. This is that moment, said once, plainly. -->
+      {% comment %} The facts rail. Role, client and year stay on screen at the left edge while the work scrolls, once the brief has gone, and step aside for the reflection and the next project. Laptop width only; on a phone the brief is short enough to sit above the work. {% endcomment %}
+      <aside class="facts-rail" id="facts-rail" aria-label="Project facts" hidden>
+        <p class="facts-rail__now" id="facts-rail-now"></p>
+        <dl class="facts-rail__facts" id="facts-rail-facts"></dl>
+      </aside>
+      <style>
+        .facts-rail {
+          position: fixed;
+          z-index: 40;
+          left: calc(var(--gutter) + 40px);
+          bottom: 24px;
+          width: 192px;
+          padding: 16px;
+          box-sizing: border-box;
+          border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+          border-radius: 12px;
+          background: color-mix(in srgb, var(--bg) 82%, transparent);
+          -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+          opacity: 0;
+          transform: translateY(8px);
+          transition: opacity 0.4s ease, transform 0.4s ease;
+          pointer-events: none;
+        }
+        .facts-rail.is-on {
+          opacity: 1;
+          transform: none;
+        }
+        .facts-rail[hidden] {
+          display: none;
+        }
+        .facts-rail__now {
+          display: none;
+          margin: 0 0 12px;
+          font-family: "Doto", "Departure Mono", monospace;
+          font-weight: 700;
+          font-size: 16px;
+          line-height: 1.2;
+          color: var(--ink);
+        }
+        .facts-rail__facts {
+          margin: 0;
+          display: grid;
+          gap: 8px;
+        }
+        .facts-rail__facts div {
+          display: grid;
+          gap: 0;
+        }
+        .facts-rail__facts dt {
+          font-size: 12px;
+          line-height: 16px;
+          color: var(--ink-3);
+        }
+        .facts-rail__facts dd {
+          margin: 0;
+          font-size: 13px;
+          line-height: 18px;
+          color: var(--ink);
+        }
+        @media (max-width: 1099px), (max-height: 560px), print {
+          .facts-rail {
+            display: none !important;
+          }
+        }
+      </style>
+      <script>
+        (function () {
+          var rail = document.getElementById("facts-rail");
+          var brief = document.querySelector(".project-brief");
+          var facts = document.querySelectorAll(".project-brief__facts li");
+          if (!rail || !brief || !facts.length || window.innerWidth < 1100) return;
+          var dl = document.getElementById("facts-rail-facts");
+          var seen = 0;
+          facts.forEach(function (li) {
+            var label = li.querySelector(".project-brief__label");
+            var val = li.querySelector("span:not(.project-brief__label)");
+            if (!label || !val || seen >= 4) return;
+            var row = document.createElement("div");
+            var dt = document.createElement("dt");
+            dt.textContent = label.textContent.trim();
+            var dd = document.createElement("dd");
+            dd.textContent = val.textContent.trim();
+            row.appendChild(dt);
+            row.appendChild(dd);
+            dl.appendChild(row);
+            seen++;
+          });
+          rail.hidden = false;
+          var now = document.getElementById("facts-rail-now");
+          var labels = Array.prototype.slice.call(document.querySelectorAll(".proj-body > .cs-section .cs-section-label"));
+          var end = document.querySelector(".proj-reflection") || document.querySelector(".nextscroll");
+          var raf = 0;
+          function read() {
+            raf = 0;
+            var past = brief.getBoundingClientRect().bottom < 0;
+            var finished = end && end.getBoundingClientRect().top < window.innerHeight * 0.85;
+            rail.classList.toggle("is-on", past && !finished);
+            var cur = "";
+            labels.forEach(function (l) {
+              if (l.getBoundingClientRect().top < window.innerHeight * 0.5) cur = l.textContent.trim();
+            });
+            if (now.textContent !== cur) now.textContent = cur;
+          }
+          window.addEventListener(
+            "scroll",
+            function () {
+              if (!raf) raf = requestAnimationFrame(read);
+            },
+            { passive: true }
+          );
+          read();
+        })();
+      </script>
       <aside class="proj-close" aria-label="Get in touch">
         <div class="proj-close__inner">
           <p class="proj-close__kicker"><span class="proj-close__dot" aria-hidden="true"></span>Open to product design roles · NYC</p>
