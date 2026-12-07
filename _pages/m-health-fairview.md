@@ -30,18 +30,11 @@ meta:
     value: 2 sprints
   - label: Year
     value: "2024"
-highlights:
-  - value: "$13.6M+"
-    label: revenue through scheduling
-  - value: "32%"
-    label: more new patients scheduling
-  - value: "22%"
-    label: more e-visits
 quick_read: >
-  I shaped the care-discovery experience, from the information architecture and wireframes through hi-fi delivery and build QA. Sorting options by urgency created a clearer patient path and helped move routine demand from emergency rooms to scheduled and virtual care.
+  I shaped the care-discovery experience, from the information architecture and wireframes through hi-fi delivery and build QA. The design puts same-day, virtual and planned care behind one urgency-based entry point.
 cover_summary: "A care finder organized around how soon a patient needs help."
 reflection: >
-  Anxious patients pay for every extra option, so the first fold carries only what they need now. Sorting care by urgency, instead of the health system's internal structure, gave patients one entry point and directed routine demand toward virtual and preventive care.
+  Anxious patients pay for every extra option, so the first fold carries only what they need now. The design puts same-day, virtual and planned care behind one urgency-based entry point.
 decisions:
   - title: "Organised around urgency"
     short: "Patients can answer one thing fast: how soon they need care."
@@ -50,7 +43,7 @@ decisions:
     why: >
       The old page reflected the hospital's internal structure. We reframed it around a question patients could answer immediately: how soon do you need care?
     tradeoff: >
-      Several internal teams wanted their service surfaced first. The urgency model gave every service more qualified demand instead.
+      Several internal teams wanted their service surfaced first. Organising by urgency meant those services could not all lead the page.
   - title: "Actions on the first screen"
     short: "Core choices come first. Explanation waits one layer down."
     cost: "Cost and eligibility moved one click deeper."
@@ -60,11 +53,11 @@ decisions:
     tradeoff: >
       Cost, eligibility, and clinical nuance moved one click deeper so the first screen stayed actionable.
   - title: "Clarity that serves the goal"
-    short: "Routine care follows the same path, away from the emergency room."
+    short: "Labs, checkups and preventive care share the same path."
     cost: "Promotions never outrank an immediate care need."
     choice: "Joined patient clarity to the business goal"
     why: >
-      The brief also needed to move routine demand away from the emergency room. Labs, checkups, and preventive care became part of the same urgency-led path.
+      Labs, checkups and preventive care became part of the same urgency-led path.
     tradeoff: >
       More goals risked clutter, so promotional content never outranked an immediate care need.
 next_project:
@@ -111,7 +104,7 @@ next_project:
 <div class="ob-table" role="table" aria-label="Problems for patients and needs of the business">
   <div class="ob-row" role="row"><span role="rowheader">Patients</span><span role="cell">The booking journey is hard to follow and care types are scattered.</span></div>
   <div class="ob-row" role="row"><span role="rowheader"></span><span role="cell">People cannot find the right type of care.</span></div>
-  <div class="ob-row" role="row"><span role="rowheader"></span><span role="cell">They go to urgent or emergency care when they do not need to.</span></div>
+  <div class="ob-row" role="row"><span role="rowheader"></span><span role="cell">Urgent, emergency and planned care are hard to compare.</span></div>
   <div class="ob-row" role="row"><span role="rowheader"></span><span role="cell">They do not know how the types of care differ.</span></div>
   <div class="ob-row" role="row"><span role="rowheader">Business</span><span role="cell">Direct patients to where there is capacity.</span></div>
   <div class="ob-row" role="row"><span role="rowheader"></span><span role="cell">Surface other services, such as labs.</span></div>
@@ -153,7 +146,7 @@ next_project:
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Impact</h2>
+  <h2 class="cs-section-label">Delivery</h2>
 </div>
-<p class="cube-cap cube-cap--above">Deloitte reported $13.6M+ through scheduling, 32% more new patients scheduling and 22% more e-visits.</p>
+<p class="cube-cap cube-cap--above">With Deloitte Digital, I delivered care-discovery wireframes and UI, then supported build QA.</p>
 <div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="1124" height="219" srcset="{{ site.baseurl }}/assets/img/fairview/13-impact-rating-phone.webp" /><img width="1600" height="340" src="{{ site.baseurl }}/assets/img/fairview/13-impact-rating.webp" alt="The M Health Fairview app rated 4.4 out of 5, above its direct competitors" loading="lazy" decoding="async" /></picture></div>
