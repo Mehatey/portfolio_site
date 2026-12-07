@@ -71,7 +71,6 @@ next_project:
 </article>
 <details class="co-archive" id="collectio-originals"><summary>Original app, research and prototype recordings</summary><div class="co-originals proj-body">
 
-
 <div class="cs-section"><span class="cs-section-label">The problem</span></div>
 
 <div class="cs-bleed ph-hide"><img width="2400" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c3-no-data.webp" alt="For the last five years, no segregation data from the 191 villages was shown to the government" loading="lazy" decoding="async" /></div>
