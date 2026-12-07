@@ -29,7 +29,8 @@
   let centers = new Map();
   let drawn = "";
   let safeInset = 0;
-  const phone = () => innerWidth < 1000;
+  const coarse = matchMedia("(pointer: coarse)");
+  const phone = () => innerWidth < 600 || (innerWidth < 1000 && coarse.matches);
   const active = items.find((item) => item.querySelector('[aria-current="page"], [aria-current="true"]')) || items[0];
 
   function advance(value, dt) {

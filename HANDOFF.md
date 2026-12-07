@@ -2,6 +2,14 @@
 
 ## Active release list, 6 December 2026
 
+### Narrow desktop navigation and résumé correction, 6 December 2026
+
+Sid rejected the bottom nav in his desktop app pane. Actual IAB measured 813×852 with a fine pointer. The former width-only 1000px cutoff caused the same behavior locally and publicly. Shared CSS and JS now agree: bottom dock below 600px, or below 1000px with a coarse pointer; desktop panes at 768/813/850/900 stay right. Actual controls remain in bounds on 320/390 phones and 768/813/850/900/1024/1440 desktop. Settings Dark/Escape restores focus. Additional 844×390 fine/coarse and reduced/normal checks cover short landscape. Evidence `output/playwright/obin-layout-options/{narrow-dock-health,short-dock-health}.json`.
+
+PDF correction commit `2eb14990` is pushed. Sid explicitly approved removing 17% from public copies. Three role PDFs plus two legacy Product aliases updated. Originals in the sibling vision pro folder are unchanged. Rendered diffs affect only one text line per résumé, one page/four links retained. No other claims edited.
+
+Typography is a local trial, not a global font decision: `layout-options/a.html` now tests Doto 900 uppercase headings plus Departure Mono body; `a-doto.html` tests Doto throughout. Sid questioned the prior Doto/Figtree pairing, so do not treat it as accepted. A's cover and visible Open prototype action open the actual existing concept in a new tab. The cover itself remains a static capture. No new simulated interaction or Cube runtime added.
+
 ### Published baseline and local layout trials, 6 December 2026
 
 The latest human instruction authorizes commit, push and continued work while away. Baseline `a3609b69` is pushed to main. GitHub Actions run `47729182743` completed successfully; actual public Works shows the native right dock and simplified captions. Earlier local-only publication restrictions below are historical. User editor drafts and unrelated Cube work remain outside release packaging.

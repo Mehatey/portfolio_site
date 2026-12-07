@@ -58,6 +58,7 @@ after a deeper read.**
 
 - Design around the native right dock on desktop and bottom dock on phone. No top nav or running Cube Guy.
 - Case openings: media is primary, one short sentence, two or three quiet metadata items. No separate visible project-name heading. This supersedes earlier opening density and label requirements where they conflict.
+- Typography remains under review: Sid questioned the Doto/Figtree pairing and requested stronger pixel type and an all-pixel body trial. Do not treat the previous implementation as approval. Compare readable square mono body versus Doto throughout locally before any global replacement.
 - Trial two or three Obin compositions before propagating a master layout. A working prototype or an agent grade is not visual approval.
 - Main footer is a compact contact/link row. The original mobile music phone belongs only on Play and must remain preserved.
 - User rejected all three skewed perspective cover films. Do not reinstall or treat old A grades as acceptance. Real source actions and resulting states must carry any replacement film.
