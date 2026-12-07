@@ -4,6 +4,9 @@
 
 ### Opt-in Hand steer and Bloom check, 6 December 2026
 
+Published source `7c3f7f889882947366b49a14b20e5e45512c4711`, containing controller commit `3d64210b` and Shot proof commit `7c3f7f88`. Full production build/deploy run `47736910079` succeeded. Published-site verification repeats 14 browser hand scenarios with intercepted model/camera stubs, plus six Shot proof width/theme states. All pass; ordinary navigation requested no hand controller/model/camera. Public records are separate under `output/playwright/hand-steer-20261206/public/` and `output/playwright/proof-shot-20261206/public/`. Real MediaPipe execution and physical camera/gesture acceptance remain unverified. The earlier source-only blocker list is historical and superseded for cancellation, cleanup, native status and HUD wiring; hardware limits still apply.
+
+
 Hand integration committed as `3d64210b`; independent source review and stub-browser verification passed before moving to the next proof item. Real hardware remains unverified, as above.
 
 Shot on iPhone proof follow-up: `/shot-on-iphone/#photo-story` now starts with the original QR print beside the matching proposed response screen, stacking at narrower widths. The exact phone SVG crop is preserved; duplicated print/response boards removed, full-board inspection link retained. Heading shortened to “Print to response.” One caption preserves sample-content and unverified-destination boundaries. Six rendered width/theme states and keyboard image-link navigation verified; peer visual review found the relationship materially clearer. Original artwork files unchanged. Evidence `output/playwright/proof-shot-20261206/`. This changes one proof section, not the opening template or a live QR destination.
@@ -92,7 +95,7 @@ This is the current bounded batch. It supersedes older “no replacement motion 
 
 **Historical scoped checkpoint. These letters predate Sid’s latest layout and typography rejection. They are not current release grades or design approval.** Retain the proof evidence, recheck affected paths after changes, and keep the unapproved Obin master options separate. Do not raise an overall grade from build counts or still images.
 
-This extends the existing checklist. Twenty distinct case/index routes, not one long portfolio page. Current letters below reflect independent final desktop/phone, light/dark visual review after fixes. Reduced-motion checks and independent exception closure are complete within the documented scope. Earlier baseline B/B+ grades remain in source reports. A− minimum requested per project, A/A+ target. A− requires readable project/role/problem/first proof within first1.5phone viewports, a consequential decision understandable/reachable in about15s, keyboard/focus for relevant controls, an equivalent static/reduced story, and no overflow/broken required media/false outcome. A+ additionally needs a memorable independently verified proof moment and an honest outcome/prototype boundary with no high-priority QA findings. No letter changes by declaration.
+Twenty case/index routes are retained below as historical checkpoints. Current design approval is unresolved while the Obin master and typography trials remain separate. For future checks, verify readable ownership/context, an understandable consequential proof, keyboard/focus support, equivalent static/reduced presentation, and no required-media failure, overflow or false outcome. Recruiter clarity and actual motion must be inspected in the running site. Technical checks alone cannot raise a visual grade.
 
 | Project | Historical scoped grade | Strongest evidence | One remaining limitation | Next edit / follow-up | Local preview | Verification status |
 | --- | --- | --- | --- | --- | --- | --- |
