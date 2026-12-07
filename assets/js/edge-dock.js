@@ -28,6 +28,7 @@
   let last = 0;
   let centers = new Map();
   let drawn = "";
+  let safeInset = 0;
   const phone = () => innerWidth < 1000;
   const active = items.find((item) => item.querySelector('[aria-current="page"], [aria-current="true"]')) || items[0];
 
@@ -52,11 +53,15 @@
     element.style.transform = `scale(${scale})`;
     centers.set(element, { x, y });
   }
+  // Safe-area geometry changes on viewport changes, not every spring frame.
+  function measureSafeInset() {
+    safeInset = phone() ? safeProbe.offsetHeight : 0;
+  }
   function layout() {
     const W = innerWidth,
       H = innerHeight,
       flat = phone();
-    const safe = flat ? safeProbe.offsetHeight : 0;
+    const safe = flat ? safeInset : 0;
     const size = flat && W < 380 ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
     const count = items.length + (flat ? 1 + (back.hidden ? 0 : 1) : 0);
@@ -203,6 +208,7 @@
     "resize",
     () => {
       last = 0;
+      measureSafeInset();
       layout();
       wake();
     },
@@ -219,10 +225,14 @@
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
   });
-  addEventListener("pageshow", wake);
+  addEventListener("pageshow", () => {
+    measureSafeInset();
+    wake();
+  });
   motion.addEventListener("change", wake);
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   syncTheme();
+  measureSafeInset();
   layout();
   wake();
 })();

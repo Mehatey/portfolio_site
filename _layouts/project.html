@@ -8628,54 +8628,8 @@
       </section>
       {% endif %}
 
-      {% if page.meta %}
-      {% assign pop_year = "" %}{% assign pop_role = "" %}
-      {% for item in page.meta %}{% if item.label == "Year" %}{% assign pop_year = item.value %}{% endif %}{% if item.label == "Role" %}{% assign pop_role = item.value %}{% endif %}{% endfor %}
-      {% assign pop_client = "" %}{% assign pop_partner = "" %}
-      {% for item in page.meta %}{% if item.label == "Client" %}{% assign pop_client = item.value %}{% endif %}{% if item.label == "Partner" or item.label == "Studio" or item.label == "Agency" %}{% assign pop_partner = item.value %}{% endif %}{% endfor %}
-      <!-- Context card: who made it, what it is, where it was for, when. Real facts only, one small card. -->
-      <dl class="proj-pop proj-pop--l" aria-hidden="true">
-        {% if pop_role != "" %}<div><dt>Who</dt><dd>{{ pop_role }}</dd></div>{% endif %}
-        {% if page.category %}<div><dt>What</dt><dd>{{ page.category }}</dd></div>{% endif %}
-        {% if pop_partner != "" %}<div><dt>Where</dt><dd>{{ pop_partner }}</dd></div>{% elsif pop_client != "" %}<div><dt>Where</dt><dd>{{ pop_client }}</dd></div>{% endif %}
-        {% if pop_year != "" %}<div><dt>When</dt><dd>{{ pop_year }}</dd></div>{% endif %}
-      </dl>
-      <script>
-        (function () {
-          var pops = document.querySelectorAll(".proj-pop");
-          if (!pops.length) return;
-          /* True when a tag would sit on top of something somebody reads. */
-          function covers(pop) {
-            var a = pop.getBoundingClientRect();
-            var els = document.querySelectorAll(".cube-cap, .cs-section-label, .decision, .proj-decisions__eyebrow, .refl-quote, .project-brief");
-            for (var i = 0; i < els.length; i++) {
-              var b = els[i].getBoundingClientRect();
-              if (b.bottom > a.top - 18 && b.top < a.bottom + 6 && b.right > a.left - 8 && b.left < a.right + 8) return true;
-            }
-            return false;
-          }
-          function tick() {
-            var vh = window.innerHeight;
-            var y = window.scrollY || 0;
-            var doc = document.documentElement.scrollHeight;
-            /* Only through the opening stretch. Pinned for the whole page it sat on top of the work. */
-            var on = y > vh * 0.85 && y < vh * 2.4 && y + vh < doc - 520;
-            var brief = document.querySelector(".project-brief");
-            if (on && brief && brief.getBoundingClientRect().bottom > 0) on = false;
-            /* The closing block carries the email button on the same bottom left corner as the When tag, and the
-               footer made the page far longer than the 520px allowance. Step aside as soon as it arrives. */
-            var close = document.querySelector(".proj-close");
-            if (on && close && close.getBoundingClientRect().top < vh) on = false;
-            pops.forEach(function (p) {
-              p.classList.toggle("is-on", on && !covers(p));
-            });
-          }
-          window.addEventListener("scroll", tick, { passive: true });
-          window.addEventListener("resize", tick, { passive: true });
-          tick();
-        })();
-      </script>
-      {% endif %}
+      {% comment %} Legacy floating context cards are permanently hidden by cs_system.
+      Facts already live in the brief; omit their DOM and scroll geometry reads. {% endcomment %}
       <div class="case-study-layout">
         <aside class="case-context" aria-label="Case-study navigation">
           {% comment %} The Role, Client and Year facts that sat here are already the row under the title. Said twice, the second time only costs reading.
