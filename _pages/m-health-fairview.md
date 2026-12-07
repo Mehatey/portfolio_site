@@ -90,7 +90,7 @@ next_project:
 <div class="cs-section" id="urgency-first" tabindex="-1" style="scroll-margin-top:24px">
   <h2 class="cs-section-label">Today or later</h2>
 </div>
-<p class="cube-cap cube-cap--above">The decision: separate same-day needs from planned care before asking for a service. The tradeoff was giving up a first screen where every team could promote its own offering.</p>
+<p class="cube-cap cube-cap--above">Same-day or planned care comes before service type. Internal promotions move off the first screen.</p>
 {% include fairview_branch_pair.html %}
 {% include fairview_care_explorer.html %}
 
@@ -138,7 +138,7 @@ next_project:
 <div class="cs-section" id="care-shipped">
   <h2 class="cs-section-label">What shipped</h2>
 </div>
-<p class="cube-cap cube-cap--above">The core decision, made visible: every action in the first fold, sorted by how soon a patient needs care.</p>
+<p class="cube-cap cube-cap--above">Every first-screen action is sorted by how soon a patient needs care.</p>
 <div class="cs-bleed"><picture><source media="(max-width: 760px)" width="665" height="1363" srcset="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-phone.webp" /><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="Before and after of the Get Care page" loading="lazy" decoding="async" /></picture></div>
 <p class="cube-cap cube-cap--above">The recorded same-day care route. The scheduled-care route is shown in the original stills above.</p>
 <div class="cs-bleed"><video width="1200" height="674" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/fairview/07-choose-poster.jpg" aria-label="Choose the right care page in motion"><source data-src="{{ site.baseurl }}/assets/img/fairview/07-choose.mp4" type="video/mp4" /></video></div>

@@ -80,7 +80,7 @@ next_project:
 
 {% include cs_table.html %}
 
-<div class="cs-section" id="ledger-review"><h2 class="cs-section-label">A complete submission is not the same as good work</h2></div>
+<div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
 <p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
 {% include ledger_play.html %}
 {% include cs_decision_archive.html %}

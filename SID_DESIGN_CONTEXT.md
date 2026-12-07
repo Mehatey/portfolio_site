@@ -54,6 +54,14 @@ after a deeper read.**
 - **Honest.** Say what shipped, what was solo, what was a pitch, what used mock data,
   and what failed. Never inflate years, metrics, ownership, or technical depth.
 
+### Current opening and footer direction, 6 December 2026
+
+- Design around the native right dock on desktop and bottom dock on phone. No top nav or running Cube Guy.
+- Case openings: media is primary, one short sentence, two or three quiet metadata items. No separate visible project-name heading. This supersedes earlier opening density and label requirements where they conflict.
+- Trial two or three Obin compositions before propagating a master layout. A working prototype or an agent grade is not visual approval.
+- Main footer is a compact contact/link row. The original mobile music phone belongs only on Play and must remain preserved.
+- User rejected all three skewed perspective cover films. Do not reinstall or treat old A grades as acceptance. Real source actions and resulting states must carry any replacement film.
+
 ### Typography and layout
 
 - Use a compact, disciplined type scale. No giant presentation-deck headlines.

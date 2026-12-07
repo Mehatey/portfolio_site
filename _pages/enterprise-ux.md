@@ -66,25 +66,25 @@ next_project:
   <h2 class="cs-section-label">Marriott</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">A single pane of glass for hotel staff across Marriott Bonvoy properties, built with Deloitte Digital.</p>
+<p class="cube-cap cube-cap--above">One dashboard for staff across Marriott Bonvoy properties, with Deloitte Digital.</p>
 <div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states from tablet to desktop" loading="lazy" decoding="async" /></div>
-<p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/marriott/">Read the full Marriott case study</a></p>
+<p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a></p>
 
 <div class="cs-section" id="ent-fairview">
   <h2 class="cs-section-label">M Health Fairview</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Get Care, redesigned so the page asks how soon someone needs care before anything else.</p>
+<p class="cube-cap cube-cap--above">Get Care asks how soon someone needs care.</p>
 <div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="The original before-and-after board showing same-day and scheduled-care entry points" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="The redesigned Get Care page" loading="lazy" decoding="async" /></div>
-<p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/m-health-fairview/">Read the full M Health Fairview case study</a></p>
+<p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/m-health-fairview/">M Health Fairview case study</a></p>
 
 <div class="cs-section" id="ent-pricing">
   <h2 class="cs-section-label">Pizza Hut and Arby's</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">A pricing portal where franchise owners review price recommendations, compare competitors and check results. Names and addresses in the screens are sample data.</p>
+<p class="cube-cap cube-cap--above">Franchise owners review price recommendations, compare competitors and check results. Screen names and addresses are sample data.</p>
 <div class="cs-bleed" data-zoom><img width="1440" height="895" src="{{ site.baseurl }}/assets/img/yum/pizza-dashboard.webp" alt="The Pizza Hut pricing portal dashboard with a tier breakdown open" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><em>Pending and past recommendations, each past report exportable two ways.</em></p>
 <div class="cs-bleed" data-zoom><img width="1440" height="990" src="{{ site.baseurl }}/assets/img/yum/pizza-recommendations.webp" alt="Pricing recommendations, pending and past" loading="lazy" decoding="async" /></div>

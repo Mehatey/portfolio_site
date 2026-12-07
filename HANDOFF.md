@@ -2,18 +2,18 @@
 
 ## Active release list, 6 December 2026
 
-### Authorized release baseline + local layout options,6December2026
+### Published baseline and local layout trials, 6 December 2026
 
-Latest human instruction authorizes commit/push, native right navigation, compact footer, preservation of the phone for Play, and2–3media-first Obin options while away. It supersedes earlier pause/local-only instructions for this bounded work; user draft/editor files remain uncommitted and untouched by release packaging.
+The latest human instruction authorizes commit, push and continued work while away. Baseline `a3609b69` is pushed to main. GitHub Actions run `47729182743` completed successfully; actual public Works shows the native right dock and simplified captions. Earlier local-only publication restrictions below are historical. User editor drafts and unrelated Cube work remain outside release packaging.
 
-Native approved dock is now `_includes/edge_dock.html` + `assets/css/edge-dock.css` + `assets/js/edge-dock.js`, selected by nav_mode:edge in sharedstudio_nav. Native route anchors, desktopright/phonebottom, no iframe wrapper, no invented reading percentages, no runner/cursor-following textbubble. Demand-driven settledRAF, reduced/hidden behavior and no-JS CSSfallback. Root caught detachedbuttonjump from :active overridingposition transform; translatedplacement now separate from pressscale.12actualroute/width/theme checks pass, includingDPR2desktop; phoneSettings/theme testedafterfix.
-
-Home/Works captions share `work_card_caption.html`: Doto800/22px projectname +Figtree400/15px descriptor only. All proof/client/role/tag/status rows removed fromcaptionDOM. Enterprise name shortened. Title ink explicitlyfull-strength inboth themes followingphone review. No copying an unapproved Obin template onto othercases.
-
-Mainfooter now one compact email+Résumé/GitHub row, matchingpagegrid andnative dockclearance. Fulloriginal archived withSHA underoutput/footer-preservation-20261206. Its original1189linephone component preserved inplay_phone_footer andincluded exactlyonce byPlay, absentHome. Actualphone canvas/library captureverified; imageprovenance retained.
-
-Localdiskfull blockednormalwhole-sitecopy. Onlyunused re-downloadablePlaywrightbrowser runtimes were removed; originals/assets/drafts untouched. InterruptedgeneratedRevisionbundle restoredexactly. `bin/build-portfolio-preview.rb` rendersactualJekyllpages andcopiesonlynewruntimeassets, retainingunrelatedstatics; optionalURLargumentsboundtinychecks. Actualfullproductionbuild remains forGitHubActionsafterpush, not claimedpassedlocally. Newlayoutoptions remain `output/obin-layout-options/` proposals, outside releasebaseline. Source manifest explicitlyexcludesall3rejectedperspectivecovers, Cubeexperiments/deletions andlocaleditor/drafts.
-
+- Native dock: `_includes/edge_dock.html`, `assets/css/edge-dock.css`, `assets/js/edge-dock.js`, selected by `nav_mode: edge`. Native route anchors, desktop right and phone bottom, settled RAF, hidden/reduced handling, usable no-JS fallback. No top runner or cursor-following action pill.
+- Home/Works captions share `work_card_caption.html`: Doto 800/22px name and Figtree 400/15px descriptor only. Enterprise label now describes operations, care and pricing. Original images replace the three rejected perspective movies.
+- Original footer archived under `output/footer-preservation-20261206`. Original phone component preserved exactly in `_includes/play_phone_footer.html`, included once on Play, absent Home. Compact shared footer replaces both duplicate case contact blocks in the follow-up batch.
+- Three local Obin compositions: `http://127.0.0.1:4174/layout-options/`, direct `a.html`, `b.html`, `c.html`. Actual native nav and shared footer, no editor panels, no visible project-name heading, one short sentence and two quiet facts. A puts complete media first; B uses a quiet left brief; C uses an original feature crop. A is the independent composition preference, not user approval. No global template propagation.
+- Trial Order section compares original document/risk captures with keyboard-operable buttons; this is an image viewer, not simulated product behavior. No-JS shows both captures. Start prototype explicitly opens the existing concept. No analyst study claimed.
+- Browser evidence: `output/playwright/obin-layout-options/`. Twelve opening/theme/width combinations have no overflow, missing images or page errors. Additional keyboard comparison, theme/Escape and no-JS checks recorded. Fresh full-page captures await any final copy/footer edits; do not imply older screenshots reflect later changes.
+- Résumé decision remains open: supplied PDFs are byte-identical originals. Old PDF describes 17% usage/satisfaction; replacements say inventory accuracy. Exact conflict surfaced to Sid via pending question. No silent PDF rewrite or claim that PDFs are fact-checked.
+- Local full build previously hit disk pressure copying unrelated bundled demos. `bin/build-portfolio-preview.rb` renders real Jekyll pages without recopying those static bundles. GitHub Actions performs the complete production release build and passed for the published baseline. Preview and full build are distinct checks.
 
 ### Current priority: recovered dock + editable Obin master,6December2026
 
