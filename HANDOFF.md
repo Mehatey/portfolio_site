@@ -1,3 +1,22 @@
+### Current creative-case verification, 6 December 2026
+
+Encoded playback release issue is closed. Source `3d47a8b0` passed public phone/desktop verification; Dot independently reports keyboard Play reaching 5.46 seconds at 390px, then pausing offscreen.
+
+Bounded deployed check of the remaining six creative cases: desktop 1440×1000, dark theme, normal motion. These are current observations, separate from the historical letter grades below. All six routes returned HTTP200, retained dark theme, had no horizontal overflow or page errors, and exposed a working original proof. Rendered opening and proof text was inspected for readability. No reproduced broken asset, wrong claim or blocked recruiter path justified a site edit.
+
+| Deployed route         | Current proof verified                                                                                                     | Limits retained                                                         |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `/bloom/` (Bodhi)      | Original `tree.mp4` plays and decodes; original Bloom title and Bodhi explanation visible                                  | Recorded portfolio evidence, no physical visionOS test                  |
+| `/mandalas/`           | Original compiled mandala recording plays; native-size laptop test inspected separately from studio evidence               | EEG evidence is exploratory, no validated calm or controlled comparison |
+| `/mind-your-feelings/` | Original `0.1.mp4` kiosk recording plays beside the physical library installation                                          | No new hardware latency or participant-count measurement                |
+| `/ai-self/`            | Keyboard Enter opens original recognition output; Escape closes it; 99%/99%/98% labels match the original image            | Chaise remains untested; VR remains exploratory                         |
+| `/cube-guy/`           | Original 2D game recording plays under the Play chapter; Film/Play/Build navigation visible                                | Recorded game proof, no deep external game execution test               |
+| `/ai-prototypes/`      | Latent Atlas original semantic-search recording plays; keyboard-focused Open link resolves HTTP200; twelve entries present | No deep execution of every AI/GPU app or backend                        |
+
+Canonical evidence: `output/playwright/creative-current-20261206/settled/observations.json` and opening/proof captures in the same folder. Initial raw captures preceding image decode and test selectors targeting archived/incorrectly nested content are diagnostic artifacts, not product defects. Independent source-only review found active local proof assets and all twelve experiment entry files present; Vantage correctly maps to Helpdesk. External video availability, real hardware behavior and clinical efficacy were not inferred from these checks.
+
+No page source, Obin trial, font, navigation, Play, Cube runtime or intro-story changes. Study retains intro-story ownership. Stop this bounded pass; do not add decorative changes to passing routes.
+
 ### Current recruiter-path checkpoint, 6 December 2026
 
 This is a functional and readability checkpoint, not visual approval or an A grade. Sid still rejects the earlier covers and opening density; Obin composition and typography remain local trials. Do not propagate a master layout before his review.
