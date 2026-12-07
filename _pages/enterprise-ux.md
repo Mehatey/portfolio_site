@@ -1,5 +1,8 @@
 ---
 layout: project
+release_body: true
+release_class: ent-candidate
+release_css: enterprise-ux-release.css
 pillar: product
 permalink: /enterprise-ux/
 why: "People use enterprise tools to get through a shift or a decision, so each of these three starts from the one thing the user has to do next."
@@ -62,15 +65,22 @@ next_project:
   desc: A waste system that holds uncertain sorting calls instead of guessing.
 ---
 
-<div class="cs-section" id="ent-marriott">
-  <h2 class="cs-section-label">Marriott</h2>
+<div class="ent-opening">
+  <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
+    <h1 class="project-brief__title ent-line">A busy hotel shift, in one view.</h1>
+    <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
+  </div></section>
+  <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></header>
 </div>
-
-<p class="cube-cap cube-cap--above">One dashboard for staff across Marriott Bonvoy properties, with Deloitte Digital.</p>
-<div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async" /></div>
+<div class="case-story"><div class="proj-body" id="case-archive">
+<section class="ent-first" id="ent-marriott" aria-label="Marriott dashboard decision">
+  <div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="eager" fetchpriority="high" decoding="async"></div>
+  <p class="ent-choice">Arrivals, departures and room status share one overview. Secondary metrics sit in detail views.</p>
+  <p class="ent-inspect"><a href="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" target="_blank" rel="noopener">Inspect original dashboard</a></p>
+  <nav class="ent-handoffs" aria-label="Enterprise case studies"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a><a href="{{ site.baseurl }}/m-health-fairview/">Fairview case study</a></nav>
+</section>
+<details class="ent-context"><summary>At the front desk</summary><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
 <div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states from tablet to desktop" loading="lazy" decoding="async" /></div>
-<p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a></p>
-
 <div class="cs-section" id="ent-fairview">
   <h2 class="cs-section-label">M Health Fairview</h2>
 </div>
@@ -93,3 +103,5 @@ next_project:
 <div class="cs-bleed" data-zoom><img width="1280" height="930" src="{{ site.baseurl }}/assets/img/yum/arbys-competitor.webp" alt="The same flow, rebuilt for Arby's with a map and three restaurant cards" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><em>Estimated against actual impact on sales, gross margin and transactions.</em></p>
 <div class="cs-bleed" data-zoom><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Pricing performance, estimated against actual" loading="lazy" decoding="async" /></div>
+
+</div></div>
