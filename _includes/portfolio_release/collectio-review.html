@@ -1,0 +1,218 @@
+{% comment %} Matrix rows are ground truth. Aggregate accuracy is never presented as an item's confidence. The decision walkthrough is simulated, not
+a deployed AI feature, and never changes the recorded figures. {% endcomment %}
+<section class="cprobe" id="cprobe" aria-labelledby="cprobe-title" hidden>
+  <h3 id="cprobe-title">Hold before routing</h3>
+  <p class="cprobe__intro">Try holding this example for a person. Confirm a material yourself, or leave it held.</p>
+  <div class="cprobe__layout">
+    <div class="cprobe__decision" data-state="evidence">
+      <ol class="cprobe__path" aria-label="Decision path">
+        <li data-step="evidence" aria-current="step">Read</li>
+        <li data-step="held">Hold</li>
+        <li data-step="resolved">Review</li>
+      </ol>
+      <h4 class="cprobe__state" tabindex="-1">A label is not a dispatch</h4>
+      <p class="cprobe__status" role="status">
+        An unfamiliar item, or a result below 55% confidence, goes to a person before a destination is assigned.
+      </p>
+      <button class="cprobe__start" type="button">Try an uncertain item</button>
+      <form class="cprobe__review" hidden>
+        <label for="cprobe-correction">Choose a material for this example</label>
+        <select id="cprobe-correction" name="material" required>
+          <option value="">Choose a material</option>
+        </select>
+        <div class="cprobe__actions">
+          <button class="cprobe__confirm" type="submit" disabled>Confirm material</button>
+          <button class="cprobe__keep" type="button">I cannot tell. Keep held.</button>
+        </div>
+      </form>
+      <button class="cprobe__replay" type="button" hidden>Reset walkthrough</button>
+    </div>
+    <details class="co-errors"><summary>Recorded model errors</summary>
+    <div class="cprobe__evidence">
+      <p class="cprobe__q" id="cprobe-material-label">Pick a material from the test set</p>
+      <div class="cprobe__chips" role="group" aria-labelledby="cprobe-material-label"></div>
+      <p class="cprobe__a" aria-live="polite"></p>
+      <div class="cprobe__bar" aria-hidden="true"><i></i></div>
+      <p class="cprobe__note">These are test-set counts, not confidence in a single item.</p>
+    </div>
+    </details>
+  </div>
+  <p class="cprobe__disclosure">Policy walkthrough, not a live AI prediction. Your choices do not change the recorded test results.</p>
+</section>
+<style>
+  .cprobe {
+    margin: 32px 0;
+    padding: 24px 0 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  }
+  .cprobe[hidden],
+  .cprobe [hidden] {
+    display: none !important;
+  }
+  .cprobe h3 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .cprobe__intro {
+    margin: 0 0 28px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .cprobe__layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .cprobe__q {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .cprobe__chips,
+  .cprobe__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cprobe button,
+  .cprobe select {
+    font-family: var(--font-head, sans-serif);
+    font-size: 14px;
+    line-height: 1.4;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+  }
+  .cprobe button {
+    cursor: pointer;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+  .cprobe button:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  .cprobe button:focus-visible,
+  .cprobe select:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  .cprobe button:disabled {
+    cursor: default;
+    opacity: 0.48;
+  }
+  .cprobe__chips button[aria-pressed="true"],
+  .cprobe__confirm:not(:disabled) {
+    background: var(--ink, #172019);
+    color: var(--bg, #f5f3ee);
+    border-color: var(--ink, #172019);
+  }
+  .cprobe__chips button[aria-pressed="true"]:hover,
+  .cprobe__confirm:not(:disabled):hover {
+    background: var(--ink, #172019);
+  }
+  .cprobe__a {
+    margin: 20px 0 16px;
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 104px;
+  }
+  .cprobe__bar {
+    height: 6px;
+    border-radius: 3px;
+    background: color-mix(in srgb, currentColor 16%, transparent);
+    overflow: hidden;
+  }
+  .cprobe__bar i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cprobe__note,
+  .cprobe__disclosure {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .cprobe__path {
+    display: flex;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+  }
+  .cprobe__path li {
+    padding: 0 0 8px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+  }
+  .cprobe__path li[aria-current="step"] {
+    border-color: currentColor;
+    font-weight: 600;
+  }
+  .cprobe__state {
+    margin: 0 0 12px;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .cprobe__status {
+    min-height: 104px;
+    margin: 0 0 16px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .cprobe__review label {
+    display: block;
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+  .cprobe__review select {
+    display: block;
+    width: 100%;
+    background: var(--bg, #f5f3ee);
+    color: var(--ink, #172019);
+  }
+  .cprobe__actions {
+    margin-top: 12px;
+  }
+  .cprobe__replay {
+    margin-top: 16px;
+  }
+  .cprobe__disclosure {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  }
+  @media (max-width: 760px) {
+    .cprobe__layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .cprobe__decision {
+      padding-top: 24px;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    .cprobe__a,
+    .cprobe__status {
+      min-height: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cprobe button,
+    .cprobe__bar i {
+      transition: none;
+    }
+  }
+</style>

@@ -1,5 +1,8 @@
 ---
 layout: project
+release_body: true
+release_class: co-candidate
+release_css: collectio-release.css
 permalink: /collectio/
 why: "I designed it around where the classifier fails, so each part only claims what it can actually know."
 project_title: Collectio
@@ -59,6 +62,16 @@ next_project:
   desc: An agent writes the memo. A person checks the numbers.
 ---
 
+<article class="co-lead" aria-label="Collectio sorting prototype">
+<header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Uncertain waste stays held.</h1><dl class="co-meta"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later feature</dt><dd>AI sorting prototype</dd></div></dl><p class="co-boundary">AI sorting is being prepared for deployment.</p></header>
+<section class="co-example" aria-label="Wrapper review example"><figure class="co-item"><img src="{{ site.baseurl }}/assets/img/collectio/trash/wrapper.webp" width="285" height="310" alt="Original yellow wrapper example asset"><figcaption>Wrapper example. No live prediction.</figcaption></figure>
+{% include portfolio_release/collectio-review.html %}
+</section>
+<noscript><section class="co-static"><h2>Hold, then human review</h2><p>An unfamiliar item stays held. A person confirms the material before routing. If they cannot tell, it remains held.</p><p>This is prototype policy, not a model result for the wrapper. Original recordings remain below.</p></section></noscript>
+</article>
+<details class="co-archive" id="collectio-originals"><summary>Original app, research and prototype recordings</summary><div class="co-originals proj-body">
+
+
 <div class="cs-section"><span class="cs-section-label">The problem</span></div>
 
 <div class="cs-bleed ph-hide"><img width="2400" height="1350" src="{{ site.baseurl }}/assets/img/collectio/deck/c3-no-data.webp" alt="For the last five years, no segregation data from the 191 villages was shown to the government" loading="lazy" decoding="async" /></div>
@@ -69,26 +82,32 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>Clinton Vaz runs vRecycle, a waste collector in Goa. We spoke about what collection actually looks like on the ground.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="2308" height="1562" src="{{ site.baseurl }}/assets/img/collectio/deck/c5-interviews.webp" alt="A call with Clinton Vaz, and the podcast and press coverage of his work at vRecycle" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/founder-interview-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4" type="video/mp4" /></video></div>
+  <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/founder-interview-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4">Open original recording</a></div>
 </div>
 <div class="cs-section"><span class="cs-section-label">The product</span></div>
 
 <p class="cube-cap cube-cap--above"><em>The collector's day: confirm a pickup, report an issue, weigh the load, sign off. Nothing typed twice.</em></p>
-<div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4" type="video/mp4" /></video></div>
+<div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4">Open original recording</a></div>
 <p class="cube-cap cube-cap--above"><em>A six category classifier, 95,006 parameters, trained from scratch in PyTorch on TrashNet.</em></p>
-<div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4" type="video/mp4" /></video></div>
+<div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4">Open original recording</a></div>
 
 <p class="cube-cap cube-cap--above"><em>Same model on a conveyor. This footage is concept footage generated for the prototype, because studio photographs are not what a truck sees.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4" type="video/mp4" /></video></div>
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4" type="video/mp4" /></video></div>
+  <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4">Open original recording</a></div>
+  <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4">Open original recording</a></div>
 </div>
 <div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
 {% include collectio_results.html %}
-{% include collectio_probe.html %}
+{% include portfolio_release/collectio-controller.html %}
 
 <p class="cube-cap cube-cap--above"><em>Below 55% confidence it stops guessing and asks a person.</em></p>
-<div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held-poster.jpg"><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4" type="video/mp4" /></video></div>
+<div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4" type="video/mp4" /></video>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4">Open original recording</a></div>
 
 <p class="cube-cap cube-cap--above"><em>The brand, on the street: bins, a kiosk, a truck.</em></p>
 <div class="cs-grid-3">
@@ -119,3 +138,6 @@ next_project:
     }
   }
 </style>
+
+</div></details>
+<script src="{{ site.baseurl }}/assets/js/collectio-archive.js" defer></script>

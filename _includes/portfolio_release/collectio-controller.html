@@ -1,0 +1,140 @@
+<script>
+  (function () {
+    var box = document.getElementById("cprobe"),
+      table = document.querySelector(".ph-results table");
+    if (!box || !table) return;
+    var rows = table.querySelectorAll("tr");
+    var names = [].map
+      .call(rows[0].querySelectorAll("th"), function (cell) {
+        return cell.textContent.trim();
+      })
+      .slice(1);
+    var full = { Card: "cardboard", Plast: "plastic" },
+      data = [];
+    for (var i = 1; i < rows.length; i++)
+      data.push(
+        [].map.call(rows[i].querySelectorAll("td"), function (cell) {
+          return parseInt(cell.textContent, 10) || 0;
+        })
+      );
+    if (names.length !== data.length || !names.length) return;
+    var chips = box.querySelector(".cprobe__chips"),
+      ans = box.querySelector(".cprobe__a"),
+      fill = box.querySelector(".cprobe__bar i");
+    var decision = box.querySelector(".cprobe__decision"),
+      heading = box.querySelector(".cprobe__state"),
+      status = box.querySelector(".cprobe__status");
+    var start = box.querySelector(".cprobe__start"),
+      review = box.querySelector(".cprobe__review"),
+      correction = box.querySelector("select"),
+      confirm = box.querySelector(".cprobe__confirm"),
+      replay = box.querySelector(".cprobe__replay");
+    function label(name) {
+      return (full[name] || name).toLowerCase();
+    }
+    function title(name) {
+      var word = label(name);
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+    function step(state) {
+      decision.dataset.state = state;
+      box.querySelectorAll("[data-step]").forEach(function (item) {
+        if (item.dataset.step === state) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
+      });
+    }
+    function reset(focus) {
+      step("evidence");
+      heading.textContent = "A label is not a dispatch";
+      status.textContent = "An unfamiliar item, or a result below 55% confidence, goes to a person before a destination is assigned.";
+      start.hidden = false;
+      review.hidden = true;
+      replay.hidden = true;
+      correction.value = "";
+      confirm.disabled = true;
+      if (focus) start.focus();
+    }
+    function show(index) {
+      var row = data[index],
+        total = row.reduce(function (a, b) {
+          return a + b;
+        }, 0),
+        right = row[index],
+        worst = -1;
+      row.forEach(function (value, j) {
+        if (j !== index && value > 0 && (worst < 0 || value > row[worst])) worst = j;
+      });
+      var ratio = total ? right / total : 0;
+      ans.textContent =
+        "Of " +
+        total +
+        " " +
+        label(names[index]) +
+        " items, it got " +
+        right +
+        " right (" +
+        Math.round(ratio * 100) +
+        "%)." +
+        (worst >= 0 ? " Its most common mistake was calling them " + label(names[worst]) + ", " + row[worst] + " times." : "");
+      fill.style.transform = "scaleX(" + ratio + ")";
+      [].forEach.call(chips.children, function (button, j) {
+        button.setAttribute("aria-pressed", String(j === index));
+      });
+      reset(false);
+    }
+    names.forEach(function (name, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.textContent = title(name);
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", function () {
+        show(index);
+      });
+      chips.appendChild(button);
+      var option = document.createElement("option");
+      option.value = label(name);
+      option.textContent = title(name);
+      correction.appendChild(option);
+    });
+    start.addEventListener("click", function () {
+      step("held");
+      heading.textContent = "Held for review";
+      status.textContent =
+        "This example is unfamiliar to the model. No automatic destination is assigned. Choose what a reviewer might identify, or keep the item held.";
+      start.hidden = true;
+      review.hidden = false;
+      replay.hidden = false;
+      correction.focus();
+    });
+    correction.addEventListener("change", function () {
+      confirm.disabled = !correction.value;
+    });
+    review.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!correction.value) return;
+      step("resolved");
+      heading.textContent = "A person made the call";
+      status.textContent =
+        "In this walkthrough, you confirmed " +
+        correction.value +
+        ". The item can now be directed to " +
+        correction.value +
+        ". This is a human decision, not a more confident model prediction.";
+      review.hidden = true;
+      heading.focus();
+    });
+    box.querySelector(".cprobe__keep").addEventListener("click", function () {
+      step("resolved");
+      heading.textContent = "Still held. Nothing guessed.";
+      status.textContent =
+        "You could not confirm the material, so no destination is assigned. The item stays in review instead of contaminating a material stream.";
+      review.hidden = true;
+      heading.focus();
+    });
+    replay.addEventListener("click", function () {
+      reset(true);
+    });
+    box.hidden = false;
+    show(Math.min(2, names.length - 1));
+  })();
+</script>
