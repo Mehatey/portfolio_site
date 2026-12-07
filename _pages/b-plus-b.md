@@ -175,16 +175,12 @@ next_project:
   </video>
 </div>
 
-<div class="cs-section" id="bb-responses"><h2 class="cs-section-label">An actual response</h2></div>
-<p class="cube-cap">One question linked the physical stand and the website. Here is one of the original interviews; the broader archive remains below.</p>
+<div class="cs-section" id="bb-responses"><h2 class="cs-section-label">Interview footage</h2></div>
+<p class="cube-cap">One question linked the physical stand and the website. This interview capture has no audio; more footage is in the archive.</p>
 <div class="cs-bleed interview-wrap">
   <video width="1440" height="810" id="int-russell" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/5.bb/russell.mp4" type="video/mp4" />
   </video>
-  <button class="interview-audio is-muted" id="btn-russell" aria-label="Toggle audio">
-    <svg class="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z"/></svg>
-    <svg class="icon-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13 3l3.6-3.6-1.4-1.4L15 10.2l-3.2-3.2-1.4 1.4L13.8 12l-3.4 3.4 1.4 1.4L15 13.6l3.2 3.2 1.4-1.4L16.2 12z"/></svg>
-  </button>
   <span class="interview-name">Russell</span>
 </div>
 <details class="case-layer" id="bb-archive"><summary>Build process, response boards and more interviews</summary>
@@ -412,27 +408,19 @@ next_project:
   <h2 class="cs-section-label">Interviews</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Fifteen strangers. One question. Here are four of them.</em></p>
+<p class="cube-cap cube-cap--above"><em>Fifteen strangers. One question. These captures have no audio.</em></p>
 
 <div class="cs-grid">
   <div class="cs-grid-item interview-wrap">
     <video width="1440" height="810" id="int-john" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/5.bb/john.mp4" type="video/mp4" />
     </video>
-    <button class="interview-audio is-muted" id="btn-john" aria-label="Toggle audio">
-      <svg class="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z"/></svg>
-      <svg class="icon-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13 3l3.6-3.6-1.4-1.4L15 10.2l-3.2-3.2-1.4 1.4L13.8 12l-3.4 3.4 1.4 1.4L15 13.6l3.2 3.2 1.4-1.4L16.2 12z"/></svg>
-    </button>
     <span class="interview-name">John</span>
   </div>
   <div class="cs-grid-item interview-wrap">
     <video width="1440" height="810" id="int-karis" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/5.bb/karis.mp4" type="video/mp4" />
     </video>
-    <button class="interview-audio is-muted" id="btn-karis" aria-label="Toggle audio">
-      <svg class="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z"/></svg>
-      <svg class="icon-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13 3l3.6-3.6-1.4-1.4L15 10.2l-3.2-3.2-1.4 1.4L13.8 12l-3.4 3.4 1.4 1.4L15 13.6l3.2 3.2 1.4-1.4L16.2 12z"/></svg>
-    </button>
     <span class="interview-name">Karis</span>
   </div>
 </div>
@@ -441,29 +429,7 @@ next_project:
   <video width="1440" height="810" id="int-tsing" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/5.bb/tsing.mp4" type="video/mp4" />
   </video>
-  <button class="interview-audio is-muted" id="btn-tsing" aria-label="Toggle audio">
-    <svg class="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 8.5v7a4.49 4.49 0 002.5-3.5zM14 3.23v2.06a6.51 6.51 0 010 13.42v2.06A8.51 8.51 0 0014 3.23z"/></svg>
-    <svg class="icon-muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13 3l3.6-3.6-1.4-1.4L15 10.2l-3.2-3.2-1.4 1.4L13.8 12l-3.4 3.4 1.4 1.4L15 13.6l3.2 3.2 1.4-1.4L16.2 12z"/></svg>
-  </button>
   <span class="interview-name">Tsing</span>
 </div>
-
-<script>
-  (function () {
-    document.querySelectorAll(".interview-audio").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", "false");
-      btn.addEventListener("click", function () {
-        var vidId = btn.id.replace(/^btn-/, "int-");
-        var vid = document.getElementById(vidId);
-        if (!vid) return;
-        vid.muted = !vid.muted;
-        btn.classList.toggle("is-muted", vid.muted);
-        btn.setAttribute("aria-pressed", String(!vid.muted));
-        btn.setAttribute("aria-label", vid.muted ? "Enable interview audio" : "Mute interview audio");
-        if (!vid.muted) vid.play().catch(function () {});
-      });
-    });
-  })();
-</script>
 
 </details>
