@@ -113,7 +113,9 @@
     select(active);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
-        onScreen = entries[0].isIntersecting;
+        // A delivery may include several crossings for this root. The last
+        // entry is its current state; an earlier false must not block Play.
+        onScreen = entries[entries.length - 1].isIntersecting;
         if (!onScreen) pauseAll();
       }).observe(root);
     }
