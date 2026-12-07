@@ -1,12 +1,15 @@
 ---
 layout: project
+release_body: true
+release_class: bodhi-cut
+release_css: bloom-release.css
 pillar: ai
 permalink: /bloom/
-why: "I wanted a room you sit inside, where attention is the only interface and the voice has infinite patience."
+why: "Drawing gave visitors another way to answer."
 project_title: "Bodhi on Vision Pro"
 proj_num: "07"
 status: "Thesis · visionOS"
-tagline: A Vision Pro application that places an AI inhabited bodhi tree in your space, then asks you who you are. Not helpful, not efficient. Just present. A room you sit inside, where attention is the only interface and the voice has infinite patience.
+tagline: I built a Vision Pro room where you can draw an answer in the air instead of typing one.
 category: Spatial Computing · visionOS
 year: 2025-2026
 hero_bg: "radial-gradient(ellipse at 50% 45%, #0c1622 0%, #060b12 55%, #02050a 100%)"
@@ -31,289 +34,88 @@ highlights:
   - value: visionOS
     label: spatial AI experience
 quick_read: >
-  Designed and built a Vision Pro thesis experience where a spatial AI tree uses gaze, voice, and deliberate pacing to make attention the interface.
-cover_summary: "A Vision Pro tree responds to gaze, voice and drawings."
+  A Vision Pro thesis experience where visitors can draw an answer in the air. The lead proof is an original silent headset recording.
+cover_summary: "Draw an answer in the room. Original silent headset recording."
 reflection: >
   Building for Vision Pro meant testing the tree's distance, scale and voice inside the room. Those choices had to be evaluated in space rather than on a flat canvas.
 
 
   What surprised me was how much the voice carried the experience. The visuals set the stage, but the moment the tree spoke, everything changed. The right pacing made it feel alive. The wrong pacing made it feel like a demo. That line was narrower than I expected, and finding it took more iteration than any technical problem.
 refl_bg: "15.bloom-vp/lotus.mp4"
-decisions:
-  - title: "Attention is the only input"
-    short: "No menus or panels. The tree responds to gaze and voice."
-    cost: "When the voice mishears, there is no easy way to recover."
-    choice: "Made attention the only input and removed the controls"
-    why: >
-      Every spatial demo answers the question of what you can do here. The thesis question was whether presence
-      alone could hold someone, so there is no menu, no pinch-to-open, no settings panel anywhere in the room. Gaze
-      and voice are the entire surface, and the tree responds to being looked at rather than to being operated.
-    tradeoff: >
-      There is no way to recover from a misunderstanding. When the voice mishears, the user has no control to reach
-      for and no obvious way to steer, and more than one tester sat through a stretch they had no idea how to leave.
-  - title: "A slower voice"
-    short: "The pauses are the content, so silence is held after each question."
-    cost: "The first ninety seconds can feel broken."
-    choice: "Slowed the voice past the point that felt comfortable"
-    why: >
-      Conversational AI defaults to fast turn-taking because latency reads as failure. Here the pauses were the
-      content. Response timing was stretched deliberately and the silence after a question was held rather than
-      filled, so the system reads as patient instead of as waiting for input.
-    tradeoff: >
-      The first ninety seconds feel broken. Several testers assumed the app had hung before they understood that the
-      pacing was the point, and I never found an onboarding line that fixes this without spoiling it.
-  - title: "Conversation distance"
-    short: "At about two metres the tree feels like someone to talk with."
-    cost: "Less spectacle, and small rooms can clip the placement."
-    choice: "Placed the tree at conversational distance instead of filling the room"
-    why: >
-      The instinct on Vision Pro is scale, because scale is what the device does that a screen cannot. But a tree at
-      room scale turns the person wearing the headset into an audience. At roughly two metres, sized to be looked at
-      rather than looked up at, the relationship becomes a conversation.
-    tradeoff: >
-      It gives up the spectacle that makes spatial work legible to anyone who has not worn the headset, and in a
-      small room the placement occasionally lands inside furniture.
-next_steps: >
-  The pacing works and I would not change it, but the recovery problem is unresolved: an interface with no
-  controls still needs a way to say it has lost you without breaking the fiction. That is what I would build
-  next. I would also want to test beyond a single session. Everything I learned came from first encounters, and
-  the claim the thesis actually makes is about sustained attention, which a fifteen-minute demo can neither
-  prove nor disprove.
 next_project:
   title: "Mind Your Feelings"
   url: /mind-your-feelings/
   desc: A library installation where 800+ people mapped feelings to light.
 ---
 
-<style>
-  .cs-bleed { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-bleed img, .cs-bleed video { object-fit: contain !important; height: auto !important; }
-  .cs-bleed::before { display: none !important; }
-  .cs-grid-item { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-grid::before, .cs-grid-3::before, .cs-grid-item::before { display: none !important; }
-  .cs-grid, .cs-grid-3 { gap: 16px !important; align-items: stretch !important; padding: 0 !important; }
+<article class="bp-case">
+  <header class="bp-intro">
+    <p class="bp-name">Bodhi on Vision Pro</p>
+    <h1>I built a Vision Pro room where you can draw an answer in the air instead of typing one.</h1>
+    <dl>
+      <div><dt>Role</dt><dd>Designer and developer</dd></div>
+      <div><dt>Context</dt><dd>MFA thesis, Parsons</dd></div>
+      <div><dt>Year</dt><dd>2025 to 2026</dd></div>
+    </dl>
+  </header>
 
-  /* Standard margins (per STYLEGUIDE) */
-  .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-bleed { margin-top: 40px !important; }
-  .cs-grid, .cs-grid-3 { margin-top: 40px !important; }
-  .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-grid, .cs-grid-3 + .cs-grid, .cs-grid + .cs-grid-3 { margin-top: 16px !important; }
+  <section class="bp-proof" aria-label="Original headset drawing capture">
+    <figure>
+      <div class="bp-player">
+        <img id="bp-poster" width="960" height="540" src="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" alt="Original headset still: a hand drawing a white mark beside the tree" loading="eager" fetchpriority="high">
+        <video id="bp-video" width="1440" height="810" preload="none" muted playsinline hidden data-source="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" aria-label="Original silent headset recording of hand drawing in space"></video>
+      </div>
+      <figcaption>Draw an answer in the room. Silent headset recording.</figcaption>
+    </figure>
+    <p class="bp-actions">
+      <button id="bp-play" type="button" aria-controls="bp-video" hidden>Play 12-second recording</button>
+      <a class="bp-recording" href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" target="_blank" rel="noopener">Original recording</a>
+      <a class="bp-still" href="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" target="_blank" rel="noopener">Original still</a>
+    </p>
+    <p id="bp-status" class="bp-status" role="status">Recording paused.</p>
+    <noscript><p class="bp-fallback">The drawing still remains visible. Open the original recording to watch without this page’s JavaScript.</p></noscript>
+  </section>
 
-  /* Grid sizing: fixed height, cover to fill (cube-guy pattern) */
-  main .case-story .cs-grid,
-  main .case-story .cs-grid-3 {
-    height: clamp(320px, 50vh, 560px);
-    grid-template-rows: 1fr;
-  }
-  main .case-story .cs-grid-3 { grid-template-columns: 1fr 1fr 1fr !important; }
-  main .case-story .cs-grid-item { height: 100% !important; min-height: 0; overflow: hidden !important; }
-  main .case-story .cs-grid-item img,
-  main .case-story .cs-grid-item video {
-    width: 100%; height: 100%;
-    object-fit: cover !important;
-    object-position: center center;
-  }
+  <section class="bp-context" aria-labelledby="bp-context-title">
+    <h2 id="bp-context-title">In the exhibition</h2>
+    <div class="bp-context__images">
+      <figure class="bp-identity">
+        <a href="{{ site.baseurl }}/15.bloom-vp/poster.jpg" target="_blank" rel="noopener"><img width="1280" height="1600" src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" alt="Original Bloom thesis poster, Who are you to you" loading="lazy" decoding="async"></a>
+        <figcaption>The original thesis poster retains the Bloom title.</figcaption>
+      </figure>
+      <figure class="bp-room">
+        <a href="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" target="_blank" rel="noopener"><img width="960" height="540" src="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" alt="Original exhibition still of a visitor wearing Vision Pro beside the mirrored headset view" loading="lazy" decoding="async"></a>
+        <figcaption>Visitor and mirrored headset view. Original exhibition still.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-  /* bl-contain: override cover where natural ratio matters (portraits, plates) */
-  .cs-grid-item.bl-contain img,
-  .cs-grid-item.bl-contain video,
-  .cs-bleed.bl-contain img,
-  .cs-bleed.bl-contain video { object-fit: contain !important; }
+  <section class="bp-decision" aria-labelledby="bp-decision-title">
+    <h2 id="bp-decision-title">Gaze, voice and pacing</h2>
+    <p>I designed gaze, voice and pauses to make the tree feel present. Drawing gave visitors another way to answer. Recovery after a misunderstood response remained unresolved.</p>
+    <p>The lead recording shows hand drawing. The room still documents the exhibition setup.</p>
+  </section>
 
-  /* Plate showcase: bloom plate full scale, knot a touch smaller, both centered portraits */
-  .plate-hero img { max-height: 88vh !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
-  .plate-big img { max-height: 74vh !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
-  /* Taller grid for the silence + disc pair */
-  main .case-story .cs-grid.grid-tall { height: clamp(420px, 64vh, 720px) !important; }
-  main .case-story .cs-grid.grid-compact,
-  main .case-story .cs-grid-3.grid-compact { height: auto !important; }
-  main .case-story .cs-grid.grid-compact .cs-grid-item { height: auto !important; background: transparent !important; }
-  main .case-story .cs-grid.grid-compact .cs-grid-item video { display: block; width: 100%; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; }
-  @media (max-width: 760px) {
-    main .case-story .cs-grid.grid-compact { grid-template-columns: minmax(0, 1fr) !important; }
-  }
-  /* On phones a fixed row left two short landscape videos above two empty boxes. */
-  @media (max-width: 760px) {
-    main .case-story .cs-grid.grid-compact { height: auto !important; }
-    main .case-story .cs-grid.grid-compact .cs-grid-item { height: auto !important; }
-    main .case-story .cs-grid.grid-compact .cs-grid-item video { height: auto; aspect-ratio: 16 / 9; }
-  }
-  .bl-story-open {
-    margin-top: 40px !important;
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-    gap: clamp(16px, 3vw, 40px);
-    align-items: end;
-  }
-  .bl-story-open .cs-bleed { margin-top: 0 !important; }
-  .bl-story-open-copy {
-    padding: clamp(18px, 3vw, 32px) 0 0;
-    max-width: 52ch;
-  }
-  .bl-story-open-copy h2 {
-    margin: 0 0 14px;
-    font-size: clamp(30px, 4vw, 62px);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-  }
-  .bl-story-open-copy p {
-    margin: 0;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: clamp(16px, 1.35vw, 22px);
-    line-height: 1.45;
-    text-wrap: pretty;
-  }
-  .bl-focus-video video {
-    aspect-ratio: 16 / 9;
-    max-height: 86vh;
-    object-fit: contain !important;
-    background: #03070d;
-  }
-
-  /* Link bar matching cube-guy */
-  .bl-watch-link {
-    display: flex; gap: 0;
-    margin: 40px var(--gutter) 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-  .bl-watch-link a {
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.18em; text-transform: uppercase;
-    /* 0.42 measured 3.95:1 on an 11px link — under AA, on an interactive
-       element. --ink-3 is the tertiary step, clears AA in both themes, and is
-       one token rather than a fourth hand-picked alpha for what is the same
-       component on four different pages. */
-    color: var(--ink-3);
-    padding: 16px 0; white-space: nowrap;
-    text-decoration: none; transition: color 0.2s;
-  }
-  .bl-watch-link a:hover { color: rgba(255, 255, 255, 0.88); }
-
-  /* Light mode — link bar and the story column both sit on the cream page. */
-  html[data-theme="light"] .bl-watch-link {
-    border-top-color: rgba(7,9,15,0.10);
-    border-bottom-color: rgba(7,9,15,0.10);
-  }
-  html[data-theme="light"] .bl-watch-link a { color: rgba(7,9,15,0.6); }
-  html[data-theme="light"] .bl-watch-link a:hover { color: #07090f; }
-  html[data-theme="light"] .bl-story-open-copy p { color: rgba(7,9,15,0.72); }
-
-  @media (max-width: 760px) {
-    /* minmax(0, 1fr), not 1fr. A grid track's automatic minimum is min-content,
-       and .cs-bleed carries `contain-intrinsic-size: auto 600px` for
-       content-visibility — so while it is skipped its placeholder measures
-       600px wide and the column floors there. On a 390px phone that pushed
-       this whole section 236px off the right edge, headline and all. The two
-       desktop tracks were already written minmax(0, …); the collapsed one was
-       the only place the floor could reach. */
-    .bl-story-open { grid-template-columns: minmax(0, 1fr); }
-    .bl-story-open-copy { padding-top: 0; }
-  }
-
-</style>
-
-<!-- OPENING: start with the identity question, then move into spatial AI -->
-<div class="bl-story-open">
-  <div class="cs-bleed bl-contain">
-    <img width="1280" height="1600" src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" alt="Bloom: who are you, to you" loading="eager" decoding="async" />
-  </div>
-  <div class="bl-story-open-copy">
-    <h2>Who are you, to you?</h2>
-    <p>Bodhi turns that question into a Vision Pro room: an AI inhabited bodhi tree, a slow voice, and a drawing space where the visitor answers in 3D instead of typing into a box. The original poster retains the Bloom title.</p>
-  </div>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>The first encounter. Silent headset capture.</em></p>
-<div class="cs-bleed" style="position: relative;">
-  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/tree-mobile.jpg" width="1440" height="810" id="tree-vid" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
-    <source data-src="{{ site.baseurl }}/15.bloom-vp/tree-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
-    <source data-src="{{ site.baseurl }}/15.bloom-vp/tree.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- The interaction walkthrough. One sequence shows the room, instead of
-     asking a recruiter to infer it from multiple adjacent clips. -->
-<p class="cube-cap cube-cap--above"><em>Inside Vision Pro: the tree, the voice, the room, the marks you leave.</em></p>
-<div class="cs-bleed bl-focus-video">
-  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
-    <source data-src="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- The "Sit with it" section lived here: a live iframe of /bloom-tree/, the
-     in-browser bodhi tree, with a toggle that handed it the scroll wheel.
-     Removed at Sid's request. The /bloom-tree/ build is still on disk and
-     still reachable at its own URL; nothing on this page points at it. -->
-
-<!-- SECTION: ATTENTION IS THE INTERFACE -->
-<div class="cs-section">
-  <h2 class="cs-section-label">Attention</h2>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>It answers your gaze, not your tap. Look at a branch and it stills.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
-    <source data-src="{{ site.baseurl }}/15.bloom-vp/gaze.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- SECTION: DRAW IN SPACE -->
-<div class="cs-section">
-  <h2 class="cs-section-label">Draw in space</h2>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>The answer is not only spoken. You can draw it, in the room.</em></p>
-<div class="cs-bleed bl-focus-video">
-  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/wall-objects-assemble.jpg" width="1280" height="720" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
-    <source data-src="{{ site.baseurl }}/15.bloom-vp/wall-objects-assemble.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- The "Measuring the calm" section — the EEG headband video and the
-     BrainBit channel log — moved to /mandalas/. Sid: "in the vision pro
-     section there is some video stuff and brainwaves and person wearing
-     brainbit that all has to shift to the mandala section and make sure
-     vision pro has only the vision pro stuff."
-
-     He is right about where it belongs. The headband was read on visitors of
-     the mandala installation, which is the piece whose whole claim is that a
-     room can change your attention; on this page it was evidence for a
-     different project's thesis sitting in the middle of the Vision Pro
-     build. The media moved with it, to 4.mandala/. -->
-
-<!-- SECTION: IN THE ROOM -->
-<div class="cs-section">
-  <h2 class="cs-section-label">In the room</h2>
-</div>
-
-<!-- The three exhibition objects — the bodhi altar, the No. 09 bloom plate
-     and the silence plate — are off this page. Sid: "in the vision pro page
-     there were some sculptures and all remove those."
-
-     What is left under this heading is the part that is about the Vision Pro
-     build: people wearing it, and the screen mirroring what the headset saw
-     so the room could watch too. The objects are staging for a thesis show;
-     they were documenting the room, not the software, and on a page whose
-     argument is that attention is the interface they were the only things
-     asking to be looked at instead of used.
-
-     The files still exist at 15.bloom-vp/altar.jpg, plate-bloom.jpg and
-     plate-silence.mp4. Where they belong depends on which show they were shot
-     at, which is not something this page can tell me — see the note to Sid. -->
-
-<p class="cube-cap cube-cap--above"><em>People sitting with it. The screen mirrored what the headset saw, so the room could watch too.</em></p>
-<div class="cs-grid grid-compact cs-stack">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/15.bloom-vp/posters/exhibit-room.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/15.bloom-vp/exhibit-room.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/15.bloom-vp/posters/watching.jpg" width="640" height="360" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/15.bloom-vp/watching.mp4" type="video/mp4" />
-    </video>
-  </div>
-</div>
+  <details class="bp-archive">
+    <summary>Original captures and studies</summary>
+    <p>Source files preserved as links. Opening this archive starts no recordings.</p>
+    <ul>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/cover.jpg" target="_blank" rel="noopener">Bodhi on Vision Pro</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/poster.jpg" target="_blank" rel="noopener">Bloom: who are you, to you</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/tree-mobile.jpg" target="_blank" rel="noopener">tree-mobile.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/tree-mobile.mp4" target="_blank" rel="noopener">tree-mobile.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/tree.mp4" target="_blank" rel="noopener">tree.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" target="_blank" rel="noopener">vp-21.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" target="_blank" rel="noopener">vp-21.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" target="_blank" rel="noopener">gaze.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/gaze.mp4" target="_blank" rel="noopener">gaze.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/wall-objects-assemble.jpg" target="_blank" rel="noopener">wall-objects-assemble.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/wall-objects-assemble.mp4" target="_blank" rel="noopener">wall-objects-assemble.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/exhibit-room.jpg" target="_blank" rel="noopener">exhibit-room.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/exhibit-room.mp4" target="_blank" rel="noopener">exhibit-room.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/watching.jpg" target="_blank" rel="noopener">watching.jpg</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/watching.mp4" target="_blank" rel="noopener">watching.mp4 · recording</a></li>
+    </ul>
+  </details>
+</article>
+<script src="{{ site.baseurl }}/assets/js/bloom-drawing-player.js" defer></script>
