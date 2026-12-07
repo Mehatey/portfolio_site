@@ -184,6 +184,106 @@
     }
     syncTheme();
   });
+  (() => {
+    // The controller, model and camera are all deferred until explicit Start.
+    const handButton = settings.querySelector("[data-ed-hand]");
+    const handStatus = settings.querySelector("#edge-hand-status");
+    if (!handButton || !handStatus) return;
+    let handController = null;
+    let handLoadPromise = null;
+    let handUiVersion = 0;
+    let handState = { state: "off", message: "Camera off." };
+    function handAvailability() {
+      if (!matchMedia("(hover: hover) and (pointer: fine)").matches)
+        return { state: "unsupported", message: "Hand steer needs a desktop pointer. Touch and keyboard still work." };
+      if (motion.matches) return { state: "unsupported", message: "Hand steer is unavailable with reduced motion enabled." };
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+        return { state: "unsupported", message: "Camera access is unavailable in this browser." };
+      return { state: "off", message: "Camera off." };
+    }
+    function renderHandState(state) {
+      handState = state;
+      handStatus.textContent = state.message;
+      handButton.disabled = state.state === "unsupported";
+      handButton.textContent = state.state === "loading" ? "Cancel startup" : state.state === "on" ? "Stop hand steer" : "Start hand steer";
+      handButton.setAttribute("aria-pressed", String(state.state === "on"));
+    }
+    function loadHandController() {
+      if (handController) return Promise.resolve(handController);
+      if (handLoadPromise) return handLoadPromise;
+      handLoadPromise = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = `${dock.dataset.baseurl || ""}/assets/js/hand.js?v=native-optin-1`;
+        script.async = true;
+        script.onload = () => {
+          if (!window.SidHandSteer) {
+            script.remove();
+            reject(new Error("Hand controller unavailable"));
+            return;
+          }
+          handController = window.SidHandSteer;
+          handController.subscribe(renderHandState);
+          resolve(handController);
+        };
+        script.onerror = () => {
+          script.remove();
+          reject(new Error("Hand controller could not load"));
+        };
+        document.head.append(script);
+      }).catch((error) => {
+        handLoadPromise = null;
+        throw error;
+      });
+      return handLoadPromise;
+    }
+    handButton.addEventListener("click", async () => {
+      const version = ++handUiVersion;
+      if (handState.state === "loading" || handState.state === "on") {
+        if (handController) handController.stop();
+        else renderHandState(handAvailability());
+        return;
+      }
+      const available = handAvailability();
+      if (available.state === "unsupported") {
+        renderHandState(available);
+        return;
+      }
+      renderHandState({ state: "loading", message: "Loading hand steer. Camera permission is required to start." });
+      try {
+        const controller = await loadHandController();
+        if (version !== handUiVersion || document.hidden) return;
+        await controller.start();
+      } catch (_) {
+        if (version === handUiVersion) renderHandState({ state: "error", message: "Hand steer could not load. Try again." });
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".hand-hud__stop")) return;
+      if (handState.state !== "on" && handState.state !== "loading") (settings.hidden ? tools : handButton).focus({ preventScroll: true });
+    });
+    function stopHand() {
+      handUiVersion++;
+      if (handController) handController.stop();
+      else renderHandState(handAvailability());
+    }
+    addEventListener("pagehide", stopHand);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopHand();
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches) stopHand();
+      if (handState.state !== "loading" && handState.state !== "on") renderHandState(handAvailability());
+    });
+    addEventListener("resize", () => {
+      if (handController) return;
+      const available = handAvailability();
+      if (available.state === "unsupported") {
+        handUiVersion++;
+        renderHandState(available);
+      } else if (handState.state === "unsupported" || handState.state === "off") renderHandState(available);
+    });
+    renderHandState(handAvailability());
+  })();
   document.addEventListener("pointerdown", (event) => {
     if (!settings.hidden && !settings.contains(event.target) && !tools.contains(event.target)) hideSettings();
   });

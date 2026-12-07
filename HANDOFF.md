@@ -2,6 +2,14 @@
 
 ## Active release list, 6 December 2026
 
+### Opt-in Hand steer and Bloom check, 6 December 2026
+
+Native Settings adds an explicit Start hand steer control. The existing `assets/js/hand.js` gesture controller now exports start/stop/getState/subscribe. Loading any route or opening Settings loads no controller/model and requests no camera. Explicit Start lazily loads the local controller and pinned tracking dependencies. No stored ON preference or route auto-restart. Controller generation checks cover import, fileset, model, camera and playback awaits. Cancel/Stop/hidden/pagehide stop tracks, close model, remove HUD and cancel animation; late grants cannot resume tracking. The browser's own permission prompt cannot be dismissed by this code. Unsupported input, narrow views, reduced motion, denial and model/camera failure have visible states. HUD offers an accessible Stop camera; keyboard Stop restores visible focus.
+
+Verification: 26 VM lifecycle scenarios, 14 browser scenarios and three delayed-loader races use stubs only. Layout checks cover 600/768/813 desktop plus narrow unavailable views and short phone landscape, no Settings/HUD overlap or clipping. Source peer review found no additional lifecycle blocker. Evidence `output/hand-steer-20261206/` and `output/playwright/hand-steer-20261206/`. No real camera permission requested; actual MediaPipe execution, hardware release indicator and gesture accuracy remain unverified. This is functional mock coverage, not a visual A/A+ claim.
+
+Bloom public desktop dark first-paint timeout did not reproduce. Both normal and reduced motion returned HTTP200, dark ground on the first sampled frame, loaded cover, no overflow/page errors/request failures. Observed DCL977/580ms and first contentful paint884/492ms in these local browser runs, not field performance. No Bloom edit needed. Evidence `output/playwright/obin-layout-options/bloom-paint-health.json` and matching captures. Existing 813px dock behavior, typography trials, case URLs and all Cube source remain outside this batch.
+
 ### Narrow desktop navigation and résumé correction, 6 December 2026
 
 Published source commit `ab564be5`, deploy run `47732703671`, passed the full production build and deployment. Public verification: 20 route/width/theme combinations across Works, Encoded, Obin, Play and Résumé at 390/813; theme survives navigation and reload, no overflow or unsolicited camera requests. All five public résumé URLs returned 200 and match corrected local bytes. Exact records: `output/playwright/obin-layout-options/public-responsive-resume-health.json`. Local narrow-width source checks cover 32 route/width states plus four short landscape input/motion states. No overall A/A+ claim.

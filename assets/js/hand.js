@@ -21,15 +21,15 @@
 
    ── IT IS OFF, AND IT ASKS ──────────────────────────────────────────────
    A portfolio that turns on a camera unprompted is a portfolio nobody
-   forgives. Nothing here loads until the visitor presses the control: not
+   forgives. The controller can load without starting anything. Until Start is pressed: not
    the model, not the wasm, not the camera. The button says what it will do
    before it does it, the preview is always visible while it runs so there is
    never any doubt the camera is on, and one press turns it off and releases
    the device.
 
-   Nothing leaves the machine. MediaPipe runs the model in wasm locally,
-   there is no network call after the model file, and no frame is ever
-   stored. That is worth saying out loud on the control itself, because a
+   Camera frames are processed locally by MediaPipe and this controller
+   neither uploads nor stores them. Model and runtime files are downloaded
+   only after Start. That is worth saying out loud on the control itself, because a
    visitor cannot read this comment.
 
    ── THE SMOOTHING IS THE WHOLE CRAFT ────────────────────────────────────
@@ -44,89 +44,44 @@
 (function () {
   "use strict";
 
-  if (!window.matchMedia) return;
-  /* Needs a pointer-driven site to take over, a camera, and a machine that
-     is not already struggling. */
-  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+  // Loading this controller never loads a model or asks for a camera.
+  if (window.SidHandSteer) return;
   var VISION = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
   var MODEL = "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+  var generation = 0,
+    current = null,
+    subscribers = new Set();
+  var status = { state: "off", message: "Hand steering is off. Start uses your camera on this device." };
 
-  var btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "hand-toggle";
-  btn.className = "hand-toggle";
-  btn.setAttribute("data-tip", "Hand steer");
-  btn.setAttribute("aria-label", "Steer with your hand. Uses your camera, on this device only.");
-  /* ── IT WAS A PADLOCK ──────────────────────────────────────────────────
-     Sid: "check if the icons are right for the hand steering, there was a
-     weird lock shape."
-
-     It was, literally: the old mark was a rounded arch with its bottom border
-     removed sitting on a rounded rectangle, which is the shackle and body of
-     a padlock and nothing else. On a control that turns on a camera, an icon
-     that reads as a lock is not merely wrong, it is a claim about the feature
-     that the feature does not make.
-
-     A hand with one finger raised, which is also the gesture the coaching
-     asks for first.
-
-     ── AND IT IS DRAWN IN CELLS ─────────────────────────────────────────
-     Sid: "the icons on the right are not looking too good ... is it possible
-     to make them pixel art style, like how we have in the navbar?"
-
-     It was a stroked path, which is a different drawing system from the nav
-     glyphs, the collectibles and the logo -- all of which are squares on a
-     grid. Two icon languages in one interface is the sort of thing nobody
-     names and everybody feels. Same 3px cell and same rounding as
-     nav_icon.html: a raised index finger, a folded fist under it, and the
-     thumb out to the side. */
-  btn.innerHTML =
-    '<span class="hand-toggle__ico" aria-hidden="true">' +
-    '<svg class="nav-pixel" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-    /* ── THIRD ATTEMPT, AND THE FIRST TWO SAY WHY ──────────────────────
-       Sid: "the hand icon doesn't really look like a hand", after an earlier
-       "can you not make it look more like a thumbs-up."
-
-       Attempt one was a padlock. Attempt two was one raised digit over a
-       solid block, which is the thumbs-up glyph. Attempt three put three
-       separated fingers over a palm, which was closer and still read as a
-       fork, because every finger was the same length and they sat in a
-       straight row.
-
-       A hand is not a comb. What makes a hand legible at twenty pixels is
-       that the fingers are DIFFERENT lengths and the middle one is tallest --
-       that silhouette is recognisable long before any detail is, which is why
-       a child's drawing of a hand works. So the middle finger runs three
-       cells, the two beside it run two, and the thumb comes off the side at
-       the height a thumb actually joins, below the knuckles. Same 3px cell as
-       every other glyph on the site. */
-    /* middle finger, the tallest thing in the mark */
-    '<rect x="10.5" y="2" width="3" height="3" rx="1"/>' +
-    '<rect x="10.5" y="5" width="3" height="3" rx="1"/>' +
-    /* index and ring, one cell shorter each side */
-    '<rect x="6.5" y="5" width="3" height="3" rx="1"/>' +
-    '<rect x="14.5" y="5" width="3" height="3" rx="1"/>' +
-    /* the knuckle row, where four digits become one hand */
-    '<rect x="6.5" y="8" width="3" height="3" rx="1"/>' +
-    '<rect x="10.5" y="8" width="3" height="3" rx="1"/>' +
-    '<rect x="14.5" y="8" width="3" height="3" rx="1"/>' +
-    /* the thumb, off the side and below the knuckles */
-    '<rect x="3" y="11" width="3" height="3" rx="1"/>' +
-    /* the palm */
-    '<rect x="6.5" y="11" width="3" height="3" rx="1"/>' +
-    '<rect x="10.5" y="11" width="3" height="3" rx="1"/>' +
-    '<rect x="14.5" y="11" width="3" height="3" rx="1"/>' +
-    '<rect x="6.5" y="14" width="3" height="3" rx="1"/>' +
-    '<rect x="10.5" y="14" width="3" height="3" rx="1"/>' +
-    '<rect x="14.5" y="14" width="3" height="3" rx="1"/>' +
-    /* tapering to the wrist */
-    '<rect x="8.5" y="17" width="3" height="3" rx="1"/>' +
-    '<rect x="12.5" y="17" width="3" height="3" rx="1"/>' +
-    "</svg></span>";
-  document.body.appendChild(btn);
+  function unavailable() {
+    if (!window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches)
+      return "Hand steering needs a desktop with a mouse or trackpad.";
+    if (innerWidth < 600) return "Expand this desktop view to use hand steering.";
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return "Camera access is unavailable. Use a supported browser on HTTPS.";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return "Hand steering is unavailable while reduced motion is enabled.";
+    return "";
+  }
+  function getState() {
+    return { state: status.state, message: status.message };
+  }
+  function publish(state, message) {
+    status = { state: state, message: message };
+    subscribers.forEach(function (fn) {
+      try {
+        fn(getState());
+      } catch (e) {}
+    });
+  }
+  function subscribe(fn) {
+    if (typeof fn !== "function") return function () {};
+    subscribers.add(fn);
+    try {
+      fn(getState());
+    } catch (e) {}
+    return function () {
+      subscribers.delete(fn);
+    };
+  }
 
   var wrap = null,
     video = null,
@@ -138,8 +93,8 @@
   var landmarker = null,
     stream = null,
     raf = 0,
-    on = false,
-    loading = false;
+    on = false;
+  var firstLandmark = true;
   var coach = null,
     coachDone = null,
     txt = null,
@@ -231,7 +186,8 @@
     if (wrap) return;
     wrap = document.createElement("div");
     wrap.className = "hand-hud";
-    wrap.setAttribute("aria-hidden", "true");
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", "Hand steering camera");
     /* ── IT HAS TO SAY WHAT THE GESTURES ARE ──────────────────────────
        A friend of Sid's, trying it cold: "crazy feature, the hand steering,
        but as a first time user i am unaware what gestures will work, maybe
@@ -260,10 +216,11 @@
        privacy line is its foot, all inside one edge. */
     /* One small pill: a round camera, one line of words. Nothing else. The privacy promise lives in the title. */
     wrap.innerHTML =
-      '<div class="hand-hud__panel" title="Camera on. Nothing leaves this device.">' +
-      '<canvas class="hand-hud__cv" width="96" height="96"></canvas>' +
-      '<span class="hand-hud__txt" id="hand-txt">Show your hand</span>' +
-      "</div>";
+      '<div class="hand-hud__panel" title="Camera frames are processed on this device.">' +
+      '<canvas class="hand-hud__cv" width="96" height="96" aria-hidden="true"></canvas>' +
+      '<span class="hand-hud__txt" id="hand-txt">Camera on. Show your hand.</span>' +
+      '<button type="button" class="hand-hud__stop">Stop camera</button></div>';
+    wrap.querySelector("button").addEventListener("click", stop);
     document.body.appendChild(wrap);
     preview = wrap.querySelector("canvas");
     pctx = preview.getContext("2d");
@@ -302,7 +259,7 @@
   }
 
   function frame() {
-    raf = requestAnimationFrame(frame);
+    if (!on || document.hidden) return;
     if (!landmarker || !video || video.readyState < 2) return;
 
     var now = performance.now();
@@ -319,7 +276,7 @@
     try {
       res = landmarker.detectForVideo(video, now);
     } catch (e) {
-      return;
+      throw new Error("Hand tracking stopped. Try starting again.");
     }
 
     /* The preview. Mirrored, because a camera that does not mirror makes
@@ -333,11 +290,14 @@
 
     var hands = res && res.landmarks;
     if (!hands || !hands.length) {
+      firstLandmark = true;
+      pinched = false;
+      wrap.classList.remove("is-pinch");
       wrap.classList.remove("is-tracking");
-      if (txt && txt.textContent !== "Show your hand") txt.textContent = "Show your hand";
+      if (txt && txt.textContent !== "Camera on. Show your hand.") txt.textContent = "Camera on. Show your hand.";
       return;
     }
-    if (txt && txt.textContent !== "Pinch to click · flick to scroll") txt.textContent = "Pinch to click · flick to scroll";
+    if (txt && txt.textContent !== "Camera on. Pinch to click · flick to scroll") txt.textContent = "Camera on. Pinch to click · flick to scroll";
     wrap.classList.add("is-tracking");
     step("see");
     var lm = hands[0];
@@ -367,6 +327,14 @@
       pctx.fill();
     }
 
+    // Seed each newly acquired hand without a synthetic click or velocity spike.
+    if (firstLandmark) {
+      firstLandmark = false;
+      lastX = lastXprev = x;
+      lastY = lastYprev = y;
+      lastT = now;
+      return;
+    }
     emit("pointermove", x, y, { buttons: pinched ? 1 : 0 });
     /* Moved far enough to be a deliberate gesture rather than jitter. */
     if (Math.abs(x - lastX) + Math.abs(y - lastY) > 120) step("point");
@@ -425,87 +393,193 @@
     }
   }
 
-  async function start() {
-    if (loading || on) return;
-    loading = true;
-    btn.classList.add("is-loading");
-    try {
-      var mod = await import(VISION + "/vision_bundle.mjs");
-      var files = await mod.FilesetResolver.forVisionTasks(VISION + "/wasm");
-      landmarker = await mod.HandLandmarker.createFromOptions(files, {
-        baseOptions: { modelAssetPath: MODEL, delegate: "GPU" },
-        runningMode: "VIDEO",
-        numHands: 1,
-      });
-      stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: "user" } });
-      video = document.createElement("video");
-      video.playsInline = true;
-      video.muted = true;
-      video.srcObject = stream;
-      await video.play();
-      ui();
-      on = true;
-      document.documentElement.setAttribute("data-hand", "on");
-      btn.classList.add("is-on");
-      btn.setAttribute("data-tip", "Steer off");
-      raf = requestAnimationFrame(frame);
-    } catch (e) {
-      /* Refused permission, no camera, or the CDN is unreachable. Say so on
-         the control rather than failing silently, and leave it usable. */
-      btn.classList.add("is-failed");
-      btn.setAttribute("data-tip", "No camera");
-      setTimeout(function () {
-        btn.classList.remove("is-failed");
-        btn.setAttribute("data-tip", "Hand steer");
-      }, 3200);
-    }
-    loading = false;
-    btn.classList.remove("is-loading");
+  function live(session) {
+    return current === session && session.id === generation && !document.hidden;
   }
-
-  function stop() {
+  function dispose(session) {
+    if (!session) return;
+    if (session.stream) {
+      session.stream.getTracks().forEach(function (track) {
+        if (session.ended) track.removeEventListener("ended", session.ended);
+        try {
+          track.stop();
+        } catch (e) {}
+      });
+      session.stream = null;
+    }
+    if (session.video) {
+      try {
+        session.video.pause();
+      } catch (e) {}
+      session.video.srcObject = null;
+      session.video = null;
+    }
+    if (session.model) {
+      try {
+        session.model.close();
+      } catch (e) {}
+      session.model = null;
+    }
+  }
+  function reset() {
     on = false;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    /* The camera light must go out the moment this is off. Stopping every
-       track is what actually releases the device; pausing the video does
-       not. */
-    if (stream) {
-      stream.getTracks().forEach(function (t) {
-        t.stop();
-      });
-      stream = null;
-    }
-    if (video) {
-      video.srcObject = null;
-      video = null;
-    }
-    if (wrap) {
-      wrap.remove();
-      wrap = null;
-      preview = null;
-      pctx = null;
-      coach = null;
-      coachDone = null;
-    }
+    landmarker = stream = video = null;
+    if (wrap) wrap.remove();
+    wrap = preview = pctx = coach = coachDone = txt = null;
     document.documentElement.removeAttribute("data-hand");
-    btn.classList.remove("is-on");
-    btn.setAttribute("data-tip", "Hand steer");
-    pinched = false;
-    scrolling = false;
+    pinched = scrolling = false;
+    pinchX = pinchY = pinchTravel = scrollVel = scrollLastY = lastT = 0;
+    lastX = lastY = lastXprev = lastYprev = 0;
+    firstLandmark = true;
+    frame.t = 0;
     fx = new Euro(1.4, 0.02);
     fy = new Euro(1.4, 0.02);
     fScroll = new Euro(1.4, 0.02);
   }
+  function finish(state, message) {
+    generation++;
+    var session = current;
+    current = null;
+    reset();
+    dispose(session);
+    publish(state, message);
+    return getState();
+  }
+  function stop() {
+    var reason = unavailable();
+    return finish(reason ? "unsupported" : "off", reason || "Hand steering is off. Camera released.");
+  }
+  function tick(session) {
+    raf = 0;
+    if (!live(session) || !on) return;
+    try {
+      frame();
+    } catch (e) {
+      if (live(session)) finish("error", "Hand tracking stopped. Try starting again.");
+      return;
+    }
+    if (live(session) && on)
+      raf = requestAnimationFrame(function () {
+        tick(session);
+      });
+  }
+  async function start() {
+    if (current) return getState();
+    var reason = unavailable();
+    if (reason) {
+      publish("unsupported", reason);
+      return getState();
+    }
+    if (document.hidden) return getState();
+    var session = { id: ++generation, model: null, stream: null, video: null, ended: null };
+    current = session;
+    var stage = "model";
+    publish("loading", "Loading hand tracking. Camera access comes next. You can cancel.");
+    try {
+      if (!live(session)) return getState();
+      var mod = await import(VISION + "/vision_bundle.mjs");
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      var files = await mod.FilesetResolver.forVisionTasks(VISION + "/wasm");
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      session.model = await mod.HandLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: MODEL, delegate: "GPU" },
+        runningMode: "VIDEO",
+        numHands: 1,
+      });
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      stage = "camera";
+      publish("loading", "Allow camera access to steer. Cancel stops this request from starting tracking.");
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      session.stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { width: 320, height: 240, facingMode: "user" } });
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      session.ended = function () {
+        if (current === session && session.id === generation) finish("off", "Camera disconnected or access ended. Hand steering is off.");
+      };
+      session.stream.getTracks().forEach(function (track) {
+        track.addEventListener("ended", session.ended);
+      });
+      session.video = document.createElement("video");
+      session.video.playsInline = true;
+      session.video.muted = true;
+      session.video.srcObject = session.stream;
+      await session.video.play();
+      if (!live(session)) {
+        dispose(session);
+        return getState();
+      }
+      if (
+        session.stream.getTracks().some(function (track) {
+          return track.readyState === "ended";
+        })
+      )
+        throw new Error("Camera disconnected");
+      landmarker = session.model;
+      stream = session.stream;
+      video = session.video;
+      ui();
+      on = true;
+      document.documentElement.setAttribute("data-hand", "on");
+      publish("on", "Camera on. Point to move, pinch to click, flick to scroll. Frames stay on this device.");
+      if (live(session) && on)
+        raf = requestAnimationFrame(function () {
+          tick(session);
+        });
+    } catch (e) {
+      dispose(session);
+      if (current !== session || session.id !== generation) return getState();
+      var name = e && e.name;
+      var denied = stage === "camera" && (name === "NotAllowedError" || name === "PermissionDeniedError" || name === "SecurityError");
+      finish(
+        denied ? "denied" : "error",
+        denied
+          ? "Camera permission was denied. Allow it in browser settings, then try again."
+          : stage === "model"
+            ? "Hand tracking could not load. Check your connection or browser graphics support, then try again."
+            : name === "NotFoundError"
+              ? "No camera was found. Connect a camera, then try again."
+              : "Camera could not start. Check whether another app is using it, then try again."
+      );
+    }
+    return getState();
+  }
 
-  btn.addEventListener("click", function () {
-    if (on) stop();
-    else start();
-  });
-  /* Leaving the page with a camera still live is the one unforgivable bug
-     in a feature like this. */
+  var reason = unavailable();
+  if (reason) status = { state: "unsupported", message: reason };
+  window.SidHandSteer = Object.freeze({ start: start, stop: stop, subscribe: subscribe, getState: getState });
   window.addEventListener("pagehide", stop);
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden && on) stop();
+    if (document.hidden) stop();
   });
+  window.addEventListener("resize", function () {
+    var reason = unavailable();
+    if (reason) finish("unsupported", reason);
+    else if (status.state === "unsupported") publish("off", "Hand steering is off. Start uses your camera on this device.");
+  });
+  if (window.matchMedia) {
+    [matchMedia("(prefers-reduced-motion: reduce)"), matchMedia("(hover: hover) and (pointer: fine)")].forEach(function (query) {
+      if (query.addEventListener)
+        query.addEventListener("change", function () {
+          var reason = unavailable();
+          if (reason) finish("unsupported", reason);
+          else if (status.state === "unsupported") publish("off", "Hand steering is off. Start uses your camera on this device.");
+        });
+    });
+  }
 })();

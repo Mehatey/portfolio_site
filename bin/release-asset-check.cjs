@@ -10,6 +10,7 @@ const assets = [
     // Rejected perspective covers are deliberately excluded from the release.
     "assets/css/edge-dock.css",
     "assets/js/edge-dock.js",
+    "assets/js/hand.js",
     ...["Product_Design", "Visual_Brand_Design", "Creative_Technology_XR"].map((role) => `assets/resumes/Siddharth_Mehta_Resume_${role}.pdf`),
     "assets/js/visible-timeline.js",
     "assets/js/project-evidence-player.js",

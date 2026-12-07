@@ -14,7 +14,7 @@ site.render
 pages = ARGV.empty? ? site.pages : site.pages.select { |page| ARGV.include?(page.url) }
 pages.each { |page| page.write(site.dest) }
 
-%w[assets/css/edge-dock.css assets/js/edge-dock.js assets/js/visible-timeline.js
+%w[assets/css/edge-dock.css assets/js/edge-dock.js assets/js/hand.js assets/js/visible-timeline.js
    assets/js/project-evidence-player.js].each do |relative|
   source = File.join(root, relative)
   next unless File.file?(source)
