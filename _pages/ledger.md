@@ -84,20 +84,18 @@ next_project:
     <h1>Complete isn’t a quality score.</h1>
     <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
   </header>
-  <div class="ld-proof" aria-label="Original prototype: materials complete, judgment low">
-    <figure><a href="{{ site.baseurl }}/assets/img/ledger/materials-native.png" target="_blank" rel="noopener"><img src="{{ site.baseurl }}/assets/img/ledger/materials-native.png" width="680" height="456" alt="Original Ledger submission completeness: five of five materials, repository, README, live demo, screenshots and walkthrough" fetchpriority="high"></a></figure>
-    <figure><a href="{{ site.baseurl }}/assets/img/ledger/judgment-native.png" target="_blank" rel="noopener"><img src="{{ site.baseurl }}/assets/img/ledger/judgment-native.png" width="612" height="444" alt="Original Ledger Product judgment score one of four: attempted the whole brief and finished none of it well, with a required reason field"></a></figure>
-  </div>
-  <p class="ld-disclaimer">Fictional submissions. Evidence detection is illustrated, not computed.</p>
-  <details class="ld-live" id="ledger-gate"><summary>Try the reason gate</summary>
-    <p>Judgment is 1/4; the other scores are 3/4. Hold needs a written reason.</p>
-    <p class="ld-loading" role="status">Open the original review controls below.</p>
-    <iframe title="Ledger native scorecard and reason gate" data-ld-prototype="{{ site.baseurl }}/ai-prototypes/ledger/?fresh" hidden></iframe>
-    <noscript><p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open the original scorecard ↗</a></p></noscript>
-  </details>
-  <nav class="ld-actions" aria-label="Ledger prototype"><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open full prototype ↗</a></nav>
-  <details class="ld-cover" id="ledger-cover"><summary>Original cover animation</summary><p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Open original cover ↗</a></p><iframe title="Original Ledger cover animation" data-ld-cover="{{ site.baseurl }}/ai-prototypes/ledger/cover.html" hidden></iframe></details>
+  <figure class="ld-recording">
+    <video playsinline preload="none" aria-hidden="true" tabindex="-1" width="390" height="600" poster="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" aria-label="Ledger recording: complete materials and a required reason" aria-describedby="ld-recording-equivalent">
+      <source data-ld-src="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm" type="video/webm">
+      <p>Read the summary below or open the interactive prototype.</p>
+    </video>
+    <button type="button" class="ld-recording-play" hidden aria-describedby="ld-recording-equivalent">Play recording</button>
+  </figure>
+  <p class="ld-disclaimer" id="ld-recording-equivalent">Fictional submission: five of five materials, then Judgment 1/4 and a required reason. Evidence detection is illustrated, not computed.</p>
+  <p class="ld-recording-error" role="status" hidden>The recording could not play here. Read the summary or open the interactive prototype.</p>
+  <nav class="ld-actions" aria-label="Ledger proof"><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open interactive prototype ↗</a><a href="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm">Open recording ↗</a></nav>
   <details class="ld-history"><summary>Context and earlier design decisions</summary><div class="proj-body">
+<p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Original cover animation ↗</a></p>
 {% include cs_motion.html %}
 
 {% include cs_table.html %}
