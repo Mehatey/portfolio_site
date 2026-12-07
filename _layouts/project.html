@@ -42,6 +42,7 @@
     <script src="{{ '/assets/js/gl-budget.js' | relative_url }}"></script>
 
     <meta charset="UTF-8" />
+    {% if page.hero_motion and page.hero_image %}<link rel="preload" as="image" href="{{ site.baseurl }}/{{ page.hero_image }}" fetchpriority="high" />{% endif %}
     <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/favicon.svg" />
     <!-- The .ico fallback. Browsers and link-preview crawlers request
          /favicon.ico whether or not a page declares one, and this site was
@@ -7904,6 +7905,10 @@
         border-bottom: 1px solid var(--ink-4);
       }
       .project-brief__inner { max-width: min(1080px, 100%); }
+      .case-layer { margin: 24px 0; }
+      .case-layer > summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 500; }
+      .case-chapter-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 24px; }
+      .case-chapter-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
       /* ── THE BRIEF RESOLVES AS IT ENTERS ───────────────────────────────
          Scroll-linked, not time-based: each line sharpens out of a soft blur
          as it crosses into view, so scrolling back up un-resolves it and the
@@ -7979,6 +7984,21 @@
         color: var(--ink);
         font-weight: 450;
         text-wrap: pretty;
+      }
+      .project-brief__entry {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        margin-top: var(--sp-3);
+        color: var(--ink);
+        font: 500 14px/1.4 var(--font-head);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .project-brief__entry:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 4px;
       }
       .project-brief__facts {
         display: grid;
@@ -8126,6 +8146,7 @@
           line-height: 1.4;
         }
         .project-brief__facts {
+          display: grid !important;
           grid-template-columns: repeat(2, minmax(0, 1fr));
           gap: var(--sp-3) var(--sp-5);
           margin-top: var(--sp-5);
@@ -8289,11 +8310,14 @@
       {% if page.why %}
       <p class="proj-why">{{ page.why }}</p>
       {% endif %}
+      {% if page.opening_layout == 'split' %}<div class="project-opening--split">{% endif %}
       <header
-        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}"
+        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}{% if page.hero_motion %} proj-hero--motion{% endif %}"
         {% if page.hero_image %}style="--cover-src: url('{{ site.baseurl }}/{{ page.hero_image }}'); --hero-pos: {{ page.hero_pos | default: '50% 8%' }};"{% endif %}
       >
-        {% if page.hero_frame %}
+        {% if page.hero_motion %}
+        <video class="hero-video" data-motion-cover data-src="{{ site.baseurl }}/{{ page.hero_motion }}" poster="{{ site.baseurl }}/{{ page.hero_image }}" muted loop playsinline preload="none" aria-label="{{ page.project_title }} product animation"></video>
+        {% elsif page.hero_frame %}
         <!-- A cover that is drawn live, so it stays sharp at any width. hero_image is still used for sharing and the edge rails. -->
         <iframe
           class="hero-video hero-frame"
@@ -8323,17 +8347,45 @@
         </div>
         {% endif %}
       </header>
+      {% if page.hero_motion %}
+      {% include motion_covers.html %}
+      <style>
+        html body main .proj-hero.proj-hero--motion {
+          margin-top: 64px !important;
+        }
+        html body main .proj-hero--motion .hero-video {
+          object-fit: contain !important;
+          object-position: center !important;
+          transform: none !important;
+          scale: none !important;
+          opacity: 1 !important;
+        }
+        /* These covers contain interface text, so phone framing follows the
+           source aspect ratio rather than cropping it into a portrait hero. */
+        @media (max-width: 760px) {
+          html body main .proj-hero.proj-hero--motion {
+            margin-top: 64px !important;
+            height: auto !important;
+            min-height: 0 !important;
+            aspect-ratio: 4 / 3;
+          }
+        }
+      </style>
+      {% endif %}
       <section class="project-brief" id="case-overview" aria-label="Project overview">
         <div class="project-brief__inner">
           <h1 class="project-brief__title">{{ page.project_title }}</h1>
           <p class="project-brief__summary">{{ page.cover_summary | default: page.quick_read | default: page.tagline }}</p>
+          {% if page.case_entry %}
+          <a class="project-brief__entry" href="{{ page.case_entry.href }}">{{ page.case_entry.label }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.4" /></svg></a>
+          {% endif %}
           {% comment %} The four things a reader needs before the story: what it is (above), the result, and then what Sid
           owned, for whom and when. A figure that only repeats the date or says Solo is left to the facts row. {% endcomment %}
           {% assign fact_year = "" %}{% assign fact_span = "" %}{% assign fact_role = "" %}
           {% for item in page.meta %}{% if item.label == "Year" %}{% assign fact_year = item.value | append: "" %}{% elsif item.label == "Duration" %}{% assign fact_span = item.value | append: "" %}{% elsif item.label == "Role" %}{% assign fact_role = item.value %}{% endif %}{% endfor %}
           {% if page.meta %}
           <ul class="project-brief__facts" aria-label="Project facts">
-            {% assign fact_labels = "Role|Client|Partner|Studio|Agency|Context|Team|Tools|Year|Duration" | split: "|" %}
+            {% assign fact_labels = "Role|Client|Clients|Partner|Studio|Agency|Context|Team|Tools|Year|Duration|Timeline" | split: "|" %}
             {% for label in fact_labels %}{% for item in page.meta %}{% if item.label == label %}
             {% assign skip = false %}{% if label == "Client" and fact_role == "Solo" and item.value == "Self Initiated" %}{% assign skip = true %}{% endif %}{% if label == "Duration" and fact_year != "" %}{% assign skip = true %}{% endif %}
             {% unless skip %}<li><span class="project-brief__label">{{ label }}</span> <span>{{ item.value }}</span></li>{% endunless %}
@@ -8354,6 +8406,50 @@
           {% endif %}
         </div>
       </section>
+      {% if page.opening_layout == 'split' %}
+      </div>
+      <style>
+        @media (min-width: 1001px) {
+          .project-opening--split {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+            gap: var(--grid-gap);
+            align-items: center;
+            padding: calc(64px + var(--sp-8)) var(--grid-margin) var(--sp-8);
+          }
+          html body main .project-opening--split .proj-hero.proj-hero--motion {
+            grid-column: 7 / -1;
+            grid-row: 1;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            aspect-ratio: 4 / 3;
+            margin: 0 !important;
+            border-radius: 0;
+          }
+          .project-opening--split .project-brief {
+            grid-column: 1 / 6;
+            grid-row: 1;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            border: 0;
+          }
+          .project-opening--split .project-brief__title,
+          .project-opening--split .project-brief__facts,
+          .project-opening--split .project-brief__links {
+            animation: none;
+            filter: none;
+          }
+          .project-opening--split .project-brief__facts {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .project-opening--split .project-brief__facts li:has(.project-brief__label:first-child):nth-child(2) {
+            grid-column: 1 / -1;
+          }
+        }
+      </style>
+      {% endif %}
         <div class="hero-inner" aria-hidden="true">
           <!-- ── THE AT-A-GLANCE PLATE IS GONE ────────────────────────────
                Sid: "i dont like the black gradient blur u have on project
@@ -8812,7 +8908,7 @@
               <a class="pc-row" href="mailto:sidmehtadesign@gmail.com?subject=Hello%20Sid"><span class="pc-row__t">Email Sid</span><span class="pc-row__s">sidmehtadesign@gmail.com</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a>
               <button class="pc-copy" type="button" data-copy-email="sidmehtadesign@gmail.com">Copy email</button>
             </li>
-            <li><a class="pc-row" href="{{ site.baseurl }}/assets/Siddharth_Mehta_Resume.pdf" target="_blank" rel="noopener noreferrer"><span class="pc-row__t">Résumé</span><span class="pc-row__s">PDF</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a></li>
+            <li><a class="pc-row" href="{{ site.baseurl }}/resume/" target="_blank" rel="noopener noreferrer"><span class="pc-row__t">Résumé</span><span class="pc-row__s">PDF</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a></li>
             <li><a class="pc-row" href="{{ site.baseurl }}/works/"><span class="pc-row__t">All work</span><span class="pc-row__s">19 projects</span><i class="pc-row__a" aria-hidden="true">&rarr;</i></a></li>
           </ul>
         </div>
@@ -9144,7 +9240,7 @@
         <p class="proj-close__lead">Hiring for product design or design engineering?</p>
         <p class="proj-close__links">
           <a href="mailto:sidmehtadesign@gmail.com" data-cursor-action="Email">sidmehtadesign@gmail.com</a>
-          <a href="{{ site.baseurl }}/assets/Siddharth_Mehta_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a>
+          <a href="{{ site.baseurl }}/resume/" target="_blank" rel="noopener noreferrer">Résumé</a>
           <a href="https://www.linkedin.com/in/siddharth-mehta-35560916b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </p>
       </section>
@@ -10014,69 +10110,85 @@
           observer.observe(el);
         });
 
-      // Lazy-load videos: long-form case studies can contain dozens of looping
-      // clips. A preload hint alone is not enough for autoplay media in every
-      // browser, so clips may hold their source in data-src until they are near
-      // the viewport. This keeps the opening hero responsive without changing
-      // the visual sequence as someone scrolls through it.
-      function playProjectVideo(v) {
-        // Autoplay only survives if the element is provably muted + inline;
-        // the attributes alone are not enough once we swap the source in.
+      // One owner for case-body media. Cover videos have their own player;
+      // native/manual playback remains under the visitor's control.
+      const projectVideoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const projectVideoConnection = navigator.connection;
+      const projectVideos = Array.from(document.querySelectorAll(".proj-body video:not([data-motion-cover])"));
+      const projectVideoState = new WeakMap();
+      function wantsStillProjectVideo() {
+        return projectVideoMotion.matches || (projectVideoConnection && projectVideoConnection.saveData) || !("IntersectionObserver" in window);
+      }
+      function canAutoplayProjectVideo() {
+        return !document.hidden && !wantsStillProjectVideo();
+      }
+      function hydrateProjectVideo(v) {
+        if (v.dataset.csActivated) return;
+        v.dataset.csActivated = "1";
+        const sources = v.querySelectorAll("source[data-src]");
+        sources.forEach((source) => {
+          source.src = source.dataset.src;
+          source.removeAttribute("data-src");
+        });
+        if (sources.length) {
+          v.preload = "metadata";
+          v.load();
+        }
+      }
+      function syncProjectVideo(v) {
+        const state = projectVideoState.get(v);
+        if (!state || state.manual) return;
+        if (wantsStillProjectVideo()) v.controls = true;
+        if (!state.automatic || !state.near || !canAutoplayProjectVideo()) {
+          if (state.automatic && !v.paused) v.pause();
+          return;
+        }
+        hydrateProjectVideo(v);
         v.muted = true;
         v.defaultMuted = true;
         v.setAttribute("muted", "");
         v.setAttribute("playsinline", "");
-        var go = v.play();
-        if (go && go.catch) go.catch(function () {});
+        const playing = v.play();
+        if (playing && playing.catch) playing.catch(() => {});
       }
-
+      // Reveal callbacks elsewhere may request activation. They never bypass
+      // the lifecycle's visibility and preference checks.
       function activateProjectVideo(v) {
-        if (v.dataset.csActivated) return;
-        // Every deferred source is swapped, not just the first: a clip with a
-        // mobile and a desktop <source media=...> would otherwise give
-        // desktop the mobile file, because load() picks among whatever has a src.
-        var deferredSources = v.querySelectorAll("source[data-src]");
-        // A clip that already has its source (e.g. the hero) just needs a
-        // nudge to play — never a reload, which would restart it mid-scroll.
-        if (!deferredSources.length && v.preload !== "none") {
-          playProjectVideo(v);
-          return;
-        }
-        v.dataset.csActivated = "1";
-        deferredSources.forEach(function (src) {
-          src.src = src.dataset.src;
-          src.removeAttribute("data-src");
-        });
-        v.preload = "auto";
-        v.load();
-        // Calling play() straight after load() is routinely aborted by the
-        // browser, and the parsed-time autoplay flag is already spent because
-        // the element had no source. So wait for real data, then play — and
-        // keep a late retry for clips that buffer slowly.
-        v.addEventListener("loadeddata", function () {
-          playProjectVideo(v);
-        });
-        v.addEventListener("canplay", function () {
-          playProjectVideo(v);
-        });
-        playProjectVideo(v);
+        if (projectVideoState.has(v)) syncProjectVideo(v);
       }
-
-      // Load + play only when approaching viewport.
-      const videoLazyObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              activateProjectVideo(e.target);
-              videoLazyObserver.unobserve(e.target);
-            }
+      projectVideos.forEach((v) => {
+        const state = { automatic: v.hasAttribute("autoplay"), near: false, manual: false };
+        projectVideoState.set(v, state);
+        v.removeAttribute("autoplay");
+        if (state.automatic) v.pause();
+        function manualPlayback() {
+          if (!v.controls) return;
+          state.manual = true;
+          hydrateProjectVideo(v);
+        }
+        v.addEventListener("pointerdown", manualPlayback);
+        v.addEventListener("keydown", manualPlayback);
+        v.addEventListener("loadeddata", () => syncProjectVideo(v));
+        v.addEventListener("canplay", () => syncProjectVideo(v));
+        v.addEventListener("timeupdate", () => {
+          const cutoff = Number(v.dataset.maxTime);
+          if (cutoff > 0 && state.automatic && !state.manual && !v.paused && v.currentTime >= cutoff) v.currentTime = 0;
+        });
+        syncProjectVideo(v);
+      });
+      if ("IntersectionObserver" in window) {
+        const projectVideoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            projectVideoState.get(entry.target).near = entry.isIntersecting;
+            syncProjectVideo(entry.target);
           });
-        },
-        { rootMargin: "1400px 0px 1400px 0px" }
-      );
-      document
-        .querySelectorAll('video[preload="none"], video source[data-src]')
-        .forEach((n) => videoLazyObserver.observe(n.tagName === "SOURCE" ? n.parentNode : n));
+        }, { rootMargin: "100px 0px", threshold: 0.01 });
+        projectVideos.forEach((v) => projectVideoObserver.observe(v));
+      }
+      function syncProjectVideos() { projectVideos.forEach(syncProjectVideo); }
+      document.addEventListener("visibilitychange", syncProjectVideos);
+      projectVideoMotion.addEventListener("change", syncProjectVideos);
+      if (projectVideoConnection && projectVideoConnection.addEventListener) projectVideoConnection.addEventListener("change", syncProjectVideos);
 
       // Section label animation (line draws + label fades)
       const sectionObserver = new IntersectionObserver(
@@ -10475,84 +10587,8 @@
       // The reflection paint reveal is gone; see the markup note in the REFLECTION section.
 
 
-      // ── AMBIENT PARTICLES — subtle motes biased to right side ──
-      (function () {
-        if (stillOnly) return;
-        const canvas = document.createElement("canvas");
-        // z-index:1 — behind all content, only visible on black areas
-        canvas.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;";
-        document.body.appendChild(canvas);
-        const ctx = canvas.getContext("2d");
-        let dpr = 1;
-
-        function resize() {
-          dpr = window.devicePixelRatio || 1;
-          canvas.width = window.innerWidth * dpr;
-          canvas.height = window.innerHeight * dpr;
-          ctx.setTransform(1, 0, 0, 1, 0, 0);
-          ctx.scale(dpr, dpr);
-        }
-        resize();
-        window.addEventListener("resize", resize, { passive: true });
-
-        const W = () => window.innerWidth;
-        const H = () => window.innerHeight;
-
-        // 40 sparse motes — distributed across full page
-        const motes = Array.from({ length: 40 }, () => ({
-          x: Math.random() * W(),
-          y: Math.random() * H(),
-          vx: (Math.random() - 0.5) * 0.08,
-          vy: -Math.random() * 0.05 - 0.01,
-          r: Math.random() * 0.8 + 0.3,
-          a: Math.random() * 0.06 + 0.015,
-          ph: Math.random() * Math.PI * 2,
-          spd: Math.random() * 0.003 + 0.001,
-          depth: 0.3 + Math.random() * 0.7,
-        }));
-
-        let lastScroll = window.scrollY;
-        let motesHidden = false;
-        document.addEventListener("visibilitychange", () => {
-          motesHidden = document.hidden;
-        });
-
-        (function draw() {
-          requestAnimationFrame(draw);
-          if (motesHidden) return;
-          ctx.clearRect(0, 0, W(), H());
-
-          const curScroll = window.scrollY;
-          const scrollDelta = curScroll - lastScroll;
-          lastScroll = curScroll;
-
-          for (const p of motes) {
-            p.x += p.vx;
-            p.y += p.vy;
-            p.ph += p.spd;
-            p.y -= scrollDelta * p.depth * 0.12;
-
-            if (p.y < -6) {
-              p.y = H() + 6;
-              p.x = Math.random() * W();
-            }
-            if (p.y > H() + 6) {
-              p.y = -6;
-              p.x = Math.random() * W();
-            }
-            if (p.x < -6) p.x = W() + 6;
-            if (p.x > W() + 6) p.x = -6;
-
-            const alpha = p.a * (0.4 + 0.6 * Math.sin(p.ph));
-            ctx.globalAlpha = alpha;
-            ctx.fillStyle = "rgba(160,170,190,0.6)";
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-        })();
-      })();
+      // Case-reading pages no longer allocate a second full-viewport particle canvas.
+      // Removed after Sid reported lag,6December2026; shared cursor effects remain.
 
       // Dust is now in cursor_fluid.html (shared across all pages)
 
@@ -10646,47 +10682,7 @@
         });
       })();
 
-      // Video guardian — keeps all autoplay videos playing through scroll
-      (function () {
-        const vids = document.querySelectorAll("video[autoplay]");
-        if (!vids.length) return;
-        const vObs = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((e) => {
-              if (e.isIntersecting) {
-                const v = e.target;
-                if (v.readyState === 0) activateProjectVideo(v);
-                v.play().catch(() => {});
-              } else if (!e.target.paused) {
-                e.target.pause();
-              }
-            });
-          },
-          { threshold: 0.01, rootMargin: "400px 0px 400px 0px" }
-        );
-        vids.forEach((v) => {
-          vObs.observe(v);
-          // Per-video time limit — loops back to start at data-max-time
-          const maxTime = v.dataset.maxTime;
-          if (maxTime) {
-            v.addEventListener("timeupdate", () => {
-              if (v.currentTime >= parseFloat(maxTime)) {
-                v.currentTime = 0;
-                v.play().catch(() => {});
-              }
-            });
-          }
-        });
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden)
-            vids.forEach((v) => {
-              const rect = v.getBoundingClientRect();
-              const nearViewport =
-                rect.bottom > -400 && rect.top < window.innerHeight + 400;
-              if (nearViewport && v.paused) v.play().catch(() => {});
-            });
-        });
-      })();
+      // Body-video loading, playback and visibility are governed together above.
 
       /* ── THE MENISCUS, AND WHY IT IS GONE ─────────────────────────────
          This is where the curved edges lived.
@@ -10766,6 +10762,6 @@
          filtered layer even at rest, and a resampled bitmap is a soft one;
          and the film grain sat over the page rather than under the work.
          The curve is for the play grid, where the media is decoration. On a
-         case study the media IS the argument, so it is left alone. --> {% include motion_stack.html %} {% include line_walker.html %} {% include cs_system.html %}
+         case study the media IS the argument, so it is left alone. --> {% include motion_stack.html %} <!-- Top reading-line Cube Guy removed at Sid's request,6December2026. --> {% include cs_system.html %} {% if page.title_scale == 'compact' %}<style>html body{--t-title:34px}@media(max-width:760px){html body{--t-title:30px}}</style>{% endif %}
   </body>
 </html>

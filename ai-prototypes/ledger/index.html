@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ledger · AI prototype review system</title>
+<script src="../../assets/js/visible-timeline.js"></script>
 <meta name="description" content="A structured review system for evaluating AI prototypes through evidence, rubrics and accountable decisions." />
 <meta property="og:title" content="Ledger · AI prototype review system" />
 <meta property="og:description" content="Prototype review organized around evidence, rubrics and accountable decisions." />
@@ -4247,9 +4248,6 @@ function Shader({
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const uR = gl.getUniformLocation(prog, "r"),
       uT = gl.getUniformLocation(prog, "t");
-    let raf,
-      alive = true,
-      start = performance.now();
     function resize() {
       const d = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(canvas.clientWidth * d);
@@ -4263,17 +4261,12 @@ function Shader({
       gl.uniform1f(uT, tt);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    function loop() {
-      if (!alive) return;
-      draw((performance.now() - start) / 1000);
-      raf = requestAnimationFrame(loop);
-    }
+    let timeline;
     if (REDUCED || STILL_BG) {
       draw(12);
-    } /* one static frame, no loop */else loop();
+    } /* one static frame, no loop */else timeline = SidVisibleTimeline.start({ render: draw, duration: Infinity, still: 12 });
     return () => {
-      alive = false;
-      cancelAnimationFrame(raf);
+      if (timeline) timeline.destroy();
       window.removeEventListener("resize", resize);
     };
   }, [theme]);

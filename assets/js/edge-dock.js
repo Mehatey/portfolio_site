@@ -1,0 +1,228 @@
+/* Native multipage adaptation of the approved5December edge dock.
+   Original notched path and icon arrangement retained; no iframe or invented progress. */
+(() => {
+  "use strict";
+  const dock = document.getElementById("edge-dock");
+  if (!dock || dock.dataset.mounted) return;
+  dock.dataset.mounted = "true";
+  const shape = dock.querySelector("#edge-dock-shape path");
+  const items = [...dock.querySelectorAll("#edge-dock-items > li")];
+  const back = dock.querySelector("#edge-dock-back");
+  back.hidden = back.dataset.case !== "true";
+  const cv = dock.querySelector("#edge-dock-cv");
+  const tools = dock.querySelector("#edge-dock-tools");
+  const settings = document.getElementById("edge-dock-settings");
+  const safeProbe = document.createElement("span");
+  safeProbe.className = "ed-safe";
+  safeProbe.setAttribute("aria-hidden", "true");
+  dock.append(safeProbe);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const hover = matchMedia("(hover: hover) and (pointer: fine)");
+  const spring = (value, k = 220, damping = 30) => ({ value, target: value, velocity: 0, k, damping });
+  const width = spring(72, 180, 28);
+  const bulge = spring(0);
+  const where = spring(innerHeight / 2);
+  let hot = null;
+  let reading = false;
+  let raf = 0;
+  let last = 0;
+  let centers = new Map();
+  let drawn = "";
+  const phone = () => innerWidth < 1000;
+  const active = items.find((item) => item.querySelector('[aria-current="page"], [aria-current="true"]')) || items[0];
+
+  function advance(value, dt) {
+    if (motion.matches) {
+      value.value = value.target;
+      value.velocity = 0;
+      return false;
+    }
+    value.velocity += (value.k * (value.target - value.value) - value.damping * value.velocity) * dt;
+    value.value += value.velocity * dt;
+    const moving = Math.abs(value.target - value.value) > 0.04 || Math.abs(value.velocity) > 0.04;
+    if (!moving) {
+      value.value = value.target;
+      value.velocity = 0;
+    }
+    return moving;
+  }
+  function position(element, x, y, size = 48, scale = 1) {
+    // Keep placement separate from press/hover transforms so controls never jump on pointer-down.
+    element.style.translate = `${x - size / 2}px ${y - size / 2}px`;
+    element.style.transform = `scale(${scale})`;
+    centers.set(element, { x, y });
+  }
+  function layout() {
+    const W = innerWidth,
+      H = innerHeight,
+      flat = phone();
+    const safe = flat ? safeProbe.offsetHeight : 0;
+    const size = flat && W < 380 ? 44 : 48;
+    const T = flat ? 88 + safe : width.value;
+    const count = items.length + (flat ? 1 + (back.hidden ? 0 : 1) : 0);
+    const pad = flat ? (W < 380 ? 12 : 24) : 64;
+    const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : Math.max(48, Math.min(60, (H - 220) / 5));
+    const length = slot * count + pad;
+    const s = flat ? 16 : 24;
+    const a = flat ? (W - length) / 2 : Math.max(84, Math.min((H - length) / 2, H - length - 96));
+    const b = a + length;
+    const edge = flat ? H : W;
+    const base = edge - T;
+    const r = Math.min(28, T / 2);
+    const defaultCenter = centers.get(active) || { x: W - T / 2, y: (a + b) / 2 };
+    const pointed = centers.get(hot) || defaultCenter;
+    where.target = flat ? pointed.x : pointed.y;
+    const c = Math.max(a + r + 28, Math.min(b - r - 28, where.value));
+    const h = Math.max(24, Math.min(48, c - a - r, b - r - c));
+    const bx = flat ? 0 : bulge.value;
+    const P = (along, across) => (flat ? `${along} ${across}` : `${across} ${along}`);
+    const outline =
+      `M${P(a - s, edge + 2)}L${P(a - s, edge)}` +
+      `C${P(a - s * 0.35, edge)} ${P(a, edge - s * 0.45)} ${P(a, edge - s)}` +
+      `L${P(a, base + r)}Q${P(a, base)} ${P(a + r, base)}` +
+      `L${P(c - h, base)}C${P(c - h * 0.5, base)} ${P(c - h * 0.55, base - bx)} ${P(c, base - bx)}` +
+      `C${P(c + h * 0.55, base - bx)} ${P(c + h * 0.5, base)} ${P(c + h, base)}` +
+      `L${P(b - r, base)}Q${P(b, base)} ${P(b, base + r)}L${P(b, edge - s)}` +
+      `C${P(b, edge - s * 0.45)} ${P(b + s * 0.35, edge)} ${P(b + s, edge)}L${P(b + s, edge + 2)}Z`;
+    if (drawn !== outline) {
+      shape.setAttribute("d", outline);
+      drawn = outline;
+    }
+    let index = 0;
+    if (flat && !back.hidden) position(back, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
+    for (const item of items) {
+      const along = a + pad / 2 + slot * (index++ + 0.5);
+      const push = !flat && hot === item ? bulge.value * 0.5 : 0;
+      position(item, flat ? along : W - T / 2 - push, flat ? H - safe - 52 : along, size);
+    }
+    if (flat) {
+      position(tools, a + pad / 2 + slot * (index + 0.5), H - safe - 52, size);
+    } else {
+      if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
+      const bottomY = Math.min(H - 28, b + 28);
+      position(cv, W - T / 2, bottomY);
+      position(tools, bottomY + 56 <= H - 24 ? W - T / 2 : W - T / 2 - 56, bottomY + 56 <= H - 24 ? bottomY + 56 : bottomY);
+    }
+    dock.classList.add("is-ready");
+  }
+  function frame(now) {
+    raf = 0;
+    if (document.hidden) return;
+    const dt = Math.min(0.032, last ? (now - last) / 1000 : 1 / 60);
+    last = now;
+    width.target = phone() ? 88 : reading && !hot && settings.hidden ? 60 : 72;
+    bulge.target = !phone() && hot && hover.matches ? 8 : 0;
+    const pointed = centers.get(hot) || centers.get(active);
+    if (pointed) where.target = phone() ? pointed.x : pointed.y;
+    const moving = [width, bulge, where].map((value) => advance(value, dt)).some(Boolean);
+    layout();
+    if (moving) raf = requestAnimationFrame(frame);
+    else last = 0;
+  }
+  function wake() {
+    if (document.hidden || raf) return;
+    if (motion.matches) {
+      width.value = width.target = phone() ? 88 : 72;
+      bulge.value = bulge.target = 0;
+      layout();
+      return;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function setHot(item) {
+    hot = item;
+    wake();
+  }
+  for (const item of items) {
+    item.addEventListener("pointerenter", () => {
+      if (hover.matches) setHot(item);
+    });
+    item.addEventListener("pointerleave", () => setHot(null));
+    item.addEventListener("focusin", () => setHot(item));
+    item.addEventListener("focusout", () => setHot(null));
+  }
+  function hideSettings(restore = false) {
+    settings.hidden = true;
+    tools.setAttribute("aria-expanded", "false");
+    if (restore) tools.focus({ preventScroll: true });
+    wake();
+  }
+  function syncTheme() {
+    const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    settings.querySelectorAll("[data-ed-theme]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.edTheme === theme)));
+  }
+  tools.addEventListener("click", () => {
+    const opening = settings.hidden;
+    settings.hidden = !opening;
+    tools.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      syncTheme();
+      settings.querySelector("[data-ed-close]").focus({ preventScroll: true });
+    }
+    wake();
+  });
+  settings.querySelector("[data-ed-close]").addEventListener("click", () => hideSettings(true));
+  settings.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-ed-theme]");
+    if (!button) return;
+    const theme = button.dataset.edTheme;
+    if (document.documentElement.getAttribute("data-theme") !== theme) {
+      if (typeof window.__sidToggleTheme === "function") window.__sidToggleTheme();
+      else {
+        document.documentElement.setAttribute("data-theme", theme);
+        try {
+          localStorage.setItem("theme", theme);
+          localStorage.setItem("sid_theme", theme);
+        } catch (_) {}
+      }
+    }
+    syncTheme();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!settings.hidden && !settings.contains(event.target) && !tools.contains(event.target)) hideSettings();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !settings.hidden) {
+      event.preventDefault();
+      hideSettings(true);
+    }
+  });
+  let previousY = scrollY;
+  addEventListener(
+    "scroll",
+    () => {
+      const y = scrollY;
+      if (y - previousY > 12 && y > 240) reading = true;
+      else if (previousY - y > 12 || y < 120) reading = false;
+      previousY = y;
+      wake();
+    },
+    { passive: true }
+  );
+  addEventListener(
+    "resize",
+    () => {
+      last = 0;
+      layout();
+      wake();
+    },
+    { passive: true }
+  );
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    } else wake();
+  });
+  addEventListener("pagehide", () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  });
+  addEventListener("pageshow", wake);
+  motion.addEventListener("change", wake);
+  new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  syncTheme();
+  layout();
+  wake();
+})();

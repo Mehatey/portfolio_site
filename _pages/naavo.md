@@ -15,15 +15,15 @@ hero_image: "7.naavo/cover.jpg"
 og_image: "assets/img/og/naavo.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Brand and packaging designer
   - label: Duration
     value: 8 weeks
   - label: Year
     value: 2020
   - label: Tools
     value: Illustrator
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent identity concept
 highlights:
   - value: 8 weeks
     label: identity to packaging
@@ -256,15 +256,13 @@ next_project:
   <h2 class="cs-section-label">Mark build</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>Overlapping forms reduced the elements and doshas into one flexible symbol and pattern language.</em></p>
+{% include naavo_mark_explorer.html %}
+<details>
+  <summary>Explore the original sketches</summary>
 {% include cs_board.html src="7.naavo/4.2.webp" w="1800" h="1744" bg="#f6f4dc"
   alt="Logo development: the five elements reduced to overlapping circles, with sketch exploration and the dosha colour set"
   views="Elements to mark:90,95,760,950|Dosha colours:90,1110,750,520|Early sketches:1040,100,670,960|Mark studies:1040,1060,670,560" %}
-<div class="cs-bleed">
-  <img width="1800" height="694" src="{{ site.baseurl }}/7.naavo/6.webp" alt="Construction of the Naavo mark and its component forms" loading="lazy" decoding="async" />
-</div>
-<div class="cs-bleed">
-  <video width="1400" height="800" autoplay muted loop playsinline preload="none"><source data-src="{{ site.baseurl }}/7.naavo/7.1.mp4" type="video/mp4" /></video>
-</div>
+</details>
 
 <div class="cs-section" id="naavo-packaging">
   <h2 class="cs-section-label">Packaging</h2>

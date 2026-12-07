@@ -1924,11 +1924,20 @@ function chromeTail(){
 let active=0,lastTouch=Date.now();
 ['click','keydown','pointermove','wheel'].forEach(e=>
   addEventListener(e,()=>lastTouch=Date.now(),{passive:true}));
-setInterval(()=>{
+let attentionTimer = 0, attentionVisible = false;
+function tickAttention(){
   if(Date.now()-lastTouch<45000&&!document.hidden)active++;
   const m=Math.floor(active/60);
   document.getElementById('clock').textContent=m+':'+String(active%60).padStart(2,'0');
-},1000);
+}
+function syncAttention(){
+  clearInterval(attentionTimer);
+  attentionTimer = attentionVisible && !document.hidden ? setInterval(tickAttention,1000) : 0;
+}
+new IntersectionObserver(entries=>{attentionVisible=entries[0].isIntersecting;syncAttention()}).observe(document.documentElement);
+document.addEventListener('visibilitychange',syncAttention);
+addEventListener('pagehide',()=>clearInterval(attentionTimer));
+addEventListener('pageshow',syncAttention);
 
 function render(){rail();memo();proof();chrome()}
 /* Put the outcome of a decision where the eye already is. */

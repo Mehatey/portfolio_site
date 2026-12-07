@@ -3,11 +3,12 @@ layout: project
 permalink: /obin/
 why: "The agent drafts in minutes, so the analyst needs to see which claims are proved, unsupported, or still need judgment."
 project_title: Obin
+play_primary_count: 2
 proj_num: "15"
 tagline: A verification workspace for AI-written venture debt memos. The agent drafts in minutes, then an analyst can see which claims are proved, unsupported, or still require judgment.
 quick_read: >
   A review workspace for a credit memo written by an agent. It shows which numbers are proved and which still need a person.
-cover_summary: A review tool for AI-written credit memos. It shows which numbers are proved and which still need you.
+cover_summary: "Review AI-written credit memos and see which numbers are proved or need judgment."
 category: Agentic AI · Fintech
 year: "2026"
 hero_bg: "radial-gradient(ellipse at 40% 45%, #11151c 0%, #0a0d12 55%, #05070a 100%)"
@@ -98,12 +99,18 @@ next_project:
 
 {% include cs_table.html %}
 
+<div class="cs-section" id="obin-proof"><h2 class="cs-section-label">Resolve one claim</h2></div>
+<p class="cube-cap cube-cap--above">Try the evidence conflict, then risk order. The memo and source data are illustrative; no analyst study has been run.</p>
+{% include obin_play.html %}
+{% include cs_decision_archive.html %}
+
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 
 <div class="cs-intro">
   <p>An agent drafts a credit memo in minutes. The analyst cannot tell which of its numbers are real.</p>
 </div>
 
+<details class="case-layer"><summary>The rejected timeline and how the queue changed</summary>
 <div class="cs-section"><span class="cs-section-label">First try</span></div>
 
 <div class="cs-intro">
@@ -139,9 +146,7 @@ next_project:
 
 {% include obin_lab.html %}
 
-<div class="cs-section"><span class="cs-section-label">Decisions</span></div>
-
-{% include obin_play.html %}
+</details>
 
 <div class="cs-section"><span class="cs-section-label">Next</span></div>
 

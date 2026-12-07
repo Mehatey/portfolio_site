@@ -12,6 +12,7 @@ year: 2023
 hero_bg: "radial-gradient(ellipse at 50% 30%, #1c1a17 0%, #100e0c 50%, #050403 100%)"
 hero_image: "assets/img/marriott/cover.webp"
 hero_mode: artifact
+opening_layout: split
 og_image: "assets/img/og/marriott.jpg"
 refl_bg: "assets/img/marriott/09-desktop.webp"
 meta:
@@ -27,7 +28,7 @@ meta:
     value: "2023 to 2024"
 quick_read: >
   Three dense enterprise products, one habit: find the single thing the user has to do next, put it first, and let everything else wait one click away.
-cover_summary: Three enterprise products, designed before AI, in one scroll.
+cover_summary: Hotel staff see their shift, patients find care, and franchise owners compare pricing results.
 reflection: >
   Enterprise work taught me to design for people who are in the middle of something. The dashboard, the care finder and the pricing portal all got better when I cut what was on the first screen, not when I added to it.
 decisions:
@@ -46,7 +47,7 @@ decisions:
     why: >
       Someone looking for care is often stressed. Starting with urgency and showing the next action on the first screen kept the page from asking for more than the person could give.
     tradeoff: >
-      Putting care type first means more clicks for people who already know exactly what they want.
+      Putting urgency first adds a step for people who already know which care service they want.
   - title: "Estimated against actual"
     short: "Pricing portal: every recommendation is checked afterwards."
     cost: "More data on a screen that was already dense."
@@ -75,9 +76,8 @@ next_project:
 </div>
 
 <p class="cube-cap cube-cap--above">Get Care, redesigned so the page asks how soon someone needs care before anything else.</p>
-<div class="cs-bleed" data-zoom><img width="1999" height="984" src="{{ site.baseurl }}/assets/img/fairview/flow-get-care-1.webp" alt="The first Get Care flow, with pros and cons of choosing the medium of care first" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="The original before-and-after board showing same-day and scheduled-care entry points" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="The redesigned Get Care page" loading="lazy" decoding="async" /></div>
-<div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="The Get Care page before and after" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/m-health-fairview/">Read the full M Health Fairview case study</a></p>
 
 <div class="cs-section" id="ent-pricing">

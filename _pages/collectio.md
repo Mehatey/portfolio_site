@@ -6,8 +6,8 @@ project_title: Collectio
 proj_num: "17"
 tagline: A waste system for Panaji, Goa that holds uncertain sorting decisions for a person instead of guessing.
 quick_read: >
-  A municipal waste system for Panaji: a driver's route, a sorting camera running a network I trained from scratch, and a ward queue that holds what the model cannot vouch for.
-cover_summary: "A Panaji waste system that holds uncertain sorting decisions instead of guessing."
+  The original Collectio app was rolled out. The AI analysis is a later feature being prepared for deployment: a sorting camera running a network I trained from scratch, and a ward queue that holds what the model cannot vouch for. The analysis and dispatch results shown here come from the prototype.
+cover_summary: "Panaji's waste app rolled out. Later AI sorting is being prepared for deployment, with uncertain decisions held for review."
 category: AI · Civic systems
 year: "2019 · 2026"
 hero_bg: "radial-gradient(ellipse at 40% 45%, #121a14 0%, #0b100c 55%, #06080a 100%)"
@@ -24,23 +24,23 @@ meta:
   - label: Tools
     value: PyTorch, JavaScript
   - label: Year
-    value: "2019 to 2026"
+    value: "2019 · 2026"
 highlights:
   - value: "72.1%"
     label: in the lab, on unseen photographs
   - value: "29%"
     label: on a raw crop off a real belt
   - value: "0"
-    label: wrong dispatches, 8 of 23 held
+    label: wrong prototype dispatches, 8 of 23 held
 decisions:
   - title: "Hold it when unsure"
     short: "Unfamiliar or low confidence items go to a person."
-    cost: "8 of 23 dispatches were held instead of auto sorted."
+    cost: "8 of 23 prototype dispatches were held instead of auto sorted."
     choice: "Built the belt around abstention instead of a classifier that always answers"
     why: >
       72% is not a good number. A softmax always answers; the product should not. Before anything is sent, the belt asks two more questions, have you seen this before and how sure are you, and fails either one to a person.
     tradeoff: >
-      That is why 8 of 23 real dispatches got held for a person instead of auto-sorted. Zero wrong dispatches came from being conservative, not from the model being good.
+      That is why 8 of 23 prototype dispatches were held for a person instead of auto-sorted. Zero wrong prototype dispatches came from being conservative, not from the model being good.
   - title: "Say what 72% doesn't prove"
     short: "The belt footage was generated. Real belts bring dirt and glare."
     cost: "29% on a real belt crop is still unsolved."

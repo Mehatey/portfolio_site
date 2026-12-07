@@ -6,24 +6,24 @@ project_title: Alpha Stockathon
 proj_num: "14"
 tagline: >
   Alpha Stockathon is a gamified desktop application that teaches the stock market through a pixel-art world. A character journeys to rescue a wizard, and each level introduces one concept: options, shorting, market cap. Players make decisions and face consequences inside a simulated market rather than reading about one.
-quick_read: "Designed a pixel-art desktop game that teaches options, shorting and market cap through consequence rather than instruction, taken from research to working prototype in three days."
-cover_summary: "Pixel-art game teaching options, shorting, and market cap through consequences. Built in three days."
+quick_read: "A three-day Figma game concept exploring stock-market ideas through a question and its consequence."
+cover_summary: "A three-day Figma game concept exploring stock-market ideas through choices and consequences."
 category: UI · Gamification
 year: 2021
 hero_bg: "radial-gradient(ellipse at 55% 45%, #0d0d1a 0%, #07070d 50%, #020205 100%)"
-hero_image: "10.alpha/cover.jpg"
+hero_image: "10.alpha/28.webp"
 og_image: "assets/img/og/alpha-stockathon.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Game and interface designer
   - label: Duration
     value: 3 days
   - label: Year
     value: 2021
   - label: Tools
     value: Figma · Pixel Art
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent game concept
 highlights:
   - value: 3 days
     label: research to prototype
@@ -97,6 +97,13 @@ next_project:
   .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
   .cs-grid + .cs-grid { margin-top: 16px !important; }
 </style>
+
+<div class="cs-section" id="alpha-decision"><h2 class="cs-section-label">A question becomes a consequence</h2></div>
+<p class="cube-cap">The dragon asks when a day trader sells: buy at 9 and sell at 3, or buy at the day's end and sell the next morning. Choosing overnight leads to the wrong-answer fire state. A wrong choice costs health, which represents the player's money. These are Figma concept screens, not a playable game hosted here.</p>
+<div class="cs-bleed" data-zoom><img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Original question screen: when does a day trader sell stock?" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed" data-zoom><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="Original consequence screen: a wrong answer costs the character health" loading="lazy" decoding="async" /></div>
+<p class="cube-cap"><a href="{{ site.baseurl }}/10.alpha/28.webp">Inspect the original question</a> · <a href="{{ site.baseurl }}/10.alpha/29.1.webp">Inspect the consequence</a></p>
+<p class="cube-cap">The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
 
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
@@ -271,7 +278,7 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="A wrong answer, and the dragon breathes fire" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="A correct answer, and the dragon goes down" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item"><details><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details></div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Advertisement idea.</em></p>

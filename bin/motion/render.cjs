@@ -17,7 +17,7 @@ const { createRequire } = require("module");
 
 const root = path.resolve(__dirname, "../..");
 const PIECES = {
-  obin: { out: "16.obin/cover-motion" },
+  obin: { out: "16.obin/cover-motion", page: "../../ai-prototypes/obin/cover.html", query: "?card&t=0" },
   ledger: { out: "17.ledger/cover-motion" },
 };
 const FPS = 60;
@@ -41,9 +41,9 @@ const SUB = 3;
     console.error(e.message);
     process.exitCode = 1;
   });
-  await page.goto("file://" + path.join(__dirname, `${name}.html`), { waitUntil: "networkidle0" });
+  await page.goto("file://" + path.join(__dirname, piece.page || `${name}.html`) + (piece.query || ""), { waitUntil: "networkidle0" });
   await page.evaluate(() => window.ready);
-  const { D, off } = await page.evaluate(() => ({ D: window.DURATION, off: window.OFFSET }));
+  const { D, off } = await page.evaluate(() => ({ D: window.DURATION, off: window.OFFSET || 0 }));
   const cdp = await page.createCDPSession();
   const draw = (t) => page.evaluate((x) => window.render(x), (((t + off) % D) + D) % D);
   const shot = async (format, quality, scale) => {
@@ -64,6 +64,15 @@ const SUB = 3;
       await draw(0);
       fs.writeFileSync(`${target}${suffix}.webp`, await shot("webp", 90, scale));
     }
+    await browser.close();
+    return;
+  }
+
+  if (flag === "--og" && piece.page) {
+    /* a self-scaling composition simply gets the share card viewport */
+    await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
+    await draw(0);
+    fs.writeFileSync(path.join(root, `assets/img/og/${name}.jpg`), await shot("jpeg", 90));
     await browser.close();
     return;
   }

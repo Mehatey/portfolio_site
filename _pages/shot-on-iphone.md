@@ -1,13 +1,13 @@
 ---
 layout: project
 permalink: /shot-on-iphone/
-why: "I wanted a photograph to work as a question instead of a statement, so each print opens the story behind the frame with one scan."
+why: "I wanted a photograph to start a conversation, so the concept pairs each print with a QR-linked story."
 project_title: Shot on iPhone
 proj_num: "08"
 tagline: >
   This project began as a response to the Shot on iPhone format, questioning the idea of photography as a one-way broadcast. While campaigns like these highlight what the camera can do, they often stop at the image itself. The project reimagines these images as entry points into conversations around self, nature, family, and everyday life. Scanning a QR code opens the story behind the frame. The photograph becomes a question rather than a statement.
-quick_read: "Turned a photography series into a QR-linked print experiment so each image opens the story behind the frame instead of ending as a finished statement."
-cover_summary: "QR-linked photography prints that open the story behind each frame."
+quick_read: "A photography and print concept: a QR code would open the story behind each frame. The archive contains sample screens, not a verified live destination."
+cover_summary: "A print concept linking photographs to stories through QR codes."
 category: Photography · Interactive
 year: 2024
 hero_bg: "radial-gradient(ellipse at 30% 50%, #0d1a18 0%, #05100e 50%, #010504 100%)"
@@ -15,13 +15,13 @@ hero_image: "8.shotoniphone/cover.jpg"
 og_image: "assets/img/og/shot-on-iphone.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Photography and interaction design
   - label: Year
     value: 2024
   - label: Tools
     value: Photography · Print · QR
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent print concept
 highlights:
   - value: Photo × QR
     label: image-to-story interaction
@@ -85,6 +85,12 @@ next_project:
   }
 </style>
 
+<div class="cs-section" id="photo-story"><h2 class="cs-section-label">From photograph to conversation</h2></div>
+<p class="cube-cap">The proposed sequence is scan, read the photographer's intention, then add a perspective. The screen uses sample content; no live QR destination is verified in this archive.</p>
+<div class="cs-bleed" data-zoom><img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/4.webp" alt="Original concept screen for reading a photograph's intention and adding a response; sample content" loading="lazy" decoding="async" /></div>
+<a class="photo-concept-detail" href="{{ site.baseurl }}/8.shotoniphone/4.webp" aria-label="Inspect the original photograph response concept, sample content"><svg viewBox="680 70 440 870" width="440" height="870" role="img" aria-label="Original phone concept: photograph intention, responses and Write something button"><image href="{{ site.baseurl }}/8.shotoniphone/4.webp" width="1800" height="1012" /></svg></a>
+<style>.photo-concept-detail{display:block;width:min(100%,320px);margin:24px auto}.photo-concept-detail svg{display:block;width:100%;height:auto}.photo-concept-detail:focus-visible{outline:2px solid var(--ink);outline-offset:6px}</style>
+<p class="cube-cap"><a href="{{ site.baseurl }}/8.shotoniphone/4.webp">Inspect the original concept board</a></p>
 <div class="cs-bleed breathe">
   <img width="1600" height="900" src="{{ site.baseurl }}/8.shotoniphone/0.webp" alt="A cat climbing out of a skip, carrying the Shot on iPhone mark" loading="eager" decoding="async" />
 </div>

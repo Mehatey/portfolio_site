@@ -12,6 +12,19 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
   .cm .project-brief__proof b {
     font-variant-numeric: tabular-nums;
   }
+  .proj-body .cube-cap[data-caption-rise] {
+    transform: translateY(4px);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .proj-body .cube-cap[data-caption-rise].caption-in {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proj-body .cube-cap[data-caption-rise] {
+      transform: none;
+      transition: none;
+    }
+  }
 </style>
 <script>
   (function () {
@@ -20,7 +33,21 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
 
     window.sidRise(".proj-why", 40, 150);
     window.sidRise(".proj-decisions__eyebrow", 60);
-    window.sidRise(".proj-body .cube-cap", 38, 120);
+    var captionObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("caption-in");
+          captionObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".proj-body .cube-cap").forEach(function (caption) {
+      caption.setAttribute("data-mo", "caption");
+      caption.setAttribute("data-caption-rise", "");
+      captionObserver.observe(caption);
+    });
     window.sidRise(".proj-close__line", 45);
     /* Names and the opening never animate: they are what a reader looks for first. */
     Array.prototype.forEach.call(document.querySelectorAll(".proj-body .cs-section"), function (el) {

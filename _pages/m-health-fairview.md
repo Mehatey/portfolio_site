@@ -12,6 +12,11 @@ year: 2024
 hero_bg: "radial-gradient(ellipse at 50% 35%, #3a0d16 0%, #1e0710 50%, #0a0305 100%)"
 hero_image: "assets/img/fairview/cover.webp"
 hero_mode: artifact
+opening_layout: split
+title_scale: compact
+case_entry:
+  label: "Today or later: compare care paths"
+  href: "#urgency-first"
 og_image: "assets/img/og/m-health-fairview.jpg"
 refl_bg: "assets/img/fairview/13-impact-crop.webp"
 meta:
@@ -34,7 +39,7 @@ highlights:
     label: more e-visits
 quick_read: >
   I shaped the care-discovery experience, from the information architecture and wireframes through hi-fi delivery and build QA. Sorting options by urgency created a clearer patient path and helped move routine demand from emergency rooms to scheduled and virtual care.
-cover_summary: Care discovery redesigned around urgency, helping drive $13.6M+ in scheduling revenue.
+cover_summary: "A care finder organized around how soon a patient needs help."
 reflection: >
   Anxious patients pay for every extra option, so the first fold carries only what they need now. Sorting care by urgency, instead of the health system's internal structure, gave patients one entry point and directed routine demand toward virtual and preventive care.
 decisions:
@@ -82,10 +87,19 @@ next_project:
 <!-- Trimmed 4 Dec 2026: one flow, one wireframe, constraints as a sentence, impact reduced to the rating. The full
      boards are still in assets/img/fairview/. -->
 
+<div class="cs-section" id="urgency-first" tabindex="-1" style="scroll-margin-top:24px">
+  <h2 class="cs-section-label">Today or later</h2>
+</div>
+<p class="cube-cap cube-cap--above">The decision: separate same-day needs from planned care before asking for a service. The tradeoff was giving up a first screen where every team could promote its own offering.</p>
+{% include fairview_branch_pair.html %}
+{% include fairview_care_explorer.html %}
+
+<details class="fv-research" id="care-research">
+  <summary>Research, constraints and the rejected flow</summary>
 <div class="cs-section">
   <h2 class="cs-section-label">Context</h2>
 </div>
-<p class="cube-cap cube-cap--above">One of Minnesota's largest health systems: 100+ hospitals and 60 clinics, one promise to patients.</p>
+<p class="cube-cap cube-cap--above">M Health Fairview's collaboration spans 10 hospitals and 60 clinics, according to <a href="https://www.fairview.org/m-health-fairview" target="_blank" rel="noopener noreferrer">Fairview</a>.</p>
 <div class="cs-bleed"><picture><source media="(max-width: 760px)" width="500" height="772" srcset="{{ site.baseurl }}/assets/img/fairview/00-about-phone.webp" /><img width="1800" height="592" src="{{ site.baseurl }}/assets/img/fairview/00-about-v2.webp" alt="M Health Fairview: care you can trust, on your terms" loading="lazy" decoding="async" /></picture></div>
 
 <div class="cs-section">
@@ -120,12 +134,13 @@ next_project:
   alt="Get Care Flow 1: care type medium, online or in-person, up front"
   views="Online or in person:150,360,780,360|Urgent and emergency:660,180,760,420|Pros and cons:1400,220,420,570" %}
 
-<div class="cs-section">
+</details>
+<div class="cs-section" id="care-shipped">
   <h2 class="cs-section-label">What shipped</h2>
 </div>
 <p class="cube-cap cube-cap--above">The core decision, made visible: every action in the first fold, sorted by how soon a patient needs care.</p>
 <div class="cs-bleed"><picture><source media="(max-width: 760px)" width="665" height="1363" srcset="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-phone.webp" /><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="Before and after of the Get Care page" loading="lazy" decoding="async" /></picture></div>
-<p class="cube-cap cube-cap--above">The new entry point, in motion.</p>
+<p class="cube-cap cube-cap--above">The recorded same-day care route. The scheduled-care route is shown in the original stills above.</p>
 <div class="cs-bleed"><video width="1200" height="674" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/fairview/07-choose-poster.jpg" aria-label="Choose the right care page in motion"><source data-src="{{ site.baseurl }}/assets/img/fairview/07-choose.mp4" type="video/mp4" /></video></div>
 <p class="cube-cap cube-cap--above">The specialty set that carries every care type.</p>
 <div class="cs-bleed"><video width="1148" height="742" poster="{{ site.baseurl }}/assets/img/fairview/specialty-icons-v2-poster.webp" autoplay muted loop playsinline preload="none" aria-label="The M Health Fairview specialty care icons animating in a grid"><source data-src="{{ site.baseurl }}/assets/img/fairview/specialty-icons-v2.mp4" type="video/mp4" /></video></div>
@@ -140,5 +155,5 @@ next_project:
 <div class="cs-section">
   <h2 class="cs-section-label">Impact</h2>
 </div>
-<p class="cube-cap cube-cap--above">$13.6M through scheduling, 32% more new patients booking themselves, 22% more e-visits, and the top-rated care app against every direct competitor.</p>
+<p class="cube-cap cube-cap--above">Deloitte reported $13.6M+ through scheduling, 32% more new patients scheduling and 22% more e-visits.</p>
 <div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="1124" height="219" srcset="{{ site.baseurl }}/assets/img/fairview/13-impact-rating-phone.webp" /><img width="1600" height="340" src="{{ site.baseurl }}/assets/img/fairview/13-impact-rating.webp" alt="The M Health Fairview app rated 4.4 out of 5, above its direct competitors" loading="lazy" decoding="async" /></picture></div>

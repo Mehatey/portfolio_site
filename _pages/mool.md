@@ -355,6 +355,8 @@ next_project:
   <div class="cs-grid-item"><img width="1800" height="780" src="{{ site.baseurl }}/5.mool/7.webp" alt="A savings goal written as a question in everyday language" loading="lazy" decoding="async" /></div>
 </div>
 
+{% include mool_flow.html %}
+
 <div class="mool-scroll mool-scroll--tall" role="img" aria-label="Mool screens: bank account, goals, investments and splash">
   <div class="mool-scroll__track">
     <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />

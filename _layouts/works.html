@@ -198,7 +198,9 @@
            tags -- and it stays at 0.5 rather than going lower because those
            are 10 and 11px mono, where this file has already been caught
            putting a caption under the contrast floor once. */
-        --wk-faint: rgba(236, 241, 247, 0.5);
+        /* Small metadata sits over a moving field. Preserve hierarchy through
+           size and weight rather than opacity that loses AA on its crests. */
+        --wk-faint: rgba(236, 241, 247, 0.82);
         --wk-hair: rgba(236, 241, 247, 0.14);
         /* ── THE CAPTIONS WERE COMPETING WITH THE GROUND ────────────────
            Sid: "in works text barely legible".
@@ -221,7 +223,7 @@
            is atmosphere on a page whose job is to make seventeen projects
            legible, so it gives way to them here and stays as it was
            everywhere else. */
-        --wk-muted: rgba(236, 241, 247, 0.62);
+        --wk-muted: rgba(236, 241, 247, 0.88);
         /* Was `100% - clamp(28px, 5vw, 96px)`, which put the cards at 32px
            from the edge at 1280 while the site's own --gutter — what the
            hero, the footer and the strip are padded by — resolves to 51.
@@ -408,6 +410,12 @@
       }
       html.is-filtering .studio-nav {
         view-transition-name: wk-nav;
+      }
+      html.is-filtering .nav-scrim {
+        view-transition-name: wk-scrim;
+      }
+      html.is-filtering::view-transition-group(wk-scrim) {
+        z-index: 19;
       }
       html.is-filtering::view-transition-group(wk-nav) {
         z-index: 20;
@@ -746,7 +754,7 @@
           box-shadow: inset 0 0 44px 8px rgba(0, 0, 0, 0.34);
         }
         html[data-theme="light"] .wk-card:hover .wk-cover {
-          box-shadow: inset 0 0 40px 6px rgba(22, 34, 52, 0.18);
+          box-shadow: inset 0 8px 40px 6px rgba(0, 0, 0, 0.18);
         }
       }
       /* ── HOVER YOU CAN ACTUALLY SEE ──────────────────────────────────────
@@ -826,7 +834,7 @@
         box-shadow: inset 0 0 44px 8px rgba(0, 0, 0, 0.34);
       }
       html[data-theme="light"] .wk-card:focus-visible .wk-cover {
-        box-shadow: inset 0 0 40px 6px rgba(22, 34, 52, 0.18);
+        box-shadow: inset 0 8px 40px 6px rgba(0, 0, 0, 0.18);
       }
 
       /* The sweep. A 1px rule that draws from the left edge on hover and
@@ -980,16 +988,25 @@
          row is one line that scrolls sideways, edge to edge, with the bar hidden. */
       @media (max-width: 640px) {
         .wk-filters {
+          position: relative;
           flex-wrap: nowrap;
           overflow-x: auto;
           overscroll-behavior-x: contain;
-          scrollbar-width: none;
+          scrollbar-width: thin;
+          scrollbar-color: var(--wk-muted) transparent;
           -webkit-overflow-scrolling: touch;
           margin-inline: -20px;
           padding-inline: 20px;
         }
         .wk-filters::-webkit-scrollbar {
-          display: none;
+          height: 3px;
+        }
+        /* A real scroll thumb conveys both remaining choices and position.
+           Unlike a sticky arrow it does not cover the last category or keep
+           pointing right after the visitor has reached the end. */
+        .wk-filters::-webkit-scrollbar-thumb {
+          background: var(--wk-muted);
+          border-radius: 3px;
         }
         .wk-pill {
           flex: none;
@@ -1140,6 +1157,7 @@
         border: 1px solid rgba(255, 255, 255, 0.28);
         border-radius: 3px;
         background: #060606;
+        color: #fff;
         box-shadow: 0 5px 18px rgba(0, 0, 0, 0.34);
       }
       .wk-award img {
@@ -1345,9 +1363,13 @@
         color: var(--wk-muted);
       }
       .wk-tag--status::before {
-        content: "/";
-        margin: 0 8px;
-        color: rgba(var(--tag, 156, 208, 255), 0.9);
+        content: none;
+      }
+      .wk-tags .wk-tag--status::before {
+        content: none;
+      }
+      .wk-tag--status {
+        margin-left: 12px;
       }
       html[data-theme="light"] .wk-tag + .wk-tag::before {
         color: color-mix(in srgb, rgb(var(--tag, 156, 208, 255)) 55%, #14161b 45%);
@@ -1502,7 +1524,7 @@
          Both remain everywhere else. What is left is the water, behind. -->
     {% include studio_nav.html active="work" %} {% comment %} The cube observes, it never describes — see the rule in cube_says.html. "Seventeen
     projects, three lanes" would be narrator text with a tail on it; the order of the grid is a decision he made and can be asked about. {% endcomment
-    %} {% include cube_says.html line="He put Mool first. Ask him why the rest follow." %}
+    %} {% include cube_says.html line="Ask him why these three come first." %}
 
     <main id="main">
       <h1 class="sr-only">All projects by Siddharth Mehta</h1>
@@ -1522,65 +1544,10 @@
                the only way to it was typing the URL. It is not a project
                card, it is the long view of every project, so it sits under
                the heading as a second way into the same work. -->
-          <a class="wk-reel-link" href="{{ site.baseurl }}/siddharth/">Everything, in one scroll<span aria-hidden="true">&rarr;</span></a>
           {% comment %} The count came out. Sid: "u dont need to mention 16 projects, the get to know sid rail at the bottom already implies it." It
           was also the weaker of two claims standing together: a heading that says "selected" and a number that says how many are in the selection
           argue with each other, because the number is the part that sounds like an inventory. {% endcomment %}
         </div>
-
-        <nav class="wk-filters" aria-label="Filter work by kind">
-          <button type="button" class="wk-pill is-on" data-filter="all">All<span>{{ visible | size }}</span></button>
-          {% assign fl = "product,ai,culture" | split: "," %}{% for f in fl %}{% case f %}{% when "product" %}{% assign fn = "Product" %}{% when "ai"
-          %}{% assign fn = "AI + creative tech" %}{% when "culture" %}{% assign fn = "Brand + visual" %}{% endcase %}{% assign fc = visible | where:
-          "lane", f | size %} {% if fc > 0 %}
-          <button type="button" class="wk-pill" data-filter="{{ f }}">{{ fn }}<span>{{ fc }}</span></button>
-          {% endif %} {% endfor %}
-          <button type="button" class="wk-search" aria-label="Search all work" data-open-palette>Search <kbd>&#8984;K</kbd></button>
-        </nav>
-        <style>
-          .wk-search {
-            display: none;
-            margin-left: auto;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-            border-radius: 999px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            font-size: 13px;
-            opacity: 0.72;
-            cursor: pointer;
-            transition:
-              opacity 0.2s,
-              border-color 0.2s;
-          }
-          .wk-search:hover,
-          .wk-search:focus-visible {
-            opacity: 1;
-            border-color: currentColor;
-          }
-          .wk-search kbd {
-            font: inherit;
-            font-size: 12px;
-          }
-          @media (hover: hover) and (pointer: fine) {
-            .wk-search {
-              display: inline-flex;
-            }
-          }
-        </style>
-        <script>
-          (function () {
-            var b = document.querySelector("[data-open-palette]");
-            if (!b) return;
-            if (!/Mac|iPhone|iPad/.test(navigator.platform || "")) b.querySelector("kbd").textContent = "Ctrl K";
-            b.addEventListener("click", function () {
-              window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
-            });
-          })();
-        </script>
 
         {% comment %} ── FILTER PILLS, AND WHY THEY DO NOT START AT "ALL AND EMPTY" ────────── Sid: "can we also have like some filter pill or
         something?" The note below this argues against filter chips, and the argument is still right about the thing it was arguing against: a filter
@@ -1668,27 +1635,67 @@
                     {% if w.award_count %}<b aria-hidden="true">{{ w.award_count }}</b>{% endif %} </span
                   >{% endif %}
                 </div>
-                <div class="wk-body">
-                  <p class="wk-summary">
-                    <strong>{{ w.title }}</strong>
-                    {% if w.label %}<span>{{ w.label }}&nbsp;<i aria-hidden="true">&rarr;</i></span
-                    >{% else %}<i aria-hidden="true">&rarr;</i>{% endif %}
-                  </p>
-                  {% if w.proof %}
-                  <p class="wk-proof">{{ w.proof }}</p>
-                  {% endif %}
-                  <div class="wk-tags" style="--tag: var(--pillar-{{ w.lane }})">
-                    {% for t in w.tags limit: 2 %}<span class="wk-tag">{{ t }}</span>{% endfor %} {% if w.status %}<span class="wk-tag wk-tag--status"
-                      >{{ w.status }} &middot; {{ w.year }}</span
-                    >{% endif %}
-                  </div>
-                </div>
+                <div class="wk-body">{% include work_card_caption.html work=w %}</div>
               </a>
             </li>
             {% endfor %}
           </ul>
         </section>
         {% endif %}
+
+        <nav class="wk-filters" aria-label="Filter work by kind">
+          <button type="button" class="wk-pill is-on" data-filter="all">All<span>{{ visible | size }}</span></button>
+          {% assign fl = "product,ai,culture" | split: "," %}{% for f in fl %}{% case f %}{% when "product" %}{% assign fn = "Product" %}{% when "ai"
+          %}{% assign fn = "AI + creative tech" %}{% when "culture" %}{% assign fn = "Brand + visual" %}{% endcase %}{% assign fc = visible | where:
+          "lane", f | size %} {% if fc > 0 %}
+          <button type="button" class="wk-pill" data-filter="{{ f }}">{{ fn }}<span>{{ fc }}</span></button>
+          {% endif %} {% endfor %}
+          <button type="button" class="wk-search" aria-label="Search all work" data-open-palette>Search <kbd>&#8984;K</kbd></button>
+        </nav>
+        <style>
+          .wk-search {
+            display: none;
+            margin-left: auto;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+            border-radius: 999px;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-size: 13px;
+            opacity: 0.72;
+            cursor: pointer;
+            transition:
+              opacity 0.2s,
+              border-color 0.2s;
+          }
+          .wk-search:hover,
+          .wk-search:focus-visible {
+            opacity: 1;
+            border-color: currentColor;
+          }
+          .wk-search kbd {
+            font: inherit;
+            font-size: 12px;
+          }
+          @media (hover: hover) and (pointer: fine) {
+            .wk-search {
+              display: inline-flex;
+            }
+          }
+        </style>
+        <script>
+          (function () {
+            var b = document.querySelector("[data-open-palette]");
+            if (!b) return;
+            if (!/Mac|iPhone|iPad/.test(navigator.platform || "")) b.querySelector("kbd").textContent = "Ctrl K";
+            b.addEventListener("click", function () {
+              window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+            });
+          })();
+        </script>
 
         <!-- ── WHY THIS PAGE IS IN THREE PARTS NOW ────────────────────────
              Seventeen projects competed equally in one grid, which asked a
@@ -1812,21 +1819,7 @@
                     {% if w.award_count %}<b aria-hidden="true">{{ w.award_count }}</b>{% endif %} </span
                   >{% endif %}
                 </div>
-                <div class="wk-body">
-                  <p class="wk-summary">
-                    <strong>{{ w.title }}</strong>
-                    {% if w.label %}<span>{{ w.label }}&nbsp;<i aria-hidden="true">&rarr;</i></span
-                    >{% else %}<i aria-hidden="true">&rarr;</i>{% endif %}
-                  </p>
-                  {% if w.proof %}
-                  <p class="wk-proof">{{ w.proof }}</p>
-                  {% endif %}
-                  <div class="wk-tags" style="--tag: var(--pillar-{{ w.lane }})">
-                    {% for t in w.tags limit: 2 %}<span class="wk-tag">{{ t }}</span>{% endfor %} {% if w.status %}<span class="wk-tag wk-tag--status"
-                      >{{ w.status }} &middot; {{ w.year }}</span
-                    >{% endif %}
-                  </div>
-                </div>
+                <div class="wk-body">{% include work_card_caption.html work=w %}</div>
               </a>
             </li>
             {% endfor %}
@@ -1855,8 +1848,7 @@
             <li>
               <a class="wk-card" href="{{ site.baseurl }}{{ w.url }}">
                 <div class="wk-body">
-                  <h3 class="wk-name">{{ w.title }}<i aria-hidden="true">&rarr;</i></h3>
-                  <p class="wk-desc"><span>{{ w.desc }}</span></p>
+                  {% include work_card_caption.html work=w %}
                 </div>
               </a>
             </li>

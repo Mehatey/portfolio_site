@@ -6,6 +6,13 @@ measurements: fourteen rAF loops and twenty two canvases put the home page at 13
 <script>
   /* Coming back from a case study, its cover travels home to the card it came from. Registered in the head because
      pagereveal fires before the first frame. Only a card that is actually on screen takes it. */
+  // Standalone experiments may opt out. A skipped visual transition must not
+  // leave an unhandled ready rejection while ordinary navigation succeeds.
+  function settleNavigationTransition(e) {
+    if (e.viewTransition) e.viewTransition.ready.catch(function () {});
+  }
+  window.addEventListener("pageswap", settleNavigationTransition);
+  window.addEventListener("pagereveal", settleNavigationTransition);
   window.addEventListener("pagereveal", function (e) {
     if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
     if (location.search.indexOf("p=") > -1) return;

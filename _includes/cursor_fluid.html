@@ -3727,6 +3727,29 @@
     padding: 3px 7px;
     border-radius: 3px;
   }
+  .cmdk-dismiss {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #e5e7eb;
+    cursor: pointer;
+  }
+  html[data-theme="light"] .cmdk-dismiss {
+    color: #18212a;
+  }
+  .cmdk-search .cmdk-dismiss svg {
+    color: inherit;
+  }
+  .cmdk-dismiss:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
   .cmdk-list {
     flex: 1;
     overflow-y: auto;
@@ -5694,7 +5717,7 @@
 </svg>
 <div id="cur-dot"></div>
 <div id="cur-ping" aria-hidden="true"></div>
-<div id="cur-action" aria-hidden="true"></div>
+<!-- Contextual cursor text bubble removed at Sid's request,6December2026. -->
 <!-- ── THE CURSOR LABEL IS GONE ────────────────────────────────────────
      A chip that showed [data-cursor-text] beside the pointer. Audited on 6
      Sep: that attribute appears nowhere on this site except in this file's
@@ -5887,22 +5910,38 @@
 
     var mx = -200,
       my = -200,
+      seen = false,
+      trailRaf = 0,
+      pageStopped = false;
+
+    function stopTrail() {
+      if (trailRaf) cancelAnimationFrame(trailRaf);
+      trailRaf = 0;
       seen = false;
+      ctx.clearRect(0, 0, W, H);
+    }
+    function wakeTrail() {
+      if (!document.hidden && !pageStopped && !trailRaf) trailRaf = requestAnimationFrame(draw);
+    }
+    function moveTrail(e) {
+      if (document.hidden || pageStopped) return;
+      mx = e.clientX;
+      my = e.clientY;
+      if (!seen) {
+        seen = true;
+        for (var j = 0; j < N; j++) {
+          pts[j].x = mx;
+          pts[j].y = my;
+          pts[j].vx = pts[j].vy = 0;
+        }
+        cv.style.opacity = "1";
+      }
+      wakeTrail();
+    }
 
     window.addEventListener(
-      "mousemove",
-      function (e) {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!seen) {
-          seen = true;
-          for (var j = 0; j < N; j++) {
-            pts[j].x = mx;
-            pts[j].y = my;
-          }
-          cv.style.opacity = "1";
-        }
-      },
+      "pointermove",
+      moveTrail,
       { passive: true }
     );
     /* ── THE PRESS RING ──────────────────────────────────────────────
@@ -5930,23 +5969,37 @@
       "mouseleave",
       function () {
         cv.style.opacity = "0";
+        stopTrail();
       },
       { passive: true }
     );
     window.addEventListener(
-      "mouseenter",
-      function () {
-        cv.style.opacity = "1";
-      },
+      "pointerenter",
+      moveTrail,
       { passive: true }
     );
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopTrail();
+      /* Becoming visible alone does not restart a settled pointer. */
+    });
+    window.addEventListener("pagehide", function () {
+      pageStopped = true;
+      stopTrail();
+    });
+    window.addEventListener("pageshow", function () {
+      pageStopped = false;
+    });
 
     var isLight = function () {
       return root.getAttribute("data-theme") === "light";
     };
 
-    (function draw(now) {
-      requestAnimationFrame(draw);
+    function draw(now) {
+      trailRaf = 0;
+      if (document.hidden || pageStopped) {
+        stopTrail();
+        return;
+      }
       now = now || performance.now();
 
       // The head: a damped spring on the real pointer. 0.34 stiffness against
@@ -5978,6 +6031,15 @@
 
       ctx.clearRect(0, 0, W, H);
       if (!seen) return;
+
+      /* A short span alone can occur while the entire chain is still moving.
+         Sleep only once every node reaches the target and the spring stops. */
+      var settled = Math.abs(h.vx) < 0.05 && Math.abs(h.vy) < 0.05;
+      for (var s = 0; settled && s < N; s++) {
+        settled = Math.abs(pts[s].x - mx) < 0.1 && Math.abs(pts[s].y - my) < 0.1;
+      }
+      if (settled) return;
+      trailRaf = requestAnimationFrame(draw);
 
       // How stretched the chain is overall — the line only earns its ink while
       // the pointer is actually travelling.
@@ -6165,7 +6227,7 @@
 
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
-    })();
+    }
   })();
 </script>
 
@@ -6846,15 +6908,24 @@
       <input
         id="cmdk-input"
         type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="cmdk-list"
+        aria-describedby="cmdk-help"
         aria-label="Search projects, pages, and social links"
         placeholder="Jump to a project, page, or social…"
         autocomplete="off"
         spellcheck="false"
       />
-      <kbd>esc</kbd>
+      <button type="button" class="cmdk-dismiss" data-cmdk-close aria-label="Close search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
     </div>
-    <div class="cmdk-list" id="cmdk-list"></div>
-    <div class="cmdk-footer">
+    <div class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Matching destinations"></div>
+    <div class="cmdk-footer" id="cmdk-help">
       <span><kbd>↑</kbd><kbd>↓</kbd>navigate</span>
       <span><kbd>↵</kbd>open</span>
       <span><kbd>esc</kbd>close</span>
@@ -7816,7 +7887,7 @@
         { label: "LinkedIn", url: "https://www.linkedin.com/in/siddharth-mehta-35560916b/", group: "Connect", kbd: "in", external: true },
         { label: "Instagram", url: "https://www.instagram.com/cubeofcreation/", group: "Connect", kbd: "ig", external: true },
         { label: "GitHub", url: "https://github.com/Mehatey", group: "Connect", kbd: "gh", external: true },
-        { label: "Résumé PDF", url: "/assets/Siddharth_Mehta_Resume.pdf", group: "Connect", kbd: "↗", kw: "resume cv download pdf hire" },
+        { label: "Résumés", url: "/resume/", group: "Connect", kbd: "↗", kw: "resume cv download pdf hire" },
       ];
 
       /* ── PROJECTS COME FROM works.yml ─────────────────────────────────
@@ -7827,7 +7898,7 @@
          and any visible project the hand list forgot is appended. */
       const WORKS = [
         {%- for w in site.data.works -%}
-        {"t":{{ w.title | jsonify }},"u":{{ w.url | jsonify }},"h":{{ w.hidden | default: false | jsonify }},"y":{{ w.year | default: "" | jsonify }},"i":{{ w.img | default: "" | jsonify }},"k":{{ w.tags | join: " " | append: " " | append: w.focus | append: " " | append: w.label | append: " " | append: w.proof | append: " " | append: w.award | append: " " | append: w.lane | jsonify }}}{% unless forloop.last %},{% endunless %}
+        {"t":{{ w.title | jsonify }},"u":{{ w.url | jsonify }},"h":{{ w.hidden | default: false | jsonify }},"y":{{ w.year | default: "" | jsonify }},"i":{{ w.img | default: "" | jsonify }},"k":{{ w.tags | join: " " | append: " " | append: w.focus | append: " " | append: w.label | append: " " | append: w.proof | append: " " | append: w.award | append: " " | append: w.lane | append: " " | append: w.role | append: " " | append: w.desc | jsonify }}}{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ];
       (function mergeWorks() {
@@ -7936,6 +8007,7 @@
         const base = q ? items : getRecentItems().concat(items);
         filtered = q ? search(q) : base;
         if (filtered.length === 0) {
+          input.removeAttribute("aria-activedescendant");
           list.innerHTML = '<div class="cmdk-empty">No match. Try a project, a topic like fintech or AR, or hit <kbd>R</kbd> for random.</div>';
           return;
         }
@@ -7943,11 +8015,11 @@
         let lastGroup = "";
         filtered.forEach((it, idx) => {
           if (it.group !== lastGroup) {
-            html += `<div class="cmdk-group-label">${it.group}</div>`;
+            html += `<div class="cmdk-group-label" role="presentation">${it.group}</div>`;
             lastGroup = it.group;
           }
-          html += `<div class="cmdk-item${idx === activeIndex ? " is-active" : ""}" data-idx="${idx}">
-            <span class="cmdk-item-icon">${it.kbd}</span>
+          html += `<div class="cmdk-item${idx === activeIndex ? " is-active" : ""}" id="cmdk-option-${idx}" role="option" aria-selected="${idx === activeIndex}" data-idx="${idx}">
+            <span class="cmdk-item-icon" aria-hidden="true">${it.kbd}</span>
             <span>${it.label}</span>
             ${it.img ? '<img class="cmdk-item-thumb" alt="" decoding="async" ' + (idx === activeIndex ? 'src="{{ site.baseurl }}' + it.img + '"' : 'data-src="{{ site.baseurl }}' + it.img + '"') + ">" : ""}
             ${it.external ? '<span class="cmdk-item-meta">↗</span>' : it.meta ? '<span class="cmdk-item-meta">' + it.meta + "</span>" : ""}
@@ -7964,17 +8036,23 @@
             navigate();
           });
         });
+        updateActive();
       }
       function updateActive() {
         list.querySelectorAll(".cmdk-item").forEach((el, i) => {
           el.classList.toggle("is-active", parseInt(el.dataset.idx, 10) === activeIndex);
+          el.setAttribute("aria-selected", String(parseInt(el.dataset.idx, 10) === activeIndex));
         });
         const active = list.querySelector(".cmdk-item.is-active");
         if (active) {
-          active.scrollIntoView({ block: "nearest" });
+          input.setAttribute("aria-activedescendant", active.id);
+          const itemBox = active.getBoundingClientRect();
+          const listBox = list.getBoundingClientRect();
+          if (itemBox.top < listBox.top) list.scrollTop += itemBox.top - listBox.top;
+          else if (itemBox.bottom > listBox.bottom) list.scrollTop += itemBox.bottom - listBox.bottom;
           const th = active.querySelector(".cmdk-item-thumb");
           if (th && !th.getAttribute("src")) th.src = th.dataset.src;
-        }
+        } else input.removeAttribute("aria-activedescendant");
       }
       function navigate() {
         const it = filtered[activeIndex];
@@ -8016,27 +8094,47 @@
         else window.location.href = "{{ site.baseurl }}" + it.url;
       }
       let lastFocused = null;
+      let inerted = [];
+      function containBackground() {
+        for (let node = root; node && node !== document.body; node = node.parentElement) {
+          for (const sibling of node.parentElement.children) {
+            if (sibling !== node && !sibling.inert && !["SCRIPT", "STYLE", "LINK"].includes(sibling.tagName)) {
+              sibling.inert = true;
+              inerted.push(sibling);
+            }
+          }
+        }
+      }
       function open() {
+        if (root.classList.contains("is-open")) return;
         // Remember what was focused so we can restore after close (a11y)
         lastFocused = document.activeElement;
         root.classList.add("is-open");
         root.setAttribute("aria-hidden", "false");
+        input.setAttribute("aria-expanded", "true");
+        containBackground();
         input.value = "";
         activeIndex = 0;
         render();
-        setTimeout(() => input.focus(), 30);
+        setTimeout(() => {
+          if (root.classList.contains("is-open")) input.focus({ preventScroll: true });
+        }, 30);
         if (hint) hint.style.display = "none";
       }
       function close() {
         root.classList.remove("is-open");
-        root.setAttribute("aria-hidden", "true");
+        input.setAttribute("aria-expanded", "false");
+        input.removeAttribute("aria-activedescendant");
+        inerted.forEach(element => { element.inert = false; });
+        inerted = [];
         // Restore focus to the element that opened the palette so keyboard
         // users don't get teleported back to <body>.
         if (lastFocused && typeof lastFocused.focus === "function") {
           try {
-            lastFocused.focus();
+            lastFocused.focus({ preventScroll: true });
           } catch (_) {}
         }
+        root.setAttribute("aria-hidden", "true");
       }
 
       window.addEventListener("keydown", (e) => {
@@ -8054,9 +8152,17 @@
           return;
         }
         if (!root.classList.contains("is-open")) return;
-        if (e.key === "Escape") {
+        if (e.key === "Tab") {
+          e.preventDefault();
+          const controls = Array.from(root.querySelectorAll("input, button, a[href]")).filter(element => !element.disabled && element.getClientRects().length);
+          const current = controls.indexOf(document.activeElement);
+          const next = (current + (e.shiftKey ? -1 : 1) + controls.length) % controls.length;
+          controls[next].focus();
+        } else if (e.key === "Escape") {
           e.preventDefault();
           close();
+        } else if (document.activeElement !== input) {
+          return;
         } else if (e.key === "ArrowDown") {
           e.preventDefault();
           activeIndex = Math.min(activeIndex + 1, filtered.length - 1);

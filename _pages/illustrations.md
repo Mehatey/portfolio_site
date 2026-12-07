@@ -1,14 +1,14 @@
 ---
 layout: project
 permalink: /illustrations/
-why: "For seven years the only rule was following what felt interesting at the time, so this is range, not a brand."
+why: "From 2018 to 2025, the only rule was following what felt interesting, so this is range, not a brand."
 project_title: Illustrations
 proj_num: "16"
 tagline: >
   A collection of illustrations built over the years, functioning more like a playground than a single project. Experiments across styles, themes, and mediums: visual diaries, abstract compositions, cultural graphics, conceptual storytelling. The only rule was following what felt interesting at the time.
 quick_read: >
-  An independent illustration practice developed over seven years that sharpened the visual range behind the product and spatial work. The full archive is here for anyone who wants to see the trail.
-cover_summary: "Seven years of independent illustration informing product and spatial work."
+  An independent illustration practice from 2018 to 2025 that sharpened the visual range behind the product and spatial work. The full archive is here for anyone who wants to see the trail.
+cover_summary: "Independent illustration, 2018 to 2025."
 category: Illustration · Visual Diary
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 50% 50%, #1a0d1a 0%, #0d050d 50%, #050105 100%)"
@@ -17,16 +17,16 @@ og_image: "assets/img/og/illustrations.jpg"
 refl_bg: "11.illu/refl_bg.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Illustrator and visual designer
   - label: Duration
     value: 2018-2025
   - label: Tools
     value: Illustrator · Photoshop · Procreate
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent visual practice
 highlights:
   - value: 2018-2025
-    label: seven-year visual archive
+    label: visual archive
   - value: "3"
     label: illustration tools in rotation
   - value: Solo
@@ -35,7 +35,7 @@ decisions:
   - title: "Followed interest, not briefs"
     short: "No fixed style made it easier to take risks."
     cost: "No single signature style to point to."
-    choice: "Followed interest rather than a brief across seven years, with no fixed style"
+    choice: "Followed interest rather than a brief from 2018 to 2025, with no fixed style"
     why: >
       Without a brief, it was easier to take risks, try things that contradicted each other, and move between structure and intuition without needing to justify the shift.
     tradeoff: >
@@ -88,10 +88,12 @@ next_project:
   }
 </style>
 
-<div class="cs-bleed">
-  <img width="1600" height="1071" src="{{ site.baseurl }}/11.illu/1.JPG" alt="Presenting an early illustrated panel at school" loading="eager" decoding="async" />
-</div>
+<div class="cs-section" id="letterform-decision"><h2 class="cs-section-label">A musical rule becomes a letterform</h2></div>
+<p class="cube-cap">Reminiscence builds a letterform from five bars of music and a circle for continuity. The rule creates a related set, at the cost of some conventional letter shapes.</p>
+<div class="cs-bleed" data-zoom><img width="1600" height="1113" src="{{ site.baseurl }}/11.illu/22.1.png" alt="Original Reminiscence construction: music bars and a circle" loading="lazy" decoding="async" /></div>
+<div class="cs-bleed" data-zoom><img width="1600" height="884" src="{{ site.baseurl }}/11.illu/22.2.webp" alt="Original letterform specimen produced by that construction" loading="lazy" decoding="async" /></div>
 
+<details class="case-layer" id="illustration-archive"><summary>Full archive, 2018 to 2025</summary>
 <!-- SECTION: MUSIC ILLUSTRATIONS -->
 <div class="cs-section">
   <h2 class="cs-section-label">Music</h2>
@@ -298,3 +300,4 @@ next_project:
 <div class="cs-bleed">
   <img width="1600" height="1130" src="{{ site.baseurl }}/11.illu/31.1.webp" alt="Packaging patterns, one per dish" loading="lazy" decoding="async" />
 </div>
+</details>

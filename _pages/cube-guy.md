@@ -122,6 +122,8 @@ next_project:
   .cs-grid--left-heavy { grid-template-columns: 3fr 2fr; }
 </style>
 
+<nav class="case-chapter-links" aria-label="Cube project chapters"><a href="#cube-film">Film</a><a href="#cube-play">Play</a><a href="#cube-build">Build</a></nav>
+<details class="case-layer" id="cube-sketches"><summary>Character sketches and early studies</summary>
 <!-- 0 -->
 <div class="cs-bleed">
   <img width="1800" height="562" class="breathe" src="{{ site.baseurl }}/2.cube/conception/0.webp" alt="The cube guy in six colours, beside a portrait" style="object-fit: contain" loading="lazy" decoding="async" />
@@ -192,7 +194,8 @@ next_project:
   </figure>
 </div>
 
-<div class="cs-section">
+</details>
+<div class="cs-section" id="cube-film">
   <h2 class="cs-section-label">Film</h2>
 </div>
 
@@ -209,6 +212,7 @@ next_project:
   </div>
 </div>
 
+<details class="case-layer"><summary>Film storyboards and production sequence</summary>
 <!-- TEXT: home planet -->
 <p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>An alien square. Lives on a planet of two-dimensional beings. Flat, contained, known.</em></p>
 
@@ -367,7 +371,8 @@ next_project:
 </div>
 
 <!-- SECTION: 2D GAME -->
-<div class="cs-section">
+</details>
+<div class="cs-section" id="cube-play">
   <h2 class="cs-section-label">2D Game</h2>
 </div>
 
@@ -386,6 +391,7 @@ next_project:
   </div>
 </div>
 
+<details class="case-layer"><summary>Gameplay, level studies and the boss encounter</summary>
 <!-- TEXT: opening gameplay -->
 <p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>The game in motion. The world the character walks through.</em></p>
 
@@ -507,7 +513,8 @@ next_project:
 </div>
 
 <!-- SECTION: 3D GAME -->
-<div class="cs-section">
+</details>
+<div class="cs-section" id="cube-build">
   <h2 class="cs-section-label">3D Game</h2>
 </div>
 
@@ -526,6 +533,7 @@ next_project:
   </div>
 </div>
 
+<details class="case-layer"><summary>3D production studies and walkthroughs</summary>
 <!-- TEXT: character goes 3D -->
 <p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>The flat drawings given volume, weight and shadow for the first time.</em></p>
 
@@ -636,6 +644,7 @@ next_project:
 </div>
 
 <!-- 3D GAME LINK -->
+</details>
 <div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
   <a href="https://www.youtube.com/watch?v=2q1UYA1BzR0" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch Walkthrough<span class="xarrow" aria-hidden="true"></span></a>
 </div>

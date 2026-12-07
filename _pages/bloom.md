@@ -32,7 +32,7 @@ highlights:
     label: spatial AI experience
 quick_read: >
   Designed and built a Vision Pro thesis experience where a spatial AI tree uses gaze, voice, and deliberate pacing to make attention the interface.
-cover_summary: A Vision Pro tree responds to gaze, voice, and drawings. Attention is the interface.
+cover_summary: "A Vision Pro tree responds to gaze, voice and drawings."
 reflection: >
   Building for Vision Pro meant testing the tree's distance, scale and voice inside the room. Those choices had to be evaluated in space rather than on a flat canvas.
 
@@ -222,13 +222,13 @@ next_project:
   </div>
   <div class="bl-story-open-copy">
     <h2>Who are you, to you?</h2>
-    <p>Bloom turns that question into a Vision Pro room: an AI inhabited bodhi tree, a slow voice, and a drawing space where the visitor answers in 3D instead of typing into a box.</p>
+    <p>Bodhi turns that question into a Vision Pro room: an AI inhabited bodhi tree, a slow voice, and a drawing space where the visitor answers in 3D instead of typing into a box. The original poster retains the Bloom title.</p>
   </div>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>The first encounter is not a menu. A tree appears, and begins talking.</em></p>
 <div class="cs-bleed" style="position: relative;">
-  <video width="1440" height="810" id="tree-vid" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/tree-mobile.jpg" width="1440" height="810" id="tree-vid" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/15.bloom-vp/tree-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
     <source data-src="{{ site.baseurl }}/15.bloom-vp/tree.mp4" type="video/mp4" />
   </video>
@@ -242,7 +242,7 @@ next_project:
      asking a recruiter to infer it from multiple adjacent clips. -->
 <p class="cube-cap cube-cap--above"><em>Inside Vision Pro: the tree, the voice, the room, the marks you leave.</em></p>
 <div class="cs-bleed bl-focus-video">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" type="video/mp4" />
   </video>
 </div>
@@ -259,7 +259,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>It answers your gaze, not your tap. Look at a branch and it stills.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/15.bloom-vp/gaze.mp4" type="video/mp4" />
   </video>
 </div>
@@ -271,7 +271,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>The answer is not only spoken. You can draw it, in the room.</em></p>
 <div class="cs-bleed bl-focus-video">
-  <video width="1280" height="720" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
+  <video poster="{{ site.baseurl }}/15.bloom-vp/posters/wall-objects-assemble.jpg" width="1280" height="720" autoplay muted loop playsinline preload="none" style="width: 100%; display: block;">
     <source data-src="{{ site.baseurl }}/15.bloom-vp/wall-objects-assemble.mp4" type="video/mp4" />
   </video>
 </div>
@@ -311,12 +311,12 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>People sitting with it. The screen mirrored what the headset saw, so the room could watch too.</em></p>
 <div class="cs-grid grid-compact cs-stack">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/15.bloom-vp/posters/exhibit-room.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/15.bloom-vp/exhibit-room.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="640" height="360" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/15.bloom-vp/posters/watching.jpg" width="640" height="360" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/15.bloom-vp/watching.mp4" type="video/mp4" />
     </video>
   </div>

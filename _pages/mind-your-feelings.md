@@ -124,7 +124,7 @@ next_project:
 <!-- HERO -->
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1096" height="1004" autoplay muted loop playsinline preload="auto">
+    <video poster="{{ site.baseurl }}/6.mindu/posters/0.1.jpg" width="1096" height="1004" autoplay muted loop playsinline preload="auto">
       <source data-src="{{ site.baseurl }}/6.mindu/0.1.mp4" type="video/mp4" />
     </video>
   </div>
@@ -138,7 +138,7 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/6.mindu/posters/2.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/6.mindu/2.1.mp4" type="video/mp4" />
   </video>
 </div>
@@ -157,16 +157,16 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Walkthrough of the kiosk.</em></p>
 <div class="cs-bleed">
-  <video width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Walkthrough of the Mind Your Feelings kiosk"><source data-src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" type="video/mp4" /></video>
+  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk1.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Walkthrough of the Mind Your Feelings kiosk"><source data-src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" type="video/mp4" /></video>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>The color of the emotion you draw is sent to the brain, which lights up in that color.</em></p>
 <div class="cs-bleed">
-  <video width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Color of the drawn emotion sent to the brain"><source data-src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" type="video/mp4" /></video>
+  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk2.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Color of the drawn emotion sent to the brain"><source data-src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" type="video/mp4" /></video>
 </div>
 
 <div class="cs-bleed">
-  <video width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Mind Your Feelings kiosk in use"><source data-src="{{ site.baseurl }}/6.mindu/kiosk3.mp4" type="video/mp4" /></video>
+  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk3.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Mind Your Feelings kiosk in use"><source data-src="{{ site.baseurl }}/6.mindu/kiosk3.mp4" type="video/mp4" /></video>
 </div>
 
 <div class="cs-section">

@@ -6,7 +6,7 @@ project_title: AI Self
 proj_num: "02"
 tagline: A research arc in three phases. First, experiments asking what AI actually perceives, and what that reveals about the gap between pattern and meaning. Second, a design concept for an AI that lives alongside you in mixed reality. Third, a VR world where an AI wakes up inside everything it has ever learned about humanity.
 quick_read: "Ran a three-part research arc across AI, AR and VR, probing what machines actually perceive and designing an intelligence that lives alongside you rather than answers to you."
-cover_summary: "AI, AR, and VR experiments on what machines notice and how intelligence might live beside us."
+cover_summary: "Machine-perception experiments, an untested AR companion concept and a rough VR prototype."
 category: AI · AR · VR
 year: 2024-2025
 hero_bg: "radial-gradient(ellipse at 30% 60%, #0a0f28 0%, #050810 50%, #010105 100%)"
@@ -15,13 +15,13 @@ hero_image: "2.ai-self/cover.jpg"
 og_image: "assets/img/og/ai-self.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Research, design and prototyping
   - label: Year
     value: 2024-2025
   - label: Tools
     value: Unity · ARKit · Figma · Google Cloud Vision
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent research and concepts
 highlights:
   - value: "3"
     label: research arcs
@@ -79,9 +79,11 @@ next_project:
 </style>
 
 <!-- HERO -->
+<details class="case-layer"><summary>Context: changes in generated imagery</summary>
 <div class="cs-bleed-full">
   <img width="1800" height="1012" src="{{ site.baseurl }}/2.ai-self/1.webp" alt="Will Smith eating spaghetti, generated in 2023 and again in 2024" loading="lazy" decoding="async" />
 </div>
+</details>
 
 <!-- SECTION: AI PERCEPTION -->
 <div class="cs-section">
@@ -89,41 +91,43 @@ next_project:
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Google Cloud Vision run against my own photographs. My first experiment with machine perception.</em></p>
-<div class="cs-bleed">
+<p class="cube-cap cube-cap--above">Recognition is the first experiment, not proof of understanding. Chaise remains an untested companion concept; the VR work is an exploratory prototype.</p>
+<div class="cs-bleed" id="perception-proof" data-zoom>
   <img width="1800" height="894" src="{{ site.baseurl }}/2.ai-self/2.webp" alt="Vision model output: objects, labels and faces scored against a photograph" loading="lazy" decoding="async" />
 </div>
+<p class="cube-cap">The family photograph is labeled People 99%, Happiness 99% and Skin 98%. Those recognition scores leave its personal meaning unanswered. <a href="{{ site.baseurl }}/2.ai-self/2.webp">Inspect the original recognition output</a>.</p>
 
 <p class="cube-cap cube-cap--above"><em>A simple system to feed images through a model and watch what it decides is worth naming.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="742" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/3.jpg" width="1440" height="742" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/3.mp4" type="video/mp4" />
   </video>
 </div>
 
 <!-- 4 standalone -->
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/4.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/4.mp4" type="video/mp4" />
   </video>
 </div>
 
 <!-- 5 standalone -->
 <div class="cs-bleed">
-  <video width="1440" height="742" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/5.jpg" width="1440" height="742" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/5.mp4" type="video/mp4" />
   </video>
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>I asked the model about grief, loneliness, fear. It answered each with the cadence of weather.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/7.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/7.mp4" type="video/mp4" />
   </video>
 </div>
 
 <p class="cube-cap cube-cap--above"><em>The flip side. What if the coldness was solved? What if AI could help someone change?</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="764" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/8.jpg" width="1440" height="764" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/8.mp4" type="video/mp4" />
   </video>
 </div>
@@ -145,7 +149,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>AR walkthrough. Idea conception, not a live build.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/14.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/14.1.mp4" type="video/mp4" />
   </video>
 </div>
@@ -162,7 +166,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>I asked Claude if it dreams. This is that conversation.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/16.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/16.1.mp4" type="video/mp4" />
   </video>
 </div>
@@ -172,14 +176,14 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/18.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/18.mp4" type="video/mp4" />
   </video>
 </div>
 
 <p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>AI arrives. Not as a tool, as a presence trying to understand what it inherited.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/19-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/19.mp4" type="video/mp4" />
   </video>
 </div>
@@ -187,12 +191,12 @@ next_project:
 <!-- 20.1 + 20.2 grid -->
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/2.ai-self/posters/20.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/2.ai-self/20.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/2.ai-self/posters/20.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/2.ai-self/20.2.mp4" type="video/mp4" />
     </video>
   </div>
@@ -215,7 +219,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Eva. The AI that wakes up. This is her opening.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" id="ai-vid-23" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/23-poster.jpg" width="1440" height="810" id="ai-vid-23" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/23.mp4" type="video/mp4" />
   </video>
   <button class="cover-audio-btn muted" id="ai-btn-23" aria-label="Toggle audio">
@@ -225,7 +229,7 @@ next_project:
 </div>
 
 <div class="cs-bleed-full" data-audio>
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/posters/24.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/24.mp4" type="video/mp4" />
   </video>
 </div>
@@ -233,19 +237,19 @@ next_project:
 <!-- 25.1 + 25.2 grid -->
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/2.ai-self/25.1-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/2.ai-self/25.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video poster="{{ site.baseurl }}/2.ai-self/posters/25.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
       <source data-src="{{ site.baseurl }}/2.ai-self/25.2.mp4" type="video/mp4" />
     </video>
   </div>
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video poster="{{ site.baseurl }}/2.ai-self/26-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.ai-self/26.mp4" type="video/mp4" />
   </video>
 </div>

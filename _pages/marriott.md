@@ -6,7 +6,7 @@ why: "A front desk associate has no time to hunt across screens mid shift, so th
 project_title: Marriott
 proj_num: "09"
 tagline: >
-  Marriott staff ran daily hotel operations across a scatter of disconnected tools. Working with Deloitte Digital, I designed SPOG, a Single Pane of Glass, an end to end employee application that unifies operations across every Marriott Bonvoy property. One place for a front desk associate to see the day at a glance, arrivals and departures, room occupancy, open cases and events, and to run loyalty enrolment, reservations and requests without ever leaving the screen.
+  Marriott staff ran daily hotel operations across a scatter of disconnected tools. Working with Deloitte Digital, I designed SPOG, a Single Pane of Glass employee application, with 9,000+ properties in scope. One place for a front desk associate to see the day at a glance, arrivals and departures, room occupancy, open cases and events, and to run loyalty enrolment, reservations and requests without leaving the screen.
 category: Enterprise UX · Design Systems
 year: 2023
 hero_bg: "radial-gradient(ellipse at 50% 30%, #1c1a17 0%, #100e0c 50%, #050403 100%)"
@@ -30,11 +30,9 @@ highlights:
     label: properties in scope
   - value: "1 pane"
     label: for the whole shift
-  - value: "17%"
-    label: lift in employee usage and customer satisfaction
 quick_read: >
-  I designed SPOG, a single pane of glass employee application that unified daily operations, reservations and loyalty enrolment across 9,000+ Marriott properties. The shipped system increased employee usage and customer satisfaction by 17%.
-cover_summary: One staff dashboard across 9,000+ Marriott properties, with a 17% lift in employee usage and customer satisfaction.
+  I designed SPOG, a single pane of glass employee application for daily operations, reservations and loyalty enrolment, with 9,000+ Marriott properties in scope.
+cover_summary: "One staff dashboard, with 9,000+ Marriott properties in scope."
 reflection: >
   The hardest trade was colour. Warm neutrals and one gold let an alert feel like an alert, but they give up quick colour coding, so shape, weight and position have to carry the meaning.
 decisions:
@@ -119,8 +117,6 @@ next_project:
 <div class="cs-section">
   <h2 class="cs-section-label">Outcome</h2>
 </div>
-
-<p class="cube-cap cube-cap--above">Employee usage and customer satisfaction rose 17%.</p>
 
 <p class="cube-cap cube-cap--above">The same system scales from a tablet at the desk to a browser in the back office.</p>
 

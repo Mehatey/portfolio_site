@@ -17,13 +17,13 @@ hero_image: "4.mandala/cover.jpg"
 og_image: "assets/img/og/mandalas.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Interaction design and development
   - label: Year
     value: 2025
   - label: Tools
     value: TouchDesigner · MediaPipe · MadMapper
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent thesis installation
 highlights:
   - value: One question
     label: who are you?
@@ -677,12 +677,10 @@ next_project:
   <h2 class="cs-section-label">The final experience</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>A visitor enters a dark room, sits, and meets one question: who are you?</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/4.mandala/posters/final-walking.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/4.mandala/final-walking.mp4" type="video/mp4" />
-  </video>
-</div>
+<p class="cube-cap cube-cap--above"><em>Laptop testing and the studio installation are shown separately. The laptop test shows the mandala; projection and reflective surfaces give it a spatial setting.</em></p>
+<div class="cs-bleed" data-zoom><img width="506" height="278" src="{{ site.baseurl }}/4.mandala/p1.png" alt="Original laptop test: a participant wearing a sensor watches the blue mandala" loading="lazy" decoding="async" style="width:min(100%,506px)!important;max-width:506px!important;height:auto;" /></div>
+<p class="cube-cap"><a href="#bloom-testing">See the installation and testing evidence</a></p>
+<div class="cs-grid" id="bloom-studio-proof"><div class="cs-grid-item ai-contain"><img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="Original studio installation: the sensor rig, lamps and projected mandala" loading="lazy" decoding="async" /></div><div class="cs-grid-item ai-contain"><img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="The same installation lit red, with its central question visible" loading="lazy" decoding="async" /></div></div>
 
 <div class="cs-grid">
   <div class="cs-grid-item" style="position: relative">
@@ -737,7 +735,7 @@ next_project:
   <h2 class="cs-section-label">Testing the room</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>The EEG readings showed that darkness, fewer people and quieter sound produced the strongest sessions.</em></p>
+<p class="cube-cap cube-cap--above"><em>EEG channels were explored alongside observation. These recordings are process evidence, not a validated measure of calm or a controlled comparison.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
     <video poster="{{ site.baseurl }}/4.mandala/posters/brainbit.jpg" width="1440" height="814" autoplay muted loop playsinline preload="none">

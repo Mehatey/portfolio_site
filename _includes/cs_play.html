@@ -1,13 +1,16 @@
 {% comment %} Decisions, playable. Each tab drives the real prototype (same origin iframe) into the state where that decision can be seen and tried.
 Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps, frame size, readiness) before including this. Params: id, src, title.
-{% endcomment %}
+{% endcomment %} {% assign focus_count = page.play_primary_count | default: page.play_decisions.size %}
 <div class="op" data-oplay id="{{ include.id }}-decisions" data-src="{{ site.baseurl }}{{ include.src }}">
   <div class="op__tabs" role="tablist" aria-label="Design decisions">
-    {% for d in page.play_decisions %}
+    {% for d in page.play_decisions limit:focus_count %}
     <button
       type="button"
       role="tab"
       class="op__tab"
+      id="{{ include.id }}-tab-{{ forloop.index0 }}"
+      aria-controls="{{ include.id }}-panel"
+      tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
       aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
       data-i="{{ forloop.index0 }}"
     >
@@ -15,16 +18,16 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     </button>
     {% endfor %}
   </div>
-  {% for d in page.play_decisions %}
+  {% for d in page.play_decisions limit:focus_count %}
   <p class="op__copy op__short" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>{{ d.short }}</p>
   {% endfor %}
-  <div class="op__stage">
-    <iframe title="{{ include.title }}" loading="lazy"></iframe>
+  <div class="op__stage" id="{{ include.id }}-panel" role="tabpanel" aria-labelledby="{{ include.id }}-tab-0">
+    <iframe title="{{ include.title }}" loading="lazy" tabindex="-1"></iframe>
     <i class="op__spot" aria-hidden="true"></i>
     <span class="op__status" aria-live="polite"></span>
   </div>
   <div class="op__acts"></div>
-  {% for d in page.play_decisions %}
+  {% for d in page.play_decisions limit:focus_count %}
   <details class="op__copy op__more" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
     <summary>Why, and the trade-off</summary>
     <p>{{ d.why }}</p>
@@ -45,6 +48,7 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
   }
   .op__tab,
   .op__acts button {
+    min-height: 44px;
     font-family: var(--font-head, "Figtree", sans-serif);
     font-size: 14px;
     color: var(--ink);
@@ -203,7 +207,10 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     var started = false;
     var ready = false;
     var clockTimer = 0;
+    var sectionVisible = false;
+    var watchedRead = null;
     var token = 0;
+    var motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 
     function win() {
       return frame.contentWindow;
@@ -352,7 +359,7 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
           var want = n.scrollTop + el.getBoundingClientRect().top - n.getBoundingClientRect().top - n.clientHeight / 2;
           var to = Math.max(0, Math.min(n.scrollHeight - n.clientHeight, want));
           var by = to - n.scrollTop;
-          n.scrollTo({ top: to, behavior: "smooth" });
+          n.scrollTo({ top: to, behavior: motionPreference.matches ? "auto" : "smooth" });
           return by;
         }
       }
@@ -370,9 +377,14 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
 
     /* A step may report something live, such as a clock. */
     function watch(read) {
+      watchedRead = read;
+      syncWatch();
+    }
+    function syncWatch() {
       clearInterval(clockTimer);
+      if (!watchedRead || !sectionVisible || document.hidden) return;
       clockTimer = setInterval(function () {
-        if (ready) status.textContent = run(read) || "";
+        if (ready) status.textContent = run(watchedRead) || "";
       }, 500);
     }
 
@@ -380,6 +392,7 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
       var step = STEPS[current];
       status.textContent = "";
       clearInterval(clockTimer);
+      watchedRead = null;
       if (step.start) run(step.start);
       if (step.watch) watch(step.watch);
       if (step.cam) look(step.cam, 900);
@@ -452,9 +465,11 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
       current = i;
       tabs.forEach(function (t, n) {
         t.setAttribute("aria-selected", String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
       });
+      stage.setAttribute("aria-labelledby", tabs[i].id);
       var row = tabs[i].parentNode;
-      row.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft - 16, behavior: "smooth" });
+      row.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft - 16, behavior: motionPreference.matches ? "auto" : "smooth" });
       copies.forEach(function (c) {
         c.hidden = Number(c.dataset.i) !== i;
       });
@@ -465,6 +480,19 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () {
         select(i);
+      });
+      t.addEventListener("keydown", function (event) {
+        var next;
+        if (event.key === "ArrowRight") next = (i + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (i + tabs.length - 1) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs.forEach(function (tab, index) {
+          tab.tabIndex = index === next ? 0 : -1;
+        });
+        tabs[next].focus();
       });
     });
     /* The column settles after the page grid applies, so size again whenever the width really changes. */
@@ -480,13 +508,15 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     /* The product is only fetched as the section comes near. */
     var io = new IntersectionObserver(
       function (entries) {
-        if (!entries[0].isIntersecting) return;
-        io.disconnect();
+        sectionVisible = entries[0].isIntersecting;
+        syncWatch();
+        if (!sectionVisible || started) return;
         started = true;
         load();
       },
       { rootMargin: "200px 0px" }
     );
     io.observe(root);
+    document.addEventListener("visibilitychange", syncWatch);
   })();
 </script>

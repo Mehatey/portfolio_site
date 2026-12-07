@@ -2393,11 +2393,17 @@
           </span>
         </p>
         <p class="contact-where">New York · Open to remote, hybrid, or relocating</p>
+        <p
+          id="contact-copy-status"
+          role="status"
+          aria-atomic="true"
+          style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
+        ></p>
       </div>
 
       <div class="c-corner c-corner--tr">
         <nav class="contact-links" aria-label="Elsewhere">
-          <a class="contact-links__lead" href="{{ site.baseurl }}/assets/Siddharth_Mehta_Resume.pdf" target="_blank" rel="noopener noreferrer"
+          <a class="contact-links__lead" href="{{ site.baseurl }}/resume/" target="_blank" rel="noopener noreferrer"
             >Résumé<span class="xarrow" aria-hidden="true"></span
           ></a>
           <a href="https://www.linkedin.com/in/siddharth-mehta-35560916b/" target="_blank" rel="noopener noreferrer"
@@ -2426,6 +2432,7 @@
         id="contact-desk"
         tabindex="0"
         role="button"
+        aria-pressed="false"
         data-cube="Everything on this table has been thrown away at least twice."
         aria-label="Reveal Sid’s desk"
       >
@@ -2542,6 +2549,7 @@
 
         desk.addEventListener("click", () => {
           desk.classList.toggle("is-real");
+          desk.setAttribute("aria-pressed", String(desk.classList.contains("is-real")));
           if (hint) hint.classList.add("is-retired");
         });
         shell.addEventListener("pointermove", (event) => {
@@ -2605,6 +2613,8 @@
           const label = btn.textContent;
           let reset = 0;
           btn.addEventListener("click", async () => {
+            const status = document.getElementById("contact-copy-status");
+            status.textContent = "";
             const value = btn.getAttribute("data-copy") || "";
             let ok = false;
             try {
@@ -2625,6 +2635,8 @@
               }
             }
             btn.textContent = ok ? "Copied" : "Select it";
+            const kind = btn.getAttribute("data-copy").includes("@") ? "Email address" : "Phone number";
+            status.textContent = ok ? kind + " copied to clipboard." : "Copy failed. Select the " + kind.toLowerCase() + " to copy it manually.";
             btn.classList.toggle("is-done", ok);
             if (ok && btn.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
               // A ring leaves the button and a small pop confirms it, so the
@@ -2646,9 +2658,11 @@
           });
         });
         desk.addEventListener("keydown", (event) => {
+          if (event.repeat) return;
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             desk.classList.toggle("is-real");
+            desk.setAttribute("aria-pressed", String(desk.classList.contains("is-real")));
           }
         });
 
@@ -2780,6 +2794,7 @@
         }
 
         function start(e) {
+          if (document.hidden) return;
           if (e && e.pointerType === "touch") return;
           melting = true;
           held = performance.now();
@@ -2823,6 +2838,21 @@
         });
         desk.addEventListener("keyup", stop);
         desk.addEventListener("blur", stop);
+        function resetMelt() {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          melting = false;
+          cur = 0;
+          disp.setAttribute("scale", "0");
+          desk.classList.remove("is-melting");
+        }
+        document.addEventListener("visibilitychange", function () {
+          if (document.hidden) resetMelt();
+        });
+        window.addEventListener("blur", resetMelt);
+        new IntersectionObserver(function (entries) {
+          if (!entries[0].isIntersecting) resetMelt();
+        }).observe(desk);
       })();
     </script>
     <script>

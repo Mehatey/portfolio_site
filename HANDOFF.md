@@ -1,5 +1,412 @@
 # Sid Mehta — Portfolio Handoff & Working Guide
 
+## Active release list, 6 December 2026
+
+### Authorized release baseline + local layout options,6December2026
+
+Latest human instruction authorizes commit/push, native right navigation, compact footer, preservation of the phone for Play, and2–3media-first Obin options while away. It supersedes earlier pause/local-only instructions for this bounded work; user draft/editor files remain uncommitted and untouched by release packaging.
+
+Native approved dock is now `_includes/edge_dock.html` + `assets/css/edge-dock.css` + `assets/js/edge-dock.js`, selected by nav_mode:edge in sharedstudio_nav. Native route anchors, desktopright/phonebottom, no iframe wrapper, no invented reading percentages, no runner/cursor-following textbubble. Demand-driven settledRAF, reduced/hidden behavior and no-JS CSSfallback. Root caught detachedbuttonjump from :active overridingposition transform; translatedplacement now separate from pressscale.12actualroute/width/theme checks pass, includingDPR2desktop; phoneSettings/theme testedafterfix.
+
+Home/Works captions share `work_card_caption.html`: Doto800/22px projectname +Figtree400/15px descriptor only. All proof/client/role/tag/status rows removed fromcaptionDOM. Enterprise name shortened. Title ink explicitlyfull-strength inboth themes followingphone review. No copying an unapproved Obin template onto othercases.
+
+Mainfooter now one compact email+Résumé/GitHub row, matchingpagegrid andnative dockclearance. Fulloriginal archived withSHA underoutput/footer-preservation-20261206. Its original1189linephone component preserved inplay_phone_footer andincluded exactlyonce byPlay, absentHome. Actualphone canvas/library captureverified; imageprovenance retained.
+
+Localdiskfull blockednormalwhole-sitecopy. Onlyunused re-downloadablePlaywrightbrowser runtimes were removed; originals/assets/drafts untouched. InterruptedgeneratedRevisionbundle restoredexactly. `bin/build-portfolio-preview.rb` rendersactualJekyllpages andcopiesonlynewruntimeassets, retainingunrelatedstatics; optionalURLargumentsboundtinychecks. Actualfullproductionbuild remains forGitHubActionsafterpush, not claimedpassedlocally. Newlayoutoptions remain `output/obin-layout-options/` proposals, outside releasebaseline. Source manifest explicitlyexcludesall3rejectedperspectivecovers, Cubeexperiments/deletions andlocaleditor/drafts.
+
+
+### Current priority: recovered dock + editable Obin master,6December2026
+
+User rejected the covers and current text/opening/alignment, then chose Obin as a master page to edit directly before any site-wide propagation. Replacement-motion work deferred. Actual nav found in Claude terminal history, not absent: `ai-prototypes/dock/{index.html,dock.css,dock.js}`, local/untracked/unpushed wrapper; preview `/ai-prototypes/dock/?p=/obin/`. Agreed left/right grid `_includes/cs_system.html` tracked2e2adb11, stickyfacts d48caa210. Evidence/user approvals/historical proofs: `output/nav-recovery-20261206/recovery.md` and sanitized terminal JSON. Earlier checkout-search conclusion missed this candidate.
+
+Bounded ownership: root integrates/builds/browser-verifies and owns project layout; brand agent owns only isolated `output/layout-lab/**` + `bin/layout-lab-server.cjs`; creative agent temporarily owns only cursor trail idle-scheduling in `_includes/cursor_fluid.html`, preserving root's removed tooltip markup. No concurrent writes to a path. Product agent recovery reports read-only.
+
+Root removed top `.line-walker` include, removed cursor `#cur-action` label markup and removed duplicate case40mote fullscreen particle canvas. Physical cursor design preserved. Trail idle/hidden scheduling fix and editable local Obin lab in progress; verify before claiming done. No global pixel-font or new guessed navigation replacement applied.
+
+### User rejected all three perspective covers,6December2026
+
+Supersedes every earlier positive motion grade/acceptance for Fairview, Marriott and Enterprise in this file. All3newperspective films rejected by user: excessive skew, idle zoom, no meaningful cursor/product state progression. A/A− grades withdrawn; technical checks and still inspection did not establish motion quality. Root removed all3hero_motion entries and Works motion references, restored original static cover.webp paths (Enterprise temporarily uses original Marriott cover). Bad recipes/exports retained as rejected evidence only, not surfaced. Existing in-page product interactions, copy improvements and Play remain intact. New motion must be one source-honest action-led proposal in excluded output, reviewed as real-time encoded playback including loop before any integration/propagation. No publication.
+
+
+### Current bounded ownership, motion + Play, 6 December 2026
+
+Root owns motion source/media, case-copy/title edits and integration. Codex product agent completed only `play/index.html` for the bounded first-paint theme and direct Atlas entry correction. Root has resumed sole integration ownership, including browser-verified keyboard history and transition fixes. No other site paths, global navigation or Orbit promotion delegated. This temporary explicit split supersedes root-only website writing for that one path; one writer per path remains mandatory. Claude's production lane remains source/output-only.
+
+### Play curated Atlas preview, 6 December 2026
+
+Dot's next bounded request completed on Play only. Root sole implementation owner; brand/source reviewer and independent product runtime reviewer read/review only. No Work rewrites, staging, commit or deployment.
+
+- [x] Lead tile now offers Flowers, Landscapes and Portraits as a **Curated preview**. Native44px keyboard/touch buttons reveal one original artwork with exact title, artist/date and its Met record. Try full experiment and Watch remain above fold. Full model/search behavior unchanged. No new dependency, iframe, model request or continuous render loop.
+- [x] Originals located in the existing sibling `latent-atlas/public/data/thumbs/`. Matched by **objectID**, not portfolio atlas cell order, against that source project's own metadata. Objects436293/435877/459082 independently verified against Met API `isPublicDomain:true` and correct titles/artists/tags; original bytes/hashes, metadata and derivative provenance under `output/playwright/play-curated-preview-20261206/`. Resized full artworks preserve aspect ratios, no redraw/crop. All3localWebPs built byte-identically.
+- [x] Default artwork7,194B loads on arrival; other two only on selection. All three18,472B total. Added HTML6,332B raw/1,394B gzip; about8.6KB added on initial arrival including default art. No full atlas texture, embeddings or model requested by preview. Scope52release assets now includes3preview images; all local/built hashes match,47untracked including3ignored olderMP4s still block publication gate by design.
+- [x] Real keyboard Tab/Enter/Space, touch choices, complete artwork attribution and stable result height passed8cold390/1440 ×light/dark ×normal/reduced states. Try→Atlas gate→Back preserves chosen subject via history state and restores Try focus. Only default art requested before first selection; no model/permission requests or JS errors. Saved before/after screenshots include both widths and motion preferences. Prior8state matrix remains under `after/health.json`.
+- [x] Independent visual/copy/source-honesty **A**. Independent runtime **A**: fresh390light/reduced +1440dark/normal, real input, delayed-image race protection, matching image bytes/records, history return and390no-JS static original/focus path. Reviewer browser closed. Reports `independent-visual-review.md`, `independent-runtime-review.md`, own-script/JSON/phoneproof in the same folder. Desktop reviewer observed functional steps and used root desktop image for visual proof; report explicitly attributes that screenshot.
+- [x] Controlled before/after local paint lab:3fresh contexts per build,390×844/light/normal,4×CPU,40mslatency,1.6MB/sdown/0.75MB/sup. Median FCP596→608ms, LCP780→760ms, after CLS0.0079. No meaningful first-paint slowdown observed in this small local sample; not field metrics or Lighthouse. Initial0.0268CLS from late control-row appearance reduced by reserving that row before initialization; no-JS hides it with head noscript CSS. Final390normal/1440reduced selection and390no-JS check pass after this CSS-only change. Evidence `paint-and-payload.json`, `final-layout-check.json`; early measurement retained as `paint-before-layout-fix.json`.
+- [x] Explicit existing limitation: normal-motion shared UI sound warmup downloads tracked click/shimmer WAVs totaling595,172B. It predates this batch; source may create/reuse an AudioContext for decoding during idle. No claim of zero WebAudio across the whole journey or of playback audibility testing. No model/camera/microphone permission requests observed. Shared audio left intact within this Play-only scope.
+
+### Perspective motion, copy and Play integration, 6 December 2026
+
+This is the current bounded batch. It supersedes older “no replacement motion accepted” and “no editable Fairview source accessible” notes below; those remain history. All edits local, no commit, push or deployment.
+
+- [x] Actual signed-in Figma export of Fairview Be Seen Today,1440×2480 original frame exported2× to `assets/img/fairview/source/be-seen-today-2x.png` (2880×4960). Exact provenance in `output/case-study-production/perspective-motion/figma-source.json`. Three native card crops preserve original UI. Source wait/cost values explicitly labeled historical design content.
+- [x] New60fps1800×1350 perspective covers installed at existing Fairview/Marriott/Enterprise cover paths. Fairview6.8s original comparison → eVisits lift/closeup → full comparison hold. Marriott6.9s original Arrivals/Departures push/hold/return. Enterprise6.9s Fairview → Marriott → Yum, clean opaque editorial cuts. No white fades or overlapping UI. These are coded editorial composites, not new recordings of product interaction or After Effects project files. Recipes `bin/motion/{fairview-perspective.html,enterprise-perspective.html,render-perspective.cjs}`. Actual encoded final hashes/crops in `output/case-study-production/perspective-motion/final-provenance.json`; prior covers backed up under its `previous-covers/`.
+- [x] User cannot find Marriott editable files. Best existing1600×910 capture retained, core crop excludes demo identity. Original softness acknowledged; no fabricated sharper UI. No further source lookup blocks this batch.
+- [x] Fairview adds keyboard-selectable original eVisits/Virtual/Urgent card viewer, using existing evidence-player runtime. Three44px choices, exact source pixels, static no-JS fallback. Smaller Fairview title only:34desktop/30phone. Eight concise `cover_summary` cuts: Fairview, Collectio, Ledger, Obin, Illustrations, Alpha, Shot, Bloom. Index descriptions also clarify concept boundaries and remove stale Cube year count.
+- [x] Enterprise already owns the featured Works entry; Marriott and Fairview remain hidden on index and retain full linked case pages. No long-page merge or URL removal.
+- [x] Right-only global navigation not located in checkout/branches/reflog/named Claude output. Local and actual published Works still render horizontal `.studio-nav`. HEAD equals remote main4fb46ef; commit subject saying not pushed is stale. Current local changes not published. Evidence `output/playwright/per-project-20261206/reviews/nav-discovery.md`, actual local/public nav screenshot/computed rectangles under perspective-release.
+- [x] Product agent completed bounded `play/index.html` theme-ground/ink first-paint correction plus direct Latent Atlas lead. Try experiment and Watch recording above fold, actual1500Metworks, explicit~300MBdesktophint. Landing adds no model/video/iframe load. Root added keyboard Back-focus restoration limited to matching history return and native focus preservation. Orbit remains unpromoted.
+- [x] Native Play→Atlas navigation exposed destination opt-out error. Atlas now opts into cross-document transition with reduced-motion opt-out; shared boundary handles skipped animation readiness without global error suppression. No model loading behavior changed.
+- [x] Independent actual encoded-movie frame review: Fairview A, Marriott A− and Enterprise A−. Enterprise earlier B+ white-flash blocker fixed and eight cut/loop samples verified. Source-resolution limitation prevents claiming every new movie A+. Play independent visual/copy A across8rendered states. Reports under perspective-motion/final-motion-review.md and play-release/independent-visual-review.md. These grades are separate from historical20case scorecard.
+- [x] Final running-site verification passes44checks:24cover states (3cases ×2widths ×2themes ×2motion preferences),14copy openings,2local/public nav inspections,4Works Enterprise views. Movies advance decoded frames and pause offscreen; reduced motion loads no movie; all3Fairview card choices retain keyboard focus and44px targets. Play passes8cold states (390/1440 ×light/dark ×normal/reduced), plus existing Orbit→Grid keyboard return. Delayed-image RAF samples confirm matching ink/ground before assets arrive. Try/Watch actions end at442phone/452desktop, above fold; Try→Atlas→Back restores keyboard focus, no model/permission requests or JS errors. Creative tech↔Camera roll keyboard navigation retains theme. Watch recording HTTP200/video content type. Actual model execution/complete native media-player controls remain outside scope. Evidence scripts `bin/perspective-release-qa.cjs`, `bin/play-release-qa.cjs`; health, screenshots, final build hashes in their perspective-release/play-release output folders.
+- [ ] Publication preparation remains open: release-critical49asset local/built existence and hashes match, but44untracked including3ignored MP4s must be deliberately included before any eventual publication. Preserve unrelated dirty tree. Six PDF paths retain unresolved17% metric definition; supplied resumes remain byte-identical. No automatic PDF claim edit or publication.
+
+### Individual project release scorecard, 6 December 2026
+
+This extends the existing checklist. Twenty distinct case/index routes, not one long portfolio page. Current letters below reflect independent final desktop/phone, light/dark visual review after fixes. Reduced-motion checks and independent exception closure are complete within the documented scope. Earlier baseline B/B+ grades remain in source reports. A− minimum requested per project, A/A+ target. A− requires readable project/role/problem/first proof within first1.5phone viewports, a consequential decision understandable/reachable in about15s, keyboard/focus for relevant controls, an equivalent static/reduced story, and no overflow/broken required media/false outcome. A+ additionally needs a memorable independently verified proof moment and an honest outcome/prototype boundary with no high-priority QA findings. No letter changes by declaration.
+
+| Project | Current visual grade | Strongest evidence | One remaining limitation | Next edit / follow-up | Local preview | Verification status |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mool | A | Keyboard guided original screens reach ₹5,000 monthly/due7th | No independently measured user study | No required UI edit; future user validation | [Preview](http://127.0.0.1:4174/mool/) | Independently graded;4normal+2reduced states pass |
+| Collectio | A+ | Verified uncertainty→hold→human correction and attribution | AI feature remains later prototype work | Preserve explicit simulation/deployment boundary | [Preview](http://127.0.0.1:4174/collectio/) | Independently graded;4normal+2reduced states pass |
+| Enterprise UX | A | Three original enterprise decisions; correct final Fairview board | Outcome sources/periods not independently audited | Obtain precise report provenance for stronger outcome | [Preview](http://127.0.0.1:4174/enterprise-ux/) | Independently graded;4normal+2reduced states pass |
+| Marriott | A | Actual responsive dashboard, ownership and9,000+ scope | Six PDF paths retain disputed17% wording | Resolve PDF source metric before publication | [Preview](http://127.0.0.1:4174/marriott/) | Independently graded;4normal+2reduced states pass |
+| Fairview | A | Firstscreen keyboard entry to original urgent/routine proof, both branches visible | Deloitte measures author attributed, report period unavailable | Keep attribution; obtain exact source for A+ | [Preview](http://127.0.0.1:4174/m-health-fairview/) | Independently graded;4normal+2reduced states pass |
+| Obin | A | Keyboard risk order moves lien first; cover/movie39→35 | Native source proposal has10px labels/truncation | Separate source typography proposal before new export | [Preview](http://127.0.0.1:4174/obin/) | Independently graded;4normal+2reduced states pass |
+| Ledger | A | Actual keyboard scoring action shows Craft1/4 | Concept evaluation not validated hiring outcome | No required portfolio edit; test with reviewers | [Preview](http://127.0.0.1:4174/ledger/) | Independently graded;4normal+2reduced states pass |
+| Naavo | A+ | Measured original construction→mark→packaging with keyboard choice | No independent market outcome documented | No required local change | [Preview](http://127.0.0.1:4174/naavo/) | Independently graded;4normal+2reduced states pass |
+| Aananda | A | Same interwoven motif/wordmark across uncropped book/cards | Concept applications, no rollout evidence asserted | No required local change | [Preview](http://127.0.0.1:4174/aananda/) | Independently graded;4normal+2reduced states pass |
+| Broken and Beautiful | A | Original response/interview first; keyboard/audio state and archives | Participation count author reported | No required UI edit; verify count for stronger outcome | [Preview](http://127.0.0.1:4174/b-plus-b/) | Independently graded;4normal+2reduced states pass |
+| Alpha Stockathon | A | Exact question choices→wrong-answer consequence, readable text | Three-day Figma concept, no learning study | No required UI edit; retain honest boundary | [Preview](http://127.0.0.1:4174/alpha-stockathon/) | Independently graded;4normal+2reduced states pass |
+| Shot on iPhone | A | Exact readable phone crop; keyboard opens full original | QR destination/sample content remains concept | No required UI edit; real live URL only when available | [Preview](http://127.0.0.1:4174/shot-on-iphone/) | Independently graded;4normal+2reduced states pass |
+| Illustrations | A | Original letterform construction/specimen first, archive retained | Archive is practice, no product outcome implied | No required local change | [Preview](http://127.0.0.1:4174/illustrations/) | Independently graded;4normal+2reduced states pass |
+| Encoded | A | Original capture/localize/gallery evidence, selectable by keyboard | Visitor reach author confirmed, external source not audited | Preserve2,000+ AR activations attribution; source if available | [Preview](http://127.0.0.1:4174/encoded/) | Independently graded;4normal+2reduced states pass |
+| Bodhi | A | Actual headset scene + clear original Bloom/Bodhi relationship | Portfolio footage, no live visionOS device verification | No required local change; physical device remains unverified | [Preview](http://127.0.0.1:4174/bloom/) | Independently graded;4normal+2reduced states pass |
+| Mandalas | A | Native-size actual laptop test + original studio rig | EEG exploration, no validated calm/clinical outcome | No required local change; retain exploratory wording | [Preview](http://127.0.0.1:4174/mandalas/) | Independently graded;4normal+2reduced states pass |
+| Mind Your Feelings | A | Actual kiosk/physical brain and recording, poster fallback | No independent latency/count measurement | No required local change; validate interaction on hardware later | [Preview](http://127.0.0.1:4174/mind-your-feelings/) | Independently graded;4normal+2reduced states pass |
+| AI Self | A | Actual recognition example + readable concrete takeaway | Untested AR companion and rough VR remain exploratory | No required portfolio edit; avoid implying validation | [Preview](http://127.0.0.1:4174/ai-self/) | Independently graded;4normal+2reduced states pass |
+| Cube of Creations | A | Film/Play/Build jumps with original footage and archive disclosures | Actual game deployment not deeply tested in this review | No required local change; separate game QA if requested | [Preview](http://127.0.0.1:4174/cube-guy/) | Independently graded;4normal+2reduced states pass |
+| AI Experiments | A | Readable authored scope + actual recording/runnable entry links | 19demo/internal routes had initial checks, no deep app grades | No required index edit; app-specific GPU/privacy review separate | [Preview](http://127.0.0.1:4174/ai-prototypes/) | Independently graded;4normal+2reduced states pass |
+
+Evidence: `output/playwright/per-project-20261206/` contains local and published route inventories, baseline40light screenshots/states and independent `reviews/{product,brand,creative}.*`. `final/health.json` and current opening/proof captures add route-specific keyboard/actions, media decode, two themes and390/1440. Final normal80 and reduced40 states pass,0reported page errors/overflow. Independent reports are `reviews/{product,brand,creative}-final.md`; final poster-specific regrade is recorded below. Published HEAD requests returned200 for all20routes; route availability is distinct from Works listing. Public production differs from local and has not been updated.
+
+Dot independent audit, attributed coverage:54local routes (53index+404); read/scroll all20case/index and public utility/gallery;390×844 initial/deep; Works Product keyboard/focus passed. Nineteen AI demo/internal reference routes had route/initial-render checks only, not deep grades. `/og/` fixed1200 utility excluded from visitor overflow. Existing reference prototype title mojibake is release hygiene, no deleting redirects or archives. Dot observed Cube≈33viewports/51video DOM, Illustrations22/46images, B+B/AI Self≈20, `/siddharth/`≈30. DOM count is not download count. First finished proof and native chapter/archive layers address recruitment depth while preserving originals.
+
+- [x] Fairview original08 still pair integrated before research; Enterprise final06 board replaces rejected flow under urgency-first caption.
+- [x] Obin/Ledger lead with two decisions; remaining reasoning native disclosure.
+- [x] Concept/ownership and unsupported claims corrected in weaker cases, original assets preserved.
+- [x] Cube chapter jumps and layered archives added; Works retains individual cases, all-work one-scroll link removed.
+- [x] Final80normal-motion state matrix and40reduced phone states, both themes.
+- [x] Independent final20-route grades:18A,2A+; scoped to portfolio-page evidence.
+- [x] Claude actual source recipe + Codex native390preview delivered; export gate correctly withheld, no synthetic replacement UI.
+- [ ] Release packaging, PDF claim discrepancy and real-device/AT gates remain separate.
+
+### Case-study production queue
+
+One shared queue, no duplicate board or taste file. `AGENTS.md` and `CLAUDE.md` already point to `SID_DESIGN_CONTEXT.md` and this HANDOFF. Codex is the sole website integrator and writer of `_pages/**`, `_includes/**`, `_layouts/**`, `_data/**`, shared `assets/css/**`/`assets/js/**`, site media destinations and Git release assets. Claude Code is source/motion producer, initially read-only on site code. One writer per path per batch. No duplicate checkout while disk is tight; an explicit isolated branch/worktree may be considered after inventory. No staging, commit, push, publish or deployment.
+
+Dedicated producer lane: `output/case-study-production/`, excluded from Jekyll by `_config.yml`. Claude may eventually place only inventories, shot lists, editable motion recipes, posters and accepted media drafts there. Site-source or final-media paths are read-only for Claude. Current actual Claude Code invocation is narrower: only Read/Glob/Grep tools, authenticated subscription, no shell/edit/write tools; Codex captures its stdout into the lane. Do not call this finished media production.
+
+| Case / owner | Exact allowed write paths | Source reference and status | Creative intent / proposed export and proof | Latest result or blocker | Next move |
+| --- | --- | --- | --- | --- | --- |
+| Enterprise / Codex | `_pages/enterprise-ux.md`, `_layouts/project.html`, shared search/caption/Home/Contact files only for active audited batch | Existing exported original UI and `assets/img/enterprise/cover-motion.*`; editable recipe `bin/motion/enterprise.html` | Coherent desktop brief + uncropped art, readable captions and keyboard search; verify390/1440 both themes and reduced motion | COMPLETE: independent visual acceptance A, search viewport and integrity checks pass. No publication approval | Codex reviews Fairview inventory next, with current composition preserved |
+| Fairview source + motion / Claude Code | Only `output/case-study-production/fairview/**` after read-only inventory acceptance; current invocation writes nothing itself | `assets/img/fairview/**` existing exports;06/08 boards1500×844, no confirmed editable original accessible | Motion proposal remains conditional on raw source. Selected fallback is original08 annotation headings + screen-context still pair, with06 proving the urgency split | Claude inventory accepted for research. Codex read-only comparison selects still pair; independent390 light/dark readability pass. No replacement video accepted | Claude keeps export work paused until raw provenance/resolution gate; Codex has next move on chosen static evidence |
+| Fairview integration / Codex | `_pages/m-health-fairview.md`, `assets/img/fairview/**`; shared integration only if required and separately owned | Chosen existing export `assets/img/fairview/08-getcare-fixed.webp`, supported by06; originals and current cover preserved | Static urgent/routine evidence pair, original heading pixels and screen bands, no operational data or distorted geometry | INTEGRATED: exact original08 heading/screen crops in `_includes/fairview_branch_pair.html`, first in case body; research native disclosure. Full boards and existing cover retained | Fresh390/1440 light/dark checks pass heading width and disclosure keyboard; independent reviewer A, final stable-build matrix pending |
+| Obin / Ledger decision demo / Claude then Codex | Producer only `output/case-study-production/obin-ledger/**`; Codex alone owns `16.obin/**`, `17.ledger/**`, affected case pages | Existing prototype and captured screens; original app/capture provenance to inventory before export | Short consequential decision demo, preserving current working interaction and actual outcomes | ACTUAL Claude source audit/recipe complete: `output/case-study-production/obin-ledger/claude-obin-recipe.{md,json}`. Codex native390 five-state capture and actual bank decision assertions pass. Independent source proposal reviewed, export withheld: filenames10px below12px recipe; third action clips. No video or site integration accepted | Producer next: source-typography/action-fit proposal before any export. Preserve original captures; do not redraw product or claim shipped analyst results. Wrong cover29/26 changed to actual39/35 by Codex, rebuilt |
+| Encoded capture-to-gallery / Claude then Codex | Producer only `output/case-study-production/encoded/**`; Codex alone owns `1.met/**`, `_pages/encoded.md` and final site asset destinations | Existing original recordings/exported evidence; raw spatial source must be confirmed before any new3D work | Show actual capture→localize→gallery relationship, no fabricated VPS or generic3D | Queued after Obin/Ledger; current evidence explorer stays | Claude inventories original sequence; Codex accepts one proposal |
+
+Passing Mool, Collectio and Naavo focal interactions remain intact. No effect-per-page quota, unnecessary cover replacement or Adobe dependency. Confirm Adobe installation and editable source before proposing an Adobe-specific recipe. Preserve originals and provide honest source/preview evidence. Dot's Fairview input is `output/case-study-production/fairview/dot-source-audit.md`; Claude's separate machine response is `claude-inventory-response.json`, status must be updated from actual completion rather than assumed.
+
+Actual Claude Code CLI2.1.336 completed successfully using read-only tools, with no API-key service or Adobe dependency. Report saved to `output/case-study-production/fairview/claude-source-inventory.md` and raw JSON retained. Its statement that JSON was empty reflects the file while the process was still writing; response is complete now. Producer inspected exported stills and first GIF frame, not videos; Dot's timed video findings remain separately attributed. Producer report is a proposal, not authority for new permissions or proof that a source is delivered/final. Its Figma-connection setup suggestion is unverified. No replacement motion is accepted; Codex's selected static fallback is documented below.
+
+Fairview source decision,6December: no local `.fig`/`.sketch`/`.xd` source found in project search. Figma capability search confirmed plugin not installed; attempted existing Chrome Figma tab access returned browser unavailable. Editable source access therefore remains unconfirmed in this session, not proof the original is absent. Install Figma to enable later source inspection; current still-pair route does not depend on it.
+
+Chosen pair clips `08-getcare-fixed.webp` in original pixel coordinates `[x,y,w,h]`: urgent heading `[103,69,420,30]`, urgent screen band `[136,246,465,105]`; routine heading `[888,69,420,30]`, routine screen band `[921,252,448,110]`. At390px/24px side margins, both heading strips display342px wide, uniform scale0.8143; screen bands scale0.7355/0.7634. Desktop never scales above1. Original annotation headings read “Get Care Today” and “Schedule Your Care”; captions explicitly distinguish board annotations from application page headers. Secondary screen copy is context, not promised readable detail. No app pixels recreated, dimensional stretching, banner, location, wait-time or chat data included. Source06 retains supporting urgency rationale; no misleading routine evidence taken from07-choose.
+
+Independent visual reviewer passed390light/dark heading readability and honest source distinction. Four-state preview metadata and source hash are in `still-pair/preview-evidence.json`. This was a read-only source decision: only excluded producer-lane previews and this queue changed. No large export, case-page integration, source-image edit, stage or deployment. Dot's07-choose audit remains urgent-branch evidence only;17-asset and PDF credibility gates unchanged.
+
+### Fairview entry follow-up from Dot, 6 December 2026
+
+Dot independently confirmed Collectio and Naavo proof supports their A+ grades, and Fairview's original branch pair is legible with research folded. Its bounded next request: connect the specialty-picker opening to the urgency-first decision, preferably a still/jump rather than a new render. Codex chose an opt-in native opening link, `Today or later: compare care paths`, before project facts, pointing to the existing original still pair and decision heading. Cover/movie/artwork unchanged. Shared template exposes this only when `case_entry` exists; Fairview alone opts in. No other project redesign.
+
+Before evidence at390×844 and1440×844, light normal/reduced: `output/playwright/fairview-entry-20261206/before/`. Original proof heading is875px below initial phone viewport top (manual scroll775px to frame it),752px on desktop (manual652px). Entry verified visible at642–687px in the first390×844viewport,44px hit target and visible focus. Final4light states390/1440normal/reduced pass: nativeTab→Enter transfers hash and focus to `#urgency-first`, both original branch headings and captions fit below navigation. Measured256–258ms to settled proof capture, including250ms settle wait; not a measured human reading time. Final `after/health.json` has HTML hashes, source/crop geometry and exact scroll positions859pxphone/648pxdesktop. Initial, focus and proof frames retained for every state; `phone-entry-proof.png` combines original phone screenshots at native size. Additional390/1440light/dark regressions and both phone reduced states pass with0errors/overflow. First harness timeout was not a dead link: actual hash/focus transferred, but global64px scroll padding plus88px local margin parked heading at152.5px vs harness150px threshold. Reduced local margin to24px so total clearance is88px, preserving native navigation. No custom smooth-scroll handler introduced.
+
+No new media export, source résumé edits, staging or deployment. Claude native390storyboard still withheld for labels/action fit. Asset/PDF release gates stay open. Independent product reviewer accepted the bounded change and retained A: clearer access to existing proof earns no automatic new proof/grade. Report: `output/playwright/fairview-entry-20261206/review.md`. No further source edit justified in this bounded scope. Earlier broad80/40 matrices predate this optional entry; affected Fairview paths alone were rechecked, preserving existing coverage limits.
+
+### Final review evidence and remaining release gates, 6 December 2026
+
+Obin's existing authored Works cover was separately re-exported by Codex after factual correction,60fps/10seconds/535,994bytes. Source and built MP4 SHA256 `1ba381154b5433fadc33062983ffa04594e2859f909d0be0f5f4c285fa0d6c6b`; original29→26film retained only in excluded producer audit output. Corrected39→35outcome frame and full1fps contact sheet independently inspected. This maintenance export is distinct from the withheld new native390storyboard proposal.
+
+
+Three independent read-only reviewers regraded all20projects. Current visual grades: Naavo A+, Collectio A+, other18 A. This is scoped portfolio-page review, not certification of every external prototype, source metric or device. Normal matrix80states covers20routes×390/1440×light/dark, actual Mool/Collectio/Obin/Ledger consequences and relevant native controls, decoded media/offscreen checks. Reduced40phone states cover both themes, readable static evidence and passive video behavior; they do not claim new reduced-mode completion of every task. Final poster batch passed targeted affected-route checks. Normal80HTML hashes match current build; reduced hashes are also reconciled after footer-timestamp changes.
+
+Latest asset gate:45named files,40untracked,3ignored MP4s; all45present in built output, all comparable hashes match. This supersedes earlier17-file packaging scope, extended to Obin's corrected existing cover and reviewed cases' static video fallbacks. No staging/commit/push/deploy. Source résumé PDFs unchanged; six public PDF paths still retain unresolved17% definition discrepancies. Whole-release A+ approval remains withheld.
+
+Performance: fresh Chrome DevTools MCP local lab,390×844, Fast4G,4×CPU, cold-cache reload. Home LCP785ms/CLS0, Works587ms/0, Enterprise611ms/0. INP unmeasured, no CrUX data. These are representative initial-load samples, not54route performance traces or a Lighthouse score. Summary and tool findings: `output/playwright/per-project-20261206/performance-summary.json`, `perf-works.txt`, `perf-enterprise.txt`. Tool could not save raw trace to project path because its configured workspace roots rejected that path; trace results were returned normally and summaries preserved. Current metric definitions checked against [Google Web Vitals](https://web.dev/articles/vitals) and [Chrome performance documentation](https://developer.chrome.com/docs/devtools/performance). Hosting compression/cache and physical-device/AT checks remain outside this local run.
+
+Last reduced-motion findings: Bodhi eager identity poster's black capture was a paint-timing artifact, rechecked via liveChrome with successful1280px decode,opacity1/filter none and visible original artwork in dark mode. Capture now awaits decoded images and two animation frames. AI Self, MYF and Bodhi paused body video boxes now use exact existing poster files or actual original footage at1second, not synthetic stills; source mapping in `poster-sources.json`. Final targeted reduced captures show real original posters and visible Bodhi art; independent creative reviewer closed the prior exceptions after inspecting all six fresh affected captures.
+
+### Source producer result, 6 December 2026
+
+Claude Code actually completed a source-only Obin audit and editable7.6second recipe via authenticated CLI. Codex captured original native390×844 prototype states, no replacement markup or UI redraw, under `output/case-study-production/obin-ledger/native390/`; `preview.html` shows five frames and `evidence.json` records real source labels, figures and resolved bank decision. Actual outcome assertion:39→35months and memo$380,000→$421,300. This is illustrative prototype data.
+
+Independent product reviewer accepts usefulness of number→two sources→human choice→memo consequence storyboard. Export acceptance is WITHHELD: source filenames measure10px below recipe12px; tabs truncate; third action text clips under keycap. No video assembled, no poster integrated into site, no delivered-motion claim. Existing cover caption29→26 contradicted working prototype39→35; Codex corrected its source to39→35. Production source lane remains excluded by Jekyll.
+
+Dot outgoing coordination attempted with supplied source ID but tool returned `thread not found`; ChatGPT history inventory exposed no chats. Prior incoming Dot findings remain attributed and incorporated above, no claim Dot saw latest edits. Independent Codex reviewers continue current verification.
+
+### A-grade visual and recruiter batch, 6 December 2026
+
+Sid explicitly requested A or A+ and authorized further work. Two independent lanes evaluated concrete defects rather than moving a letter grade by declaration. Codex alone implemented; original client artwork and supplied PDFs unchanged.
+
+- [x] Home identity now native readable H1 text at DOM-ready, without word splitting/hidden spans or parent opacity entrance. Scene and secondary movement remain authored; primary actions stay immediate. Updated cutout alt text to describe visible subject instead of invisible location.
+- [x] Enterprise desktop opening uses opt-in `opening_layout: split`, shared12-column tokens and existing contained artwork beside title/premise/facts. No new max-width token, no global case layout overhaul. At390, original cover→brief order remains. Desktop cover grows from552px to650px without cropping, while ownership/title fit the same opening.
+- [x] Case captions now stay fully readable while making a4px/180ms whole-line rise. Removed caption blur/opacity word staggering; reduced motion stays static. Other nonessential text movement retained.
+- [x] Search uses combobox/listbox/option roles, active-descendant and selected state, native text editing,44px close control, contained Tab sequence, inert background, Escape/close focus restoration. Reopening and delayed focus guarded. Selected result scrolls only result list; fixed actual blank/clipped dialog regression before acceptance. Roles and descriptions are indexed so Deloitte/client searches reach Enterprise.
+- [x] Contact desk toggle exposes `aria-pressed` for pointer and keyboard state.
+- [x] Fresh Chrome390/1440 light/dark checks pass native heading accessible name and effective opacity1, visible modal bounds, real keyboard search→Enterprise, contained uncropped cover, caption readability, Product filter, three résumé links and desk state. Reduced-motion cover remains source-deferred/paused and captions readable. Zero page errors/overflow in measured contexts. Local HTTP packaging smoke passes, production build exits0, formatting/diff checks pass.
+
+**Independent final visual/recruiter grade: A.** Integrity lane accepts changed scope with no remaining P0/P1 in measured paths. This supersedes prior B+ for those paths. A+ and whole-release approval are not established: six PDF claim discrepancies,17untracked release assets/three ignored MP4s, manual AT/physical-device and fresh performance coverage remain separate open gates. Do not raise factual-certainty or packaging grades based on visual acceptance.
+
+Evidence: `output/playwright/grade-a-20261206/before/` and `after/`, final `health.json`, `identity.json`, `reduced.json`, bounded `integrity.md`/detector output. Reproduce with `bin/grade-a-qa.cjs`. Earlier after/search images that were blank/clipped have been replaced by verified final images; source defect and fix recorded here, not suppressed. Original broader detector warnings remain contextual/unverified rather than blanket AA approval. No stage, commit, push or deploy.
+
+Questions skipped: Sid authorized implementation; existing taste brief resolved design direction, and no missing preference blocked this batch. Pending PDF/source decisions remain explicitly separate rather than inferred as permission.
+
+### P1 Marriott credibility follow-up, 6 December 2026
+
+Bounded website suppression passed independent copy review. Website copy defined17% as employee usage and customer satisfaction; supplied résumé PDFs define it as inventory accuracy. Sid confirmed a Deloitte origin, but no report, metric definition, baseline or measurement period resolves that discrepancy. Do not substitute one definition for the other or restore percentage until documented. This checkpoint supersedes earlier acceptance of the attributed17% website wording.
+
+- [x] Suppressed ambiguous17% from Marriott highlights, quick read, opening summary and outcome caption in `_pages/marriott.md`; retained9,000+properties in scope and actual product/ownership narrative.
+- [x] `_data/works.yml` Marriott proof now only `9,000+ properties in scope`. All pages' embedded search consume this source. `_data/cv.yml` no longer asserts17% and qualifies property count as scope.
+- [x] Production build passed. Fresh390/1440 browser checks of Home, Works, Enterprise and Marriott found no visible17%; each embedded Marriott search object retains scope wording without percentage. Actual command-palette17% query returns no match. Standalone Marriott remains intentionally hidden from index; do not conflate missing standalone search result with suppression failure.
+- [x] Three supplied PDFs rendered/read and compared byte-for-byte with original files in `Desktop/Projects/vision pro/`. Before/after SHA256 matches, built copies match. Legacy copies also remain unchanged. No PDF edited or replaced in this pass.
+- [ ] P1 PDF credibility remains open: all six public paths below retain17% claims. Preserve supplied source PDFs; any correction/re-export requires Sid's review. No claim of complete credibility or A+ release.
+
+| PDF path | Existing claim, not independently verified |
+| --- | --- |
+| `assets/resumes/Siddharth_Mehta_Resume_Product_Design.pdf` | Inventory accuracy improved by17% |
+| `assets/resumes/Siddharth_Mehta_Resume_Visual_Brand_Design.pdf` | Inventory accuracy improved by17% |
+| `assets/resumes/Siddharth_Mehta_Resume_Creative_Technology_XR.pdf` | Inventory accuracy improved by17% |
+| `assets/Siddharth_Mehta_Resume.pdf` | Identical Product Design copy, inventory accuracy17% |
+| `assets/resume.pdf` | Identical Product Design copy, inventory accuracy17% |
+| `assets/rendercv/rendercv_output/Siddharth_Mehta_CV.pdf` | Employee usage/customer satisfaction17%, also contradicts supplied variants |
+
+Proposed replacement for Sid to review, not applied to any PDF:
+
+> Partnered with product managers, engineers and clients to design scalable enterprise UX/UI for hospitality and food service, with 9,000+ Marriott properties in scope.
+
+For the generated CV, proposed replacement for the 17% highlight is simply `Designed enterprise tools for hospitality and food service, with 9,000+ Marriott properties in scope.` Revise/export only after approval or restore a documented metric with its precise definition and period. Retain original PDFs as source evidence.
+
+Evidence: `output/playwright/live-release-20261206-r2/marriott-credibility/` contains `browser.json` with eight route/width states and HTML hashes, proof/search screenshots, extracted text, PDF renders, `pdf-before.json`, `pdf-after.json`, and `additional-pdf-flags.json`. New reproduction script: `bin/marriott-credibility-qa.cjs`. Source formatting and diff checks pass. `asset-manifest.json` still exits1 with17untracked assets/three ignored MP4s. No source résumé edits, staging, commit, push or deployment. Public production site has not been updated by this local fix.
+
+### Higher finish bar: immediate recruiter actions, 6 December 2026
+
+Continued existing manifest/smoke task, not a fresh redesign. Strongest residual fixed only: Home work/résumé actions previously hidden through the first second by child AND parent entrance animations. Removed those CTA entrance declarations; intro, status, scene and hover/focus motion retained. Earlier3.5s CTA observations below describe the previous build and are superseded. This changes the action timing specifically in response to the raised instantly-usable criterion.
+
+Production build exit0, formatting/diff checks pass. Fresh installed Chrome evidence covers390/1440 × light/dark × normal/reduced motion, eight states, sampled atDOM-ready/1s/3.5s. Effective opacity through every action ancestor is1, center hit test passes, targets46pxphone/44pxdesktop and controls fit first viewport. Real keyboard Enter reaches selected work and opens résumé chooser with threePDFlinks in all eight states; Product keyboard filter passes four normal-motion states, with settled image-under-nav screenshots. No page errors. First test correctly caught remaining parent fade; a later harness popup race was fixed by waiting for actual résumé URL, not treated as a product failure.
+
+| Recruiter-path criterion | Grade/status | Evidence and limit |
+| --- | --- | --- |
+| Rapid identity | A− | Role sentence readable by1s, reduced motion immediate. Normal first screenshot still lacks intro, P2 observed; no second scope expansion. |
+| Instantly usable actions | A | Immediate effective opacity/hit testing and native keyboard destinations, all eight states. |
+| Legible filters/navigation | A− | Product keyboard activation and fresh settled header-over-image at both widths/themes pass. |
+| Accurate proof/ownership | A− | Confirmed source wording/attribution consistent; Fairview independently sourced. Deloitte reports/timeframes/definitions still not independently verified. |
+| Keyboard/reduced motion | A− | Scoped Chrome paths and normal/reduced action states pass. Full-site/manual AT/physical-device coverage still unverified. |
+| Clean-release packaging | BLOCKED |17required files present locally but untracked, three ignored MP4s. HTTP smoke passes locally; clean checkout not verified. |
+
+Independent specialist final grades remain visualB+, copyA−, motionA−. All accept immediate-action fix. A+ is not earned and release is not approved. No further design changes justified solely to inflate scores. Preserve Cube experiments outside release.
+
+Evidence: `output/playwright/live-release-20261206-r2/immediate-cta/health.json`,24timing screenshots, four Works screenshots, `identity.json`, `packaging-smoke.json`, `asset-manifest.json`. Current Home SHA256 `ae5125e3c32c76e98b820732ecb279034939e0de8aa6bd5acdee76d4036d5810`, built21:30:44UTC. Reproduction script `bin/immediate-cta-qa.cjs`. No staging, commit, push, deploy or ignore-rule changes.
+
+### Live release review, second pass, 6 December 2026
+
+User explicitly invoked the standing live review. One installed Chrome158 browser captured Home → Works → Enterprise UX → Résumés/Contact at390/1440, light/dark, first load and selected scrolled states. Three read-only specialist lanes reviewed fresh evidence, with root as sole implementation owner. Baseline20route/theme/viewport states had zero page errors/overflow; Works keyboard filter → Enterprise → Back preserved Product/hash and visible cards; Enterprise decoded frames advanced and paused offscreen; all12PDF checks returned200/application/pdf. Captures include screen recordings per theme/viewport under `output/playwright/live-release-20261206-r2/recordings/`. These are emulated phones, not physical devices.
+
+Final independent grades: visual UX B+ (baselineB), copy/credibility A− (baselineB+), motion/interaction A− (baselineB+). Bounded path passes after fixes, not whole-site release approval. No remaining P0/P1 in inspected UI path.
+
+Dot follow-up at16:17EST: independently reproduced final build at390px with Product filter settled, then scrolled Collectio beneath header. Both themes retain legible labels/backing. Old `light-390-works-product.png` timestamp16:06:03EST predates final Works build16:09:27EST; that frame documents the repaired transition defect, not current settled behavior. Fresh evidence: `dot-followup/{light,dark}-works-settled-image.png` and `health.json`. Cold dark Home sampled atDOMContentLoaded,1s,3.5s with both normal/reduced motion: normal CTA opacity0at0/1s,1at3.5s, matching authored1.7sdelay/800msentry; reduced-motion CTA opacity1immediately and throughout, both controls inside first screen. Missing CTA in old initial frame was transient, not missing markup or final visibility. No further UI change made. Initial normal-motion CTA delay remains an explicit observed tradeoff, not an immediate-visibility claim. Packaging gate unchanged, no stage/deploy.
+
+- [x] P1 Works filter transition: moving named card snapshots painted above the sibling nav scrim, making nav text unreadable over imagery. Assigned scrim its own transition name/group below nav and above cards. Existing tint, geometry and artwork preserved. Reviewer closed finding using actual mid-transition and held screenshots in both themes/sizes. Independent visual reviewer also accepted Dot follow-up captures, B+ unchanged; no current header blocker or permanently missing Home CTA reproduced.
+- [x] P1 linked Fairview factual correction: prose said100+ hospitals. Official [Fairview collaboration page](https://www.fairview.org/m-health-fairview) states10 hospitals/60clinics. Corrected caption and linked source, preserved artwork. Rendered caption verified.
+- [x] P2 copy consistency: both Home capability proof strings now say2,000+ Encoded AR users at The Met and9,000+ Marriott properties in scope; AI Experiments year matches2026. Home proof strings verified in browser DOM/source, not visually verified: screenshots named `home-proof` did not frame that section. Do not treat those screenshots as evidence of visible proof presentation.
+- [x] P2 Contact lifecycle: pre-fix synthetic hidden sample advanced melt callbacks8→27/600ms and scale0.02→1.03. New hidden/offscreen/blur reset cancels loop and clears distortion. Post-fix synthetic hidden callbacks9→9(light),11→11(dark), scale0. Offscreen observer verified in source, not separately measured on this page.
+- [x] P2 Contact keyboard/status: dedicated status announces copy success/failure while button retains specific accessible name. All four states report email copied. Repeated keydown no longer toggles desk artwork during hold. Actual screen-reader announcement not manually tested.
+- [x] Latent P2 static Home: does not load unused hero-motes effect. Agent found duplicate-frame scheduling inside dynamic effect, but current static stage is pointer-disabled; dynamic effect itself remains outside active release scope.
+- [x] Fresh production build exit0 after fixes; touched-file formatting and diff whitespace check passed. Four scoped fix-verification combinations passed. Reduced-motion Enterprise initial video source empty/paused, poster/ownership fully visible. No broad audit repeated after small fixes.
+- [x] Dot requested clean-asset gate. `node bin/release-asset-check.cjs` writes JSON to stdout and exits1 while critical local assets are absent from Git. Current manifest records11required motion/poster/PDF/runtime assets, all present in built output, all11not tracked, threeMP4ignored. Non-JS source/build hashes match; production JS bytes intentionally differ through minification. This is a bounded manifest, not full clean-checkout proof. Output: `output/playwright/live-release-20261206-r2/asset-manifest.json`.
+- [ ] P1 release packaging gate: deliberately include required new source/runtime/poster/resume files plus three exact ignored MP4s in a future authorized release, then verify clean checkout build. Current local build does not prove checkout completeness. No staging or ignore-rule changes made. Keep Cube experiments outside release.
+
+Evidence identity: baseline `identity.json` records HEAD4fb46ef283bb2da312cc99a9725662a045a02410, dirty paths and built HTML hashes; final `fixed/identity.json` records final HTML hashes/build timestamps. Scripts: `bin/live-release-review.cjs`, `bin/live-release-fixes-qa.cjs`. Measurements: baseline/fixed `health.json`, `fixed/reduced-and-copy.json`. Source detector output in `detector.json` remains advisory evidence: old unlocalized Works low-contrast pairing, tracking/padding, authored cream palette and existing pulse/glow findings. Liquid source prevented full linked Home CSS resolution. No suppressions added; full rendered contrast/AA conformance remains unverified.
+
+Remaining limitations: physical iPhone/Safari/Android, actual background-tab suspension, manual assistive technology, full-site keyboard paths and fresh performance/CWV measurement unverified in this pass. Deloitte source reports/timeframes still absent. Contact phone art faintness is nonblocking future polish. Dot's incoming release-gate note was incorporated; outgoing briefing again returned “thread not found”, so do not claim delivery. Preview literal http://127.0.0.1:4174/ . No stage, commit, push or deploy.
+
+### Release packaging checklist, 6 December 2026
+
+Documentation/preparation only. No staging, commit, push, deployment or ignore-rule edit authorized by this checkpoint. Visual grade remainsB+. Latest immediate-action checkpoint above supersedes earlier Home CTA timing; preserve remaining authored intro motion. Main preview remains literal `http://127.0.0.1:4174/`; port4173 belongs to other projects.
+
+The original11-file gate was insufficient for a clean Home: its `srcset` requests six additional480/900poster exports. Gate now covers17exact assets below. Every row must exist in the candidate commit and built output; non-JS bytes must match source. JS production minification intentionally changes bytes. Historical11-file reports above remain baseline evidence, superseded for release packaging by the current17-file gate.
+
+| Exact repository path | Intended treatment |
+| --- | --- |
+| `assets/img/enterprise/cover-motion.mp4` | Track; narrow MP4 exception |
+| `assets/img/marriott/cover-motion.mp4` | Track; narrow MP4 exception |
+| `assets/img/fairview/cover-motion.mp4` | Track; narrow MP4 exception |
+| `assets/img/enterprise/cover-motion.webp` | Track normally |
+| `assets/img/marriott/cover-motion.webp` | Track normally |
+| `assets/img/fairview/cover-motion.webp` | Track normally |
+| `assets/resumes/Siddharth_Mehta_Resume_Product_Design.pdf` | Track supplied bytes unchanged |
+| `assets/resumes/Siddharth_Mehta_Resume_Visual_Brand_Design.pdf` | Track supplied bytes unchanged |
+| `assets/resumes/Siddharth_Mehta_Resume_Creative_Technology_XR.pdf` | Track supplied bytes unchanged |
+| `assets/js/visible-timeline.js` | Track source normally |
+| `assets/js/project-evidence-player.js` | Track source normally |
+| `assets/img/enterprise/cover-motion-480.webp` | Track normally; Home responsive source |
+| `assets/img/enterprise/cover-motion-900.webp` | Track normally; Home responsive source |
+| `assets/img/marriott/cover-motion-480.webp` | Track normally; responsive export |
+| `assets/img/marriott/cover-motion-900.webp` | Track normally; responsive export |
+| `assets/img/fairview/cover-motion-480.webp` | Track normally; responsive export |
+| `assets/img/fairview/cover-motion-900.webp` | Track normally; responsive export |
+
+For a future authorized release, retain global `*.mp4` ignore. Either explicitly force-include only the three exact MP4 paths, or approve only these three root-relative `.gitignore` exceptions. Do not use a directory-wide MP4 whitelist. Neither option has been executed:
+
+```gitignore
+!/assets/img/enterprise/cover-motion.mp4
+!/assets/img/marriott/cover-motion.mp4
+!/assets/img/fairview/cover-motion.mp4
+```
+
+- [x] Exact assets and minimal exceptions identified. Gate includes responsive exports.
+- [x] Read-only HTTP smoke implemented in `bin/release-smoke.cjs`; current local preview passes Home work/resume links, three responsive Enterprise poster responses, Enterprise video/poster wiring and MP4 header, and exactly three chooser PDF links/200/types/PDF headers. This proves local packaging only, not clean checkout or playback.
+- [ ] Include the release's reviewed source dependencies in an eventual candidate commit, not just17binary/runtime assets. Review specific changes to `_layouts/{sid_home,works,project,contact}.html`, `_data/works.yml`, `_pages/{enterprise-ux,marriott,m-health-fairview,mool,collectio,naavo,encoded}.md`, `_pages/resume.html`, résumé-link changes, shared nav/media/lifecycle includes, `assets/css/sid-home.scss`, `_plugins/scoped-terser.rb`, `.gitattributes`, and new focal-interaction includes. Include exact required sources for those changes and both packaging scripts. This is a dependency review list, not authorization to stage whole files or a claim that every dirty hunk belongs in release.
+- [ ] Keep two Cube experiments and all `2.cube/3d/generated/` modifications/deletions, experiment outputs and unrelated project changes out of candidate. Shared Home/Cube files need hunk review: portfolio static-character integration belongs to this release, experimental story/renderer changes belong to their own chats. Never use bulk staging or blanket worktree reset.
+- [ ] After an explicitly approved candidate commit exists, verify a detached clean checkout with commands below. Candidate must not borrow `_site`, local media or untracked includes from current workspace.
+- [ ] In clean checkout, packaging gate exit0 and HTTP smoke pass; then browser check Home → Enterprise motion → Résumés, normal/reduced motion. Assert video advances in normal mode, remains poster initially with reduced motion, and all three links open intended PDFs. Record candidate SHA and evidence. Clean checkout build is not yet run.
+
+Future commands, recorded only. Set `candidate_commit` to the approved full SHA. These commands create a disposable detached worktree and install/build there; they do not publish. The current HEAD does not contain the release assets and will fail the gate. Run from repository root:
+
+```sh
+candidate_commit=REPLACE_WITH_APPROVED_COMMIT_SHA
+release_root=$(mktemp -d /tmp/portfolio-release-check.XXXXXX)
+printf '%s\n' "$release_root"
+git worktree add --detach "$release_root/checkout" "$candidate_commit"
+(
+  set -e
+  cd "$release_root/checkout"
+  bundle check
+  npm ci
+  JEKYLL_ENV=production bundle exec jekyll build --quiet
+  node bin/release-asset-check.cjs > "$release_root/asset-manifest.json"
+)
+```
+
+Use a shell with failure checking, or stop immediately on any nonzero result. Before HTTP smoke, stop only the existing portfolio preview in its owning terminal. Do not terminate port4173 or other projects. In a separate terminal, serve the clean checkout on the same literal preview address:
+
+```sh
+python3 -m http.server 4174 --bind 127.0.0.1 --directory "$release_root/checkout/_site"
+```
+
+Pass the printed absolute `release_root` path to the serving terminal, since shell variables are not shared across terminals. Back in the checkout terminal:
+
+```sh
+(
+  set -e
+  cd "$release_root/checkout"
+  QA_BASE=http://127.0.0.1:4174 node bin/release-smoke.cjs
+)
+```
+
+No worktree, install, new server or release command above was executed for this checkpoint. Current local smoke evidence: `output/playwright/live-release-20261206-r2/dot-followup/packaging-smoke.json`. Current gate report: `output/playwright/live-release-20261206-r2/dot-followup/asset-manifest-17.json`.
+
+### Current checkpoint: five focal-interaction priorities
+
+This checkpoint supersedes the older remaining-batch queue below. Root integrated three implementation lanes, then separate design-system/visual, copy/credibility and motion/interaction reviewers checked the resulting batch. No blocking source or scoped visual finding remains. This is bounded batch acceptance, not whole-site release approval.
+
+- [x] Pause actual prototype work offscreen: Ledger landing WebGL, Obin attention timer and guided-demo status polling now cooperate with visibility. Shared timeline has teardown for React unmounts. Guided decisions support Arrow/Home/End, Enter/Space and outer action controls. Runtime evidence: `output/playwright/prototype-lifecycle-20261206/after.json`. Ledger visible draws 83→169, offscreen 173→173, resumed to254, hidden256→256. Obin visible timer callbacks2→3, offscreen3→3, resumed4, hidden4→4. Parent status polling remains stopped when its demo is unwatched. Hidden-state measurements dispatch synthetic visibility events; not a physical background-tab test.
+- [x] Cube Guy and Works: original figure uses one opacity owner and theme-appropriate blending, including ink treatment on desktop light. Phone placement clears text. Featured work precedes filters in actual DOM order. Wrapped metadata has no orphan slash. Mool-first tooltip corrected to match current ordering.
+- [x] Mool: original account/investment/monthly screens form a guided banking walkthrough, with meaningful hotspot, Next/Back/Replay, keyboard focus and explicit no-connected-banking disclosure. Phone presents task, screen and controls before supporting explanation.
+- [x] Collectio: recorded confusion counts remain derived from source data. Illustrative uncertain item can stay held or accept an explicitly human material decision, with reset and consequence shown. No live AI inference or real dispatch claimed. Instruction now asks for an example choice, since no item photo is supplied.
+- [x] Naavo and Encoded: original recordings and boards support selectable evidence. Naavo offers mark assembly playback, keyboard scrubbing, construction and packaging. Encoded offers Capture/Localize/Experience. No verified vector assembly source or spatial mesh found, so neither fabricated geometry nor a live VPS claim was introduced. Shared player defers media until explicit action and pauses offscreen, hidden or on panel change.
+- [x] Persistent review workflow: canonical “Run a live portfolio release review” in `/Users/siddharthmehta/DESIGN_CONTEXT.md` section13, triggered by global and repository `AGENTS.md`. Broad “live visual QA” maps to it; narrower lane requests remain bounded. Future workspace instructions, not a hidden account-wide memory or automatic scheduled audit.
+
+Validation: production Jekyll build exit0. All24 Home/Works/Mool/Collectio/Naavo/Encoded combinations covered across390/1440 and light/dark, including keyboard actions, choice outcomes, media defer/pause, overflow and page errors. After final Cube fix, four Home checks rerun. Evidence: `output/playwright/focal-interactions-20261206/health.json`, `final/health.json`, `home-final/health.json`; runtime script `bin/prototype-lifecycle-qa.cjs`. Design reviewer inspected current screenshots and passed scoped batch. Copy reviewer correction incorporated. Existing Works and Obin contrast detector warnings remain unlocalized and unsuppressed; full AA compliance is unverified. No-JS, Safari and a new broad performance pass unverified for this batch.
+
+Reduced-motion verification: all four new focal interactions passed at390px/light with the browser preference set before load. Mool and Collectio had zero running focal animations; keyboard outcomes still worked. Naavo/Encoded remained deferred until manual play and paused offscreen. Evidence: `output/playwright/focal-interactions-20261206/reduced/health.json`.
+
+Dot can send incoming reviews, but outgoing send to supplied Dot thread returned “thread not found”. Do not claim this checkpoint reached Dot. Enterprise and Résumé prior Dot acceptance remains valid. Preview stays local at http://127.0.0.1:4174/ . No stage, commit, push or deploy.
+
+Résumé update, 6 December: Sid supplied three exact PDFs from `Desktop/Projects/vision pro/`, Product Design, Visual & Brand Design, and Creative Technology & XR. Copied unchanged into `assets/resumes/`. New `/resume/` chooser uses three readable PDF links. Home, nav, footer, contact, case-study endings, search, 404, story and Dock résumé links now open chooser. Legacy `/assets/Siddharth_Mehta_Resume.pdf` serves current Product Design version for saved links; previous version remains recoverable in Git. PDFs declared binary in `.gitattributes` to prevent text whitespace checks on PDF internals. Production build passed. Four rendered checks at 390/1440, light/dark pass zero overflow and all three downloads return PDF/200; source-copy byte comparisons pass. Evidence: `output/playwright/resumes-20261206/`. Existing Dock contrast detector warning arose on a link-only edit, not localized or suppressed in this batch. No résumé content edits, stage, commit or deploy.
+
+User requested autonomous completion, independent grading, and polished enterprise motion covers. Keep this list current here instead of creating another planning document.
+
+- [x] Shared quality rubric and taste veto linked from AGENTS.md.
+- [x] Enterprise UX entry replaces duplicate Marriott and Fairview index entries. Original case studies remain reachable.
+- [x] Homepage selected work includes Enterprise UX.
+- [x] Mobile identity text immediately readable, static Cube Guy restored, navigation words visible.
+- [x] Repair broad Jekyll Terser processing using `_plugins/scoped-terser.rb`. Production minifies portfolio `assets/js` only; development copies scripts unchanged.
+- [x] Production build passed. Vendored Three.js and bundled Forecast output match original bytes.
+- [x] Works dark metadata contrast corrected, blue inset glows replaced with offset neutral shadows, award panel foreground explicit. One unlocalized detector color pairing remains unverified, not suppressed.
+- [x] Verify mobile navigation and overflow at 320px and 390px, both themes. Final 12 targeted checks pass with visible labels, viewport bounds and 44px targets. Filter rail uses visible scroll thumb.
+- [x] Render enterprise cover: 6.6 seconds, 1200x900, 30fps, about 594KiB, original UI pixels preserved. Source: `bin/motion/enterprise.html`, repeatable export: `bin/motion/render-enterprise.cjs`.
+- [x] Individual Marriott (190KB) and Fairview (256KB) feature loops, three poster sizes each. Works and case openings wired through `motion` and `hero_motion`.
+- [x] Independent reviewer inspected actual MP4 samples at transitions and loop seam. Opaque wipes replaced ghosted crossfades; enlarged Yum framing and bar-only reveals keep labels intact. Static enterprise poster shows all three features. Reduced motion/data saver use poster, offscreen/hidden videos pause.
+- [x] Browser health pass: 104 checks across 25 routes, desktop/mobile and light/dark, plus narrow Home/Works. All base checks passed; visual review caught then fixed mobile header clipping and Cube Guy overlap. Evidence: `output/playwright/release-20261206/health.json`, `final/health.json`, and screenshots.
+- [x] Performance baseline recorded. Live Chrome DevTools traces below; separate local throttled diagnostics in `output/playwright/release-20261206/mobile-perf.json`. Old enterprise cover measured 4.56s LCP; new poster is 47KB versus old 183KB. Final cover requires a fresh measurement. Offscreen and hidden-tab motion video now pauses.
+- [ ] Regrade finished batch independently, record remaining failures with evidence.
+- [ ] Confirm provenance of Marriott, Fairview and Encoded outcome figures before claiming complete credibility.
+- [ ] Prepare final review preview and release summary. Public deployment remains a separate release action.
+
+Final 6 December batch: production build exit 0 after motion assets stabilized. Enterprise poster preload and deferring video source activation until initial load improved the same cold local mobile diagnostic from 5120ms to 2148ms LCP, CLS 0.0492 (390px, 4x CPU, 1.6Mbps, 150ms). Evidence: `output/playwright/release-20261206/final/enterprise-priority-perf.json`. Final MP4 matches `_site` byte for byte. Preview: http://127.0.0.1:4174/ . User clarified Dot means ChatGPT sidebar “Your dot”; direct access to `com.openai.codex` was denied by computer-use tool safety. Do not claim Dot received a briefing.
+
+Motion assets: `assets/img/{enterprise,marriott,fairview}/cover-motion.mp4`. MP4 files match repository ignore rules, so a later release must deliberately stage those three exact files with `git add -f`; merely staging tracked changes will omit them. Source exports use a hidden temporary MP4 then atomic rename.
+
+Figma source located in open Chrome tab: https://www.figma.com/design/Vk7LZZqfbVIwImIjGoEJMc/Big-D-Files?node-id=11-31716 . Figma MCP is not connected in this chat. Existing exported UI is available locally.
+
+Dot review requested. Current connected browser inventory exposes Chrome and the in-app browser, with no Dot surface or direct Dot messaging tool. Independent Codex agents provide interim grading; do not describe them as Dot reviews.
+
+### Dot review received, 6 December 2026
+
+#### Specialist audit operating model, 6 December
+
+Sid clarified metric provenance in this chat: Marriott/Fairview figures came from Deloitte. Encoded's 2,000 count means people using the AR experience at The Met, not a generic interaction-event count. Collectio's original app rolled out; AI analysis is a later feature being prepared for deployment, and analysis/dispatch evidence is prototype evidence. Updated public openings to preserve these distinctions, credit Deloitte, label prototype dispatches and avoid implying continuous 2019–2026 delivery. Sid also requested normal-case Encoded; source title is `Encoded`, with page-local text-transform override for project headings. Preserve original artwork. Measurement periods and underlying reports have not been supplied, so do not invent them or claim independent verification.
+
+Sid explicitly requested specialist design-system, copy, general UI/UX and motion/interaction reviews, plus meaningful coded interactions across project pages. Use one implementation/integration owner (root), three read-only reviewers (design system + visual UI/UX; copy + credibility; motion + interactions), and Dot for priorities and independent batch acceptance. One heavy browser at a time. Review a coherent batch once, fix concrete failures, then one verification round. Visual QA is the umbrella; it does not substitute for copy truth, keyboard behavior, runtime or temporal inspection. No effect-per-page quota. Each focal interaction must explain the actual work and preserve source UI/art.
+
+Dot independently graded résumé batch A− on desktop/build evidence, no redesign requested, Product Design stays first. Legacy PDF and three supplied variants verified. Outcome provenance and overall release approval stay open.
+
+Dot regraded Enterprise opening A− and passed observed desktop and 390 light/dark reduced-motion framing/nav. Preserve contained framing and explicit clients; do not reopen its styling. One in-app AX view reported unable-to-play-media; AX/poster evidence is separate from a supported Chrome playback check.
+
+Next bounded prototype batch: root measured Ledger's offscreen cover at 91 rAF callbacks/612 DOM mutations over 750ms, versus 49 mutations for its loaded review prototype in that sample. Target is highest observed cost on that Ledger sample, not a universal site ranking. Added shared `assets/js/visible-timeline.js`: cancels scheduling offscreen/hidden, preserves elapsed phase, still state for reduced-motion/data-saver. Ledger initial verification: zero offscreen/hidden callbacks and unchanged phase; resume advanced about 0.16s after a 0.2s return instead of skipping paused time. Obin had source-confirmed offscreen rAF scheduling; applying same proven clock, then verifying both. Fixed guided decisions' roving focus, Arrow/Home/End navigation and panel labels, with native Enter/Space selection and reduced-motion scroll behavior. Verified keyboard path End, Home, ArrowRight, Enter, Tab, Enter selected the second decision and changed actual Ledger Craft score to 1. Guided preview iframe excluded from tab order; full prototype remains linked. Source now in `bin/prototype-lifecycle-qa.cjs`, evidence in `output/playwright/prototype-lifecycle-20261206/`. Obin contrast hook on lifecycle-only edit remains unlocalized/unsuppressed; no styling change in this batch.
+
+Final lifecycle verification: both Ledger/Obin covers have exactly zero additional rAF callbacks and unchanged timeline phase during 750ms offscreen and synthetic hidden-document samples. Both resume near preserved phase. In supported Chrome 158.0.8127.108, reduced-motion cover samples stayed at zero callbacks then resumed when preference changed. Enterprise explicit Chrome playback advanced from 0.0034s/4 decoded frames to 0.6129s/22 frames, paused=false, error=null. This verifies actual decode/playback separately from poster/AX behavior, not every browser's autoplay. `after.json` and `chrome-media.json` hold actual measurements. Production build exit0; formatting/JS/diff checks passed. No recruiter framing changes, stage/commit/push. Guided prototype app internals/status watchers still need their own suspension work; only cover timelines and tab keyboard path are complete here.
+
+Independent final motion gate: no blocking regression found after reading actual diff/helper and all three measurement reports. Reviewer confirmed iframe tab exclusion fits the existing guided, read-only view with outer action controls and full-prototype links. This is batch acceptance by the motion reviewer, not whole-site release approval.
+
+Enterprise opening reproduction: fresh `verified-before-*` and `verified-after-*` at `output/playwright/enterprise-opening-20261206/` include 390/1440, both themes, poster/first/3.2s frames. `bin/enterprise-opening-qa.cjs` sets the site's required theme-version key before load; shared release QA now does the same. Dark desktop nav has #f4f7fb ink on dark ground and was readable in correctly initialized captures. No speculative nav color edit made. Desktop source cropping was real and fixed with contain + 64px navigation clearance for motion covers; phone remains full 4:3. Metadata now displays actual client names and Timeline. Production build passed before capture. No deploy.
+
+Active writer checkpoint: motion_interaction_inventory completed body-video loader/guardian batch and released template ownership to root. Root integration and three specialist review lanes remain the execution model. Other runtime findings stay queued until verified, not silently marked done.
+
+Completed shared-video batch: one 100px-margin body observer replaces competing lazy-loader/guardian. Motion covers excluded. Fairview browser evidence `output/playwright/media-lifecycle-20261206/health.json`: normal body video plays on approach, pauses far offscreen and under synthetic hidden-document state, resumes on return; reduced-motion/save-data keep poster, source deferred and controls available, then explicit manual activation plays successfully. Encoded title verified `Encoded`, computed text-transform `none`. Production build passed, formatting/JS/diff checks passed. This does not verify live iframe suspension or guided-tab keyboard behavior; those remain next runtime tasks. Two failed QA browser processes were stopped; opening QA now closes browser on failure.
+
+Copy confirmation follow-up: normalized all Marriott scope descriptions to 9,000+ properties in scope; Deloitte attribution carried into outcome captions and search data. Fairview unsupported competitor superlative removed from prose caption without altering original source artwork. Encoded Works proof explicitly says AR users at The Met. Collectio index uses `2019 · 2026` to match two-phase case. Underlying reports/time periods still absent; user confirmation is not independent metric verification.
+
+Prioritized remaining batches from specialist reviews:
+
+1. Finish Enterprise opening evidence. Mobile crop already fixed; dark-nav failure was not reproduced after initializing `theme_v=2026-12` before load. Old captures that force dark after page initialization can show mismatched backgrounds. Desktop motion cover still cropped under `cover`, so use contain and navigation clearance for motion case covers. Safe copy fix: urgency tradeoff subject corrected. Metadata renderer now accepts existing `Clients`/`Timeline` facts.
+2. Shared media lifecycle P1: body-video controller, Ledger/Obin cover clocks and guided-tab keyboard path now repaired and verified. Remaining: guided demo status timer and actual app-internal rendering persist offscreen. Apply cooperative suspension without discarding user state. Root owns implementation, motion reviewer owns acceptance.
+3. Credibility P1: request source/timeframe/scope for Marriott/Fairview/Encoded figures and clarify Collectio production vs replay evidence and 2019/2026 scope. Do not invent or silently delete confirmed figures. AI experiments year/privacy wording also needs consistency audit.
+4. Home/Works P2: correct Cube Guy backing and compounded opacity as one component batch; keep copy clear. Move featured work before filters per recorded instruction; fix orphan slash on wrapped metadata. Consolidate only nav and hero final overrides after visual baseline, not whole-site refactor. Utility dots/flower guidance conflicts with later rejection, so no blind change.
+5. Mool: one guided banking task from exact supplied screen states, 6–8s cover then optional native HTML flow. Target ≤1MB video, no WebGL or prototype fetch before activation. Verify touch/keyboard/back/replay, phone readability and reduced-motion states.
+6. Collectio: extend existing material probe with one actual confidence/hold/human-correction sequence. Reuse confirmed data, avoid running ML purely for animation. Show input, reason, corrective action and consequence.
+7. Naavo: optional exact-art mark assembly into real packaging application. Preserve original cover. Need verified vector art, not invented geometry.
+8. Encoded: conditional click-to-load 3D spatial explanation only if actual scan/mesh and usage authority exist. Otherwise original deployment video plus causal explanation. One active WebGL context, static fallback. Obin/Ledger already have real prototypes, refine lifecycle and interaction quality rather than rebuild them.
+
+Source-only runtime/accessibility grade from motion reviewer: 1/3, a priority failure. Copy grade B pending provenance. Design composition/intent 2/3; Home drawing materials 1/3. Uninspected temporal/keyboard states remain unverified. These scores prioritize work, not release approval.
+
+Personal Dot contacted this chat through thread coordination. Dot owns independent QA and priorities; Codex owns implementation and this release checklist. Dot's provisional grade B is not release approval. Its first P1: Enterprise phone hero cropped the Marriott caption/right UI and delayed project context by about 485px. In response, motion case covers use source-ratio 4:3 framing with `contain` on phones, and Enterprise's opening summary names the actual user decisions rather than only counting projects. Source outcome provenance remains open. Fresh Home/Works/Enterprise initial and reduced-motion evidence at 390/1440 in both themes requested. No staging or deployment. Reply attempt to supplied source thread ID returned `thread not found`; incoming review is confirmed, outgoing route not yet verified.
+
+Dot review response checkpoint, 15:04 EST: production build passed after mobile source-ratio framing and 64px clearance below fixed navigation. Inspected fresh phone initial and reduced-motion Enterprise renders: full caption and UI visible, title/summary/role/partner/year fit opening viewport. Requested Home/Works/Enterprise captures at 390 and 1440, light/dark, are in `output/playwright/dot-review-20261206/initial/` and `reduced/`; both health reports pass 12/12. This was a targeted review, not another full-site sweep. Preview verified HTTP 200 at `http://127.0.0.1:4174/enterprise-ux/`. Build identity: base HEAD `4fb46ef283bb2da312cc99a9725662a045a02410` plus uncommitted portfolio changes; generated Enterprise HTML SHA256 `8421922aac4733a9424ba92f22c167691a1cf0b4cf9271759d8c3d6fe839b305`. No stage/commit/push. Dot's regrade, source outcome provenance and final release approval remain open.
+
+Performance baseline from Chrome DevTools, live site before local release: desktop unthrottled LCP 179ms, CLS 0.00. Mobile 390px, Fast 4G, 4x CPU: LCP 989ms, CLS 0.0781. Figtree font swap is the observed shift culprit. These are single lab runs, not field metrics or local-release verification. No measured INP.
+
+Preview trap discovered: existing IPv4 port 4173 serves a Vite Cube prototype. Portfolio QA must use an explicitly bound clean port, currently `127.0.0.1:4174`, and verify document title before judging a render.
+
 > For the next AI coding agent (Codex) picking up this repo. Read this first.
 > It covers **how Sid thinks about design**, **how to work with him without friction**,
 > the **repo conventions**, and the **current state + known traps**. Written by the

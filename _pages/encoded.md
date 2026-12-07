@@ -6,7 +6,7 @@ why: "The exhibition was unsanctioned, so I captured 25 artworks on a phone and 
 project_title: Encoded
 proj_num: "00"
 tagline: >
-  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks, drawing 2,000+ activations and earning two Webby Awards.
+  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks. More than 2,000 people used the AR experience at The Met, and the exhibition earned two Webby Awards.
 category: AR · Exhibition
 year: 2025
 hero_bg: "radial-gradient(ellipse at 25% 55%, #0d1535 0%, #060b1f 50%, #010208 100%)"
@@ -33,12 +33,12 @@ highlights:
   - value: "25"
     label: artworks activated
   - value: "2,000+"
-    label: visitor activations
+    label: people used the AR experience
   - value: "2×"
     label: Webby Awards
 quick_read: >
-  I owned the on-site capture and location-based deployment pipeline, from Polycam scans in the galleries to Niantic Lightship VPS localisation. That made 25 artist-led AR activations discoverable in the American Wing, and they were activated 2,000+ times.
-cover_summary: 25 artist-led AR activations, opened 2,000+ times in the American Wing.
+  I owned the on-site capture and location-based deployment pipeline, from Polycam scans in the galleries to Niantic Lightship VPS localisation. That made 25 artist-led AR activations discoverable in the American Wing. More than 2,000 people used the experience at The Met.
+cover_summary: 25 artist-led AR works, experienced by more than 2,000 people at The Met.
 award_badge: "2x Webby Awards 2026"
 refl_type: Testimonial
 reflection: >
@@ -85,8 +85,7 @@ decisions:
 next_steps: >
   The obvious next move is durability. The piece is tied to a VPS map of a building I do not control; if the
   service changes or the American Wing is rearranged, the work degrades silently and nobody finds out. I would
-  want a capture-and-host path that does not rest on one vendor. Beyond that, we measured activations, which
-  counts arrivals rather than attention. I would instrument how long visitors actually stayed with each artwork,
+  want a capture-and-host path that does not rest on one vendor. Beyond that, the visitor count shows reach rather than attention. I would instrument how long visitors actually stayed with each artwork,
   because that is the number the curatorial argument really rests on.
 next_project:
   title: "Bloom"
@@ -272,23 +271,15 @@ next_project:
   <img width="1600" height="848" src="{{ site.baseurl }}/1.met/1.webp" alt="Encoded" loading="lazy" decoding="async" />
 </div>
 
+<style>
+  .project-brief__title, .proj-title, .proj-tab { text-transform: none !important; }
+</style>
+
 <div class="cs-section">
   <h2 class="cs-section-label">Making it</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>My capture constraint: work like an ordinary visitor, without a rig, marker, or trace left in the gallery.</em></p>
-<div class="cs-bleed">
-  <video width="1440" height="582" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/2.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>My deployment work: turn imperfect phone scans into location-aware activations that hold to the artwork in a live gallery.</em></p>
-<div class="cs-bleed">
-  <video width="1440" height="666" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/3-fixed.mp4" type="video/mp4" />
-  </video>
-</div>
+{% include encoded_spatial_explorer.html %}
 
 <div class="cs-bleed">
   <video width="1440" height="634" autoplay muted loop playsinline preload="none" style="width:100%">

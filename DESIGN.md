@@ -33,7 +33,7 @@ Tone:
 
 ## Typography
 
-Current live type direction uses Figtree for primary text and DM Mono for technical labels.
+Doto is Sid’s stippled display face for page, section and project names. Figtree carries sentences and readable controls. Departure Mono is reserved for small technical/navigation labels. Home and Works card captions contain only a Doto project name and one quiet Figtree descriptor. No client, metric, role, tag or status stacks beneath cards.
 
 Rules:
 
@@ -47,7 +47,7 @@ Rules:
 
 ## Color
 
-The site supports dark and light modes, but dark mode is the primary atmosphere.
+The site supports light and dark modes. Light is the default; both modes must be authored and legible.
 
 Dark mode:
 
@@ -75,7 +75,7 @@ General:
 Works:
 
 - Project rail and preview should support comparison.
-- The first view should include title, category, outcome, role, proof, and a clear project link.
+- Keep index cards image-first, with a project name and one descriptor. Put role, context and proof inside the case.
 - Product design projects should be easy to find.
 
 Project detail:
@@ -161,3 +161,7 @@ These are safe future directions, not requirements for every pass:
 - Measure live Core Web Vitals after deploy.
 - Improve resume and confidential work request funnel.
 - Continue reducing repeated metadata and type labels where they crowd the first viewport.
+
+## Current case-study direction,6December2026
+
+Use the recovered native right-edge dock on desktop and bottom dock on phone. No old top bar or running reading-line character. Case layout trials are media-first: one short opening line, two or three quiet facts, no visible project-name heading, then a settled reading grid. Obin is the master comparison case; variants remain proposals until Sid chooses one. Never rate motion from sampled stills or technical compliance. Review full-speed playback/loop at phone size and show a consequential real interaction. Preserve source UI and honest concept boundaries. The original phone footer belongs on Play; main pages close with a concise contact row.

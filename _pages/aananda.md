@@ -16,13 +16,13 @@ og_image: "assets/img/og/aananda.jpg"
 refl_bg: "9.aananda/reflection.jpg"
 meta:
   - label: Role
-    value: Solo
+    value: Brand and interface designer
   - label: Year
     value: 2020
   - label: Tools
     value: Illustrator · Figma
-  - label: Client
-    value: Self Initiated
+  - label: Context
+    value: Independent design concept
 highlights:
   - value: Jain philosophy
     label: translated into brand & app
@@ -252,12 +252,12 @@ next_project:
       width="1600" height="1038"
       style="--zx: 18%; --zy: 87%; --zs: 1.8"
       src="{{ site.baseurl }}/9.aananda/4.webp"
-      alt="Pushing into the research board: the Namokar Mantra, copied out in Sanskrit, among the stories, symbols and sculpture gathered before any screen was designed"
+      alt="The Namokar Mantra among stories, symbols and sculpture in the research board"
       loading="lazy"
       decoding="async"
     />
   </div>
-  <p class="cs-zoom__label">The Namokar Mantra, copied out by hand. The research came before the interface did, not the other way round.</p>
+  <p class="cs-zoom__label">The Namokar Mantra alongside stories, symbols and sculpture in the research board. The source material shaped the interface.</p>
 </div>
 
 <div class="cs-section" id="aananda-product">
@@ -274,11 +274,12 @@ next_project:
 <div class="cs-section" id="aananda-physical">
   <h2 class="cs-section-label">Off screen</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>The same system carried into a book and cards placed where people encountered the philosophy in person.</em></p>
+<p class="cube-cap cube-cap--above"><em>The interwoven motif and compact wordmark carry from the book into temple cards. The format changes while the identity stays recognizable. These are concept applications.</em></p>
 <div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="898" src="{{ site.baseurl }}/9.aananda/14.webp" alt="The Ahimsa chapter opening in the Aananda book" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><img width="1233" height="820" src="{{ site.baseurl }}/9.aananda/20.webp" alt="Temple cards explaining Jain principles" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item ai-contain"><img width="1800" height="898" src="{{ site.baseurl }}/9.aananda/14.webp" alt="The Ahimsa chapter opening in the Aananda book" loading="lazy" decoding="async" /></div>
+  <div class="cs-grid-item ai-contain"><img width="1233" height="820" src="{{ site.baseurl }}/9.aananda/20.webp" alt="Temple cards explaining Jain principles" loading="lazy" decoding="async" /></div>
 </div>
+<p class="cube-cap"><a href="{{ site.baseurl }}/9.aananda/14.webp">Inspect the original book layout</a> · <a href="{{ site.baseurl }}/9.aananda/20.webp">Inspect the original cards</a></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1600" height="1066" src="{{ site.baseurl }}/9.aananda/22.webp" alt="A visitor reading an Aananda card beside a temple pillar" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1800" height="1184" src="{{ site.baseurl }}/9.aananda/27.webp" alt="Aananda posters in a metro underpass" loading="lazy" decoding="async" /></div>

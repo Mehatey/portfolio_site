@@ -3,11 +3,12 @@ layout: project
 permalink: /ledger/
 why: "A reviewer with twenty three submissions and a dozen tabs per candidate needs one surface and a decision."
 project_title: Ledger
+play_primary_count: 2
 proj_num: "16"
 tagline: Read the work, not the tabs.
 quick_read: >
   A submission review layer for hiring. Every candidate's repository, live demo, screenshots and walkthrough live in one reviewable surface, with scoring that separates what a candidate shipped from what they merely claimed.
-cover_summary: A review tool for design engineering submissions. The work, the evidence and the score sit on one screen.
+cover_summary: "Review design engineering submissions, with work, evidence and scores on one screen."
 category: Agentic AI · Design Systems
 year: "2026"
 hero_bg: "radial-gradient(ellipse at 45% 40%, #1b1e2c 0%, #12141d 55%, #0a0b11 100%)"
@@ -79,6 +80,11 @@ next_project:
 
 {% include cs_table.html %}
 
+<div class="cs-section" id="ledger-review"><h2 class="cs-section-label">A complete submission is not the same as good work</h2></div>
+<p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
+{% include ledger_play.html %}
+{% include cs_decision_archive.html %}
+
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 
 <div class="cs-intro">
@@ -90,10 +96,6 @@ next_project:
 <div class="cs-section"><span class="cs-section-label">The review</span></div>
 
 {% include ledger_flow.html %}
-
-<div class="cs-section"><span class="cs-section-label">Decisions</span></div>
-
-{% include ledger_play.html %}
 
 <div class="cs-section"><span class="cs-section-label">Next</span></div>
 
