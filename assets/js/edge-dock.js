@@ -62,13 +62,15 @@
     const W = innerWidth,
       H = innerHeight,
       flat = phone();
+    const compact = flat && W < 380;
     const safe = flat ? safeInset : 0;
-    const size = flat && W < 380 ? 44 : 48;
+    const size = flat ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
-    const count = items.length + (flat ? 1 + (back.hidden ? 0 : 1) : 0);
-    const pad = flat ? (W < 380 ? 12 : 24) : 64;
+    const count = items.length + (flat ? (compact ? 1 : 2) + (back.hidden ? 0 : 1) : 0);
+    const pad = flat ? (compact ? 12 : 16) : 64;
     const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : Math.max(48, Math.min(60, (H - 220) / 5));
-    const length = slot * count + pad;
+    const cubeExtra = flat ? 0 : 8;
+    const length = slot * count + pad + cubeExtra;
     const s = flat ? 16 : 24;
     const a = flat ? (W - length) / 2 : Math.max(84, Math.min((H - length) / 2, H - length - 96));
     const b = a + length;
@@ -95,14 +97,16 @@
       drawn = outline;
     }
     let index = 0;
-    if (flat && !back.hidden) position(back, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
+    if (flat && !back.hidden) position(back, a + pad / 2 + slot * (index++ + 0.5) - (compact ? 4 : 0), H - safe - 52, size);
     for (const item of items) {
-      const along = a + pad / 2 + slot * (index++ + 0.5);
+      const along = a + pad / 2 + slot * (index + 0.5) + (!flat && index > 0 ? cubeExtra : 0) - (compact ? 4 : 0);
+      index++;
       const push = !flat && hot === item ? bulge.value * 0.5 : 0;
       position(item, flat ? along : W - T / 2 - push, flat ? H - safe - 52 : along, size);
     }
     if (flat) {
-      position(tools, a + pad / 2 + slot * (index + 0.5), H - safe - 52, size);
+      if (!compact) position(cv, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
+      position(tools, a + pad / 2 + slot * (index + 0.5) + (compact ? 2 : 0), H - safe - 52, size);
     } else {
       if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
       const bottomY = Math.min(H - 28, b + 28);
