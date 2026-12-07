@@ -82,23 +82,23 @@ next_project:
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="2308" height="1562" src="{{ site.baseurl }}/assets/img/collectio/deck/c5-interviews.webp" alt="A call with Clinton Vaz, and the podcast and press coverage of his work at vRecycle" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/founder-interview-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/founder-interview.mp4">Open the vRecycle founder interview</a></div>
 </div>
 <div class="cs-section"><span class="cs-section-label">The product</span></div>
 
 <p class="cube-cap cube-cap--above"><em>The collector's day: confirm a pickup, report an issue, weigh the load, sign off. Nothing typed twice.</em></p>
 <div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4">Open the collector pickup walkthrough</a></div>
 <p class="cube-cap cube-cap--above"><em>A six category classifier, 95,006 parameters, trained from scratch in PyTorch on TrashNet.</em></p>
 <div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4">Open the original classifier recording</a></div>
 
 <p class="cube-cap cube-cap--above"><em>Same model on a conveyor. This footage is concept footage generated for the prototype, because studio photographs are not what a truck sees.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-1-belt-scan.mp4">Open the conveyor scan recording</a></div>
   <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4">Open the network feature recording</a></div>
 </div>
 <div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
 {% include collectio_results.html %}
@@ -106,7 +106,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Below 55% confidence it stops guessing and asks a person.</em></p>
 <div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4">Open original recording</a></div>
+<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c21-live-held.mp4">Open the low-confidence hold recording</a></div>
 
 <p class="cube-cap cube-cap--above"><em>The brand, on the street: bins, a kiosk, a truck.</em></p>
 <div class="cs-grid-3">
