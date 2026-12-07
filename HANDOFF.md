@@ -4,6 +4,11 @@
 
 ### Opt-in Hand steer and Bloom check, 6 December 2026
 
+Hand integration committed as `3d64210b`; independent source review and stub-browser verification passed before moving to the next proof item. Real hardware remains unverified, as above.
+
+Shot on iPhone proof follow-up: `/shot-on-iphone/#photo-story` now starts with the original QR print beside the matching proposed response screen, stacking at narrower widths. The exact phone SVG crop is preserved; duplicated print/response boards removed, full-board inspection link retained. Heading shortened to “Print to response.” One caption preserves sample-content and unverified-destination boundaries. Six rendered width/theme states and keyboard image-link navigation verified; peer visual review found the relationship materially clearer. Original artwork files unchanged. Evidence `output/playwright/proof-shot-20261206/`. This changes one proof section, not the opening template or a live QR destination.
+
+
 Native Settings adds an explicit Start hand steer control. The existing `assets/js/hand.js` gesture controller now exports start/stop/getState/subscribe. Loading any route or opening Settings loads no controller/model and requests no camera. Explicit Start lazily loads the local controller and pinned tracking dependencies. No stored ON preference or route auto-restart. Controller generation checks cover import, fileset, model, camera and playback awaits. Cancel/Stop/hidden/pagehide stop tracks, close model, remove HUD and cancel animation; late grants cannot resume tracking. The browser's own permission prompt cannot be dismissed by this code. Unsupported input, narrow views, reduced motion, denial and model/camera failure have visible states. HUD offers an accessible Stop camera; keyboard Stop restores visible focus.
 
 Verification: 26 VM lifecycle scenarios, 14 browser scenarios and three delayed-loader races use stubs only. Layout checks cover 600/768/813 desktop plus narrow unavailable views and short phone landscape, no Settings/HUD overlap or clipping. Source peer review found no additional lifecycle blocker. Evidence `output/hand-steer-20261206/` and `output/playwright/hand-steer-20261206/`. No real camera permission requested; actual MediaPipe execution, hardware release indicator and gesture accuracy remain unverified. This is functional mock coverage, not a visual A/A+ claim.
@@ -85,9 +90,11 @@ This is the current bounded batch. It supersedes older “no replacement motion 
 
 ### Individual project release scorecard, 6 December 2026
 
+**Historical scoped checkpoint. These letters predate Sid’s latest layout and typography rejection. They are not current release grades or design approval.** Retain the proof evidence, recheck affected paths after changes, and keep the unapproved Obin master options separate. Do not raise an overall grade from build counts or still images.
+
 This extends the existing checklist. Twenty distinct case/index routes, not one long portfolio page. Current letters below reflect independent final desktop/phone, light/dark visual review after fixes. Reduced-motion checks and independent exception closure are complete within the documented scope. Earlier baseline B/B+ grades remain in source reports. A− minimum requested per project, A/A+ target. A− requires readable project/role/problem/first proof within first1.5phone viewports, a consequential decision understandable/reachable in about15s, keyboard/focus for relevant controls, an equivalent static/reduced story, and no overflow/broken required media/false outcome. A+ additionally needs a memorable independently verified proof moment and an honest outcome/prototype boundary with no high-priority QA findings. No letter changes by declaration.
 
-| Project | Current visual grade | Strongest evidence | One remaining limitation | Next edit / follow-up | Local preview | Verification status |
+| Project | Historical scoped grade | Strongest evidence | One remaining limitation | Next edit / follow-up | Local preview | Verification status |
 | --- | --- | --- | --- | --- | --- | --- |
 | Mool | A | Keyboard guided original screens reach ₹5,000 monthly/due7th | No independently measured user study | No required UI edit; future user validation | [Preview](http://127.0.0.1:4174/mool/) | Independently graded;4normal+2reduced states pass |
 | Collectio | A+ | Verified uncertainty→hold→human correction and attribution | AI feature remains later prototype work | Preserve explicit simulation/deployment boundary | [Preview](http://127.0.0.1:4174/collectio/) | Independently graded;4normal+2reduced states pass |

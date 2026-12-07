@@ -85,12 +85,28 @@ next_project:
   }
 </style>
 
-<div class="cs-section" id="photo-story"><h2 class="cs-section-label">From photograph to conversation</h2></div>
-<p class="cube-cap">The proposed sequence is scan, read the photographer's intention, then add a perspective. The screen uses sample content; no live QR destination is verified in this archive.</p>
-<div class="cs-bleed" data-zoom><img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/4.webp" alt="Original concept screen for reading a photograph's intention and adding a response; sample content" loading="lazy" decoding="async" /></div>
-<a class="photo-concept-detail" href="{{ site.baseurl }}/8.shotoniphone/4.webp" aria-label="Inspect the original photograph response concept, sample content"><svg viewBox="680 70 440 870" width="440" height="870" role="img" aria-label="Original phone concept: photograph intention, responses and Write something button"><image href="{{ site.baseurl }}/8.shotoniphone/4.webp" width="1800" height="1012" /></svg></a>
-<style>.photo-concept-detail{display:block;width:min(100%,320px);margin:24px auto}.photo-concept-detail svg{display:block;width:100%;height:auto}.photo-concept-detail:focus-visible{outline:2px solid var(--ink);outline-offset:6px}</style>
-<p class="cube-cap"><a href="{{ site.baseurl }}/8.shotoniphone/4.webp">Inspect the original concept board</a></p>
+<div class="cs-section" id="photo-story"><h2 class="cs-section-label">Print to response</h2></div>
+<div class="cs-bleed photo-proof" role="group" aria-label="Original QR print and proposed response screen">
+  <a class="photo-proof__print" href="{{ site.baseurl }}/8.shotoniphone/3.webp" aria-label="Inspect the original Escapism print with its QR code">
+    <img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/3.webp" alt="Original Escapism print: red night photograph, its intention and a QR code" loading="lazy" decoding="async" />
+  </a>
+  <a class="photo-proof__phone" href="{{ site.baseurl }}/8.shotoniphone/4.webp" aria-label="Inspect the proposed response screen, sample content">
+    <svg viewBox="680 70 440 870" width="440" height="870" role="img" aria-label="Original proposed phone screen showing the same red photograph, intention, sample responses and Write something button">
+      <image href="{{ site.baseurl }}/8.shotoniphone/4.webp" width="1800" height="1012" />
+    </svg>
+  </a>
+</div>
+<p class="cube-cap">Original print and proposed response screen. Sample content; QR destination unverified. <a href="{{ site.baseurl }}/8.shotoniphone/4.webp">Full concept board</a></p>
+<style>
+  html body main .case-story .cs-bleed.photo-proof { display: grid !important; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: center; }
+  .photo-proof a { display: block; min-width: 0; }
+  .photo-proof svg { display: block; width: 100%; height: auto; }
+  .photo-proof a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  @media (max-width: 1000px) {
+    html body main .case-story .cs-bleed.photo-proof { grid-template-columns: 1fr; gap: 24px; }
+    .photo-proof__phone { width: min(100%, 260px); justify-self: center; }
+  }
+</style>
 <div class="cs-bleed breathe">
   <img width="1600" height="900" src="{{ site.baseurl }}/8.shotoniphone/0.webp" alt="A cat climbing out of a skip, carrying the Shot on iPhone mark" loading="eager" decoding="async" />
 </div>
@@ -101,14 +117,6 @@ next_project:
 
 <div class="cs-bleed">
   <img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/2.webp" alt="The premise: a Shot on iPhone billboard usually ends the conversation. What if the billboard were interactive" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-bleed">
-  <img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/3.webp" alt="Escapism: have we become lost in the lights, chasing dreams into the night" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-bleed">
-  <img width="1800" height="1012" src="{{ site.baseurl }}/8.shotoniphone/4.webp" alt="What the QR code opens: read the photographer intention, see what other people thought, record your own" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed breathe">
