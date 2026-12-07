@@ -91,12 +91,6 @@
       }
     } else close();
   });
-  document.querySelector(".ld-resolve")?.addEventListener("click", (event) => {
-    event.preventDefault();
-    gate.open = true;
-    gate.querySelector("summary").focus();
-    gate.scrollIntoView({ block: "start", behavior: "instant" });
-  });
   const cover = document.getElementById("ledger-cover");
   const film = cover.querySelector("iframe");
   cover.addEventListener("toggle", () => {

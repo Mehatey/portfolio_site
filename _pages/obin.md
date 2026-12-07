@@ -93,6 +93,42 @@ next_project:
   .proj-pop.is-on {
     display: none !important;
   }
+
+  #obin-decisions .op__more > summary {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 0;
+    list-style: none;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  #obin-decisions .op__more > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  #obin-decisions .op__more > summary::before {
+    content: "";
+    justify-self: center;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+  }
+
+  #obin-decisions .op__more[open] > summary::before {
+    transform: rotate(45deg);
+  }
+
+  #obin-decisions .op__more > p {
+    margin: 12px 0 0 22px;
+    font-size: clamp(15px, 2vw, 17px);
+  }
 </style>
 
 {% include cs_motion.html %}
