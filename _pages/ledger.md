@@ -1,5 +1,8 @@
 ---
 layout: project
+release_body: true
+release_class: ledger-first
+release_css: ledger-first.css
 permalink: /ledger/
 why: "A reviewer with twenty three submissions and a dozen tabs per candidate needs one surface and a decision."
 project_title: Ledger
@@ -76,13 +79,32 @@ next_project:
   desc: Folk art banking that reached 100k+ downloads across India.
 ---
 
+<article class="ld-case" aria-label="Ledger case study">
+  <header class="ld-intro">
+    <h1>Complete isn’t a quality score.</h1>
+    <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+  </header>
+  <div class="ld-proof" aria-label="Original prototype: materials complete, judgment low">
+    <figure><a href="{{ site.baseurl }}/assets/img/ledger/materials-native.png" target="_blank" rel="noopener"><img src="{{ site.baseurl }}/assets/img/ledger/materials-native.png" width="680" height="456" alt="Original Ledger submission completeness: five of five materials, repository, README, live demo, screenshots and walkthrough" fetchpriority="high"></a></figure>
+    <figure><a href="{{ site.baseurl }}/assets/img/ledger/judgment-native.png" target="_blank" rel="noopener"><img src="{{ site.baseurl }}/assets/img/ledger/judgment-native.png" width="612" height="444" alt="Original Ledger Product judgment score one of four: attempted the whole brief and finished none of it well, with a required reason field"></a></figure>
+  </div>
+  <p class="ld-disclaimer">Fictional submissions. Evidence detection is illustrated, not computed.</p>
+  <nav class="ld-actions" aria-label="Try Ledger"><a class="ld-resolve" href="#ledger-gate">Try the reason gate</a><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open prototype ↗</a></nav>
+  <details class="ld-live" id="ledger-gate"><summary>Try the reason gate</summary>
+    <p>Judgment is 1/4; the other scores are 3/4. Hold needs a written reason.</p>
+    <p class="ld-loading" role="status">Open the original review controls below.</p>
+    <iframe title="Ledger native scorecard and reason gate" data-ld-prototype="{{ site.baseurl }}/ai-prototypes/ledger/?fresh" hidden></iframe>
+    <noscript><p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open the original scorecard ↗</a></p></noscript>
+  </details>
+  <details class="ld-cover" id="ledger-cover"><summary>Original cover animation</summary><p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Open original cover ↗</a></p><iframe title="Original Ledger cover animation" data-ld-cover="{{ site.baseurl }}/ai-prototypes/ledger/cover.html" hidden></iframe></details>
+  <details class="ld-history"><summary>Context and earlier design decisions</summary><div class="proj-body">
 {% include cs_motion.html %}
 
 {% include cs_table.html %}
 
 <div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
 <p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
-{% include ledger_play.html %}
+<p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open the original review prototype ↗</a></p>
 {% include cs_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
@@ -112,3 +134,6 @@ next_project:
 <div class="cs-intro cs-try">
   <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/ledger/">Open the prototype &rarr;</a></p>
 </div>
+
+</div></details></article>
+<script src="{{ site.baseurl }}/assets/js/ledger-first.js" defer></script>
