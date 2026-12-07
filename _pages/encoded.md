@@ -1,5 +1,8 @@
 ---
 layout: project
+release_body: true
+release_class: encoded-cut
+release_css: encoded-release.css
 pillar: ai
 permalink: /encoded/
 why: "The exhibition was unsanctioned, so I captured 25 artworks on a phone and looked like any other visitor."
@@ -93,253 +96,27 @@ next_project:
   desc: The thesis that grew out of asking who we are.
 ---
 
-<style>
-  .cs-bleed { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-bleed img { object-fit: contain !important; height: auto !important; }
-  .cs-bleed::before { display: none !important; }
-  .cs-grid-item { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-grid-item img { object-fit: cover !important; height: 100% !important; }
-  .cs-grid::before { display: none !important; }
-  .cs-grid-item::before { display: none !important; }
-  .cs-grid { gap: 16px !important; align-items: stretch !important; }
-  .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-bleed { margin-top: 40px !important; }
-  .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
-  .enc-award-tile:hover, .enc-award-tile:focus-visible { border-color: rgba(156,198,255,0.34) !important; background: rgba(156,198,255,0.04) !important; }
-
-  /* These two tiles are the only outbound links on the page that were not
-     carrying the house ↗ (see .xarrow in design_tokens), because the mark was
-     written for inline text links and a card has no end-of-sentence to sit at.
-     It gets a corner instead: same slot, same diagonal handoff on hover, just
-     pinned to the top-right of the tile rather than trailing the label. The
-     tile becomes the positioning context; the span stays a DIRECT child of the
-     <a> so the `:hover > .xarrow` rule in design_tokens still reaches it. */
-  /* ── A LITTLE METAL ON THE AWARD TILES ──────────────────────────────
-     Sid: "add a little metallic shine on the award buttons."
-
-     The restraint matters. These are two large dark boxes; filling them with
-     gold would turn the loudest fact on the page into a novelty, and the
-     Webby mark is already doing the shouting from the cover above. So the
-     metal is only at the EDGES and in the light that crosses them: a warm
-     hairline along the top where a bevel would catch a room light, a matching
-     inset so the box reads as raised rather than drawn, and a slow sheen that
-     sweeps across and is gone.
-
-     The idiom is borrowed rather than invented -- .wk-award on /works/ is
-     already a gold pill with a sheen on a long cycle that speeds up on hover.
-     Same behaviour here, at a fraction of the strength, so the two read as one
-     family rather than two ideas about awards.
-
-     ::before is the metal, ::after is the light. Splitting them means the
-     sheen can be clipped to the tile while the bevel sits above the
-     background, and neither has to know about the other. */
-  .enc-award-tile { position: relative; padding-right: 54px !important; overflow: hidden; }
-  .enc-award-tile::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    border-top: 1px solid rgba(233, 208, 150, 0.42);
-    box-shadow: inset 0 1px 0 rgba(255, 244, 218, 0.1);
-  }
-  .enc-award-tile::after {
-    content: "";
-    position: absolute;
-    top: -60%;
-    bottom: -60%;
-    left: 0;
-    width: 55%;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 34%, rgba(255, 243, 214, 0.15) 50%, transparent 66%);
-    transform: translateX(-180%);
-    animation: enc-award-sheen 7s ease-in-out infinite;
-  }
-  /* Hovering an award you are already interested in is what pulls the glint
-     forward, exactly as the works cards behave. */
-  .enc-award-tile:hover::after,
-  .enc-award-tile:focus-visible::after { animation-duration: 1.8s; }
-  @keyframes enc-award-sheen {
-    0%, 64% { transform: translateX(-180%); }
-    90%, 100% { transform: translateX(320%); }
-  }
-  /* On cream a white sheen is invisible and a warm one is enough. The bevel
-     darkens instead of lightening, because on a light ground the edge that
-     catches the light is the one facing away from you. */
-  html[data-theme="light"] .enc-award-tile::before {
-    border-top-color: rgba(150, 116, 48, 0.5);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-  html[data-theme="light"] .enc-award-tile::after {
-    background: linear-gradient(105deg, transparent 34%, rgba(190, 150, 70, 0.16) 50%, transparent 66%);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .enc-award-tile::after { animation: none; opacity: 0; }
-  }
-  /* The unlinked tile: same box, but nothing that implies it can be clicked.
-     Keeps the 54px right padding even though it has no corner arrow to clear.
-     Dropping it to 24px looked like the tidier choice and measured wrong: these
-     tiles are `flex: 1` over content-box, so grow splits the free space equally
-     and then each adds its own padding on top — the trimmed tile came out 446px
-     against the other's 476. Equal padding is what makes them equal boxes.
-     (No cursor rule here: the site paints its own cursor, so `cursor` computes
-     to `none` on both tiles regardless.) */
-  .enc-award-tile--static { padding-right: 54px !important; }
-  .enc-award-tile--static:hover,
-  .enc-award-tile--static:focus-visible {
-    border-color: rgba(255,255,255,0.08) !important;
-    background: transparent !important;
-  }
-  html[data-theme="light"] .enc-award-tile--static:hover,
-  html[data-theme="light"] .enc-award-tile--static:focus-visible {
-    border-color: rgba(7,9,15,0.12) !important;
-    background: transparent !important;
-  }
-  .enc-award-tile .xarrow {
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    margin-left: 0;
-    font-size: 13px;
-    color: rgba(255,255,255,0.32);
-    transition: color 0.2s;
-  }
-  .enc-award-tile:hover .xarrow,
-  .enc-award-tile:focus-visible .xarrow { color: rgba(156,198,255,0.8); }
-  html[data-theme="light"] .enc-award-tile .xarrow { color: rgba(7,9,15,0.32); }
-  html[data-theme="light"] .enc-award-tile:hover .xarrow,
-  html[data-theme="light"] .enc-award-tile:focus-visible .xarrow { color: rgba(35,80,127,0.85); }
-
-  /* Light mode. The tiles and the artist list are written inline for the dark
-     shell — white at 0.35-0.85 alpha disappears on cream, so these have to
-     outrank the style attribute. */
-  html[data-theme="light"] .enc-award-tile { border-color: rgba(7,9,15,0.12) !important; }
-  html[data-theme="light"] .enc-award-tile:hover,
-  html[data-theme="light"] .enc-award-tile:focus-visible {
-    border-color: rgba(35,80,127,0.4) !important;
-    background: rgba(35,80,127,0.04) !important;
-  }
-  html[data-theme="light"] .enc-award-kicker { color: rgba(35,80,127,0.9) !important; }
-  html[data-theme="light"] .enc-award-title { color: rgba(7,9,15,0.88) !important; }
-  /* Measured, not assumed: the value that actually lands here is 0.66, set by a
-     broader light-mode rule that ships later. 0.5 computed to 3.7:1 on cream
-     anyway, so the losing declaration was also the wrong one — matching 0.66
-     leaves this line honest whether or not it wins. */
-  html[data-theme="light"] .enc-award-sub { color: rgba(7,9,15,0.66) !important; }
-  html[data-theme="light"] .enc-artists { color: rgba(7,9,15,0.66) !important; }
-  @media (max-width: 760px) {
-    .enc-artists { margin-top: 16px !important; }
-  }
-</style>
-
-<!-- Awards
-     Both tiles used to carry the SAME href — the Best Community Engagement
-     entry page — so a recruiter clicking "Best Use of Augmented Reality"
-     landed on a page headed Community Engagement. On a portfolio being read
-     by people checking whether the claims hold up, a link that contradicts
-     its own label is worse than no link.
-
-     The correct AR entry URL could not be established: winners.webbyawards.com
-     renders its listings client-side, so the category index returns nothing
-     fetchable. Rather than guess a slug, this tile keeps the claim and drops
-     the link until Sid pastes the real one. The --static variant is styled to
-     read as a statement rather than a dead control: no arrow, no hover, no
-     pointer. Swap it back to an <a> the moment the URL is known. -->
-<div style="padding:0;margin-top:40px;display:flex;gap:16px;flex-wrap:wrap;">
-  <div class="enc-award-tile enc-award-tile--static" style="flex:1;min-width:240px;border:1px solid rgba(255,255,255,0.08);padding:20px 24px;">
-    <p class="enc-award-kicker" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:rgba(178,214,255,0.9);margin-bottom:8px;">Webby Winner · 2026</p>
-    <p class="enc-award-title" style="font-family:var(--font-head);font-size:15px;color:rgba(255,255,255,0.85);font-weight:500;margin-bottom:4px;">Best Use of Augmented Reality</p>
-    <p class="enc-award-sub" style="font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,0.5);">Apps, Software & Immersive</p>
-  </div>
-  <a href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener" class="enc-award-tile" style="flex:1;min-width:240px;border:1px solid rgba(255,255,255,0.08);padding:20px 24px;text-decoration:none;transition:border-color 0.2s,background 0.2s;">
-    <p class="enc-award-kicker" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:rgba(178,214,255,0.9);margin-bottom:8px;">Webby Winner · 2026</p>
-    <p class="enc-award-title" style="font-family:var(--font-head);font-size:15px;color:rgba(255,255,255,0.85);font-weight:500;margin-bottom:4px;">Best Community Engagement</p>
-    <p class="enc-award-sub" style="font-family:var(--font-mono);font-size:12px;color:rgba(255,255,255,0.5);">Apps, Software & Immersive</p>
-    <span class="xarrow" aria-hidden="true"></span>
-  </a>
-</div>
-
-<!-- Press -->
-<div style="display:flex;flex-wrap:wrap;gap:0;margin:24px 0 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://news.artnet.com/art-world/unsanctioned-augmented-reality-indigenous-art-met-museum-2699689" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Artnet<span class="xarrow" aria-hidden="true"></span></a>
-  <a href="https://agog.org/reframing-the-american-wing-encoded-at-the-metropolitan-museum-of-art/" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Agog<span class="xarrow" aria-hidden="true"></span></a>
-  <a href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Webby Awards<span class="xarrow" aria-hidden="true"></span></a>
-  <a href="https://www.encodedatthemet.com/" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:14px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">View Exhibition<span class="xarrow" aria-hidden="true"></span></a>
-</div>
-
-<div class="cs-bleed">
-  <img width="1600" height="848" src="{{ site.baseurl }}/1.met/1.webp" alt="Encoded" loading="lazy" decoding="async" />
-</div>
-
-<style>
-  .project-brief__title, .proj-title, .proj-tab { text-transform: none !important; }
-</style>
-
-<div class="cs-section">
-  <h2 class="cs-section-label">Making it</h2>
-</div>
-
-{% include encoded_spatial_explorer.html %}
-
-<div class="cs-bleed">
-  <video width="1440" height="634" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/4.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/5.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-section">
-  <h2 class="cs-section-label">In the museum</h2>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>AR activation over physical artworks.</em></p>
-<div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/6-fixed.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/7.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <video width="1440" height="594" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/8.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/9.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <video width="1440" height="840" autoplay muted loop playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/10.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-section">
-  <h2 class="cs-section-label">Artists</h2>
-</div>
-<p class="enc-artists" style="font-family:var(--font-mono);font-size:13px;color:rgba(255,255,255,0.50);line-height:2;padding:0;max-width:620px;margin-bottom:16px;letter-spacing:0.02em;">Amelia Winger-Bearskin · Bear Fox · Bird x Bird · Cannupa Hanska Luger · Cass Gardiner · Demian DinéYazhi´ · Lite Brite Neon · Flechas · Jarrette Werk · Jeremy Dennis · Josué Rivas · Katsitsionni Fox · Lokotah Sanborn · Mali Obomsawin · Mer Young · Nicholas Galanin · Priscilla Dobler Dzul · Skawennati</p>
-
-<div class="cs-section">
-  <h2 class="cs-section-label">The promo</h2>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Exhibition promo.</em></p>
-<div class="cs-bleed">
-  <video width="848" height="480" controls playsinline preload="none" style="width:100%">
-    <source data-src="{{ site.baseurl }}/1.met/11.mp4" type="video/mp4" />
-  </video>
-</div>
+<article class="ep-case"><header class="ep-intro"><p class="ep-name">Encoded</p><h1>I handled on-site scanning and spatial deployment for Encoded at The Met.</h1><p class="ep-credit">An Amplifier project. AR engineering and deployment credited to EyeJack; interpretations by contemporary Indigenous artists. <a href="https://www.encodedatthemet.com/" target="_blank" rel="noopener">Artists and full project credits</a></p></header>
+{% include portfolio_release/encoded-explorer.html %}
+<section class="ep-outcomes" aria-label="Exhibition outcomes"><p>Exhibition totals: 25 activated artworks and 2,000+ AR users at The Met.</p><a class="ep-award" href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener">Two Webby Awards</a><p class="ep-award-note">2026 · Best Use of Augmented Reality and Best Community Engagement. Awarded to the exhibition.</p></section><p class="ep-sequence">Scan → localize → encounter. The stage recordings show separate source examples, not a matched before-and-after view.</p>
+<details class="ep-archive" id="encoded-originals"><summary>Original material and credits</summary><p>Source recordings and images remain available as links. Opening this archive starts no recordings.</p><ul class="ep-media-links">
+<li><a href="{{ site.baseurl }}/1.met/0.jpg" target="_blank" rel="noopener">Encoded</a></li>
+<li><a href="{{ site.baseurl }}/assets/img/badge_webby.webp" target="_blank" rel="noopener">2x Webby Awards 2026</a></li>
+<li><a href="{{ site.baseurl }}/1.met/1.webp" target="_blank" rel="noopener">Encoded</a></li>
+<li><a href="{{ site.baseurl }}/1.met/4.webp" target="_blank" rel="noopener">4.webp</a></li>
+<li><a href="{{ site.baseurl }}/1.met/2.mp4" target="_blank" rel="noopener">2.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/5.webp" target="_blank" rel="noopener">5.webp</a></li>
+<li><a href="{{ site.baseurl }}/1.met/3-fixed.mp4" target="_blank" rel="noopener">3-fixed.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/6.webp" target="_blank" rel="noopener">6.webp</a></li>
+<li><a href="{{ site.baseurl }}/1.met/6-fixed.mp4" target="_blank" rel="noopener">6-fixed.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/4.mp4" target="_blank" rel="noopener">4.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/5.mp4" target="_blank" rel="noopener">5.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/7.mp4" target="_blank" rel="noopener">7.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/8.mp4" target="_blank" rel="noopener">8.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/9.mp4" target="_blank" rel="noopener">9.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/10.mp4" target="_blank" rel="noopener">10.mp4 · recording</a></li>
+<li><a href="{{ site.baseurl }}/1.met/11.mp4" target="_blank" rel="noopener">11.mp4 · recording</a></li>
+</ul><h2>Artists</h2><p class="ep-artists">Amelia Winger-Bearskin · Bear Fox · Bird x Bird · Cannupa Hanska Luger · Cass Gardiner · Demian DinéYazhi´ · Lite Brite Neon · Flechas · Jarrette Werk · Jeremy Dennis · Josué Rivas · Katsitsionni Fox · Lokotah Sanborn · Mali Obomsawin · Mer Young · Nicholas Galanin · Priscilla Dobler Dzul · Skawennati</p><h2>Project and press sources</h2><ul class="ep-credit-links"><li><a href="https://www.encodedatthemet.com/" target="_blank" rel="noopener">View Exhibition</a></li>
+<li><a href="https://news.artnet.com/art-world/unsanctioned-augmented-reality-indigenous-art-met-museum-2699689" target="_blank" rel="noopener">Artnet</a></li>
+<li><a href="https://agog.org/reframing-the-american-wing-encoded-at-the-metropolitan-museum-of-art/" target="_blank" rel="noopener">Agog</a></li></ul></details></article>
+<script src="{{ site.baseurl }}/assets/js/encoded-opening.js" defer></script>
