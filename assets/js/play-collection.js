@@ -4,6 +4,11 @@
   const dialog = document.querySelector('#pl-viewer');
   const visible = new Set();
   const playing = new Map();
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'pl-preview-toggle';
+  let preference;
+  const previewsEnabled = () => preference ?? !motion.matches;
   function stop(card, video) {
     playing.delete(card);
     video.pause();
@@ -12,7 +17,8 @@
     video.remove();
   }
   function sync() {
-    const targets = document.hidden || dialog.open || motion.matches
+    toggle.textContent = previewsEnabled() ? 'Pause previews' : 'Play previews';
+    const targets = document.hidden || dialog.open || !previewsEnabled()
       ? [] : [...visible].slice(0, 2);
     for (const [card, video] of playing) {
       if (!targets.includes(card)) stop(card, video);
@@ -42,6 +48,12 @@
   new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
+  toggle.addEventListener('click', () => {
+    preference = !previewsEnabled();
+    sync();
+  });
+  document.querySelector('.pl-intro').append(toggle);
+  sync();
 })();
 
 (() => {
