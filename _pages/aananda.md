@@ -275,11 +275,40 @@ next_project:
   <h2 class="cs-section-label">Off screen</h2>
 </div>
 <p class="cube-cap cube-cap--above"><em>The interwoven motif and compact wordmark carry from the book into temple cards. The format changes while the identity stays recognizable. These are concept applications.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item ai-contain"><img width="1800" height="898" src="{{ site.baseurl }}/9.aananda/14.webp" alt="The Ahimsa chapter opening in the Aananda book" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item ai-contain"><img width="1233" height="820" src="{{ site.baseurl }}/9.aananda/20.webp" alt="Temple cards explaining Jain principles" loading="lazy" decoding="async" /></div>
+<div class="aananda-proof">
+  <fieldset class="aananda-proof__controls">
+    <legend>Compare the original designs</legend>
+    <label><input id="aananda-both" type="radio" name="aananda-application" checked /> Both</label>
+    <label><input id="aananda-book" type="radio" name="aananda-application" /> Book</label>
+    <label><input id="aananda-cards" type="radio" name="aananda-application" /> Temple cards</label>
+  </fieldset>
+  <div class="cs-grid aananda-proof__grid">
+    <figure class="cs-grid-item ai-contain aananda-proof__book">
+      <img width="1800" height="898" src="{{ site.baseurl }}/9.aananda/14.webp" alt="Ahimsa chapter opening, its title and a pale woven motif on green" loading="lazy" decoding="async" />
+      <figcaption><strong>Book:</strong> The woven motif has space to sit beside the chapter title. <a href="{{ site.baseurl }}/9.aananda/14.webp">Inspect the original book layout</a></figcaption>
+    </figure>
+    <figure class="cs-grid-item ai-contain aananda-proof__cards">
+      <img width="1233" height="820" src="{{ site.baseurl }}/9.aananda/20.webp" alt="Blue cards explaining Jain principles, with the woven motif worked into the corners" loading="lazy" decoding="async" />
+      <figcaption><strong>Temple cards:</strong> The same motif moves to the corners so the text stays clear. <a href="{{ site.baseurl }}/9.aananda/20.webp">Inspect the original cards</a></figcaption>
+    </figure>
+  </div>
 </div>
-<p class="cube-cap"><a href="{{ site.baseurl }}/9.aananda/14.webp">Inspect the original book layout</a> · <a href="{{ site.baseurl }}/9.aananda/20.webp">Inspect the original cards</a></p>
+<style>
+  .aananda-proof__controls { display: none; }
+  .aananda-proof figure { margin: 0; min-width: 0; }
+  .aananda-proof figcaption { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; }
+  .aananda-proof figcaption a { display: block; width: fit-content; max-width: 100%; }
+  @supports selector(:has(input:checked)) {
+    .aananda-proof__controls { display: flex; flex-wrap: wrap; gap: 0 12px; min-inline-size: 0; padding: 0; margin: 0 0 8px; border: 0; }
+    .aananda-proof__controls legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+    .aananda-proof__controls label { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; cursor: pointer; }
+    .aananda-proof__controls input { margin: 0; accent-color: currentColor; }
+    .aananda-proof__controls label:focus-within { outline: 2px solid currentColor; outline-offset: 2px; }
+    .aananda-proof:has(#aananda-book:checked) .aananda-proof__cards,
+    .aananda-proof:has(#aananda-cards:checked) .aananda-proof__book { display: none !important; }
+    .aananda-proof:has(#aananda-book:checked, #aananda-cards:checked) .aananda-proof__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1600" height="1066" src="{{ site.baseurl }}/9.aananda/22.webp" alt="A visitor reading an Aananda card beside a temple pillar" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1800" height="1184" src="{{ site.baseurl }}/9.aananda/27.webp" alt="Aananda posters in a metro underpass" loading="lazy" decoding="async" /></div>

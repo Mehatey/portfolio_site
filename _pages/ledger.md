@@ -94,6 +94,7 @@ next_project:
   <p class="ld-disclaimer" id="ld-recording-equivalent">Fictional submission: five of five materials, then Judgment 1/4 and a required reason. Evidence detection is illustrated, not computed.</p>
   <p class="ld-recording-error" role="status" hidden>The recording could not play here. Read the summary or open the earlier prototype.</p>
   <nav class="ld-actions" aria-label="Ledger proof"><a href="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm">Open recording ↗</a></nav>
+  {% include ledger_reason_proof.html %}
   <details class="ld-history"><summary>Context and earlier design decisions</summary><div class="proj-body">
 <p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Original cover animation ↗</a></p>
 {% include cs_motion.html %}

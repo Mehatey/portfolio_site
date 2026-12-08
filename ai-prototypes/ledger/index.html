@@ -3733,7 +3733,8 @@ function Review({
   onSystem,
   a11y,
   reviews,
-  setReviews
+  setReviews,
+  proofMode
 }) {
   const [tour, setTour] = useState(false);
   const [tstep, setTstep] = useState(0);
@@ -3816,9 +3817,14 @@ function Review({
   // here rather than merely encouraged in the interface.
   const allScored = RUBRIC.every(r => rv.scores[r.key] != null);
   const lowJustified = RUBRIC.every(r => rv.scores[r.key] == null || rv.scores[r.key] > 1 || (rv.notes[r.key] || "").trim().length > 0);
+  const proofReady = proofMode && rv.decision === "hold" && allScored && lowJustified;
   const canSubmit = !rv.done && !!rv.decision && allScored && lowJustified;
   const blockedBy = !rv.decision ? "Choose a decision" : !allScored ? "Score every criterion" : !lowJustified ? "A low score needs a written reason" : null;
   const submit = () => {
+    if (proofMode) {
+      setToast("Requirement met; nothing is saved in this preview.");
+      return;
+    }
     patch({
       done: true
     });
@@ -3829,6 +3835,9 @@ function Review({
       setUndo(null);
     }, 6000);
   };
+  useEffect(() => {
+    if (proofReady) setToast("Requirement met; nothing is saved in this preview.");
+  }, [proofReady]);
   const undoSubmit = () => {
     if (!undo) return;
     setReviews(st => ({
@@ -4741,9 +4750,19 @@ function SystemView() {
   }, /*#__PURE__*/React.createElement("b", null, "Every pair measured, not eyeballed"), "All eighteen text and control pairings clear WCAG AA. Metadata grey and the pass and caution pill colours were each darkened after the audit failed them. Container hairlines sit below 3:1 by choice, since 1.4.11 governs controls rather than decorative separators, and cards are already separated by fill and elevation. Form controls do carry a 3:1 border.")))))));
 }
 function Root() {
-  const [view, setView] = useState("home");
+  const proofReason = /(?:[?&])proof=reason(?:&|$)/.test(location.search);
+  const [view, setView] = useState(proofReason ? "review" : "home");
   const [idx, setIdx] = useState(0);
   const [reviews, setReviews] = useState(() => {
+    if (proofReason) return {
+      "c-maya": {
+        scores: { product: 1, craft: 3, code: 3, comms: 3 },
+        notes: { product: "" },
+        decision: null,
+        memo: "",
+        done: false
+      }
+    };
     try {
       return /fresh/.test(location.search) ? {} : JSON.parse(localStorage.getItem("ledger-reviews-v2") || "{}");
     } catch (e) {
@@ -4753,7 +4772,7 @@ function Root() {
   const [reduced, setReduced] = useState(false);
   /* This is the authored alternate: it opens in its dark review-room mode.
      The light theme remains available for legibility and comparison. */
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState(proofReason ? 'light' : 'dark');
 
   /* probe once: only apply tier 2 refraction where the engine can do it */
   useEffect(() => {
@@ -4808,7 +4827,8 @@ function Root() {
     onSystem: () => go("system"),
     a11y: a11y,
     reviews: reviews,
-    setReviews: setReviews
+    setReviews: setReviews,
+    proofMode: proofReason
   })), view === "system" && /*#__PURE__*/React.createElement("div", {
     key: "system"
   }, /*#__PURE__*/React.createElement(SystemChrome, {
