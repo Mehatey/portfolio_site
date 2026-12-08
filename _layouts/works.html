@@ -1501,7 +1501,47 @@
         letter-spacing: 0.06em !important;
       }
     </style>
-  </head>
+  <style>
+  body:has(.wk-editorial) { padding-top: env(safe-area-inset-top, 0px); }
+  .wk-editorial { padding-top: clamp(16px, 4vw, 54px) !important; }
+  .wk-editorial-filters { display: flex; gap: 2px; margin: 0 0 clamp(12px, 2vw, 24px); }
+  .wk-editorial-filters button {
+    min-width: 44px; min-height: 44px; padding: 0 8px; border: 0;
+    font: 600 14px/1 Figtree, sans-serif; color: var(--ink); background: transparent;
+    text-underline-offset: 5px; cursor: pointer;
+  }
+  .wk-editorial-filters button[aria-pressed="true"] { text-decoration: underline; }
+  .wk-editorial-grid {
+    margin: 0; padding: 0; list-style: none; display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 28px); row-gap: clamp(34px, 6vw, 84px);
+  }
+  .wk-editorial-grid > li { grid-column: span 3; min-width: 0; }
+  .wk-editorial-grid > .wk-feature-full { grid-column: 1 / -1; }
+  .wk-editorial-grid > .wk-feature-third { grid-column: span 2; }
+  .wk-editorial-grid .wk-card { display: block; }
+  .wk-editorial-grid .wk-cover {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px;
+    aspect-ratio: auto; background: transparent; border-radius: 0; overflow: visible;
+  }
+  .wk-editorial-grid .wk-cover--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-editorial-grid .wk-cover img {
+    position: static; width: 100%; height: auto; aspect-ratio: 16 / 10;
+    object-fit: cover; border-radius: 3px; filter: none; transform: none;
+  }
+  .wk-editorial-grid .wk-cover--pair img { object-fit: cover; }
+  .wk-editorial-grid .wk-feature-full .wk-cover:not(.wk-cover--pair) img { aspect-ratio: 2.1; }
+  .wk-editorial-grid .work-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+  .wk-editorial-grid .work-caption__name { margin: 0; font-size: clamp(17px, 2vw, 22px) !important; }
+  .wk-editorial-grid .work-caption__description { margin: 0; font-size: 14px !important; }
+  .wk-editorial-grid .wk-body { padding: 10px 0 0; }
+  .wk-editorial [hidden] { display: none !important; }
+  @media (max-width: 720px) {
+    .wk-editorial-grid > li { grid-column: 1 / -1 !important; }
+    .wk-editorial-grid .wk-cover--pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
 
   <body>
     {% include site_field.html %}
@@ -1529,489 +1569,44 @@
     <main id="main">
       <h1 class="sr-only">All projects by Siddharth Mehta</h1>
 
-      <div class="wk">
-        {% comment %} ── ONE VISIBLE SET, DERIVED ONCE, BEFORE ANYTHING COUNTS IT ── Every project in the inventory belongs here. The top shelf still
-        provides a recruiter-first entry point; the lanes below make the full body of work discoverable without requiring a separate archive. {%
-        endcomment %}{% assign visible = site.data.works | where_exp: "w", "w.hidden != true" %}{% assign featured = visible | where: "featured", true
-        | sort: "featured_order" %}
-        <div class="wk-head">
-          <h2 aria-label="All projects">
-            <span aria-hidden="true" data-livetype data-livetype-zone=".wk-head" data-livetype-base="400" data-livetype-peak="800" data-livetype-radius="120">All projects</span>
-          </h2>
-          <!-- ── AND THE ONE SCROLL THROUGH ALL OF IT ────────────────────
-               Sid: "collectio and about sid 3d story scroll wasnt in
-               projects." /siddharth/ was live and linked from nowhere, so
-               the only way to it was typing the URL. It is not a project
-               card, it is the long view of every project, so it sits under
-               the heading as a second way into the same work. -->
-          {% comment %} The count came out. Sid: "u dont need to mention 16 projects, the get to know sid rail at the bottom already implies it." It
-          was also the weaker of two claims standing together: a heading that says "selected" and a number that says how many are in the selection
-          argue with each other, because the number is the part that sounds like an inventory. {% endcomment %}
-        </div>
-
-        {% comment %} ── FILTER PILLS, AND WHY THEY DO NOT START AT "ALL AND EMPTY" ────────── Sid: "can we also have like some filter pill or
-        something?" The note below this argues against filter chips, and the argument is still right about the thing it was arguing against: a filter
-        that starts every visitor at an unfiltered grid and hides two thirds of the work behind a control a stranger has to notice is the state that
-        was already failing. What is wrong is treating that as an argument against the control existing. So the lanes stay exactly as they are and the
-        pills sit on top of them. Nothing is hidden by default -- "All" is the resting state and it is the same page as before -- and a hiring manager
-        who came for one kind of proof can take the other two out of the way in one click. The count on each pill is the useful part: it says how much
-        there is before you commit to looking. No JavaScript is required to see the work; the pills are progressive. Without the script they render as
-        three anchors that jump to their lane, which is a worse version of the same intent rather than a broken one. {% endcomment %} {% comment %} ──
-        THE TOP SHELF ──────────────────────────────────────────── Sid: "show these projects up front before the filtration so we can see." The filter
-        pills were the first thing on the page, which put a control ahead of the work: a visitor had to operate something before seeing anything worth
-        operating it for. This is the strongest three, above the control, needing no interaction at all. It reuses .wk-card wholesale -- same cover,
-        same hover, same award pill, same quick-view -- because a featured card that behaved differently from a lane card would be a second component
-        to keep true. {% endcomment %}{% if featured.size > 0 %} {% comment %} ── NO "START HERE 3" ─────────────────────────────────────────────────
-        Sid: "we don't need 'Start here with 3'." It was a lane head borrowed from the three lanes below, and on this row it was saying nothing the
-        row was not already saying louder: the three strongest pieces, first on the page, one of them twice the size of the others since this morning.
-        A label that instructs a visitor to start where they have already started is furniture -- and it put a count, a heading and a sentence above
-        the first picture on the site's most important page. The row keeps its landmark for assistive technology through an aria-label on the section,
-        so nothing is lost to a screen reader by removing the visible heading. {% endcomment %}
-        <section class="wk-featured" aria-label="Selected work, strongest three first">
-          <ul class="wk-grid">
-            {% for w in featured %} {% assign img_base = w.img | remove: ".webp" | remove: ".jpg" | remove: ".jpeg" | remove: ".png" %}
-            <!-- The lane travels with the card. Counted: the pills are built
-                 from every visible project, but the lane grids below render
-                 only the NON-featured ones, so "Product design 3" showed one
-                 card and "Culture, brand and image 6" showed five. The three
-                 up here are the missing two and one. Filtering this row with
-                 the rest makes every count exact. -->
-            <li data-lane="{{ w.lane }}">
-              <a class="wk-card" id="work-{{ w.url | slugify }}" href="{{ site.baseurl }}{{ w.url }}" {% if w.cube %} data-cube="{{ w.cube }}" {% endif %}>
-                <div class="wk-cover" data-project="{{ w.title }}">
-                  {% comment %} One cover, always. The strip of extra frames used to sit behind it in a flex row, and the hover parallax slid the
-                  first frame far enough to expose a sliver of the second down the right edge. Sid: "a thin column of the cover image which is cropped
-                  and placed on top of it which shows up when u hover which i want to remove." The extras still live in works.yml for the quick look.
-                  {% endcomment %} {% if forloop.first %} {% assign cover_loading = "eager" %} {% assign cover_decoding = "sync" %} {% assign
-                  cover_priority = "high" %} {% else %} {% assign cover_loading = "lazy" %} {% assign cover_decoding = "async" %} {% assign
-                  cover_priority = "auto" %} {% endif %} {% if w.vector_cover %}<img
-                    src="{{ site.baseurl }}{{ w.img }}"
-                    alt=""
-                    {%
-                    if
-                    w.pos
-                    %}style="object-position: {{ w.pos }}"
-                    {%
-                    endif
-                    %}
-                    loading="{{ cover_loading }}"
-                    decoding="{{ cover_decoding }}"
-                    fetchpriority="{{ cover_priority }}"
-                    width="1200"
-                    height="900"
-                  />{% else %}<img
-                    src="{{ site.baseurl }}{{ img_base }}-900.webp"
-                    srcset="{{ site.baseurl }}{{ img_base }}-480.webp 480w, {{ site.baseurl }}{{ img_base }}-900.webp 900w, {{ site.baseurl }}{{ w.img }} {{ w.imgw }}w"
-                    sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), min(680px, 50vw)"
-                    alt=""
-                    {%
-                    if
-                    w.pos
-                    %}style="object-position: {{ w.pos }}"
-                    {%
-                    endif
-                    %}
-                    loading="{{ cover_loading }}"
-                    decoding="{{ cover_decoding }}"
-                    fetchpriority="{{ cover_priority }}"
-                    width="1200"
-                    height="900"
-                  />{% endif %} {% if w.motion %}<video
-                    class="wk-motion"
-                    data-motion-cover
-                    data-src="{{ site.baseurl }}{{ w.motion }}"
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    disablepictureinpicture
-                    aria-hidden="true"
-                    tabindex="-1"
-                  ></video
-                  >{% endif %} {% comment %} No mark on the top shelf. The lanes number from 01 within themselves, so a second numbered sequence on
-                  the same page would read as a rank the page never explains, and Sid's standing note on this grid is no year dates. The award ribbon
-                  is the only mark these three need. {% endcomment %} {% if w.award_image %}<span class="wk-award">
-                    <img src="{{ site.baseurl }}{{ w.award_image }}" alt="{{ w.award }}" loading="eager" decoding="async" />
-                    {% if w.award_count %}<b aria-hidden="true">{{ w.award_count }}</b>{% endif %} </span
-                  >{% endif %}
-                </div>
-                <div class="wk-body">{% include work_card_caption.html work=w %}</div>
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
-        </section>
-        {% endif %}
-
-        <nav class="wk-filters" aria-label="Filter work by kind">
-          <button type="button" class="wk-pill is-on" data-filter="all">All<span>{{ visible | size }}</span></button>
-          {% assign fl = "product,ai,culture" | split: "," %}{% for f in fl %}{% case f %}{% when "product" %}{% assign fn = "Product" %}{% when "ai"
-          %}{% assign fn = "AI + creative tech" %}{% when "culture" %}{% assign fn = "Brand + visual" %}{% endcase %}{% assign fc = visible | where:
-          "lane", f | size %} {% if fc > 0 %}
-          <button type="button" class="wk-pill" data-filter="{{ f }}">{{ fn }}<span>{{ fc }}</span></button>
-          {% endif %} {% endfor %}
-          <button type="button" class="wk-search" aria-label="Search all work" data-open-palette>Search <kbd>&#8984;K</kbd></button>
+      <div class="wk wk-editorial">
+        {% assign lead = "/obin/,/enterprise-ux/,/encoded/,/mool/,/collectio/,/ledger/,/cube-guy/,/naavo/,/aananda/" | split: "," %}
+        {% assign visible = site.data.works | where_exp: "w", "w.hidden != true" | where_exp: "w", "w.url != '/ai-prototypes/'" %}
+        <nav class="wk-editorial-filters" aria-label="Filter work by discipline" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ai" aria-label="AI" aria-pressed="false">AI</button>
+          <button type="button" data-filter="ct" aria-label="Creative technology" aria-pressed="false">CT</button>
+          <button type="button" data-filter="product" aria-label="Product design" aria-pressed="false">PD</button>
+          <button type="button" data-filter="culture" aria-label="Visual and brand design" aria-pressed="false">VD</button>
         </nav>
-        <style>
-          .wk-search {
-            display: none;
-            margin-left: auto;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 12px;
-            border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-            border-radius: 999px;
-            background: transparent;
-            color: inherit;
-            font: inherit;
-            font-size: 13px;
-            opacity: 0.72;
-            cursor: pointer;
-            transition:
-              opacity 0.2s,
-              border-color 0.2s;
-          }
-          .wk-search:hover,
-          .wk-search:focus-visible {
-            opacity: 1;
-            border-color: currentColor;
-          }
-          .wk-search kbd {
-            font: inherit;
-            font-size: 12px;
-          }
-          @media (hover: hover) and (pointer: fine) {
-            .wk-search {
-              display: inline-flex;
-            }
-          }
-        </style>
-        <script>
-          (function () {
-            var b = document.querySelector("[data-open-palette]");
-            if (!b) return;
-            if (!/Mac|iPhone|iPad/.test(navigator.platform || "")) b.querySelector("kbd").textContent = "Ctrl K";
-            b.addEventListener("click", function () {
-              window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
-            });
-          })();
-        </script>
-
-        <!-- ── WHY THIS PAGE IS IN THREE PARTS NOW ────────────────────────
-             Seventeen projects competed equally in one grid, which asked a
-             single grid to do three different jobs: convince a product-design
-             hiring manager that Sid ships products with numbers on them,
-             convince a creative-technology studio that he builds systems, and
-             show that there is a real image-making practice underneath both.
-             A reader who wants the first one had to read all seventeen to find
-             the four, and the four are the whole reason they opened the page.
-
-             Lanes, not filter chips. A filter starts every visitor at "all",
-             which is the state that was already failing, and hides the other
-             two-thirds behind a control a stranger has to notice and trust.
-             Three labelled sections make the curation itself the message and
-             cost no interaction at all.
-
-             The numbering restarts in each lane, and it took a rendered page
-             to see why it has to. Kept portfolio-wide it produced 01, 06, 07,
-             08 down the product column — a visible gap in a printed sequence,
-             which reads as four missing projects rather than as a rank. The
-             rank was never legible anyway: nothing on the page tells a
-             visitor the list is ordered by importance, so it was decoding to
-             nothing while looking like a defect. Per lane, each column leads
-             with its own strongest piece, which is the more useful claim. -->
-        {% assign lanes = "product,ai,culture" | split: "," %} {% for lane in lanes %} {% case lane %} {% when "product" %} {% assign lane_name =
-        "Product + design engineering" %} {% assign lane_note = "Product systems taken from problem framing into working software." %} {% when "ai" %}
-        {% assign lane_name = "AI and creative technology" %} {% assign lane_note = "Where the model or the sensor is the material." %} {% when
-        "culture" %} {% assign lane_name = "Culture, brand and image" %} {% assign lane_note = "Identity, exhibitions, and the drawing underneath." %}
-        {% endcase %} {% comment %} Featured entries are excluded from the lanes. They were in both, deliberately, on the reasoning that a top shelf
-        is a second look at the best work. Rendered, it says otherwise: Mool appears twice within one screen and reads as a bug rather than as
-        emphasis. The shelf is the promotion, the lane keeps the rest. lane_works drives the count in the head as well, so the two cannot drift. {%
-        endcomment %}{% assign lane_works = visible | where: "lane", lane | where_exp: "w", "w.featured != true" %} {% if lane_works.size > 0 %}
-        <section class="wk-lane" data-lane="{{ lane }}" aria-labelledby="lane-{{ lane }}">
-          <div class="wk-lane-head">
-            <h3 id="lane-{{ lane }}">{{ lane_name }}</h3>
-            <!-- The count. Four, six and seven is a deliberate split, and
-                 without the numbers three lanes of unequal length read as a
-                 grid that ran out rather than as an editor's decision. It also
-                 answers the question a recruiter actually has here -- "how much
-                 product work is there" -- without them counting cards. -->
-            <b class="wk-lane-n" aria-hidden="true">{{ lane_works | size }}</b>
-          </div>
-          <ul class="wk-grid">
-            {% for w in lane_works %}
-            <li>
-              <!-- data-cube is the cube's remark on this piece, not a
-                 description of it, and it is optional on purpose: an entry
-                 with nothing worth saying stays silent rather than being
-                 handed a summary. See assets/js/cube-cursor.js. -->
-              <a class="wk-card" id="work-{{ w.url | slugify }}" href="{{ site.baseurl }}{{ w.url }}" {% if w.cube %} data-cube="{{ w.cube }}" {% endif %}>
-                <div class="wk-cover" data-project="{{ w.title }}">
-                  <!-- ── SIZES ────────────────────────────────────────────────
-                     The covers are 1500 to 1920px wide and this grid draws
-                     them at about 450 device pixels, so the page was shipping
-                     4.7MB to paint sixteen thumbnails. al-folio's imagemagick
-                     plugin does not help here: it only walks assets/img/ and
-                     only takes jpg/png/tiff/gif as input, and most of these
-                     covers are .webp or live outside that tree. So the two
-                     rungs are generated beside each original.
-
-                     `sizes` describes the grid rather than the viewport: three
-                     columns above 1080, two above 640, one below, inside a
-                     container capped at 1560. Getting this wrong is worse than
-                     omitting srcset, because the browser trusts it. -->
-                  {%- comment -%} `w.img | split: "." | first` looked right and was wrong: these paths carry dots in their DIRECTORY names —
-                  /1.met/0.webp, /6.mindu/cover2.webp, /10.alpha/cover.webp — so splitting on "." returned "/1", "/6", "/10" and the page requested
-                  /1-900.webp. Three 404s on the works grid, invisible because the browser fell back to the plain src in the srcset list. Removing the
-                  known extensions touches only the end of the string. `loading` below is eager for the first lane only. It used to be `forloop.index
-                  <= 6`, the top six by importance, which was a position on the page when there was one grid and stopped being one when there were
-                  three: it was handing `eager` to Encoded at rank four, two lanes and a full scroll below the fold. A comment cannot live inside the
-                  img tag's attribute list — prettier's Liquid parser fails on it — so it lives here. {%- endcomment -%} {% assign img_base = w.img |
-                  remove: ".webp" | remove: ".jpg" | remove: ".jpeg" | remove: ".png" %} {% if w.vector_cover %}<img
-                    src="{{ site.baseurl }}{{ w.img }}"
-                    alt=""
-                    {%
-                    if
-                    w.pos
-                    %}style="object-position: {{ w.pos }}"
-                    {%
-                    endif
-                    %}
-                    loading="{% if lane == 'product' %}eager{% else %}lazy{% endif %}"
-                    decoding="async"
-                    width="1200"
-                    height="900"
-                  />{% else %}<img
-                    src="{{ site.baseurl }}{{ img_base }}-900.webp"
-                    srcset="{{ site.baseurl }}{{ img_base }}-480.webp 480w, {{ site.baseurl }}{{ img_base }}-900.webp 900w, {{ site.baseurl }}{{ w.img }} {{ w.imgw }}w"
-                    sizes="(max-width: 640px) calc(100vw - 56px), (max-width: 1080px) calc(50vw - 40px), {% if forloop.first %}min(900px, 62vw){% elsif forloop.index == 6 and forloop.last %}calc(100vw - 116px){% else %}min(500px, 33vw){% endif %}"
-                    alt=""
-                    {%
-                    if
-                    w.pos
-                    %}style="object-position: {{ w.pos }}"
-                    {%
-                    endif
-                    %}
-                    loading="{% if lane == 'product' %}eager{% else %}lazy{% endif %}"
-                    decoding="async"
-                    width="1200"
-                    height="900"
-                  />{% endif %} {% if w.motion %}<video
-                    class="wk-motion"
-                    data-motion-cover
-                    data-src="{{ site.baseurl }}{{ w.motion }}"
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    disablepictureinpicture
-                    aria-hidden="true"
-                    tabindex="-1"
-                  ></video
-                  >{% endif %}
-                  <span class="wk-mark">
-                    <b class="wk-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</b>
-                    <b class="wk-year">{{ w.year }}</b>
-                  </span>
-                  {% if w.award_image %}<span class="wk-award">
-                    <img src="{{ site.baseurl }}{{ w.award_image }}" alt="{{ w.award }}" loading="lazy" decoding="async" />
-                    {% if w.award_count %}<b aria-hidden="true">{{ w.award_count }}</b>{% endif %} </span
-                  >{% endif %}
-                </div>
-                <div class="wk-body">{% include work_card_caption.html work=w %}</div>
-              </a>
-            </li>
-            {% endfor %}
-          </ul>
-        </section>
-        {% endif %} {% endfor %}
-
-        <!-- ── THE GUARD ──────────────────────────────────────────────────
-             `where` renders what matches and says nothing about what did
-             not, so an entry added to works.yml without a `lane` — or with
-             one typo'd — would drop off this page completely and the only
-             symptom would be a project nobody can find. This catches it and
-             says so on the page rather than swallowing it. -->
-        {% assign laned = 0 %} {% for lane in lanes %} {% assign n = visible | where: "lane", lane | size %} {% assign laned = laned | plus: n %} {%
-        endfor %} {% if laned < visible.size %}
-        <section class="wk-lane" aria-labelledby="lane-unfiled">
-          <div class="wk-lane-head">
-            <h3 id="lane-unfiled">Unfiled</h3>
-            <p>
-              These entries carry no recognised <code>lane</code> in <code>_data/works.yml</code>. Give each one <code>product</code>,
-              <code>ai</code> or <code>culture</code> and this section disappears.
-            </p>
-          </div>
-          <ul class="wk-grid">
-            {% for w in visible %}{% unless w.lane == "product" or w.lane == "ai" or w.lane == "culture" %}
-            <li>
-              <a class="wk-card" id="work-{{ w.url | slugify }}" href="{{ site.baseurl }}{{ w.url }}">
-                <div class="wk-body">
-                  {% include work_card_caption.html work=w %}
-                </div>
-              </a>
-            </li>
-            {% endunless %}{% endfor %}
-          </ul>
-        </section>
-        {% endif %}
-
-        <!-- The tally at the foot came out with the one in the header, and
-             the rule above it with them. What followed this was the rail, and
-             the rail is the better version of the same sentence: it shows the
-             span of the work instead of counting it. The second line here
-             pointed at Play and had already gone, for the same reason -- a
-             portfolio that tells you where to click next does not trust its
-             own navigation. -->
+        <ul class="wk-editorial-grid">
+          {% for url in lead %}
+            {% assign w = visible | where: "url", url | first %}
+            {% if w %}{% include work_editorial_card.html work=w %}{% endif %}
+          {% endfor %}
+          {% for w in visible %}
+            {% unless lead contains w.url %}{% include work_editorial_card.html work=w %}{% endunless %}
+          {% endfor %}
+        </ul>
       </div>
-
       <script>
-        /* ── THE FILTER ────────────────────────────────────────────────────
-           Whole lanes in and out, not individual cards: hiding cards would
-           leave a lane heading standing over nothing, and the headings are
-           half of what makes this page readable.
-
-           `hidden` rather than a class, so the hidden lanes are out of the
-           accessibility tree as well as off the screen -- a filter that only
-           changes what is painted still reads the whole page to a screen
-           reader, which is the version of this control that is actually
-           broken. */
-        (function () {
-          var pills = [].slice.call(document.querySelectorAll(".wk-pill"));
-          var lanes = [].slice.call(document.querySelectorAll(".wk-lane"));
-          var shelf = document.querySelector(".wk-featured");
-          var featuredCards = shelf ? [].slice.call(shelf.querySelectorAll("li[data-lane]")) : [];
-          var shelfCount = shelf ? shelf.querySelector(".wk-lane-n") : null;
-          if (!pills.length || !lanes.length) return;
-
-          var nav = document.querySelector(".wk-filters");
-          var ink = document.createElement("span");
-          ink.className = "wk-pill-ink";
-          ink.setAttribute("aria-hidden", "true");
-          nav.appendChild(ink);
-          function placeInk() {
-            var on = nav.querySelector(".wk-pill.is-on");
-            if (!on) return;
-            ink.style.width = on.offsetWidth + "px";
-            ink.style.height = on.offsetHeight + "px";
-            ink.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+        (() => {
+          const filters = document.querySelector(".wk-editorial-filters");
+          const cards = [...document.querySelectorAll(".wk-editorial-grid > li")];
+          const buttons = [...filters.querySelectorAll("button")];
+          function setFilter(value) {
+            buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.filter === value)));
+            cards.forEach((card) => { card.hidden = value !== "all" && !card.dataset.categories.split(" ").includes(value); });
           }
-          nav.classList.add("has-ink");
-          placeInk();
-          window.addEventListener("resize", placeInk, { passive: true });
-          if (document.fonts) document.fonts.ready.then(placeInk);
-
-          /* Names only the cards near the screen, and only for the length of the move. */
-          function nameCards() {
-            [].slice.call(document.querySelectorAll(".wk-card")).forEach(function (card, i) {
-              var r = card.getBoundingClientRect();
-              var near = card.offsetParent !== null && r.bottom > -200 && r.top < window.innerHeight + 400;
-              card.style.viewTransitionName = near ? "wk-card-" + i : "";
-            });
-          }
-          function clearNames() {
-            [].slice.call(document.querySelectorAll(".wk-card")).forEach(function (card) {
-              card.style.viewTransitionName = "";
-            });
-            document.documentElement.classList.remove("is-filtering");
-          }
-
-          pills.forEach(function (btn) {
-            btn.addEventListener("click", function () {
-              if (btn.classList.contains("is-on")) return;
-              var want = btn.getAttribute("data-filter");
-              /* The filter is part of the address, so /works/#ai can be sent to
-                 someone and a refresh keeps it. replaceState, not a new entry:
-                 back should leave the page, not step through filters. */
-              try {
-                history.replaceState(null, "", want === "all" ? location.pathname + location.search : "#" + want);
-              } catch (_) {}
-              function apply() {
-                pills.forEach(function (b) {
-                  b.classList.toggle("is-on", b === btn);
-                  b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-                });
-                lanes.forEach(function (sec) {
-                  var lane = sec.getAttribute("data-lane");
-                  /* A lane with no data-lane is the unfiled section, which only
-                   ever shows under "All" -- it is the catch-all and belongs to
-                   no filter. */
-                  sec.hidden = want !== "all" && lane !== want;
-                });
-                /* ── AND THE SHELF FILTERS WITH THEM ──────────────────────
-                 Sid: "check that the filters on the work page work properly."
-
-                 They ran, but the numbers lied. The pills count every visible
-                 project while the lane grids render only the ones that are
-                 not featured, so the three cards on the top shelf were in
-                 every total and in no filter: "Product design 3" produced one
-                 card, "Culture, brand and image 6" produced five. Measured
-                 against the data -- product 3 all / 1 unfeatured, culture 6 /
-                 5, ai 5 / 5 -- the shortfall is exactly the two product and
-                 one culture project sitting on the shelf.
-
-                 So the shelf answers the filter too, and the heading says
-                 which set it is showing. Every pill now renders its own
-                 number. */
-                featuredCards.forEach(function (li) {
-                  li.hidden = want !== "all" && li.getAttribute("data-lane") !== want;
-                });
-                if (shelf) {
-                  var left = featuredCards.filter(function (li) {
-                    return !li.hidden;
-                  }).length;
-                  shelf.hidden = left === 0;
-                  if (shelfCount) shelfCount.textContent = left;
-                }
-                placeInk();
-              }
-              /* The cards that stay glide to their new places, the rest leave and arrive. */
-              if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                apply();
-                return;
-              }
-              document.documentElement.classList.add("is-filtering");
-              nameCards();
-              var move = document.startViewTransition(function () {
-                apply();
-                nameCards();
-              });
-              move.finished.then(clearNames, clearNames);
-            });
-          });
-          /* Open on the lane named in the address, if any. */
-          var wanted = (location.hash || "").replace("#", "");
-          if (wanted) {
-            var target = pills.filter(function (p) {
-              return p.getAttribute("data-filter") === wanted;
-            })[0];
-            if (target && !target.classList.contains("is-on")) target.click();
-          }
-        })();
-        (function () {
-          if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-          [].slice.call(document.querySelectorAll(".wk-card")).forEach(function (card) {
-            var cover = card.querySelector(".wk-cover");
-            if (!cover) return;
-            var big = cover.getBoundingClientRect().width > 600;
-            card.addEventListener("pointermove", function (e) {
-              var r = cover.getBoundingClientRect();
-              var px = (e.clientX - r.left) / r.width;
-              var py = (e.clientY - r.top) / r.height;
-              var k = big ? 1.6 : 3;
-              card.classList.add("is-tilting");
-              cover.style.setProperty("--tx", ((px - 0.5) * 2 * k).toFixed(2) + "deg");
-              cover.style.setProperty("--ty", ((0.5 - py) * 2 * k).toFixed(2) + "deg");
-              cover.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
-              cover.style.setProperty("--my", (py * 100).toFixed(1) + "%");
-            });
-            card.addEventListener("pointerleave", function () {
-              card.classList.remove("is-tilting");
-              cover.style.setProperty("--tx", "0deg");
-              cover.style.setProperty("--ty", "0deg");
-            });
+          filters.hidden = false;
+          const initial = location.hash.slice(1);
+          if (buttons.some((button) => button.dataset.filter === initial)) setFilter(initial);
+          filters.addEventListener("click", (event) => {
+            const button = event.target.closest("button");
+            if (!button) return;
+            const value = button.dataset.filter;
+            setFilter(value);
+            history.replaceState(null, "", value === "all" ? location.pathname + location.search : "#" + value);
           });
         })();
       </script>
