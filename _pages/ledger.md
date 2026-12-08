@@ -31,7 +31,7 @@ meta:
   - label: Tools
     value: React · Claude · Design tokens
   - label: Live
-    value: Open the prototype
+    value: Open earlier prototype
     href: /ai-prototypes/ledger/
 play_decisions:
   - title: "Completeness"
@@ -87,13 +87,13 @@ next_project:
   <figure class="ld-recording">
     <video playsinline preload="none" aria-hidden="true" tabindex="-1" width="390" height="600" poster="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" aria-label="Ledger recording: complete materials and a required reason" aria-describedby="ld-recording-equivalent">
       <source data-ld-src="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm" type="video/webm">
-      <p>Read the summary below or open the interactive prototype.</p>
+      <p>Read the summary below or open the earlier prototype.</p>
     </video>
     <button type="button" class="ld-recording-play" hidden aria-describedby="ld-recording-equivalent">Play recording</button>
   </figure>
   <p class="ld-disclaimer" id="ld-recording-equivalent">Fictional submission: five of five materials, then Judgment 1/4 and a required reason. Evidence detection is illustrated, not computed.</p>
-  <p class="ld-recording-error" role="status" hidden>The recording could not play here. Read the summary or open the interactive prototype.</p>
-  <nav class="ld-actions" aria-label="Ledger proof"><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open interactive prototype ↗</a><a href="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm">Open recording ↗</a></nav>
+  <p class="ld-recording-error" role="status" hidden>The recording could not play here. Read the summary or open the earlier prototype.</p>
+  <nav class="ld-actions" aria-label="Ledger proof"><a href="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm">Open recording ↗</a></nav>
   <details class="ld-history"><summary>Context and earlier design decisions</summary><div class="proj-body">
 <p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Original cover animation ↗</a></p>
 {% include cs_motion.html %}
@@ -102,7 +102,7 @@ next_project:
 
 <div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
 <p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
-<p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open the original review prototype ↗</a></p>
+<p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open earlier prototype ↗</a></p>
 {% include cs_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
@@ -130,7 +130,7 @@ next_project:
 </div>
 
 <div class="cs-intro cs-try">
-  <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/ledger/">Open the prototype &rarr;</a></p>
+  <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/ledger/">Open earlier prototype &rarr;</a></p>
 </div>
 
 </div></details></article>
