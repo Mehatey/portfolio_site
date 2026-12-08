@@ -9,7 +9,7 @@ why: "The exhibition was unsanctioned, so I captured 25 artworks on a phone and 
 project_title: Encoded
 proj_num: "00"
 tagline: >
-  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks. More than 2,000 people used the AR experience at The Met, and the exhibition earned two Webby Awards.
+  An AR exhibition at the Metropolitan Museum of Art, reinterpreting the American Wing through contemporary Indigenous perspectives. I built the on-site capture and spatial deployment pipeline for 25 activated artworks. The exhibition earned two Webby Awards.
 category: AR · Exhibition
 year: 2025
 hero_bg: "radial-gradient(ellipse at 25% 55%, #0d1535 0%, #060b1f 50%, #010208 100%)"
@@ -35,13 +35,11 @@ meta:
 highlights:
   - value: "25"
     label: artworks activated
-  - value: "2,000+"
-    label: people used the AR experience
   - value: "2×"
     label: Webby Awards
 quick_read: >
-  I owned the on-site capture and location-based deployment pipeline, from Polycam scans in the galleries to Niantic Lightship VPS localisation. That made 25 artist-led AR activations discoverable in the American Wing. More than 2,000 people used the experience at The Met.
-cover_summary: 25 artist-led AR works, experienced by more than 2,000 people at The Met.
+  I owned the on-site capture and location-based deployment pipeline, from Polycam scans in the galleries to Niantic Lightship VPS localisation. That made 25 artist-led AR activations discoverable in the American Wing.
+cover_summary: 25 artist-led AR works at The Met.
 award_badge: "2x Webby Awards 2026"
 refl_type: Testimonial
 reflection: >
@@ -96,27 +94,66 @@ next_project:
   desc: The thesis that grew out of asking who we are.
 ---
 
-<article class="ep-case"><header class="ep-intro"><p class="ep-name">Encoded</p><h1>I handled on-site scanning and spatial deployment for Encoded at The Met.</h1><p class="ep-credit">An Amplifier project. AR engineering and deployment credited to EyeJack; interpretations by contemporary Indigenous artists. <a href="https://www.encodedatthemet.com/" target="_blank" rel="noopener">Artists and full project credits</a></p></header>
+<style>
+  html body.encoded-cut .ep-case .ep-credits h3 {
+    font: 600 16px/1.4 var(--font-head, Figtree), sans-serif;
+    margin: 20px 0 8px;
+  }
+  html body.encoded-cut .ep-case .ep-artists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 166px), 1fr));
+    gap: 6px 18px;
+    font: 400 15px/1.5 var(--font-head, Figtree), sans-serif;
+  }
+  html body.encoded-cut .ep-case .ep-credit-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  html body.encoded-cut .encoded-spatial[data-evidence-ready="true"] figure:not(:has([data-evidence-error])) .evidence-explorer__source {
+    display: none;
+  }
+</style>
+<noscript>
+  <style>
+    #encoded-stage-capture,
+    #encoded-stage-localize {
+      display: none;
+    }
+  </style>
+</noscript>
+<article class="ep-case"><header class="ep-intro"><p class="ep-name">Encoded</p><h1>I handled on-site scanning and spatial deployment for Encoded at The Met.</h1><p class="ep-credit">An Amplifier project. AR engineering and deployment credited to EyeJack; interpretations by contemporary Indigenous artists.</p></header>
 {% include portfolio_release/encoded-explorer.html %}
-<section class="ep-outcomes" aria-label="Exhibition outcomes"><p>Exhibition totals: 25 activated artworks and 2,000+ AR users at The Met.</p><a class="ep-award" href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener">Two Webby Awards</a><p class="ep-award-note">2026 · Best Use of Augmented Reality and Best Community Engagement. Awarded to the exhibition.</p></section><p class="ep-sequence">Scan → localize → encounter. The stage recordings show separate source examples, not a matched before-and-after view.</p>
-<details class="ep-archive" id="encoded-originals"><summary>Original material and credits</summary><p>Source recordings and images remain available as links. Opening this archive starts no recordings.</p><ul class="ep-media-links">
-<li><a href="{{ site.baseurl }}/1.met/0.jpg" target="_blank" rel="noopener">Encoded</a></li>
-<li><a href="{{ site.baseurl }}/assets/img/badge_webby.webp" target="_blank" rel="noopener">2x Webby Awards 2026</a></li>
-<li><a href="{{ site.baseurl }}/1.met/1.webp" target="_blank" rel="noopener">Encoded</a></li>
-<li><a href="{{ site.baseurl }}/1.met/4.webp" target="_blank" rel="noopener">4.webp</a></li>
-<li><a href="{{ site.baseurl }}/1.met/2.mp4" target="_blank" rel="noopener">2.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/5.webp" target="_blank" rel="noopener">5.webp</a></li>
-<li><a href="{{ site.baseurl }}/1.met/3-fixed.mp4" target="_blank" rel="noopener">3-fixed.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/6.webp" target="_blank" rel="noopener">6.webp</a></li>
-<li><a href="{{ site.baseurl }}/1.met/6-fixed.mp4" target="_blank" rel="noopener">6-fixed.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/4.mp4" target="_blank" rel="noopener">4.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/5.mp4" target="_blank" rel="noopener">5.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/7.mp4" target="_blank" rel="noopener">7.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/8.mp4" target="_blank" rel="noopener">8.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/9.mp4" target="_blank" rel="noopener">9.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/10.mp4" target="_blank" rel="noopener">10.mp4 · recording</a></li>
-<li><a href="{{ site.baseurl }}/1.met/11.mp4" target="_blank" rel="noopener">11.mp4 · recording</a></li>
-</ul><h2>Artists</h2><p class="ep-artists">Amelia Winger-Bearskin · Bear Fox · Bird x Bird · Cannupa Hanska Luger · Cass Gardiner · Demian DinéYazhi´ · Lite Brite Neon · Flechas · Jarrette Werk · Jeremy Dennis · Josué Rivas · Katsitsionni Fox · Lokotah Sanborn · Mali Obomsawin · Mer Young · Nicholas Galanin · Priscilla Dobler Dzul · Skawennati</p><h2>Project and press sources</h2><ul class="ep-credit-links"><li><a href="https://www.encodedatthemet.com/" target="_blank" rel="noopener">View Exhibition</a></li>
-<li><a href="https://news.artnet.com/art-world/unsanctioned-augmented-reality-indigenous-art-met-museum-2699689" target="_blank" rel="noopener">Artnet</a></li>
-<li><a href="https://agog.org/reframing-the-american-wing-encoded-at-the-metropolitan-museum-of-art/" target="_blank" rel="noopener">Agog</a></li></ul></details></article>
+<section class="ep-outcomes" aria-label="Exhibition outcomes"><p>The exhibition featured <a href="https://eyejack.io/projects/encoded">25 artworks at The Met</a>.</p><a class="ep-award" href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener">Two Webby Awards</a><p class="ep-award-note">2026 · Best Use of Augmented Reality and Best Community Engagement. Awarded to the exhibition.</p></section><p class="ep-sequence">Scan → localize → encounter. The stage recordings show separate source examples, not a matched before-and-after view.</p>
+<section class="ep-archive ep-credits" id="encoded-originals" aria-labelledby="encoded-credits-title">
+  <h2 id="encoded-credits-title">Exhibition credits</h2>
+  <h3>Artists</h3>
+  <ul class="ep-artists" role="list">
+    <li>Amelia Winger-Bearskin</li>
+    <li>Bear Fox</li>
+    <li>Bird x Bird</li>
+    <li>Cannupa Hanska Luger</li>
+    <li>Cass Gardiner</li>
+    <li>Demian DinéYazhi´</li>
+    <li>Lite Brite Neon</li>
+    <li>Flechas</li>
+    <li>Jarrette Werk</li>
+    <li>Jeremy Dennis</li>
+    <li>Josué Rivas</li>
+    <li>Katsitsionni Fox</li>
+    <li>Lokotah Sanborn</li>
+    <li>Mali Obomsawin</li>
+    <li>Mer Young</li>
+    <li>Nicholas Galanin</li>
+    <li>Priscilla Dobler Dzul</li>
+    <li>Skawennati</li>
+  </ul>
+  <h3>Project and press</h3>
+  <ul class="ep-credit-links">
+    <li><a href="https://www.encodedatthemet.com/">View Exhibition</a></li>
+<li><a href="https://news.artnet.com/art-world/unsanctioned-augmented-reality-indigenous-art-met-museum-2699689">Artnet</a></li>
+<li><a href="https://agog.org/reframing-the-american-wing-encoded-at-the-metropolitan-museum-of-art/">Agog</a></li>
+  </ul>
+</section>
+</article>
 <script src="{{ site.baseurl }}/assets/js/encoded-opening.js" defer></script>
