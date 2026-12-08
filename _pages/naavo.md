@@ -244,26 +244,6 @@ next_project:
   <div class="cs-grid-item"><img width="1424" height="752" src="{{ site.baseurl }}/7.naavo/12.webp" alt="Naavo app screens and guided product recommendations" loading="lazy" decoding="async" /></div>
 </div>
 
-<div class="cs-section" id="naavo-foundation">
-  <h2 class="cs-section-label">The elements</h2>
-</div>
-<p class="cube-cap cube-cap--above"><em>The core Ayurvedic model became the organizing principle rather than surface decoration.</em></p>
-<div class="cs-bleed cs-pan" style="--pan: 760px">
-  <img width="1800" height="1008" src="{{ site.baseurl }}/7.naavo/2.webp" alt="Five elements combining into the three Ayurvedic doshas" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-section" id="naavo-mark">
-  <h2 class="cs-section-label">Mark build</h2>
-</div>
-<p class="cube-cap cube-cap--above"><em>Overlapping forms reduced the elements and doshas into one flexible symbol and pattern language.</em></p>
-{% include naavo_mark_explorer.html %}
-<details>
-  <summary>Explore the original sketches</summary>
-{% include cs_board.html src="7.naavo/4.2.webp" w="1800" h="1744" bg="#f6f4dc"
-  alt="Logo development: the five elements reduced to overlapping circles, with sketch exploration and the dosha colour set"
-  views="Elements to mark:90,95,760,950|Dosha colours:90,1110,750,520|Early sketches:1040,100,670,960|Mark studies:1040,1060,670,560" %}
-</details>
-
 <div class="cs-section" id="naavo-packaging">
   <h2 class="cs-section-label">Packaging</h2>
 </div>
@@ -273,22 +253,11 @@ next_project:
   <div class="cs-grid-item"><img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Naavo body polisher packaging" loading="lazy" decoding="async" /></div>
 </div>
 
-<div class="cs-zoom">
-  <div class="cs-zoom__frame">
-    <img
-      width="1800" height="1286"
-      style="--zx: 42%; --zy: 38%; --zs: 1.55"
-      src="{{ site.baseurl }}/7.naavo/15.2 2.webp"
-      alt="Pushing in on a massage oil box: kraft board, the mark, and the handwritten New Age Ayurveda line"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-  <p class="cs-zoom__label">Kraft board, not gloss. The mark has to hold at arm's length and still feel warm in the hand.</p>
+<div class="cs-section" id="naavo-mark">
+  <h2 class="cs-section-label">Mark construction</h2>
 </div>
-<div class="cs-bleed">
-  <img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.2.webp" alt="Naavo face serum photographed in a natural setting" loading="lazy" decoding="async" />
-</div>
+<p class="cube-cap cube-cap--above"><em>I used overlapping forms to translate the Ayurvedic doshas into a mark that stays recognizable on small labels.</em></p>
+{% include naavo_mark_explorer.html %}
 
 <div class="cs-section" id="naavo-world">
   <h2 class="cs-section-label">In the world</h2>
