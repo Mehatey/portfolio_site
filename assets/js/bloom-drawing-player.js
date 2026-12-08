@@ -7,6 +7,7 @@
     stage = document.querySelector(".bp-player");
   if (!v || !button || !poster) return;
   let interrupted = false;
+  let started = false;
   let busy = false,
     reason = "Recording paused.";
   button.hidden = false;
@@ -19,6 +20,7 @@
     return !document.hidden && rect.bottom > 0 && rect.top < innerHeight;
   }
   function interrupt(message) {
+    if (!busy && !started) return;
     interrupted = true;
     reason = message;
     if (!v.paused) v.pause();
@@ -61,7 +63,7 @@
       await load();
       if (interrupted || !onScreen()) {
         busy = false;
-        state(reason === "Recording paused." ? "Recording paused offscreen. Resume when ready." : reason);
+        state(started ? reason : "Recording ready. Play when in view.");
         return;
       }
       if (v.ended) v.currentTime = 0;
@@ -70,16 +72,17 @@
       if (interrupted || !onScreen()) {
         v.pause();
         busy = false;
-        state(reason);
+        state(started ? reason : "Recording ready. Play when in view.");
         return;
       }
+      started = true;
       poster.hidden = true;
       v.hidden = false;
       busy = false;
       state("Playing the original silent headset recording.");
     } catch (error) {
       busy = false;
-      reason = interrupted && error.name === "AbortError" ? reason : "Recording could not play. Open the original recording link.";
+      reason = interrupted && error.name === "AbortError" ? reason : "Recording could not play. Find the original recording under Original captures and studies.";
       v.pause();
       v.hidden = true;
       poster.hidden = false;
@@ -90,7 +93,7 @@
     }
   });
   v.addEventListener("pause", () => {
-    if (!busy && !v.ended) state(reason);
+    if (started && !busy && !v.ended) state(reason);
   });
   v.addEventListener("ended", () => state("Recording finished. Replay when ready."));
   if ("IntersectionObserver" in window)
@@ -104,7 +107,7 @@
   window.addEventListener("pagehide", () => interrupt("Recording paused while this page was hidden."));
   v.addEventListener("error", () => {
     busy = false;
-    reason = "Recording could not play. Open the original recording link.";
+    reason = "Recording could not play. Find the original recording under Original captures and studies.";
     v.pause();
     v.hidden = true;
     poster.hidden = false;

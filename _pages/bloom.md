@@ -69,11 +69,9 @@ next_project:
     </figure>
     <p class="bp-actions">
       <button id="bp-play" type="button" aria-controls="bp-video" hidden>Play 12-second recording</button>
-      <a class="bp-recording" href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" target="_blank" rel="noopener">Original recording</a>
-      <a class="bp-still" href="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" target="_blank" rel="noopener">Original still</a>
     </p>
-    <p id="bp-status" class="bp-status" role="status">Recording paused.</p>
-    <noscript><p class="bp-fallback">The drawing still remains visible. Open the original recording to watch without this page’s JavaScript.</p></noscript>
+    <p id="bp-status" class="bp-status" role="status"></p>
+    <noscript><p class="bp-fallback">The drawing still remains visible. Open Original captures and studies to watch without JavaScript.</p></noscript>
   </section>
 
   <section class="bp-context" aria-labelledby="bp-context-title">
@@ -105,8 +103,8 @@ next_project:
     <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/tree-mobile.jpg" target="_blank" rel="noopener">tree-mobile.jpg</a></li>
     <li><a href="{{ site.baseurl }}/15.bloom-vp/tree-mobile.mp4" target="_blank" rel="noopener">tree-mobile.mp4 · recording</a></li>
     <li><a href="{{ site.baseurl }}/15.bloom-vp/tree.mp4" target="_blank" rel="noopener">tree.mp4 · recording</a></li>
-    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" target="_blank" rel="noopener">vp-21.jpg</a></li>
-    <li><a href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" target="_blank" rel="noopener">vp-21.mp4 · recording</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" target="_blank" rel="noopener">Original headset still</a></li>
+    <li><a href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" target="_blank" rel="noopener">Original headset recording</a></li>
     <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" target="_blank" rel="noopener">gaze.jpg</a></li>
     <li><a href="{{ site.baseurl }}/15.bloom-vp/gaze.mp4" target="_blank" rel="noopener">gaze.mp4 · recording</a></li>
     <li><a href="{{ site.baseurl }}/15.bloom-vp/posters/wall-objects-assemble.jpg" target="_blank" rel="noopener">wall-objects-assemble.jpg</a></li>
