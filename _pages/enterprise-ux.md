@@ -67,19 +67,19 @@ next_project:
 
 <div class="ent-opening">
   <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
-    <h1 class="project-brief__title ent-line">A busy hotel shift, in one view.</h1>
+    <h1 class="project-brief__title ent-line" style="font-size:18px!important;max-width:none!important">Three Deloitte Digital projects: hotel operations, care discovery, and franchise pricing.</h1>
     <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
+    <p class="ent-inspect"><a href="#ent-marriott" style="text-decoration:underline">Inspect the Marriott dashboard</a></p>
   </div></section>
   <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></header>
 </div>
 <div class="case-story"><div class="proj-body" id="case-archive">
-<section class="ent-first" id="ent-marriott" aria-label="Marriott dashboard decision">
-  <div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="eager" fetchpriority="high" decoding="async"></div>
-  <p class="ent-choice">Arrivals, departures and room status share one overview. Secondary metrics sit in detail views.</p>
-  <p class="ent-inspect"><a href="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" target="_blank" rel="noopener">Inspect original dashboard</a></p>
+<section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Marriott dashboard decision" style="scroll-margin-top:24px">
+  <p class="ent-choice">Remaining arrivals and rooms needing assignment, in one overview.</p>
+  <div class="cs-bleed"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Original Marriott overview with 37 remaining arrivals and one room needing assignment." loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:420px!important;height:auto!important;margin:0"></div>
   <nav class="ent-handoffs" aria-label="Enterprise case studies"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a><a href="{{ site.baseurl }}/m-health-fairview/">Fairview case study</a></nav>
 </section>
-<details class="ent-context"><summary>At the front desk</summary><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
+<details class="ent-context" style="display:block;margin:16px 0 32px"><summary style="min-height:44px;padding:12px 0;cursor:pointer">Full dashboard and context</summary><div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async"></div><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
 <div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states from tablet to desktop" loading="lazy" decoding="async" /></div>
 <div class="cs-section" id="ent-fairview">
   <h2 class="cs-section-label">M Health Fairview</h2>
@@ -94,14 +94,13 @@ next_project:
   <h2 class="cs-section-label">Pizza Hut and Arby's</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Franchise owners review price recommendations, compare competitors and check results. Screen names and addresses are sample data.</p>
+<p class="cube-cap cube-cap--above">Estimated against actual impact on sales, gross margin and transactions. Screen names and addresses are sample data.</p>
+<div class="cs-bleed" data-zoom><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Pricing performance, estimated against actual" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1440" height="895" src="{{ site.baseurl }}/assets/img/yum/pizza-dashboard.webp" alt="The Pizza Hut pricing portal dashboard with a tier breakdown open" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><em>Pending and past recommendations, each past report exportable two ways.</em></p>
 <div class="cs-bleed" data-zoom><img width="1440" height="990" src="{{ site.baseurl }}/assets/img/yum/pizza-recommendations.webp" alt="Pricing recommendations, pending and past" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><em>Pick at least one of your own restaurants, then up to two more, and compare.</em></p>
 <div class="cs-bleed" data-zoom><img width="1440" height="752" src="{{ site.baseurl }}/assets/img/yum/pizza-competitor.webp" alt="Competitor pricing, selecting restaurants on a map" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1280" height="930" src="{{ site.baseurl }}/assets/img/yum/arbys-competitor.webp" alt="The same flow, rebuilt for Arby's with a map and three restaurant cards" loading="lazy" decoding="async" /></div>
-<p class="cube-cap cube-cap--above"><em>Estimated against actual impact on sales, gross margin and transactions.</em></p>
-<div class="cs-bleed" data-zoom><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Pricing performance, estimated against actual" loading="lazy" decoding="async" /></div>
 
 </div></div>
