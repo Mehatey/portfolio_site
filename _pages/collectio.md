@@ -63,11 +63,37 @@ next_project:
 ---
 
 <article class="co-lead" aria-label="Collectio sorting prototype">
-<header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Uncertain waste stays held.</h1><dl class="co-meta"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later feature</dt><dd>AI sorting prototype</dd></div></dl><p class="co-boundary">AI sorting is being prepared for deployment.</p></header>
+<header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Uncertain waste stays held.</h1><dl class="co-meta"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later feature</dt><dd>AI sorting prototype</dd></div></dl></header>
 <section class="co-example" aria-label="Wrapper review example"><figure class="co-item"><img src="{{ site.baseurl }}/assets/img/collectio/trash/wrapper.webp" width="285" height="310" alt="Original yellow wrapper example asset"><figcaption>Wrapper example. No live prediction.</figcaption></figure>
 {% include portfolio_release/collectio-review.html %}
 </section>
 <noscript><section class="co-static"><h2>Hold, then human review</h2><p>An unfamiliar item stays held. A person confirms the material before routing. If they cannot tell, it remains held.</p><p>This is prototype policy, not a model result for the wrapper. Original recordings remain below.</p></section></noscript>
+<section class="co-route" aria-labelledby="co-route-title">
+  <div class="co-route__copy">
+    <h2 id="co-route-title">Collector route walkthrough</h2>
+    <p>Example route and timings from the recorded walkthrough.</p>
+    <details class="co-route__recording">
+      <summary>Watch the collector route</summary>
+      <video controls muted playsinline preload="none" width="1920" height="972"
+        poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg"
+        src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4"
+        aria-label="Silent collector route walkthrough">
+        <a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4">Open the collector pickup walkthrough</a>
+      </video>
+    </details>
+  </div>
+  <img src="{{ site.baseurl }}/assets/img/collectio/video/collector-route-walkthrough.webp"
+    width="410" height="850" alt="A collector route walkthrough showing a locked pickup route and a Start the run button." decoding="async" />
+</section>
+
+<script>
+  (() => {
+    const recording = document.querySelector(".co-route__recording");
+    recording.addEventListener("toggle", () => {
+      if (!recording.open) recording.querySelector("video").pause();
+    });
+  })();
+</script>
 </article>
 <details class="co-archive" id="collectio-originals"><summary>Original app, research and prototype recordings</summary><div class="co-originals proj-body">
 
@@ -86,9 +112,6 @@ next_project:
 </div>
 <div class="cs-section"><span class="cs-section-label">The product</span></div>
 
-<p class="cube-cap cube-cap--above"><em>The collector's day: confirm a pickup, report an issue, weigh the load, sign off. Nothing typed twice.</em></p>
-<div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4" type="video/mp4" /></video>
-<a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c13-collector-flow.mp4">Open the collector pickup walkthrough</a></div>
 <p class="cube-cap cube-cap--above"><em>A six category classifier, 95,006 parameters, trained from scratch in PyTorch on TrashNet.</em></p>
 <div class="cs-bleed"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4" type="video/mp4" /></video>
 <a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c16-live-belt.mp4">Open the original classifier recording</a></div>

@@ -533,6 +533,48 @@ next_project:
   </div>
 </div>
 
+<fieldset class="cube-board" id="cube-build-inspector">
+  <legend>Inspect the original build board</legend>
+  <div class="cube-board__choices">
+    <label><input type="radio" name="cube-board-region" id="cb-full" checked /> Whole board</label>
+    <label><input type="radio" name="cube-board-region" id="cb-geometry" /> Geometry</label>
+    <label><input type="radio" name="cube-board-region" id="cb-fog" /> Fog controls</label>
+    <label><input type="radio" name="cube-board-region" id="cb-lighting" /> Lighting</label>
+    <label><input type="radio" name="cube-board-region" id="cb-layout" /> Scene layout</label>
+  </div>
+  <figure>
+    <div class="cube-board__crop"><img width="1800" height="1208" src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="Original Unreal Engine build board: level geometry, fog nodes, lit level and scene layout." loading="lazy" decoding="async" /></div>
+    <figcaption><span class="cb-full">Four views of the production process: geometry, fog, lighting, and layout.</span><span class="cb-geometry">An editor transform gizmo picks out one of the walls.</span><span class="cb-fog">The Unreal graph exposes fog color and height falloff.</span><span class="cb-lighting">Colored lights mark distinct pockets of the level.</span><span class="cb-layout">The overhead view exposes the level’s walls and openings.</span></figcaption>
+  </figure>
+  <a href="{{ site.baseurl }}/2.cube/3d/3.webp">Open the uncropped board</a>
+</fieldset>
+<style>
+.cube-board{--cb-size:100%;--cb-left:0%;--cb-top:0%;min-inline-size:0;margin:32px 0;padding:0;border:0}
+.cube-board legend{color:var(--ink);padding:0;font-size:1.15rem;font-weight:600}
+.cube-board__choices{display:none;flex-wrap:wrap;gap:4px 12px;margin:8px 0 14px}
+.cube-board__choices label{color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.cube-board__choices input{margin:0;width:18px;height:18px;accent-color:var(--ink)}
+.cube-board__choices label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.cube-board figure{margin:0}
+.cube-board__crop{position:relative;overflow:hidden;width:100%;aspect-ratio:1800/1208}
+.cube-board .cube-board__crop>img{position:absolute;left:var(--cb-left);top:var(--cb-top);width:var(--cb-size)!important;max-width:none!important;height:auto!important;display:block;margin:0!important;transform:none!important;animation:none!important;transition:none!important}
+.cube-board figcaption{margin:10px 0;color:var(--ink)}
+.cube-board figcaption span{display:none}
+.cube-board figcaption .cb-full{display:block}
+@supports selector(:has(*)){
+.cube-board__choices{display:flex}
+.cube-board:not(:has(#cb-full:checked)) figcaption .cb-full{display:none}
+.cube-board:has(#cb-geometry:checked){--cb-size:240%;--cb-left:-8.8%;--cb-top:-.994%}
+.cube-board:has(#cb-geometry:checked) .cb-geometry{display:block}
+.cube-board:has(#cb-fog:checked){--cb-size:400%;--cb-left:-262.8889%;--cb-top:-22.1854%}
+.cube-board:has(#cb-fog:checked) .cb-fog{display:block}
+.cube-board:has(#cb-lighting:checked){--cb-size:240%;--cb-left:-12%;--cb-top:-123.2604%}
+.cube-board:has(#cb-lighting:checked) .cb-lighting{display:block}
+.cube-board:has(#cb-layout:checked){--cb-size:240%;--cb-left:-130.4%;--cb-top:-129.2247%}
+.cube-board:has(#cb-layout:checked) .cb-layout{display:block}
+}
+</style>
+
 <details class="case-layer"><summary>3D production studies and walkthroughs</summary>
 <!-- TEXT: character goes 3D -->
 <p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>The flat drawings given volume, weight and shadow for the first time.</em></p>
@@ -556,9 +598,6 @@ next_project:
 
 <!-- 3 + 3.1 grid -->
 <div class="cs-grid film-grid">
-  <div class="cs-grid-item">
-    <img width="1800" height="1208" src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="Building the world: the paper model, the node graph, the lit set and the wireframe" loading="lazy" decoding="async" />
-  </div>
   <div class="cs-grid-item">
     <img width="1800" height="1012" src="{{ site.baseurl }}/2.cube/3d/3.1.webp" alt="The finished game world, seen from above" loading="lazy" decoding="async" />
   </div>

@@ -69,14 +69,76 @@ next_project:
   <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
     <h1 class="project-brief__title ent-line" style="font-size:18px!important;max-width:none!important">Three Deloitte Digital projects: hotel operations, care discovery, and franchise pricing.</h1>
     <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
-    <p class="ent-inspect"><a href="#ent-marriott" style="text-decoration:underline">Inspect the Marriott dashboard</a></p>
+    <p class="ent-inspect"><a href="#ent-marriott" style="text-decoration:underline">Try three workflow decisions</a></p>
   </div></section>
   <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></header>
 </div>
 <div class="case-story"><div class="proj-body" id="case-archive">
-<section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Marriott dashboard decision" style="scroll-margin-top:24px">
-  <p class="ent-choice">Remaining arrivals and rooms needing assignment, in one overview.</p>
-  <div class="cs-bleed"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Original Marriott overview with 37 remaining arrivals and one room needing assignment." loading="eager" fetchpriority="high" decoding="async" style="display:block;width:100%;max-width:420px!important;height:auto!important;margin:0"></div>
+<style>
+  .ent-proof { min-inline-size: 0; max-inline-size: 880px; margin: 0 0 20px; padding: 0; border: 0; color: var(--ink); }
+  .ent-proof legend { margin: 0 0 12px; padding: 0; font: 600 16px/1.4 Figtree, sans-serif; }
+  .ent-proof__pick {
+    position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .ent-proof__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ent-proof__choices label {
+    box-sizing: border-box; min-block-size: 44px; padding: 7px 4px; display: grid; place-items: center;
+    text-align: center; font: 600 14px/1.25 Figtree, sans-serif; cursor: pointer;
+    border: 1px solid var(--cs-rule); color: var(--ink);
+  }
+  #ent-proof-shift:checked ~ .ent-proof__choices [for="ent-proof-shift"],
+  #ent-proof-care:checked ~ .ent-proof__choices [for="ent-proof-care"],
+  #ent-proof-pricing:checked ~ .ent-proof__choices [for="ent-proof-pricing"] {
+    border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent);
+    text-decoration: underline; text-underline-offset: 3px;
+  }
+  #ent-proof-shift:focus-visible ~ .ent-proof__choices [for="ent-proof-shift"],
+  #ent-proof-care:focus-visible ~ .ent-proof__choices [for="ent-proof-care"],
+  #ent-proof-pricing:focus-visible ~ .ent-proof__choices [for="ent-proof-pricing"] {
+    outline: 2px solid currentColor; outline-offset: 2px; position: relative; z-index: 1;
+  }
+  .ent-proof__panel { display: none; margin: 0; }
+  #ent-proof-shift:checked ~ .ent-proof__panels #ent-proof-panel-shift,
+  #ent-proof-care:checked ~ .ent-proof__panels #ent-proof-panel-care,
+  #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: flex; flex-direction: column; }
+  .ent-proof__caption { margin: 12px 0; max-width: 62ch; min-block-size: 3lh; font: 400 16px/1.45 Figtree, sans-serif; }
+  .ent-proof__media {
+    box-sizing: border-box; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    block-size: clamp(192px, 57vw, 350px); border: 1px solid var(--cs-rule);
+  }
+  .ent-proof__media img {
+    box-sizing: border-box; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
+    object-fit: contain; grid-area: 1 / 1;
+  }
+  @media (max-width: 390px) { .ent-proof__caption { min-block-size: 4lh; } }
+</style>
+<section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Enterprise design decisions" style="scroll-margin-top:24px">
+  <fieldset class="ent-proof">
+    <legend>What do you need to do?</legend>
+    <input class="ent-proof__pick" type="radio" name="ent-proof-task" id="ent-proof-shift" aria-controls="ent-proof-panel-shift" aria-describedby="ent-proof-caption-shift" checked>
+    <input class="ent-proof__pick" type="radio" name="ent-proof-task" id="ent-proof-care" aria-controls="ent-proof-panel-care" aria-describedby="ent-proof-caption-care">
+    <input class="ent-proof__pick" type="radio" name="ent-proof-task" id="ent-proof-pricing" aria-controls="ent-proof-panel-pricing" aria-describedby="ent-proof-caption-pricing">
+    <div class="ent-proof__choices">
+      <label for="ent-proof-shift">Assign a room</label>
+      <label for="ent-proof-care">Find care</label>
+      <label for="ent-proof-pricing">Review pricing</label>
+    </div>
+    <div class="ent-proof__panels">
+      <figure class="ent-proof__panel" id="ent-proof-panel-shift">
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> I put remaining arrivals and unassigned rooms on one screen. Secondary metrics moved into detail views.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="eager" fetchpriority="high" decoding="async"></a>
+      </figure>
+      <figure class="ent-proof__panel" id="ent-proof-panel-care">
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> I put same-day and planned care ahead of service type. That adds a step if you already know which service you need.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></a>
+      </figure>
+      <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> I put estimated and actual pricing effects side by side, with the tier breakdown below. Pizza Hut screen shows sample data.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></a>
+      </figure>
+    </div>
+  </fieldset>
   <nav class="ent-handoffs" aria-label="Enterprise case studies"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a><a href="{{ site.baseurl }}/m-health-fairview/">Fairview case study</a></nav>
 </section>
 <details class="ent-context" style="display:block;margin:16px 0 32px"><summary style="min-height:44px;padding:12px 0;cursor:pointer">Full dashboard and context</summary><div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async"></div><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
