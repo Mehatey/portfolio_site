@@ -127,15 +127,15 @@ next_project:
     </div>
     <div class="ent-proof__panels">
       <figure class="ent-proof__panel" id="ent-proof-panel-shift">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> I put remaining arrivals and unassigned rooms on one screen. Secondary metrics moved into detail views.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> With Deloitte Digital, I shaped a staff operations view that pairs remaining arrivals with unassigned rooms. Secondary metrics sit in detail views.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="eager" fetchpriority="high" decoding="async"></a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-care">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> I put same-day and planned care ahead of service type. That adds a step if you already know which service you need.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> I shaped Get Care through build QA, sorting care by urgency before service type.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> I put estimated and actual pricing effects side by side, with the tier breakdown below. Pizza Hut screen shows sample data.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> I shaped the pricing portal around estimated versus actual sales, margin and transactions. Tier details sit below; screens use sample data.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></a>
       </figure>
     </div>
@@ -148,7 +148,7 @@ next_project:
   <h2 class="cs-section-label">M Health Fairview</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Get Care asks how soon someone needs care.</p>
+<p class="cube-cap cube-cap--above">From wireframes through build QA, I shaped Get Care around how soon someone needs care.</p>
 <div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-fixed.webp" alt="The original before-and-after board showing same-day and scheduled-care entry points" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="The redesigned Get Care page" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><a href="{{ site.baseurl }}/m-health-fairview/">M Health Fairview case study</a></p>
@@ -157,7 +157,7 @@ next_project:
   <h2 class="cs-section-label">Pizza Hut and Arby's</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Estimated against actual impact on sales, gross margin and transactions. Screen names and addresses are sample data.</p>
+<p class="cube-cap cube-cap--above">The pricing report places estimated and actual sales, gross margin and transaction impact side by side. Screen names and addresses are sample data.</p>
 <div class="cs-bleed" data-zoom><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Pricing performance, estimated against actual" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1440" height="895" src="{{ site.baseurl }}/assets/img/yum/pizza-dashboard.webp" alt="The Pizza Hut pricing portal dashboard with a tier breakdown open" loading="lazy" decoding="async" /></div>
 <p class="cube-cap cube-cap--above"><em>Pending and past recommendations, each past report exportable two ways.</em></p>

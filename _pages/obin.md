@@ -136,7 +136,7 @@ next_project:
 {% include cs_table.html %}
 
 <div class="cs-section" id="obin-proof"><h2 class="cs-section-label">Resolve one claim</h2></div>
-<p class="cube-cap cube-cap--above">Try the evidence conflict, then risk order. The memo and source data are illustrative; no analyst study has been run.</p>
+<p class="cube-cap cube-cap--above">In this sample memo, using the bank statements’ monthly burn cuts projected runway from 39 to 35 months. The source data are illustrative; no analyst study has been run.</p>
 {% include obin_play.html %}
 {% include cs_decision_archive.html %}
 
