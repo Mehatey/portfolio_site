@@ -88,6 +88,57 @@ next_project:
 ---
 
 <style>
+  /* Obin opening trial. Visit /obin/?trial=clean to annotate this on the real page. */
+  html.obin-clean-trial body main#main .project-brief { display: none !important; }
+  html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact {
+    width: 100% !important;
+    height: clamp(450px, 62svh, 660px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+  html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact .hero-frame {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+  }
+  html.obin-clean-trial body main#main .obin-clean-intro {
+    display: block;
+    padding: clamp(28px, 4vw, 54px) clamp(24px, 7vw, 96px) clamp(48px, 5vw, 70px);
+    background: var(--paper, #f5f4ef);
+    color: var(--ink, #111);
+  }
+  html.obin-clean-trial body main#main .obin-clean-intro h1 {
+    margin: 0 0 clamp(24px, 3vw, 38px) !important;
+    font-family: "Doto", monospace !important;
+    font-size: clamp(30px, 3.35vw, 45px) !important;
+    font-weight: 900 !important;
+    line-height: 1.15 !important;
+    letter-spacing: 0 !important;
+    text-transform: uppercase;
+  }
+  html.obin-clean-trial body main#main .obin-clean-intro dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px clamp(30px, 5vw, 88px);
+    margin: 0;
+  }
+  html.obin-clean-trial body main#main .obin-clean-intro dt,
+  html.obin-clean-trial body main#main .obin-clean-intro dd { font-family: "Doto", monospace !important; }
+  html.obin-clean-trial body main#main .obin-clean-intro dt { font-size: 12px; font-weight: 700; opacity: .78; }
+  html.obin-clean-trial body main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
+  @media (max-width: 600px) {
+    html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact {
+      height: min(53svh, 550px) !important;
+      min-height: 410px !important;
+    }
+    html.obin-clean-trial body main#main .obin-clean-intro { padding: 25px 24px 50px; }
+    html.obin-clean-trial body main#main .obin-clean-intro h1 { font-size: 30px !important; }
+    html.obin-clean-trial body main#main .obin-clean-intro dl { gap: 12px 22px; }
+    html.obin-clean-trial body main#main .obin-clean-intro dd { font-size: 12px; }
+  }
   /* Role and category already sit in the header; the floating card landed on the playable windows. */
   .proj-pop,
   .proj-pop.is-on {
@@ -130,6 +181,20 @@ next_project:
     font-size: clamp(15px, 2vw, 17px);
   }
 </style>
+
+<script>
+  if (new URLSearchParams(location.search).get('trial') === 'clean') {
+    document.documentElement.classList.add('obin-clean-trial');
+    const opening = document.querySelector('.proj-hero');
+    if (opening) {
+      const intro = document.createElement('section');
+      intro.className = 'obin-clean-intro';
+      intro.setAttribute('aria-label', 'Obin case study opening');
+      intro.innerHTML = '<h1>Two sources. One decision.</h1><dl><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Context</dt><dd>Credit review</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>';
+      opening.after(intro);
+    }
+  }
+</script>
 
 {% include cs_motion.html %}
 
