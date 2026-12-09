@@ -137,6 +137,31 @@ next_project:
   .cube-film-cta:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .cube-film-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .cube-film-cta__time { opacity: .65; }
+  /* The original film still has a black presentation frame baked into it. */
+  html body .case-story .cs-bleed.cube-film-still {
+    position: relative !important;
+    display: block !important;
+    aspect-ratio: 932 / 887 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: hidden !important;
+  }
+  html body .case-story .cs-bleed.cube-film-still img {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    transform: scale(1.2) !important;
+  }
+  html body .case-story .cs-bleed.cube-film-still:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
 </style>
 
 <nav class="case-chapter-links" aria-label="Cube project chapters"><a href="#cube-film">Film</a><a href="#cube-play">Play</a><a href="#cube-build">Build</a></nav>
@@ -217,8 +242,8 @@ next_project:
 </div>
 
 <!-- FILM POSTER -->
-<div class="cs-bleed">
-  <img src="{{ site.baseurl }}/2.cube/short%20film%20hd/0.webp" alt="A frame from the short film: sitting on a rooftop above a valley. I lost myself, to find my self" style="object-fit: contain;" loading="lazy" decoding="async" />
+<div class="cs-bleed cube-film-still">
+  <img src="{{ site.baseurl }}/2.cube/short%20film%20hd/0.webp" alt="A frame from the short film: sitting on a rooftop above a valley. I lost myself, to find my self" loading="lazy" decoding="async" />
 </div>
 
 <!-- FILM INTRO -->
