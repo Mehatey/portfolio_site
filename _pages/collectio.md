@@ -68,6 +68,10 @@ next_project:
 {% include portfolio_release/collectio-review.html %}
 </section>
 <noscript><section class="co-static"><h2>Hold, then human review</h2><p>An unfamiliar item stays held. A person confirms the material before routing. If they cannot tell, it remains held.</p><p>This is prototype policy, not a model result for the wrapper. Original recordings remain below.</p></section></noscript>
+<figure class="co-prototype-contrast" style="margin:clamp(28px,5vw,64px) 0">
+  <img width="2200" height="1310" src="{{ site.baseurl }}/assets/img/collectio/flow-one.webp" alt="A held-out cardboard example routed to baler 3 in the Collectio prototype" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" />
+  <figcaption style="margin-top:12px;font-size:14px;line-height:1.5">In this held-out example, familiar cardboard routes automatically; the uncertain wrapper above stays held for review.</figcaption>
+</figure>
 <section class="co-route" aria-labelledby="co-route-title">
   <div class="co-route__copy">
     <h2 id="co-route-title">Collector route walkthrough</h2>

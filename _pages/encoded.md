@@ -113,6 +113,9 @@ next_project:
   html body.encoded-cut .encoded-spatial[data-evidence-ready="true"] figure:not(:has([data-evidence-error])) .evidence-explorer__source {
     display: none;
   }
+  .ep-encounter { margin: clamp(28px, 5vw, 64px) 0; }
+  .ep-encounter img { display: block; width: 100%; height: auto; }
+  .ep-encounter figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5; }
 </style>
 <noscript>
   <style>
@@ -125,6 +128,10 @@ next_project:
 <article class="ep-case"><header class="ep-intro"><p class="ep-name">Encoded</p><h1>I handled on-site scanning and spatial deployment for Encoded at The Met.</h1><p class="ep-credit">An Amplifier project. AR engineering and deployment credited to EyeJack; interpretations by contemporary Indigenous artists.</p></header>
 {% include portfolio_release/encoded-explorer.html %}
 <section class="ep-outcomes" aria-label="Exhibition outcomes"><p>The exhibition featured <a href="https://eyejack.io/projects/encoded">25 artworks at The Met</a>.</p><a class="ep-award" href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener">Two Webby Awards</a><p class="ep-award-note">2026 · Best Use of Augmented Reality and Best Community Engagement. Awarded to the exhibition.</p></section><p class="ep-sequence">Scan → localize → encounter. The stage recordings show separate source examples, not a matched before-and-after view.</p>
+<figure class="ep-encounter">
+  <img width="1600" height="814" src="{{ site.baseurl }}/1.met/12.webp" alt="A winged AR figure spreads its wings in front of Washington Crossing the Delaware at The Met" loading="lazy" decoding="async" />
+  <figcaption>Flechas's LANDBACK in the gallery. Paintings used image targets; sculptures used visual positioning.</figcaption>
+</figure>
 <section class="ep-archive ep-credits" id="encoded-originals" aria-labelledby="encoded-credits-title">
   <h2 id="encoded-credits-title">Exhibition credits</h2>
   <h3>Artists</h3>
