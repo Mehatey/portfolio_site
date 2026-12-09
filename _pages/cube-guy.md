@@ -162,9 +162,125 @@ next_project:
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
+  html body main#main .proj-hero.cube-cover {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
+    width: 100% !important;
+    height: calc(100svh - 12px) !important;
+    min-height: 620px !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    margin: 0 0 48px !important;
+    overflow: hidden !important;
+    border-radius: 0 !important;
+    background: #091017 !important;
+    isolation: isolate !important;
+  }
+  html body main#main .proj-hero.cube-cover .hero-video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: 50% 48% !important;
+    filter: blur(9px) saturate(0.95) brightness(0.57) !important;
+    transform: scale(1.1) !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  html body main#main .proj-hero.cube-cover .hero-overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 1 !important;
+    background: linear-gradient(180deg, rgba(3, 8, 12, 0.1), rgba(3, 8, 12, 0.15) 55%, rgba(3, 8, 12, 0.42)) !important;
+    opacity: 1 !important;
+  }
+  html body main#main .project-brief--cube-hidden {
+    display: none !important;
+  }
+  html body main#main .cube-cover-panel {
+    position: relative;
+    z-index: 3;
+    width: min(730px, calc(100% - 60px));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(5, 9, 17, 0.42);
+    color: #fff;
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+  }
+  html body main#main .cube-cover-panel h1 {
+    margin: 0 !important;
+    padding: clamp(30px, 4vw, 54px) !important;
+    color: #fff !important;
+    font-family: Doto, "Departure Mono", monospace !important;
+    font-size: clamp(30px, 4.15vw, 58px) !important;
+    font-weight: 900 !important;
+    line-height: 1.22 !important;
+    letter-spacing: -0.02em !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+  }
+  html body main#main .cube-cover-panel dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  html body main#main .cube-cover-panel dl > div {
+    min-width: 0;
+    padding: 17px 22px;
+    border-right: 1px solid rgba(255, 255, 255, 0.36);
+  }
+  html body main#main .cube-cover-panel dl > div:last-child {
+    border-right: 0;
+  }
+  html body main#main .cube-cover-panel dt,
+  html body main#main .cube-cover-panel dd {
+    margin: 0;
+    color: #fff !important;
+    font-family: Doto, "Departure Mono", monospace !important;
+  }
+  html body main#main .cube-cover-panel dt {
+    margin-bottom: 5px;
+    font-size: 12px;
+    opacity: 0.7;
+  }
+  html body main#main .cube-cover-panel dd {
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.3;
+  }
+  @media (max-width: 700px) {
+    html body main#main .proj-hero.cube-cover {
+      height: calc(100svh - 78px) !important;
+      min-height: 550px !important;
+      margin-bottom: 32px !important;
+    }
+    html body main#main .proj-hero.cube-cover .hero-video {
+      object-position: 68% 50% !important;
+      filter: blur(7px) saturate(0.95) brightness(0.58) !important;
+    }
+    html body main#main .cube-cover-panel {
+      width: calc(100% - 40px);
+    }
+    html body main#main .cube-cover-panel h1 {
+      padding: 34px 24px 50px !important;
+      font-size: clamp(28px, 8vw, 36px) !important;
+    }
+    html body main#main .cube-cover-panel dl > div {
+      padding: 12px 10px;
+    }
+    html body main#main .cube-cover-panel dt {
+      font-size: 10px;
+    }
+    html body main#main .cube-cover-panel dd {
+      font-size: 12px;
+    }
+  }
 </style>
 
-<nav class="case-chapter-links" aria-label="Cube project chapters"><a href="#cube-film">Film</a><a href="#cube-play">Play</a><a href="#cube-build">Build</a></nav>
 <details class="case-layer" id="cube-sketches"><summary>Character sketches and early studies</summary>
 <!-- 0 -->
 <div class="cs-bleed">
