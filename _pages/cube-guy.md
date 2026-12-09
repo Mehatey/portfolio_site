@@ -689,7 +689,7 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">3D Game · 2024</span>
   <div class="cs-body">
-    <p>The same character, now fully three-dimensional. Built in Unreal Engine. What started as a sketch on paper had become a film, then a 2D game, and now a world you could actually walk through.</p>
+    <p>The same character, now a world you could walk through.</p>
   </div>
 </div>
 
