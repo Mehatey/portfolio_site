@@ -35,7 +35,7 @@ decisions:
     cost: "Each format's problems had to be solved around him."
     choice: "Kept the character and its idea constant across film, game, and interactive build instead of redesigning it per format"
     why: >
-      The medium kept shifting, across a six minute film, a playable game and an interactive build in Unreal, and the character did not need to change to survive any of it. That stability is what let years of work read as one world rather than three separate experiments.
+      The medium kept shifting, across a 17-minute film, a playable game and an interactive build in Unreal, and the character did not need to change to survive any of it. That stability is what let years of work read as one world rather than three separate experiments.
     tradeoff: >
       Staying faithful to the original idea meant the hard problems each format raised had to be solved around the character rather than by changing it.
   - title: "Built interactivity from scratch"
@@ -47,7 +47,7 @@ decisions:
     tradeoff: >
       It cost real versions. I lost work and rebuilt sections more than once getting there.
 reflection: >
-  Years of sketching became six minutes of film, something finished that I could actually share, and that alone made it one of the most fulfilling things I had made.
+  Years of sketching became a 17-minute film, something finished that I could actually share, and that alone made it one of the most fulfilling things I had made.
 
   The game was harder. Building interactivity from scratch meant learning by breaking things. I lost versions, rebuilt sections, and came out understanding the work in a way I could not have otherwise. What surprised me most was how little the idea needed to change through all of it. The medium kept shifting. The character did not.
 refl_bg: "2.cube/5.mp4"
@@ -120,6 +120,23 @@ next_project:
   .film-grid .cs-grid-item:nth-child(1), .film-grid .cs-grid-item:nth-child(2) { animation: none; }
   .film-grid--no-top { margin-top: 0 !important; }
   .cs-grid--left-heavy { grid-template-columns: 3fr 2fr; }
+  .cube-film-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: 1px solid currentColor;
+    border-bottom: 1px solid currentColor !important;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .cube-film-cta:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+  .cube-film-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .cube-film-cta__time { opacity: .65; }
 </style>
 
 <nav class="case-chapter-links" aria-label="Cube project chapters"><a href="#cube-film">Film</a><a href="#cube-play">Play</a><a href="#cube-build">Build</a></nav>
@@ -208,7 +225,8 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">Short Film · 2022</span>
   <div class="cs-body">
-    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Six minutes. Years of sketches, made into something you can actually watch.</p>
+    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Years of sketches, made into a film you can watch.</p>
+    <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch Squarube on YouTube, 17 minutes">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
 
@@ -363,11 +381,6 @@ next_project:
   <video width="1440" height="810" autoplay muted loop playsinline preload="none">
     <source data-src="{{ site.baseurl }}/2.cube/short%20film%20hd/1.mp4" type="video/mp4" />
   </video>
-</div>
-
-<!-- FILM LINK -->
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch Full Film<span class="xarrow" aria-hidden="true"></span></a>
 </div>
 
 <!-- SECTION: 2D GAME -->
