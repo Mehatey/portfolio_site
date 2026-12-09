@@ -1035,6 +1035,26 @@
           margin-top: 8px;
         }
       }
+      /* Amnesiac's live WebGPU model is unreliable. Let its recorded proof play here. */
+      html body .proto--recording {
+        grid-template-columns: minmax(160px, 280px) minmax(0, 1fr) !important;
+        align-items: start;
+        row-gap: 12px;
+      }
+      html body .proto--recording .proto__media {
+        display: block;
+        grid-column: 1 / -1;
+        width: min(100%, 900px);
+        margin-top: 8px;
+      }
+      html body .proto--recording + .proto--compact {
+        margin-top: 0 !important;
+      }
+      @media (max-width: 760px) {
+        html body .proto--recording {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1101,7 +1121,10 @@
              sends Vantage to /ai-prototypes/helpdesk/vantage/. -->
         {% for proto in ai_ordered %} {% if proto.link %}{% assign href = proto.link %}{% else %}{% capture href %}/ai-prototypes/{{ proto.slug }}/{%
         endcapture %}{% endif %}
-        <section class="proto{% if forloop.index > 3 %} proto--compact{% endif %}" aria-labelledby="proto-{{ proto.slug }}">
+        <section
+          class="proto{% if forloop.index > 3 %} proto--compact{% endif %}{% if proto.recording_only %} proto--recording{% endif %}"
+          aria-labelledby="proto-{{ proto.slug }}"
+        >
           <p class="proto__rule"><span class="proto__index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span></p>
           <h2 class="proto__name" id="proto-{{ proto.slug }}">{{ proto.title }}</h2>
           <!-- ── ONE LINE, THEN THE WORK ────────────────────────────────────
@@ -1125,13 +1148,29 @@
           {% if proto.video %}
           <div class="proto__media">
             <video
-              muted
-              loop
+              {%
+              unless
+              proto.recording_only
+              %}muted
+              loop{%
+              endunless
+              %}
+              {%
+              if
+              proto.recording_only
+              %}controls{%
+              endif
+              %}
               playsinline
               preload="none"
               poster="{{ proto.poster | relative_url }}"
-              aria-label="{{ proto.title }} running"
-              data-proto-video
+              aria-label="{{ proto.title }} {% if proto.recording_only %}recorded demo{% else %}running{% endif %}"
+              {%
+              unless
+              proto.recording_only
+              %}data-proto-video{%
+              endunless
+              %}
             >
               <source src="{{ proto.video | relative_url }}" type="video/mp4" />
             </video>
@@ -1187,9 +1226,9 @@
                _data/ai_prototypes.yml -- it is good writing and it is what
                each prototype's own page is built from -- it is simply not
                stacked on this index. -->
-          <a class="proto__open" href="{{ href | relative_url }}" target="_blank" rel="noopener noreferrer"
-            >Open {{ proto.title }}<span class="xarrow" aria-hidden="true"></span
-          ></a>
+          {% unless proto.recording_only %}<a class="proto__open" href="{{ href | relative_url }}" target="_blank" rel="noopener noreferrer"
+            >Open {{ proto.title }}<span class="xarrow" aria-hidden="true"></span></a
+          >{% endunless %}
         </section>
         {% endfor %}
       </div>
