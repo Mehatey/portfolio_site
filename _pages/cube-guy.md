@@ -137,6 +137,12 @@ next_project:
   .cube-film-cta:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .cube-film-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .cube-film-cta__time { opacity: .65; }
+  .cube-model-stage { position: relative; width: 100%; height: clamp(520px, 84svh, 920px); margin: clamp(56px, 9vw, 140px) auto; overflow: hidden; touch-action: pan-y; }
+  .cube-model-stage canvas { display: block; width: 100%; height: 100%; }
+  .cube-model-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .cube-model-stage__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .cube-model-stage.is-ready .cube-model-stage__fallback { display: none; }
+  @media (max-width: 760px) { .cube-model-stage { height: min(72svh, 700px); min-height: 470px; margin: 56px auto 70px; } }
   /* The original film still has a black presentation frame baked into it. */
   html body .case-story .cs-bleed.cube-film-still {
     position: relative !important;
@@ -685,6 +691,10 @@ next_project:
   <div class="cs-body">
     <p>The same character, now fully three-dimensional. Built in Unreal Engine. What started as a sketch on paper had become a film, then a 2D game, and now a world you could actually walk through.</p>
   </div>
+</div>
+
+<div class="cube-model-stage" tabindex="0" role="img" aria-label="Interactive 3D Cube Guy. Drag or use left and right arrow keys to rotate the character." data-model-src="{{ site.baseurl }}/assets/models/cube-guy-rigged.glb">
+  <img class="cube-model-stage__fallback" src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="" loading="lazy" decoding="async" />
 </div>
 
 <fieldset class="cube-board" id="cube-build-inspector">
