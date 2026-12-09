@@ -67,7 +67,8 @@ next_project:
 
 <div class="ent-opening">
   <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
-    <h1 class="project-brief__title ent-line" style="font-size:18px!important;max-width:none!important">Three Deloitte Digital projects: hotel operations, care discovery, and franchise pricing.</h1>
+    <h1 class="project-brief__title ent-line">Next action first.</h1>
+    <p class="ent-domains">Hotel operations · Care discovery · Franchise pricing</p>
     <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
     <p class="ent-inspect"><a href="#ent-marriott" style="text-decoration:underline">Try three workflow decisions</a></p>
   </div></section>
