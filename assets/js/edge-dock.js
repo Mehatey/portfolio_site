@@ -63,16 +63,17 @@
       H = innerHeight,
       flat = phone();
     const compact = flat && W < 380;
+    const shortDesktop = !flat && H < 460;
     const safe = flat ? safeInset : 0;
     const size = flat ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
     const count = items.length + (flat ? (compact ? 1 : 2) + (back.hidden ? 0 : 1) : 0);
-    const pad = flat ? (compact ? 12 : 16) : 64;
-    const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : Math.max(48, Math.min(60, (H - 220) / 5));
-    const cubeExtra = flat ? 0 : 8;
+    const pad = flat ? (compact ? 12 : 16) : shortDesktop ? 0 : 64;
+    const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : shortDesktop ? size : Math.max(48, Math.min(60, (H - 220) / 5));
+    const cubeExtra = flat || shortDesktop ? 0 : 8;
     const length = slot * count + pad + cubeExtra;
-    const s = flat ? 16 : 24;
-    const a = flat ? (W - length) / 2 : Math.max(84, Math.min((H - length) / 2, H - length - 96));
+    const s = flat ? 16 : shortDesktop ? 12 : 24;
+    const a = flat ? (W - length) / 2 : shortDesktop ? (H - length) / 2 : Math.max(84, Math.min((H - length) / 2, H - length - 96));
     const b = a + length;
     const edge = flat ? H : W;
     const base = edge - T;
@@ -108,10 +109,18 @@
       if (!compact) position(cv, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
       position(tools, a + pad / 2 + slot * (index + 0.5) + (compact ? 2 : 0), H - safe - 52, size);
     } else {
-      if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
-      const bottomY = Math.min(H - 28, b + 28);
-      position(cv, W - T / 2, bottomY);
-      position(tools, bottomY + 56 <= H - 24 ? W - T / 2 : W - T / 2 - 56, bottomY + 56 <= H - 24 ? bottomY + 56 : bottomY);
+      if (shortDesktop) {
+        // Five full-size destinations fit in the rail; utilities use a separate column.
+        const utilityX = W - T / 2 - 56;
+        if (!back.hidden) position(back, utilityX, H / 2 - 56);
+        position(cv, utilityX, H / 2);
+        position(tools, utilityX, H / 2 + 56);
+      } else {
+        if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
+        const bottomY = Math.min(H - 28, b + 28);
+        position(cv, W - T / 2, bottomY);
+        position(tools, bottomY + 56 <= H - 24 ? W - T / 2 : W - T / 2 - 56, bottomY + 56 <= H - 24 ? bottomY + 56 : bottomY);
+      }
     }
     dock.classList.add("is-ready");
   }
