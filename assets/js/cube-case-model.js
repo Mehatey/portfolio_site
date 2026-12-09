@@ -97,12 +97,19 @@ async function startModel(mount) {
     renderer.render(scene, camera);
   });
 
+  let frameHandle = 0;
+  function schedule() {
+    if (!frameHandle && visible && !document.hidden && !motion.matches) frameHandle = requestAnimationFrame(frame);
+  }
   const visibility = new IntersectionObserver((entries) => {
     visible = entries[0].isIntersecting;
+    if (visible) schedule();
   });
   visibility.observe(mount);
+  document.addEventListener("visibilitychange", schedule);
+  motion.addEventListener("change", schedule);
   function frame() {
-    requestAnimationFrame(frame);
+    frameHandle = 0;
     const delta = Math.min(clock.getDelta(), 0.04);
     if (!visible || document.hidden || motion.matches) return;
     elapsed += delta;
@@ -111,6 +118,7 @@ async function startModel(mount) {
     rig.position.y = Math.sin(elapsed * 0.9) * 0.055;
     if (mixer) mixer.update(delta);
     renderer.render(scene, camera);
+    schedule();
   }
-  frame();
+  schedule();
 }
