@@ -80,21 +80,29 @@ next_project:
 ---
 
 <article class="ld-case" aria-label="Ledger case study">
-  <header class="ld-intro">
-    <h1>Complete isn’t a quality score.</h1>
-    <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
-  </header>
-  <figure class="ld-recording">
-    <video playsinline preload="none" aria-hidden="true" tabindex="-1" width="390" height="600" poster="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" aria-label="Ledger recording: complete materials and a required reason" aria-describedby="ld-recording-equivalent">
-      <source data-ld-src="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm" type="video/webm">
-      <p>Read the summary below or open the earlier prototype.</p>
-    </video>
-    <button type="button" class="ld-recording-play" hidden aria-describedby="ld-recording-equivalent">Play recording</button>
-  </figure>
-  <p class="ld-disclaimer" id="ld-recording-equivalent">Fictional submission: five of five materials, then Judgment 1/4 and a required reason. Evidence detection is illustrated, not computed.</p>
-  <p class="ld-recording-error" role="status" hidden>The recording could not play here. Read the summary or open the earlier prototype.</p>
-  <nav class="ld-actions" aria-label="Ledger proof"><a href="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm">Open recording ↗</a></nav>
+  <div class="ld-opening">
+    <div class="ld-opening-copy">
+      <header class="ld-intro">
+        <h1>Complete isn’t a quality score.</h1>
+        <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+      </header>
+      <p class="ld-deck">Review a fictional submission, check its evidence, and decide what needs a reason.</p>
+      <button type="button" class="ld-try-review" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false">Try the review <span aria-hidden="true">↗</span></button>
+    </div>
+    <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
+  </div>
   {% include ledger_reason_proof.html %}
+  <details class="ld-recording-fallback">
+    <summary>Watch the recording</summary>
+    <figure class="ld-recording">
+      <video playsinline preload="none" aria-hidden="true" tabindex="-1" width="390" height="600" poster="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" aria-label="Ledger recording: complete materials and a required reason" aria-describedby="ld-proof-note">
+        <source data-ld-src="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm" type="video/webm">
+        <p>Read the summary above or try the review.</p>
+      </video>
+      <button type="button" class="ld-recording-play" hidden aria-describedby="ld-recording-equivalent">Play recording</button>
+    </figure>
+    <p class="ld-recording-error" role="status" hidden>The recording could not play here. Try the review above.</p>
+  </details>
   <details class="ld-history"><summary>Context and earlier design decisions</summary><div class="proj-body">
 <p><a href="{{ site.baseurl }}/ai-prototypes/ledger/cover.html">Original cover animation ↗</a></p>
 {% include cs_motion.html %}
