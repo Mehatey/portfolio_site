@@ -378,8 +378,8 @@ next_project:
 
 <!-- 2D: 1 standalone -->
 <div class="cs-bleed cs-bleed--no-fade">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%;display:block;">
-    <source data-src="{{ site.baseurl }}/2.cube/2d/1.mp4" type="video/mp4" />
+  <video width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/2.cube/2d/1-poster.jpg" aria-label="Cube Guy in the 2D game" style="width:100%;display:block;">
+    <source src="{{ site.baseurl }}/2.cube/2d/1.mp4" type="video/mp4" />
   </video>
 </div>
 
@@ -520,8 +520,8 @@ next_project:
 
 <!-- 3D: 0 opening bleed -->
 <div class="cs-bleed cs-bleed--no-fade">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%;display:block;">
-    <source data-src="{{ site.baseurl }}/2.cube/3d/0.mp4" type="video/mp4" />
+  <video width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/2.cube/3d/0-poster.jpg" aria-label="Cube Guy in the 3D city world" style="width:100%;display:block;">
+    <source src="{{ site.baseurl }}/2.cube/3d/0.mp4" type="video/mp4" />
   </video>
 </div>
 
@@ -691,8 +691,8 @@ next_project:
 <!-- END OF CUBE -->
 <p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>Meh thanks you for staying till the end.</em></p>
 <div class="cs-bleed cs-bleed--no-fade">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none" style="width:100%;display:block;">
-    <source data-src="{{ site.baseurl }}/2.cube/end-of-cube.mp4" type="video/mp4" />
+  <video width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/2.cube/end-of-cube-poster.jpg" aria-label="Cube Guy closing film" style="width:100%;display:block;">
+    <source src="{{ site.baseurl }}/2.cube/end-of-cube.mp4" type="video/mp4" />
   </video>
 </div>
 
