@@ -9,7 +9,6 @@
   const items = [...dock.querySelectorAll("#edge-dock-items > li")];
   const back = dock.querySelector("#edge-dock-back");
   back.hidden = back.dataset.case !== "true";
-  const cv = dock.querySelector("#edge-dock-cv");
   const tools = dock.querySelector("#edge-dock-tools");
   const settings = document.getElementById("edge-dock-settings");
   const safeProbe = document.createElement("span");
@@ -67,7 +66,7 @@
     const safe = flat ? safeInset : 0;
     const size = flat ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
-    const count = items.length + (flat ? (compact ? 1 : 2) + (back.hidden ? 0 : 1) : 0);
+    const count = items.length + (flat ? 1 + (back.hidden ? 0 : 1) : 0);
     const pad = flat ? (compact ? 12 : 16) : shortDesktop ? 0 : 64;
     const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : shortDesktop ? size : Math.max(48, Math.min(60, (H - 220) / 5));
     const cubeExtra = flat || shortDesktop ? 0 : 8;
@@ -106,20 +105,17 @@
       position(item, flat ? along : W - T / 2 - push, flat ? H - safe - 52 : along, size);
     }
     if (flat) {
-      if (!compact) position(cv, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
       position(tools, a + pad / 2 + slot * (index + 0.5) + (compact ? 2 : 0), H - safe - 52, size);
     } else {
       if (shortDesktop) {
         // Five full-size destinations fit in the rail; utilities use a separate column.
         const utilityX = W - T / 2 - 56;
         if (!back.hidden) position(back, utilityX, H / 2 - 56);
-        position(cv, utilityX, H / 2);
-        position(tools, utilityX, H / 2 + 56);
+        position(tools, utilityX, H / 2 + 24);
       } else {
         if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
         const bottomY = Math.min(H - 28, b + 28);
-        position(cv, W - T / 2, bottomY);
-        position(tools, bottomY + 56 <= H - 24 ? W - T / 2 : W - T / 2 - 56, bottomY + 56 <= H - 24 ? bottomY + 56 : bottomY);
+        position(tools, W - T / 2, bottomY);
       }
     }
     dock.classList.add("is-ready");
@@ -129,7 +125,7 @@
     if (document.hidden) return;
     const dt = Math.min(0.032, last ? (now - last) / 1000 : 1 / 60);
     last = now;
-    width.target = phone() ? 88 : reading && !hot && settings.hidden ? 60 : 72;
+    width.target = phone() ? 88 : reading && !hot && settings.hidden ? 54 : 72;
     bulge.target = !phone() && hot && hover.matches ? 8 : 0;
     const pointed = centers.get(hot) || centers.get(active);
     if (pointed) where.target = phone() ? pointed.x : pointed.y;
