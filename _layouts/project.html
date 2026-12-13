@@ -8397,7 +8397,7 @@
         }
       </style>
       {% endif %}
-      <section class="project-brief{% if page.url == '/cube-guy/' %} project-brief--cube-hidden{% endif %}" {% unless page.url == '/cube-guy/' %}id="case-overview"{% endunless %} aria-label="Project overview">
+      <section class="project-brief{% if page.url == '/cube-guy/' %} project-brief--cube-hidden{% elsif page.url != '/obin/' %} project-brief--legacy{% endif %}" {% unless page.url == '/cube-guy/' %}id="case-overview"{% endunless %} aria-label="Project overview">
         <div class="project-brief__inner">
           <h1 class="project-brief__title">{{ page.project_title }}</h1>
           <p class="project-brief__summary">{{ page.cover_summary | default: page.quick_read | default: page.tagline }}</p>
@@ -8410,11 +8410,24 @@
           {% for item in page.meta %}{% if item.label == "Year" %}{% assign fact_year = item.value | append: "" %}{% elsif item.label == "Duration" %}{% assign fact_span = item.value | append: "" %}{% elsif item.label == "Role" %}{% assign fact_role = item.value %}{% endif %}{% endfor %}
           {% if page.meta %}
           <ul class="project-brief__facts" aria-label="Project facts">
-            {% assign fact_labels = "Role|Client|Clients|Partner|Studio|Agency|Context|Team|Tools|Year|Duration|Timeline" | split: "|" %}
-            {% for label in fact_labels %}{% for item in page.meta %}{% if item.label == label %}
-            {% assign skip = false %}{% if label == "Client" and fact_role == "Solo" and item.value == "Self Initiated" %}{% assign skip = true %}{% endif %}{% if label == "Duration" and fact_year != "" %}{% assign skip = true %}{% endif %}
-            {% unless skip %}<li><span class="project-brief__label">{{ label }}</span> <span>{{ item.value }}</span></li>{% endunless %}
-            {% endif %}{% endfor %}{% endfor %}
+            {% if page.url == '/obin/' %}
+              {% assign fact_labels = "Role|Client|Clients|Partner|Studio|Agency|Context|Team|Tools|Year|Duration|Timeline" | split: "|" %}
+              {% for label in fact_labels %}{% for item in page.meta %}{% if item.label == label %}
+                {% assign skip = false %}{% if label == "Client" and fact_role == "Solo" and item.value == "Self Initiated" %}{% assign skip = true %}{% endif %}{% if label == "Duration" and fact_year != "" %}{% assign skip = true %}{% endif %}
+                {% unless skip %}<li><span class="project-brief__label">{{ label }}</span> <span>{{ item.value }}</span></li>{% endunless %}
+              {% endif %}{% endfor %}{% endfor %}
+            {% else %}
+              {% assign brief_role = page.meta | where: "label", "Role" | first %}
+              {% assign brief_client = page.meta | where: "label", "Client" | first %}
+              {% unless brief_client %}{% assign brief_client = page.meta | where: "label", "Clients" | first %}{% endunless %}
+              {% unless brief_client %}{% assign brief_client = page.meta | where: "label", "Context" | first %}{% endunless %}
+              {% unless brief_client %}{% assign brief_client = page.meta | where: "label", "Partner" | first %}{% endunless %}
+              {% assign brief_year = page.meta | where: "label", "Year" | first %}
+              {% unless brief_year %}{% assign brief_year = page.meta | where: "label", "Duration" | first %}{% endunless %}
+              {% if brief_role %}<li><span class="project-brief__label">{{ brief_role.label }}</span><span>{{ brief_role.value }}</span></li>{% endif %}
+              {% if brief_client %}<li><span class="project-brief__label">{{ brief_client.label }}</span><span>{{ brief_client.value }}</span></li>{% endif %}
+              {% if brief_year %}<li><span class="project-brief__label">{{ brief_year.label }}</span><span>{{ brief_year.value }}</span></li>{% endif %}
+            {% endif %}
           </ul>
           {% endif %}
           {% if page.meta %}
@@ -8431,6 +8444,44 @@
           {% endif %}
         </div>
       </section>
+      <style>
+        /* The cover names the work visually; the H1 remains for screen readers. */
+        .project-brief--legacy {
+          padding-top: 28px;
+          padding-bottom: 46px;
+          border-bottom: 0;
+        }
+        .project-brief--legacy .project-brief__title {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        html body main .project-brief--legacy .project-brief__inner { display: block !important; }
+        html body main .project-brief--legacy .project-brief__summary {
+          grid-column: auto !important;
+          max-width: 42ch;
+        }
+        html body main .project-brief--legacy .project-brief__facts {
+          display: flex !important;
+          flex-direction: row !important;
+          flex-wrap: wrap;
+          gap: 20px 46px;
+          margin-top: 22px;
+        }
+        @media (max-width: 760px) {
+          .project-brief--legacy { padding-top: 24px; padding-bottom: 34px; }
+          html body main .project-brief--legacy .project-brief__facts {
+            gap: 14px 20px;
+          }
+          html body main .project-brief--legacy .project-brief__facts li { flex: 1 1 40%; }
+        }
+      </style>
       {% if page.opening_layout == 'split' %}
       </div>
       <style>
@@ -9095,6 +9146,7 @@
         }
       </style>
 
+      {% endif %}
       <!-- NEXT PROJECTS -->
       {% comment %} Next project used to be a title over an empty coloured slab. It now pulls the target page's own cover, category and year so the
       reader can see what they are being sent to before they commit to the click. {% endcomment %} {% if page.next_projects %}
@@ -9244,7 +9296,6 @@
           opacity: 0.6;
         }
       </style>
-      {% endif %}
     </main>
 
     {% include live_type.html %}

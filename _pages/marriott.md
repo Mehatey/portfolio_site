@@ -67,16 +67,16 @@ next_project:
 ---
 
 <div class="cs-section">
-  <h2 class="cs-section-label">The problem</h2>
-</div>
-
-<p class="cube-cap cube-cap--above">Marriott staff ran daily hotel operations across a scatter of disconnected tools.</p>
-
-<div class="cs-section">
   <h2 class="cs-section-label">The dashboard</h2>
 </div>
 
 <div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="466" height="1435" srcset="{{ site.baseurl }}/assets/img/marriott/00-spog-phone.webp" /><img width="1440" height="708" src="{{ site.baseurl }}/assets/img/marriott/00-spog-v2.webp" alt="Marriott Bonvoy SPOG: a whole shift in one place, read the day, watch what needs attention, help the guest" loading="lazy" decoding="async" /></picture></div>
+
+<div class="cs-section">
+  <h2 class="cs-section-label">The problem</h2>
+</div>
+
+<p class="cube-cap cube-cap--above">Daily hotel operations were scattered across disconnected tools.</p>
 
 <p class="cube-cap cube-cap--above">One screen for the whole shift, recorded from the product.</p>
 
