@@ -94,7 +94,7 @@ next_project:
   body.obin-case main#main .proj-why { display: none !important; }
   body.obin-case main#main .proj-hero.proj-hero--artifact {
     width: 100% !important;
-    height: clamp(450px, 62svh, 660px) !important;
+    height: clamp(450px, 72svh, 660px) !important;
     min-height: 0 !important;
     max-height: none !important;
     margin-bottom: 0 !important;
@@ -105,6 +105,7 @@ next_project:
     height: 100% !important;
     min-height: 100% !important;
     max-height: none !important;
+    padding: 0 !important;
   }
   body.obin-case main#main .obin-clean-intro {
     display: block;

@@ -37,8 +37,11 @@
 
     var raf = 0;
     function frame(time) {
-      raf = requestAnimationFrame(frame);
+      raf = 0;
       lenis.raf(time);
+      // Lenis has no work between gestures. Stop the animation frame loop
+      // once its current scroll has settled; input wakes it again below.
+      if (lenis.isScrolling || (lenis.animate && lenis.animate.isRunning)) resume();
     }
     function resume() {
       if (!document.hidden && !raf) raf = requestAnimationFrame(frame);
@@ -53,6 +56,16 @@
     });
     window.addEventListener("pagehide", pause);
     window.addEventListener("pageshow", resume);
+    window.addEventListener("wheel", resume, { passive: true, capture: true });
+    window.addEventListener("touchstart", resume, { passive: true, capture: true });
+    window.addEventListener("keydown", resume, { capture: true });
+    window.addEventListener("scroll", resume, { passive: true, capture: true });
+    window.addEventListener("resize", resume, { passive: true });
+    var originalScrollTo = lenis.scrollTo.bind(lenis);
+    lenis.scrollTo = function () {
+      originalScrollTo.apply(lenis, arguments);
+      resume();
+    };
     resume();
   }
 
