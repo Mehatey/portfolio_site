@@ -1,3 +1,9 @@
+### Resume checkpoint, 13 December 2026
+
+PRs 29–32 merged; Pages deployment for PR32 (`d127a845`) passed. The current source of truth is remote `main`, not the older local candidate notes below. PR33 (`polish/scroll-crop-20261213`) is under review: Obin hero shows the full product UI on desktop and a centered memo on phone; the Works phone comparison crop is clean; Lenis stops its animation frame loop when idle. Jekyll, Prettier and local 1365/390 browser checks passed; independent visual and scroll reviews found no new blocker. Wait for PR33 CI, merge and deployed checks before marking it published. Do not claim a site-wide A+ from these scoped checks.
+
+User correction still binding: remove the 17% claim from public copy. The 13 December copy audit found no public 17% claim across six routes and five résumé PDFs. Keep illustrative Obin source data labeled as a concept. Remaining broader review: media-led case openings across all projects, Cube Guy film/game/media ordering and interactive models, Home/Play cohesion, award assets, footer scene, physical Safari/phone and assistive technology. The three review lanes should use current live renders and update this checkpoint, not repeat an old candidate grade.
+
 ### Published sound-control batch verified, 6 December 2026
 
 Source `13a8488d`, full deploy run `47746886271`, succeeded. Public checks pass for B+B, Mandalas, AI Self and AI Experiments at390Light/813Dark, plus two reduced-motion index states. No overflow/page errors. Evidence: `output/silent-media-controls-20261206/{public,public-reduced}/health.json`; independent source review confirmed original footage/poster paths unchanged.
