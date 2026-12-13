@@ -66,7 +66,10 @@
       flat = phone();
     const compact = flat && W < 380;
     const shortDesktop = !flat && H < 600;
-    const showCV = !compact;
+    // On phones the Work destination already returns to the originating case card,
+    // and CV versions remain in More. Keep the bottom dock to six controls.
+    back.hidden = back.dataset.case !== "true" || flat;
+    const showCV = !flat;
     const safe = flat ? safeInset : 0;
     const size = flat ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
