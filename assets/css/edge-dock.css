@@ -1,6 +1,7 @@
 /* Native approved edge dock. All component selectors/variables are scoped. */
 #edge-dock,
-#edge-dock-settings {
+#edge-dock-settings,
+#edge-dock-cv-menu {
   --ed-ground: #05070b;
   --ed-paper: #f4f1ea;
   --ed-hair: rgba(244, 241, 234, 0.2);
@@ -17,11 +18,15 @@
 #edge-dock *::after,
 #edge-dock-settings *,
 #edge-dock-settings *::before,
-#edge-dock-settings *::after {
+#edge-dock-settings *::after,
+#edge-dock-cv-menu *,
+#edge-dock-cv-menu *::before,
+#edge-dock-cv-menu *::after {
   box-sizing: border-box;
 }
 #edge-dock [hidden],
-#edge-dock-settings[hidden] {
+#edge-dock-settings[hidden],
+#edge-dock-cv-menu[hidden] {
   display: none !important;
 }
 body:has(#edge-dock) {
@@ -509,6 +514,14 @@ html[data-theme="dark"] #edge-dock-shape path {
 #edge-dock-settings .ed-shortcuts a {
   margin: 0;
 }
+#edge-dock-settings .ed-shortcuts [data-ed-open-cv] {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 #edge-dock-settings button {
   border: 1px solid var(--ed-hair);
   background: transparent;
@@ -566,7 +579,8 @@ html[data-theme="dark"] #edge-dock-shape path {
   #edge-dock-cv {
     display: none;
   }
-  #edge-dock-settings {
+  #edge-dock-settings,
+  #edge-dock-cv-menu {
     right: 16px;
     bottom: calc(104px + env(safe-area-inset-bottom, 0px));
     max-height: calc(100dvh - 120px - env(safe-area-inset-bottom, 0px));
@@ -616,7 +630,8 @@ html[data-theme="dark"] #edge-dock-shape path {
 }
 @media print {
   #edge-dock,
-  #edge-dock-settings {
+  #edge-dock-settings,
+  #edge-dock-cv-menu {
     display: none !important;
   }
   body:has(#edge-dock) {
@@ -771,7 +786,7 @@ html[data-theme="dark"] .hand-hud__panel {
 }
 
 /* Reviewed quiet dock treatment. Original artwork and hit targets remain intact. */
-html[data-theme="light"] :is(#edge-dock, #edge-dock-settings) {
+html[data-theme="light"] :is(#edge-dock, #edge-dock-settings, #edge-dock-cv-menu) {
   --ed-ground: #eeede6;
   --ed-paper: #30332f;
   --ed-hair: #c6c8bf;
@@ -780,7 +795,7 @@ html[data-theme="light"] #edge-dock-shape path {
   stroke: #d5d7ce;
   stroke-width: 1;
 }
-html[data-theme="dark"] :is(#edge-dock, #edge-dock-settings) {
+html[data-theme="dark"] :is(#edge-dock, #edge-dock-settings, #edge-dock-cv-menu) {
   --ed-ground: #14191f;
   --ed-paper: #e3e4dc;
   --ed-hair: #545b62;
@@ -955,4 +970,98 @@ html[data-theme="light"] #edge-dock-settings .ed-hand #edge-hand-help {
 #edge-dock-back::after,
 #edge-dock-cv::before {
   pointer-events: none;
+}
+
+/* The three real PDFs open from the dock in one step. The route remains a no-JS fallback. */
+#edge-dock.is-ready #edge-dock-cv {
+  display: grid !important;
+}
+#edge-dock-cv[aria-expanded="true"] {
+  outline: 1px solid var(--ed-paper);
+  outline-offset: 2px;
+}
+#edge-dock-cv-menu {
+  position: fixed;
+  z-index: 902;
+  right: 100px;
+  width: 230px;
+  max-width: calc(100vw - 32px);
+  padding: 8px;
+  border: 1px solid var(--ed-hair);
+  border-radius: 20px;
+  background: var(--ed-ground);
+  background: color-mix(in srgb, var(--ed-ground) 83%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  box-shadow:
+    0 18px 48px #0003,
+    inset 0 1px #ffffff38;
+  animation: ed-cv-open 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+#edge-dock-cv-menu a {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  color: var(--ed-paper);
+  text-decoration: none;
+  font:
+    700 13px/1.2 "Doto",
+    var(--font-mono, monospace);
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+#edge-dock-cv-menu a + a {
+  border-top: 1px solid var(--ed-hair);
+}
+#edge-dock-cv-menu a:hover,
+#edge-dock-cv-menu a:focus-visible {
+  background: color-mix(in srgb, var(--ed-paper) 12%, transparent);
+  transform: translateX(-2px);
+}
+#edge-dock-cv-menu a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+#edge-dock-cv-menu small {
+  font:
+    500 12px/1.2 var(--font-head, Figtree),
+    sans-serif;
+}
+@keyframes ed-cv-open {
+  from {
+    opacity: 0;
+    transform: translateX(9px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 599px), (max-width: 999px) and (pointer: coarse) {
+  #edge-dock-cv-menu {
+    left: 16px;
+    right: 16px;
+    top: auto !important;
+    bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+  }
+}
+@media (max-width: 379px) {
+  #edge-dock.is-ready #edge-dock-cv {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #edge-dock-cv-menu {
+    animation: none;
+  }
+  #edge-dock-cv-menu a {
+    transition: none;
+  }
 }

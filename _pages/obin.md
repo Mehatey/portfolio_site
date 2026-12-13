@@ -2,11 +2,11 @@
 layout: project
 release_class: obin-case
 permalink: /obin/
-why: "The agent drafts in minutes, so the analyst needs to see which claims are proved, unsupported, or still need judgment."
+why: "An AI-written memo can look complete while its claims still need checking."
 project_title: Obin
 play_primary_count: 1
 proj_num: "15"
-tagline: A verification workspace for AI-written venture debt memos. The agent drafts in minutes, then an analyst can see which claims are proved, unsupported, or still require judgment.
+tagline: A verification workspace for AI-written venture debt memos, showing which claims are proved, unsupported, or still require judgment.
 quick_read: >
   A review workspace for a credit memo written by an agent. It shows which numbers are proved and which still need a person.
 cover_summary: "Review AI-written credit memos and see which numbers are proved or need judgment."
@@ -35,7 +35,7 @@ highlights:
   - value: "38"
     label: figures in one memo
   - value: "28"
-    label: proved without a person
+    label: marked proved in the demo
   - value: "2"
     label: drawn back at random, unnamed
 play_decisions:
@@ -44,7 +44,7 @@ play_decisions:
     cost: "Not yet tested on a real analyst's workload."
     choice: "Marked every machine-asserted figure with its own evidence state instead of shipping a clean-looking memo"
     why: >
-      An agent that drafts in minutes and looks finished is the problem, not the fix: a well written memo with thirty eight numbers in it and no way to tell which the machine invented just moves the four hours of checking onto the analyst. Underlining proof, conflict, and missing support at reading speed means the speed the agent saved actually reaches the person reviewing it.
+      A polished memo can hide unverified numbers. Marking proof, conflict, and missing support in the reading flow lets the analyst focus on claims that still need judgment.
     tradeoff: >
       The interface marks inferred behaviour as inferred. It has not yet been tested against a real analyst's workload.
   - title: "Risk order"
@@ -193,12 +193,13 @@ next_project:
 {% include cs_table.html %}
 
 <div id="obin-proof"></div>
+<p class="cube-cap">Fictional memo and source data. No analyst study has been run.</p>
 {% include obin_play.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 
 <div class="cs-intro">
-  <p>An agent drafts a credit memo in minutes. The analyst cannot tell which of its numbers are real.</p>
+  <p>An AI-written credit memo can look finished before its numbers have been checked.</p>
 </div>
 
 <details class="case-layer"><summary>The rejected timeline and how the queue changed</summary>
@@ -255,5 +256,4 @@ next_project:
   <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/obin/">Open the prototype &rarr;</a></p>
 </div>
 
-<p class="cube-cap">Prototype data are illustrative. No analyst study has been run.</p>
 {% include cs_decision_archive.html offset=0 %}
