@@ -64,6 +64,7 @@ next_project:
 
 <article class="co-lead" aria-label="Collectio sorting prototype">
 <header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Uncertain waste stays held.</h1><dl class="co-meta"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later feature</dt><dd>AI sorting prototype</dd></div></dl></header>
+<figure class="co-opening-media"><img src="{{ site.baseurl }}/assets/img/collectio/deck/cover-app.webp" width="1768" height="996" alt="A collector holding the shipped Collectio route app on a phone" loading="eager" decoding="async"></figure>
 <section class="co-example" aria-label="Wrapper review example"><figure class="co-item"><img src="{{ site.baseurl }}/assets/img/collectio/trash/wrapper.webp" width="285" height="310" alt="Original yellow wrapper example asset"><figcaption>Wrapper example. No live prediction.</figcaption></figure>
 {% include portfolio_release/collectio-review.html %}
 </section>
