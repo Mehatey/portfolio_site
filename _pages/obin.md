@@ -110,8 +110,12 @@ next_project:
   body.obin-case main#main .obin-clean-intro {
     display: block;
     padding: clamp(28px, 4vw, 54px) clamp(24px, 7vw, 96px) clamp(48px, 5vw, 70px);
-    background: var(--paper, #f5f4ef);
+    background: #f5f4ef;
     color: var(--ink, #111);
+  }
+  html[data-theme="dark"] body.obin-case main#main .obin-clean-intro {
+    background: #17191c;
+    color: #f4f1ea;
   }
   body.obin-case main#main .obin-clean-intro h1 {
     margin: 0 0 clamp(24px, 3vw, 38px) !important;
