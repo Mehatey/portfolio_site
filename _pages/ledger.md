@@ -87,7 +87,6 @@ next_project:
         <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
       </header>
       <p class="ld-deck">Review a fictional submission, check its evidence, and decide what needs a reason.</p>
-      <button type="button" class="ld-try-review" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false">Try the review <span aria-hidden="true">↗</span></button>
     </div>
     <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
   </div>
