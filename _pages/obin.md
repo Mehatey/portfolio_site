@@ -17,8 +17,8 @@ hero_image: "16.obin/00-full.webp"
 og_image: "assets/img/og/obin.jpg"
 hero_pos: "50% 30%"
 hero_mode: artifact
-hero_frame: "ai-prototypes/obin/cover.html"
-hero_frame_title: "Obin catches a number that two sources disagree on, the analyst picks one, and the runway updates"
+hero_frame: "ai-prototypes/obin/cover-product.html"
+hero_frame_title: "Obin credit memo review workspace with the memo, risk queue, and source states"
 meta:
   - label: Year
     value: "2026"
