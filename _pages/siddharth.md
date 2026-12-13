@@ -10,7 +10,7 @@ description: Everything Siddharth Mehta makes, in one scroll. Product, brand, sp
 <section class="reel-hero">
   <p class="reel-hero__kicker">Siddharth Mehta · New York</p>
   <h1 class="reel-hero__name">Designs it. Builds it. Ships it.</h1>
-  <p class="reel-hero__line">Product designer and design engineer. Two Webby Awards, a Kyoorius, 100,000+ people using the work.</p>
+  <p class="reel-hero__line">Product designer and design engineer. Two Webby Awards, a Kyoorius, and work across product and spatial experiences.</p>
   <p class="reel-hero__hint"><i></i>Scroll</p>
 </section>
 

@@ -134,8 +134,8 @@ next_project:
   body.obin-case main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
   @media (max-width: 600px) {
     body.obin-case main#main .proj-hero.proj-hero--artifact {
-      height: min(53svh, 550px) !important;
-      min-height: 410px !important;
+      height: clamp(280px, 36svh, 360px) !important;
+      min-height: 0 !important;
     }
     body.obin-case main#main .obin-clean-intro { padding: 25px 24px 50px; }
     body.obin-case main#main .obin-clean-intro h1 { font-size: 30px !important; }

@@ -5,9 +5,9 @@ why: "I wanted the room to react before people had finished choosing, so the bra
 project_title: Mind Your Feelings
 proj_num: "03"
 tagline: >
-  Mind Your Feelings is a participatory installation at the Johnson Public Library in Hackensack that visualizes the feelings of community members. The system combines a touchscreen interface with a responsive LED brain sculpture, letting people select emotions, map them onto the body, and watch the brain light up in that color. Over 800 participants have been through it, drawing their feelings and watching the brain respond in real time.
-quick_read: "Developed the touchscreen-to-LED system behind a public library installation where 800+ people mapped their feelings onto a responsive brain sculpture in real time."
-cover_summary: "A public library installation where 800+ people mapped feelings to a responsive LED brain."
+  I developed the touchscreen-to-LED system for Mind Your Feelings, a public library installation where visitors map emotions onto a responsive brain sculpture. ArtsBergen reports that the wider project engaged over 800 participants; that figure is not a count of kiosk users.
+quick_read: "Developed the touchscreen-to-LED system for a public library installation about mapping emotions."
+cover_summary: "A touchscreen and responsive LED brain invite visitors to map how they feel."
 category: Installation · Creative Tech
 year: 2026
 hero_bg: "radial-gradient(ellipse at 50% 50%, #1a0a2e 0%, #0d0518 50%, #030108 100%)"
@@ -26,7 +26,7 @@ meta:
     value: "2026"
 highlights:
   - value: "800+"
-    label: community participants
+    label: participants across the wider project
   - value: "5 months"
     label: installation in public use
   - value: "Real-time"
@@ -45,7 +45,7 @@ reflection: >
   This was the first project where I had to connect physical hardware to a live software system in a public space. The Arduino brain needed to respond to user input within milliseconds or the experience would feel broken. Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected, but once it worked, the brain responded before people had finished choosing. That lag mattered more than I expected.
 
 
-  What surprised me was how quickly strangers opened up when given a space that felt safe. People were not looking for the right answer, they just wanted to be seen. 800 participants in five months, and the data we collected is now being used by local mental health organizations tracking how communities process stress and emotion.
+  The installation made an anonymous response visible without attaching it to a person. ArtsBergen reports over 800 participants across the wider project and says anonymous exhibit data was shared with stakeholders in arts, health and community work. That figure does not measure use of this kiosk.
 next_project:
   title: "AI Self"
   url: /ai-self/

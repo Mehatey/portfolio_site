@@ -39,15 +39,15 @@ meta:
     value: View on Leaf Design
     url: https://www.leafdesign.co/work/mool
 highlights:
-  - value: "100k+"
-    label: downloads
+  - value: Product UI
+    label: shipped banking app
   - value: "6 months"
     label: design timeline
   - value: Kyoorius
     label: Design Award · 2021
 quick_read: >
   I led the visual design for Mool's product experience, turning regional references into a working interface system for people often underserved by digital banking. The result paired culturally familiar cues with clear, high-contrast financial information.
-cover_summary: A culturally resonant banking experience that reached 100k+ downloads across India.
+cover_summary: A culturally resonant banking app built for underserved communities in India.
 refl_bg: "5.mool/reflection.png"
 reflection: >
   Regional motifs carry the brand through illustration, empty states and confirmations, while balances, dates and account numbers remain neutral and precise. The split lets the interface feel locally familiar without making financial information decorative.
