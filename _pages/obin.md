@@ -1,9 +1,10 @@
 ---
 layout: project
+release_class: obin-case
 permalink: /obin/
 why: "The agent drafts in minutes, so the analyst needs to see which claims are proved, unsupported, or still need judgment."
 project_title: Obin
-play_primary_count: 2
+play_primary_count: 1
 proj_num: "15"
 tagline: A verification workspace for AI-written venture debt memos. The agent drafts in minutes, then an analyst can see which claims are proved, unsupported, or still require judgment.
 quick_read: >
@@ -88,9 +89,10 @@ next_project:
 ---
 
 <style>
-  /* Obin opening trial. Visit /obin/?trial=clean to annotate this on the real page. */
-  html.obin-clean-trial body main#main .project-brief { display: none !important; }
-  html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact {
+  /* One media-first opening for the published case. */
+  body.obin-case main#main .project-brief,
+  body.obin-case main#main .proj-why { display: none !important; }
+  body.obin-case main#main .proj-hero.proj-hero--artifact {
     width: 100% !important;
     height: clamp(450px, 62svh, 660px) !important;
     min-height: 0 !important;
@@ -98,19 +100,19 @@ next_project:
     margin-bottom: 0 !important;
     overflow: hidden !important;
   }
-  html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact .hero-frame {
+  body.obin-case main#main .proj-hero.proj-hero--artifact .hero-frame {
     width: 100% !important;
     height: 100% !important;
     min-height: 100% !important;
     max-height: none !important;
   }
-  html.obin-clean-trial body main#main .obin-clean-intro {
+  body.obin-case main#main .obin-clean-intro {
     display: block;
     padding: clamp(28px, 4vw, 54px) clamp(24px, 7vw, 96px) clamp(48px, 5vw, 70px);
     background: var(--paper, #f5f4ef);
     color: var(--ink, #111);
   }
-  html.obin-clean-trial body main#main .obin-clean-intro h1 {
+  body.obin-case main#main .obin-clean-intro h1 {
     margin: 0 0 clamp(24px, 3vw, 38px) !important;
     font-family: "Doto", monospace !important;
     font-size: clamp(30px, 3.35vw, 45px) !important;
@@ -119,25 +121,25 @@ next_project:
     letter-spacing: 0 !important;
     text-transform: uppercase;
   }
-  html.obin-clean-trial body main#main .obin-clean-intro dl {
+  body.obin-case main#main .obin-clean-intro dl {
     display: flex;
     flex-wrap: wrap;
     gap: 16px clamp(30px, 5vw, 88px);
     margin: 0;
   }
-  html.obin-clean-trial body main#main .obin-clean-intro dt,
-  html.obin-clean-trial body main#main .obin-clean-intro dd { font-family: "Doto", monospace !important; }
-  html.obin-clean-trial body main#main .obin-clean-intro dt { font-size: 12px; font-weight: 700; opacity: .78; }
-  html.obin-clean-trial body main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
+  body.obin-case main#main .obin-clean-intro dt,
+  body.obin-case main#main .obin-clean-intro dd { font-family: "Doto", monospace !important; }
+  body.obin-case main#main .obin-clean-intro dt { font-size: 12px; font-weight: 700; opacity: .78; }
+  body.obin-case main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
   @media (max-width: 600px) {
-    html.obin-clean-trial body main#main .proj-hero.proj-hero--artifact {
+    body.obin-case main#main .proj-hero.proj-hero--artifact {
       height: min(53svh, 550px) !important;
       min-height: 410px !important;
     }
-    html.obin-clean-trial body main#main .obin-clean-intro { padding: 25px 24px 50px; }
-    html.obin-clean-trial body main#main .obin-clean-intro h1 { font-size: 30px !important; }
-    html.obin-clean-trial body main#main .obin-clean-intro dl { gap: 12px 22px; }
-    html.obin-clean-trial body main#main .obin-clean-intro dd { font-size: 12px; }
+    body.obin-case main#main .obin-clean-intro { padding: 25px 24px 50px; }
+    body.obin-case main#main .obin-clean-intro h1 { font-size: 30px !important; }
+    body.obin-case main#main .obin-clean-intro dl { gap: 12px 22px; }
+    body.obin-case main#main .obin-clean-intro dd { font-size: 12px; }
   }
   /* Role and category already sit in the header; the floating card landed on the playable windows. */
   .proj-pop,
@@ -180,30 +182,18 @@ next_project:
     margin: 12px 0 0 22px;
     font-size: clamp(15px, 2vw, 17px);
   }
+  #obin-decisions .op__short,
+  #obin-decisions .op__more { display: none !important; }
+  #obin-decisions .op__stage { border: 0; border-radius: 3px; }
+  #obin-decisions .op__acts { margin-top: 18px; }
 </style>
-
-<script>
-  if (new URLSearchParams(location.search).get('trial') === 'clean') {
-    document.documentElement.classList.add('obin-clean-trial');
-    const opening = document.querySelector('.proj-hero');
-    if (opening) {
-      const intro = document.createElement('section');
-      intro.className = 'obin-clean-intro';
-      intro.setAttribute('aria-label', 'Obin case study opening');
-      intro.innerHTML = '<h1>Two sources. One decision.</h1><dl><div><dt>Role</dt><dd>Product design</dd></div><div><dt>Context</dt><dd>Credit review</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>';
-      opening.after(intro);
-    }
-  }
-</script>
 
 {% include cs_motion.html %}
 
 {% include cs_table.html %}
 
-<div class="cs-section" id="obin-proof"><h2 class="cs-section-label">Resolve one claim</h2></div>
-<p class="cube-cap cube-cap--above">In this sample memo, using the bank statements’ monthly burn cuts projected runway from 39 to 35 months. The source data are illustrative; no analyst study has been run.</p>
+<div id="obin-proof"></div>
 {% include obin_play.html %}
-{% include cs_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 
@@ -264,3 +254,6 @@ next_project:
 <div class="cs-intro cs-try">
   <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/obin/">Open the prototype &rarr;</a></p>
 </div>
+
+<p class="cube-cap">Prototype data are illustrative. No analyst study has been run.</p>
+{% include cs_decision_archive.html offset=0 %}
