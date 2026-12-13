@@ -9,6 +9,9 @@
   const items = [...dock.querySelectorAll("#edge-dock-items > li")];
   const back = dock.querySelector("#edge-dock-back");
   back.hidden = back.dataset.case !== "true";
+  const cv = dock.querySelector("#edge-dock-cv");
+  const cvMenu = document.getElementById("edge-dock-cv-menu");
+  const cvShortcut = document.querySelector("[data-ed-open-cv]");
   const tools = dock.querySelector("#edge-dock-tools");
   const settings = document.getElementById("edge-dock-settings");
   const safeProbe = document.createElement("span");
@@ -62,11 +65,12 @@
       H = innerHeight,
       flat = phone();
     const compact = flat && W < 380;
-    const shortDesktop = !flat && H < 460;
+    const shortDesktop = !flat && H < 600;
+    const showCV = !compact;
     const safe = flat ? safeInset : 0;
     const size = flat ? 44 : 48;
     const T = flat ? 88 + safe : width.value;
-    const count = items.length + (flat ? 1 + (back.hidden ? 0 : 1) : 0);
+    const count = items.length + (flat ? 1 + (showCV ? 1 : 0) + (back.hidden ? 0 : 1) : 0);
     const pad = flat ? (compact ? 12 : 16) : shortDesktop ? 0 : 64;
     const slot = flat ? Math.max(size, Math.min(56, (W - pad) / count)) : shortDesktop ? size : Math.max(48, Math.min(60, (H - 220) / 5));
     const cubeExtra = flat || shortDesktop ? 0 : 8;
@@ -105,17 +109,20 @@
       position(item, flat ? along : W - T / 2 - push, flat ? H - safe - 52 : along, size);
     }
     if (flat) {
+      if (showCV) position(cv, a + pad / 2 + slot * (index++ + 0.5), H - safe - 52, size);
       position(tools, a + pad / 2 + slot * (index + 0.5) + (compact ? 2 : 0), H - safe - 52, size);
     } else {
       if (shortDesktop) {
         // Five full-size destinations fit in the rail; utilities use a separate column.
         const utilityX = W - T / 2 - 56;
-        if (!back.hidden) position(back, utilityX, H / 2 - 56);
-        position(tools, utilityX, H / 2 + 24);
+        if (!back.hidden) position(back, utilityX, H / 2 - 80);
+        position(cv, utilityX, H / 2 - 16);
+        position(tools, utilityX, H / 2 + 48);
       } else {
         if (!back.hidden) position(back, W - T / 2, Math.max(28, a - 36));
         const bottomY = Math.min(H - 28, b + 28);
-        position(tools, W - T / 2, bottomY);
+        position(cv, W - T / 2, bottomY);
+        position(tools, W - T / 2, Math.min(H - 28, bottomY + 56));
       }
     }
     dock.classList.add("is-ready");
@@ -162,11 +169,37 @@
     if (restore) tools.focus({ preventScroll: true });
     wake();
   }
+  let cvTrigger = cv;
+  function hideCV(restore = false) {
+    cvMenu.hidden = true;
+    cv.setAttribute("aria-expanded", "false");
+    cvShortcut.setAttribute("aria-expanded", "false");
+    if (restore) cvTrigger.focus({ preventScroll: true });
+  }
+  function showCV(trigger = cv) {
+    cvTrigger = trigger === cv ? cv : tools;
+    hideSettings();
+    cvMenu.hidden = false;
+    cv.setAttribute("aria-expanded", "true");
+    cvShortcut.setAttribute("aria-expanded", "true");
+    if (!phone()) {
+      const anchor = cv.getBoundingClientRect();
+      cvMenu.style.top = `${Math.max(16, Math.min(innerHeight - cvMenu.offsetHeight - 16, anchor.top - 64))}px`;
+    }
+    cvMenu.querySelector("a").focus({ preventScroll: true });
+  }
+  cv.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (cvMenu.hidden) showCV();
+    else hideCV(true);
+  });
+  cvShortcut.addEventListener("click", (event) => showCV(event.currentTarget));
   function syncTheme() {
     const theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     settings.querySelectorAll("[data-ed-theme]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.edTheme === theme)));
   }
   tools.addEventListener("click", () => {
+    hideCV();
     const opening = settings.hidden;
     settings.hidden = !opening;
     tools.setAttribute("aria-expanded", String(opening));
@@ -294,9 +327,15 @@
     renderHandState(handAvailability());
   })();
   document.addEventListener("pointerdown", (event) => {
+    if (!cvMenu.hidden && !cvMenu.contains(event.target) && !cv.contains(event.target)) hideCV();
     if (!settings.hidden && !settings.contains(event.target) && !tools.contains(event.target)) hideSettings();
   });
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !cvMenu.hidden) {
+      event.preventDefault();
+      hideCV(true);
+      return;
+    }
     if (event.key === "Escape" && !settings.hidden) {
       event.preventDefault();
       hideSettings(true);
