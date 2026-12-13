@@ -6,7 +6,7 @@ why: "A front desk associate has no time to hunt across screens mid shift, so th
 project_title: Marriott
 proj_num: "09"
 tagline: >
-  Marriott staff ran daily hotel operations across a scatter of disconnected tools. Working with Deloitte Digital, I designed SPOG, a Single Pane of Glass employee application, with 9,000+ properties in scope. One place for a front desk associate to see the day at a glance, arrivals and departures, room occupancy, open cases and events, and to run loyalty enrolment, reservations and requests without leaving the screen.
+  Marriott staff ran daily hotel operations across disconnected tools. Working with Deloitte Digital, I designed SPOG, a Single Pane of Glass employee application. One place for a front desk associate to see the day at a glance, arrivals and departures, room occupancy, open cases and events, and to run loyalty enrolment, reservations and requests without leaving the screen.
 category: Enterprise UX · Design Systems
 year: 2023
 hero_bg: "radial-gradient(ellipse at 50% 30%, #1c1a17 0%, #100e0c 50%, #050403 100%)"
@@ -26,13 +26,13 @@ meta:
   - label: Year
     value: "2023"
 highlights:
-  - value: "9,000+"
-    label: properties in scope
+  - value: "1"
+    label: staff dashboard
   - value: "1 pane"
     label: for the whole shift
 quick_read: >
-  I designed SPOG, a single pane of glass employee application for daily operations, reservations and loyalty enrolment, with 9,000+ Marriott properties in scope.
-cover_summary: "One staff dashboard, with 9,000+ Marriott properties in scope."
+  I designed SPOG, a single pane of glass employee application for daily operations, reservations and loyalty enrolment.
+cover_summary: "One staff dashboard for daily hotel operations."
 reflection: >
   The hardest trade was colour. Warm neutrals and one gold let an alert feel like an alert, but they give up quick colour coding, so shape, weight and position have to carry the meaning.
 decisions:

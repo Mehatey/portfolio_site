@@ -45,7 +45,7 @@ refl_bg: "15.bloom-vp/lotus.mp4"
 next_project:
   title: "Mind Your Feelings"
   url: /mind-your-feelings/
-  desc: A library installation where 800+ people mapped feelings to light.
+  desc: A library installation that maps feelings to light.
 ---
 
 <style>

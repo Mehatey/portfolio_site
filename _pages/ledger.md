@@ -76,7 +76,7 @@ refl_bg: "17.ledger/04-system.webp"
 next_project:
   title: "Mool"
   url: /mool/
-  desc: Folk art banking that reached 100k+ downloads across India.
+  desc: Folk art brought into a banking app for underserved communities in India.
 ---
 
 <article class="ld-case" aria-label="Ledger case study">
