@@ -5,7 +5,7 @@ why: "I was still learning the stock market myself, so every level had to teach 
 project_title: Alpha Stockathon
 proj_num: "14"
 tagline: >
-  Alpha Stockathon is a gamified desktop application that teaches the stock market through a pixel-art world. A character journeys to rescue a wizard, and each level introduces one concept: options, shorting, market cap. Players make decisions and face consequences inside a simulated market rather than reading about one.
+  A three-day Figma concept for a pixel-art stock market game. Its question and consequence screens explore how a choice could teach one financial idea; learning outcomes and a playable build were not tested.
 quick_read: "A three-day Figma game concept exploring stock-market ideas through a question and its consequence."
 cover_summary: "A three-day Figma game concept exploring stock-market ideas through choices and consequences."
 category: UI · Gamification
