@@ -394,6 +394,7 @@ next_project:
     <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
   </div>
 </div></div></details>
+<script src="{{ site.baseurl }}/assets/js/mool-scroll-media.js" defer></script>
 
 <div class="cs-section" id="mool-problem">
   <h2 class="cs-section-label">The problem</h2>
