@@ -9,7 +9,7 @@ project_title: Collectio
 proj_num: "17"
 tagline: A waste system for Panaji, Goa that holds uncertain sorting decisions for a person instead of guessing.
 quick_read: >
-  The original Collectio app was rolled out. The AI analysis is a later feature being prepared for deployment: a sorting camera running a network I trained from scratch, and a ward queue that holds what the model cannot vouch for. The analysis and dispatch results shown here come from the prototype.
+  The original Collectio app was rolled out. The AI analysis is a later feature being prepared for deployment: a sorting camera running a network I trained from scratch, and a ward queue that holds what the model cannot vouch for. The screens and confidence holds shown here come from the prototype.
 cover_summary: "Panaji's waste app rolled out. Later AI sorting is being prepared for deployment, with uncertain decisions held for review."
 category: AI · Civic systems
 year: "2019 · 2026"
@@ -32,28 +32,28 @@ highlights:
   - value: "72.1%"
     label: in the lab, on unseen photographs
   - value: "29%"
-    label: on a raw crop off a real belt
-  - value: "0"
-    label: wrong prototype dispatches, 8 of 23 held
+    label: on raw conveyor-style crops, offline
+  - value: "8 of 23"
+    label: prototype tracks held below the confidence threshold
 decisions:
   - title: "Hold it when unsure"
     short: "Unfamiliar or low confidence items go to a person."
-    cost: "8 of 23 prototype dispatches were held instead of auto sorted."
+    cost: "8 of 23 prototype tracks were held instead of auto sorted."
     choice: "Built the belt around abstention instead of a classifier that always answers"
     why: >
       72% is not a good number. A softmax always answers; the product should not. Before anything is sent, the belt asks two more questions, have you seen this before and how sure are you, and fails either one to a person.
     tradeoff: >
-      That is why 8 of 23 prototype dispatches were held for a person instead of auto-sorted. Zero wrong prototype dispatches came from being conservative, not from the model being good.
+      That is why 8 of 23 tracked objects in the prototype footage were held for a person instead of auto-sorted. The footage has no ground-truth labels, so it cannot establish an error rate.
   - title: "Say what 72% doesn't prove"
     short: "The belt footage was generated. Real belts bring dirt and glare."
-    cost: "29% on a real belt crop is still unsolved."
+    cost: "29% on raw crops in an offline test is still unsolved."
     choice: "Named what the lab number does not prove, instead of presenting 72% as production-ready"
     why: >
-      The belt footage used for tracking and classification is generated reference footage. It is real in what it tests, but a real camera brings dirt, glare, and overlap the training set never saw.
+      The belt footage used to show tracking and classification is generated reference footage. It has no ground-truth labels. A live camera will bring dirt, glare, and overlap the training set never saw.
     tradeoff: >
-      That gap is why the next version has to start with the belt, not the lab. The 29% on a raw crop off a real belt is the number that matters more, and it is the one still unresolved.
+      Raw conveyor-style crops scored 29% in an offline prototype test. Reframing 66 held-out objects to match training scored 57.6%. Neither number proves how the model will perform on a live belt.
 reflection: >
-  72% is not a good number, so the belt is built to say "I don't know". The next version starts with a real belt, not the lab.
+  72% is not a good number, so the belt is built to say "I don't know". The next version needs a labeled live-belt test.
 
 refl_bg: "assets/img/collectio/flow-fail.webp"
 next_project:
@@ -128,7 +128,8 @@ next_project:
   <div class="cs-grid-item"><video  muted  playsinline preload="none" poster="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned-poster.jpg" controls><source data-src="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4" type="video/mp4" /></video>
 <a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4">Open the network feature recording</a></div>
 </div>
-<div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="The confusion matrix, the drop from lab to belt, what the model was never taught, and what shipping it costs" loading="lazy" decoding="async" /></div>
+<p class="cube-cap cube-cap--above ph-hide">Accuracy figures below are offline tests on labeled object crops. The generated conveyor footage above has no ground truth and was not scored.</p>
+<div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="Original results board: 72.1% on held-out photos, 29% on raw crops offline, and 57.6% on reframed held-out objects offline" loading="lazy" decoding="async" /></div>
 {% include collectio_results.html %}
 {% include portfolio_release/collectio-controller.html %}
 
