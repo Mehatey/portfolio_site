@@ -273,9 +273,9 @@ next_project:
   }
   @media (max-width: 700px) {
     html body main#main .proj-hero.cube-cover {
-      height: calc(100svh - 78px) !important;
-      min-height: 550px !important;
-      margin-bottom: 32px !important;
+      height: 550px !important;
+      min-height: 0 !important;
+      margin-bottom: 16px !important;
     }
     html body main#main .proj-hero.cube-cover .hero-video {
       object-position: 68% 50% !important;
