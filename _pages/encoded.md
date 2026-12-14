@@ -89,9 +89,9 @@ next_steps: >
   want a capture-and-host path that does not rest on one vendor. Beyond that, the visitor count shows reach rather than attention. I would instrument how long visitors actually stayed with each artwork,
   because that is the number the curatorial argument really rests on.
 next_project:
-  title: "Bloom"
+  title: "Bodhi on Vision Pro"
   url: /bloom/
-  desc: The thesis that grew out of asking who we are.
+  desc: Speak or draw an answer inside a Vision Pro room.
 ---
 
 <style>
