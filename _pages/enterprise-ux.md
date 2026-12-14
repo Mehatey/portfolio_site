@@ -68,11 +68,10 @@ next_project:
 <div class="ent-opening">
   <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
     <h1 class="project-brief__title ent-line">Next action first.</h1>
-    <p class="ent-domains">Hotel operations · Care discovery · Franchise pricing</p>
+    <p class="ent-domains">Hotel operations · Care · Pricing</p>
     <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
-    <p class="ent-inspect"><a href="#ent-marriott" style="text-decoration:underline">Try three workflow decisions</a></p>
   </div></section>
-  <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></header>
+  <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" srcset="{{ site.baseurl }}/assets/img/marriott/cover-480.webp 480w, {{ site.baseurl }}/assets/img/marriott/cover-900.webp 900w, {{ site.baseurl }}/assets/img/marriott/cover.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (min-width: 1000px) 560px, 60vw" width="1536" height="1024" alt="Marriott dashboard in use at the front desk" loading="eager" fetchpriority="high" decoding="async"></header>
 </div>
 <div class="case-story"><div class="proj-body" id="case-archive">
 <style>
@@ -127,15 +126,15 @@ next_project:
     </div>
     <div class="ent-proof__panels">
       <figure class="ent-proof__panel" id="ent-proof-panel-shift">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> With Deloitte Digital, I shaped a staff operations view that pairs remaining arrivals with unassigned rooms. Secondary metrics sit in detail views.</figcaption>
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="eager" fetchpriority="high" decoding="async"></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> Remaining arrivals and unassigned rooms, together.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="lazy" decoding="async"></a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-care">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> I shaped Get Care through build QA, sorting care by urgency before service type.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Get Care starts with urgency, then service type.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> I shaped the pricing portal around estimated versus actual sales, margin and transactions. Tier details sit below; screens use sample data.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> Estimated and actual impact, side by side. Screens use sample data.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></a>
       </figure>
     </div>
