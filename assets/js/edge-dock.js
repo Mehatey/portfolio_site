@@ -340,6 +340,10 @@
       if (handController) handController.stop();
       else renderHandState(handAvailability());
     }
+    const handDetails = settings.querySelector("[data-ed-hand-group]");
+    handDetails?.addEventListener("toggle", () => {
+      if (!handDetails.open && (handState.state === "on" || handState.state === "loading")) stopHand();
+    });
     addEventListener("pagehide", stopHand);
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stopHand();
