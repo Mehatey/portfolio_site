@@ -90,7 +90,10 @@ next_project:
       <p class="ld-opening-action"><a href="#ledger-review-proof" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false">Try the review</a></p>
       <p class="ld-disclaimer" id="ld-proof-note">Fictional review. Evidence detection is illustrative; changes are not saved.</p>
     </div>
-    <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
+    <button class="ld-preview-trigger" type="button" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false" aria-label="Try the interactive Ledger review">
+      <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
+      <span class="ld-preview-cue" aria-hidden="true">↓</span>
+    </button>
   </div>
   {% include ledger_reason_proof.html %}
   <details class="ld-recording-fallback">
