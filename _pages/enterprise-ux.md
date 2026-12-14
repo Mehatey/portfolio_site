@@ -76,22 +76,21 @@ next_project:
 <div class="case-story"><div class="proj-body" id="case-archive">
 <style>
   .ent-proof { min-inline-size: 0; max-inline-size: 880px; margin: 0 0 20px; padding: 0; border: 0; color: var(--ink); }
-  .ent-proof legend { margin: 0 0 12px; padding: 0; font: 600 16px/1.4 Figtree, sans-serif; }
+  .ent-proof legend { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ent-proof__pick {
     position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; padding: 0;
     overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
   }
-  .ent-proof__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .ent-proof__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--cs-rule); }
   .ent-proof__choices label {
     box-sizing: border-box; min-block-size: 44px; padding: 7px 4px; display: grid; place-items: center;
-    text-align: center; font: 600 14px/1.25 Figtree, sans-serif; cursor: pointer;
-    border: 1px solid var(--cs-rule); color: var(--ink);
+    text-align: center; font: 500 14px/1.25 Figtree, sans-serif; cursor: pointer;
+    border: 0; border-bottom: 2px solid transparent; color: var(--ink);
   }
   #ent-proof-shift:checked ~ .ent-proof__choices [for="ent-proof-shift"],
   #ent-proof-care:checked ~ .ent-proof__choices [for="ent-proof-care"],
   #ent-proof-pricing:checked ~ .ent-proof__choices [for="ent-proof-pricing"] {
-    border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent);
-    text-decoration: underline; text-underline-offset: 3px;
+    border-bottom-color: currentColor;
   }
   #ent-proof-shift:focus-visible ~ .ent-proof__choices [for="ent-proof-shift"],
   #ent-proof-care:focus-visible ~ .ent-proof__choices [for="ent-proof-care"],
@@ -102,7 +101,7 @@ next_project:
   #ent-proof-shift:checked ~ .ent-proof__panels #ent-proof-panel-shift,
   #ent-proof-care:checked ~ .ent-proof__panels #ent-proof-panel-care,
   #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: flex; flex-direction: column; }
-  .ent-proof__caption { margin: 12px 0; max-width: 62ch; min-block-size: 3lh; font: 400 16px/1.45 Figtree, sans-serif; }
+  .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 Figtree, sans-serif; }
   .ent-proof__media {
     box-sizing: border-box; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     block-size: clamp(192px, 57vw, 350px); border: 1px solid var(--cs-rule);
@@ -111,7 +110,6 @@ next_project:
     box-sizing: border-box; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
     object-fit: contain; grid-area: 1 / 1;
   }
-  @media (max-width: 390px) { .ent-proof__caption { min-block-size: 4lh; } }
 </style>
 <section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Enterprise design decisions" style="scroll-margin-top:24px">
   <fieldset class="ent-proof">
@@ -126,16 +124,16 @@ next_project:
     </div>
     <div class="ent-proof__panels">
       <figure class="ent-proof__panel" id="ent-proof-panel-shift">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> Remaining arrivals and unassigned rooms, together.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="lazy" decoding="async"></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> Remaining arrivals and unassigned rooms, together.</figcaption>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-care">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Get Care starts with urgency, then service type.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Get Care starts with urgency, then service type.</figcaption>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> Estimated and actual impact, side by side. Screens use sample data.</figcaption>
         <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> Estimated and actual impact, side by side. Screens use sample data.</figcaption>
       </figure>
     </div>
   </fieldset>

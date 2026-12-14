@@ -366,32 +366,32 @@ next_project:
 
 <div class="mool-scroll mool-scroll--tall" role="img" aria-label="Mool screens: bank account, goals, investments and splash">
   <div class="mool-scroll__track">
-    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
-    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
-    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
-    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" decoding="async" />
-    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" decoding="async" />
-    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" decoding="async" />
-    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1208" src="{{ site.baseurl }}/5.mool/scroll-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="883" src="{{ site.baseurl }}/5.mool/scroll-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="960" height="1207" src="{{ site.baseurl }}/5.mool/scroll-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="679" height="721" src="{{ site.baseurl }}/5.mool/scroll-6.webp" alt="" loading="lazy" decoding="async" />
   </div>
 </div>
 <div class="mool-scroll mool-scroll--reverse" role="img" aria-label="Mool interface details: performance chart, splash line, goal card, icons and debit card">
   <div class="mool-scroll__track">
-    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
-    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
-    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
-    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
-    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
-    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" decoding="async" />
-    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" decoding="async" />
-    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" decoding="async" />
-    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" decoding="async" />
-    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1282" src="{{ site.baseurl }}/5.mool/snip-2.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1196" height="1284" src="{{ site.baseurl }}/5.mool/snip-4.webp" alt="" loading="lazy" decoding="async" />
+    <img width="1206" height="1278" src="{{ site.baseurl }}/5.mool/snip-5.webp" alt="" loading="lazy" decoding="async" />
   </div>
 </div></div></details>
 
