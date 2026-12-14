@@ -19,6 +19,35 @@
   safeProbe.setAttribute("aria-hidden", "true");
   dock.append(safeProbe);
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const cube = dock.querySelector(".ed-cube");
+  let blinkTimer = 0;
+  let blinkReset = 0;
+  function stopBlink() {
+    clearTimeout(blinkTimer);
+    clearTimeout(blinkReset);
+    blinkTimer = blinkReset = 0;
+    cube.classList.remove("ed-is-ed-blink");
+  }
+  function scheduleBlink() {
+    stopBlink();
+    cube.classList.toggle("is-paused", document.hidden || motion.matches);
+    if (document.hidden || motion.matches) return;
+    blinkTimer = setTimeout(
+      () => {
+        cube.classList.add("ed-is-ed-blink");
+        blinkReset = setTimeout(() => {
+          cube.classList.remove("ed-is-ed-blink");
+          scheduleBlink();
+        }, 145);
+      },
+      6200 + Math.random() * 4400
+    );
+  }
+  document.addEventListener("visibilitychange", scheduleBlink);
+  motion.addEventListener("change", scheduleBlink);
+  addEventListener("pagehide", stopBlink);
+  addEventListener("pageshow", scheduleBlink);
+  scheduleBlink();
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
   const spring = (value, k = 220, damping = 30) => ({ value, target: value, velocity: 0, k, damping });
   const width = spring(72, 180, 28);
