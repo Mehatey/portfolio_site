@@ -317,7 +317,7 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">Short Film · 2022</span>
   <div class="cs-body">
-    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Years of sketches, made into a film you can watch.</p>
+    <p>In <em>Squarube</em>, an alien square learns from three people and gains a side with each encounter.</p>
     <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch Squarube on YouTube, 17 minutes">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
@@ -565,7 +565,7 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">2D Game · 2021</span>
   <div class="cs-body">
-    <p>The character brought into an interactive world. A 2D platformer built from scratch, the same square from the film, now something you could actually play. Personalized to the player, populated with distractions, ending in a boss fight with Doubt itself.</p>
+    <p>I built a platformer where Cube Guy navigates distractions and faces Doubt in a boss fight.</p>
   </div>
 </div>
 
