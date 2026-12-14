@@ -18,7 +18,6 @@ case_entry:
   label: "Today or later: compare care paths"
   href: "#urgency-first"
 og_image: "assets/img/og/m-health-fairview.jpg"
-refl_bg: "assets/img/fairview/13-impact-crop.webp"
 meta:
   - label: Role
     value: Product design · Care discovery
@@ -63,7 +62,7 @@ decisions:
 next_project:
   title: "Marriott"
   url: /marriott/
-  desc: A single pane of glass for the world's largest hotel network.
+  desc: A staff dashboard for daily hotel operations.
 ---
 
 <style>
@@ -77,8 +76,7 @@ next_project:
   @keyframes fvBreathe { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.006) translateY(-2px);} }
 </style>
 
-<!-- Trimmed 4 Dec 2026: one flow, one wireframe, constraints as a sentence, impact reduced to the rating. The full
-     boards are still in assets/img/fairview/. -->
+<!-- The historical research boards remain in assets/img/fairview/. The public case leads with the care decision. -->
 
 <div class="cs-section" id="urgency-first" tabindex="-1" style="scroll-margin-top:24px">
   <h2 class="cs-section-label">Today or later</h2>
@@ -144,9 +142,3 @@ next_project:
   <div class="cs-grid-item"><video width="796" height="1126" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/fairview/11-assistant-poster.jpg" aria-label="Conversational care assistant"><source data-src="{{ site.baseurl }}/assets/img/fairview/11-assistant.mp4" type="video/mp4" /></video></div>
   <div class="cs-grid-item" data-zoom><img width="1200" height="1352" src="{{ site.baseurl }}/assets/img/fairview/12-prepare.webp" alt="Prepare for your appointment" loading="lazy" decoding="async" /></div>
 </div>
-
-<div class="cs-section">
-  <h2 class="cs-section-label">Delivery</h2>
-</div>
-<p class="cube-cap cube-cap--above">With Deloitte Digital, I delivered care-discovery wireframes and UI, then supported build QA.</p>
-<div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="1124" height="219" srcset="{{ site.baseurl }}/assets/img/fairview/13-impact-rating-phone.webp" /><img width="1600" height="340" src="{{ site.baseurl }}/assets/img/fairview/13-impact-rating.webp" alt="The M Health Fairview app rated 4.4 out of 5, above its direct competitors" loading="lazy" decoding="async" /></picture></div>
