@@ -136,6 +136,21 @@ next_project:
   body.obin-case main#main .obin-clean-intro dd { font-family: "Doto", monospace !important; }
   body.obin-case main#main .obin-clean-intro dt { font-size: 12px; font-weight: 700; opacity: .78; }
   body.obin-case main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
+  @media (min-width: 601px) {
+    /* Let the premise and three facts enter with the product, instead of
+       arriving after a whole screen of small interface text. */
+    body.obin-case main#main .obin-clean-intro {
+      position: relative;
+      z-index: 2;
+      margin-top: -76px;
+      padding-top: 22px;
+      padding-bottom: 30px;
+    }
+    body.obin-case main#main .obin-clean-intro h1 {
+      margin-bottom: 18px !important;
+      font-size: clamp(30px, 3vw, 40px) !important;
+    }
+  }
   @media (max-width: 600px) {
     body.obin-case main#main .proj-hero.proj-hero--artifact {
       height: clamp(280px, 36svh, 360px) !important;
