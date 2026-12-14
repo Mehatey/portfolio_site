@@ -32,13 +32,16 @@
     stopBlink();
     cube.classList.toggle("is-paused", document.hidden || motion.matches);
     if (document.hidden || motion.matches) return;
-    blinkTimer = setTimeout(() => {
-      cube.classList.add("ed-is-ed-blink");
-      blinkReset = setTimeout(() => {
-        cube.classList.remove("ed-is-ed-blink");
-        scheduleBlink();
-      }, 145);
-    }, 6200 + Math.random() * 4400);
+    blinkTimer = setTimeout(
+      () => {
+        cube.classList.add("ed-is-ed-blink");
+        blinkReset = setTimeout(() => {
+          cube.classList.remove("ed-is-ed-blink");
+          scheduleBlink();
+        }, 145);
+      },
+      6200 + Math.random() * 4400
+    );
   }
   document.addEventListener("visibilitychange", scheduleBlink);
   motion.addEventListener("change", scheduleBlink);
