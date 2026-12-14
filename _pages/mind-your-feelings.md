@@ -1,7 +1,7 @@
 ---
 layout: project
 permalink: /mind-your-feelings/
-why: "I wanted the room to react before people had finished choosing, so the brain answers in milliseconds."
+why: "I wanted the brain to respond as people chose, so the room felt connected to their input."
 project_title: Mind Your Feelings
 proj_num: "03"
 tagline: >
@@ -38,11 +38,11 @@ decisions:
     cost: "Bridging Python and the LEDs ate time from other features."
     choice: "Treated the latency between a touchscreen choice and the brain lighting up as the thing to get right, over any other feature"
     why: >
-      The Arduino brain needed to respond within milliseconds or the experience would feel broken. Done right, it responded before people had finished choosing, which is what made it feel like the room was reacting to them rather than running a script.
+      The delay between a touchscreen choice and the brain lighting up shaped the experience. I worked to make the response feel immediate, so the room reacted to a person's input rather than seeming to run a script.
     tradeoff: >
       Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected, time that could have gone toward more features instead of one response time.
 reflection: >
-  This was the first project where I had to connect physical hardware to a live software system in a public space. The Arduino brain needed to respond to user input within milliseconds or the experience would feel broken. Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected, but once it worked, the brain responded before people had finished choosing. That lag mattered more than I expected.
+  This was the first project where I had to connect physical hardware to a live software system in a public space. Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected. The delay mattered because the brain needed to feel connected to each choice.
 
 
   The installation made an anonymous response visible without attaching it to a person. ArtsBergen reports over 800 participants across the wider project and says anonymous exhibit data was shared with stakeholders in arts, health and community work. That figure does not measure use of this kiosk.
