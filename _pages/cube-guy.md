@@ -143,6 +143,19 @@ next_project:
   .cube-model-stage__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .cube-model-stage.is-ready .cube-model-stage__fallback { display: none; }
   @media (max-width: 760px) { .cube-model-stage { height: min(72svh, 700px); min-height: 470px; margin: 32px auto 24px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .cube-model-stage {
+        animation: cube-model-yield linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 85%;
+      }
+      @keyframes cube-model-yield {
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0; transform: scale(0.965); }
+      }
+    }
+  }
   /* The original film still has a black presentation frame baked into it. */
   html body .case-story .cs-bleed.cube-film-still {
     position: relative !important;
