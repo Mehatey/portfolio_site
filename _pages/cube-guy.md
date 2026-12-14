@@ -11,7 +11,7 @@ cover_summary: "A character world told through a short film, game, and interacti
 category: Film · Game · Character
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 35% 55%, #0d1a1a 0%, #060d0d 50%, #020505 100%)"
-hero_image: "2.cube/cover.jpg"
+hero_image: "2.cube/cover-1600.webp"
 og_image: "assets/img/og/cube-guy.jpg"
 meta:
   - label: Year
