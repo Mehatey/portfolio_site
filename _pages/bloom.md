@@ -83,7 +83,7 @@ next_project:
   <div class="bp-opening">
   <header class="bp-intro">
     <p class="bp-name">Bodhi on Vision Pro</p>
-    <h1>I built a Vision Pro room where you can speak or draw an answer in the air.</h1>
+    <h1>Speak or draw an answer in a Vision Pro room.</h1>
     <dl>
       <div><dt>Role</dt><dd>Designer and developer</dd></div>
       <div><dt>Context</dt><dd>MFA thesis, Parsons</dd></div>
