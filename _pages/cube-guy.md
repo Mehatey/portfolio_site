@@ -250,8 +250,8 @@ next_project:
   }
   html body main#main .cube-cover-panel dt {
     margin-bottom: 5px;
-    font-size: 12px;
-    opacity: 0.7;
+    font-size: 13px;
+    opacity: 0.9;
   }
   html body main#main .cube-cover-panel dd {
     font-size: 17px;
@@ -279,7 +279,7 @@ next_project:
       padding: 12px 10px;
     }
     html body main#main .cube-cover-panel dt {
-      font-size: 10px;
+      font-size: 11px;
     }
     html body main#main .cube-cover-panel dd {
       font-size: 12px;
