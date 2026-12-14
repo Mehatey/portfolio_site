@@ -137,12 +137,12 @@ next_project:
   .cube-film-cta:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
   .cube-film-cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .cube-film-cta__time { opacity: .65; }
-  .cube-model-stage { position: relative; width: 100%; height: clamp(520px, 84svh, 920px); margin: clamp(56px, 9vw, 140px) auto; overflow: hidden; touch-action: pan-y; }
+  .cube-model-stage { position: relative; width: 100%; height: clamp(520px, 84svh, 920px); margin: clamp(32px, 4vw, 64px) auto 20px; overflow: hidden; touch-action: pan-y; }
   .cube-model-stage canvas { display: block; width: 100%; height: 100%; }
   .cube-model-stage:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
   .cube-model-stage__fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   .cube-model-stage.is-ready .cube-model-stage__fallback { display: none; }
-  @media (max-width: 760px) { .cube-model-stage { height: min(72svh, 700px); min-height: 470px; margin: 56px auto 70px; } }
+  @media (max-width: 760px) { .cube-model-stage { height: min(72svh, 700px); min-height: 470px; margin: 32px auto 24px; } }
   /* The original film still has a black presentation frame baked into it. */
   html body .case-story .cs-bleed.cube-film-still {
     position: relative !important;
