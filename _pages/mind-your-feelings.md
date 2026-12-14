@@ -121,15 +121,17 @@ next_project:
   }
 </style>
 
-<!-- HERO -->
+<!-- Show the touchscreen choice and the physical light response before process imagery. -->
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/6.mindu/posters/0.1.jpg" width="1096" height="1004" autoplay muted loop playsinline preload="auto">
-      <source data-src="{{ site.baseurl }}/6.mindu/0.1.mp4" type="video/mp4" />
+    <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk1.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="A visitor selects a feeling and draws where they feel it on the touchscreen">
+      <source data-src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <img width="1600" height="907" src="{{ site.baseurl }}/6.mindu/0.2.webp" alt="Mind Your Feelings" loading="eager" decoding="async" />
+    <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk2.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="The selected color travels from the touchscreen to the LED brain">
+      <source data-src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" type="video/mp4" />
+    </video>
   </div>
 </div>
 
@@ -155,16 +157,6 @@ next_project:
   <img width="1800" height="540" src="{{ site.baseurl }}/6.mindu/5.webp" alt="The flow on screen: tell us what you are feeling today, where do you feel it, and what the findings say" loading="lazy" decoding="async" />
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Walkthrough of the kiosk.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk1.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Walkthrough of the Mind Your Feelings kiosk"><source data-src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" type="video/mp4" /></video>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>The color of the emotion you draw is sent to the brain, which lights up in that color.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk2.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Color of the drawn emotion sent to the brain"><source data-src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" type="video/mp4" /></video>
-</div>
-
 <div class="cs-bleed">
   <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk3.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Mind Your Feelings kiosk in use"><source data-src="{{ site.baseurl }}/6.mindu/kiosk3.mp4" type="video/mp4" /></video>
 </div>
@@ -180,10 +172,6 @@ next_project:
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1800" height="1574" src="{{ site.baseurl }}/6.mindu/7.1.webp" alt="A visitor answering at the kiosk, the brain lit gold behind her" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1277" height="1688" src="{{ site.baseurl }}/6.mindu/7.2.webp" alt="Two visitors reading the results together" loading="lazy" decoding="async" /></div>
-</div>
-
-<div class="cs-bleed">
-  <img width="1800" height="912" src="{{ site.baseurl }}/6.mindu/gg.webp" alt="The full emotion set, and the note that it received over 250 responses in three weeks" loading="lazy" decoding="async" />
 </div>
 
 <p class="cube-cap cube-cap--above"><em>Our supporters.</em></p>
