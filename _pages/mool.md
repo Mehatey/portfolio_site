@@ -269,7 +269,7 @@ next_project:
 
 <!-- HERO, moved after the brand section -->
 <div class="mool-hero">
-  <img width="1600" height="918" src="{{ site.baseurl }}/5.mool/0.webp" alt="Mool 100k+ downloads" loading="lazy" decoding="async" />
+  <img width="1600" height="918" src="{{ site.baseurl }}/5.mool/0.webp" alt="Mool banking app on a phone, with its illustrated interface visible" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">

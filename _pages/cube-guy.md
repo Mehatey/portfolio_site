@@ -287,6 +287,28 @@ next_project:
   }
 </style>
 
+<div class="cube-model-stage" tabindex="0" role="img" aria-label="Interactive 3D Cube Guy. Drag or use left and right arrow keys to rotate the character." data-model-src="{{ site.baseurl }}/assets/models/cube-guy-rigged.glb">
+  <img class="cube-model-stage__fallback" src="{{ site.baseurl }}/assets/img/cube-guy-model-poster.webp" alt="" loading="lazy" decoding="async" />
+</div>
+
+<div class="cs-section" id="cube-film">
+  <h2 class="cs-section-label">Film</h2>
+</div>
+
+<!-- FILM POSTER -->
+<div class="cs-bleed cube-film-still">
+  <img src="{{ site.baseurl }}/2.cube/short%20film%20hd/0.webp" alt="A frame from the short film: sitting on a rooftop above a valley. I lost myself, to find my self" loading="lazy" decoding="async" />
+</div>
+
+<!-- FILM INTRO -->
+<div class="cs-intro">
+  <span class="intro-overview-label">Short Film · 2022</span>
+  <div class="cs-body">
+    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Years of sketches, made into a film you can watch.</p>
+    <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch Squarube on YouTube, 17 minutes">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+
 <details class="case-layer" id="cube-sketches"><summary>Character sketches and early studies</summary>
 <!-- 0 -->
 <div class="cs-bleed">
@@ -359,23 +381,6 @@ next_project:
 </div>
 
 </details>
-<div class="cs-section" id="cube-film">
-  <h2 class="cs-section-label">Film</h2>
-</div>
-
-<!-- FILM POSTER -->
-<div class="cs-bleed cube-film-still">
-  <img src="{{ site.baseurl }}/2.cube/short%20film%20hd/0.webp" alt="A frame from the short film: sitting on a rooftop above a valley. I lost myself, to find my self" loading="lazy" decoding="async" />
-</div>
-
-<!-- FILM INTRO -->
-<div class="cs-intro">
-  <span class="intro-overview-label">Short Film · 2022</span>
-  <div class="cs-body">
-    <p>Squarube. An alien square lands on Earth looking for purpose. He observes three humans, collects their insights, and adds a side with each one. Years of sketches, made into a film you can watch.</p>
-    <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch Squarube on YouTube, 17 minutes">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
-  </div>
-</div>
 
 <details class="case-layer"><summary>Film storyboards and production sequence</summary>
 <!-- TEXT: home planet -->
@@ -691,10 +696,6 @@ next_project:
   <div class="cs-body">
     <p>The same character, now a world you could walk through.</p>
   </div>
-</div>
-
-<div class="cube-model-stage" tabindex="0" role="img" aria-label="Interactive 3D Cube Guy. Drag or use left and right arrow keys to rotate the character." data-model-src="{{ site.baseurl }}/assets/models/cube-guy-rigged.glb">
-  <img class="cube-model-stage__fallback" src="{{ site.baseurl }}/2.cube/3d/3.webp" alt="" loading="lazy" decoding="async" />
 </div>
 
 <fieldset class="cube-board" id="cube-build-inspector">
