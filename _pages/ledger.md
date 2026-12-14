@@ -87,6 +87,7 @@ next_project:
         <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
       </header>
       <p class="ld-deck">Review a fictional submission, check its evidence, and decide what needs a reason.</p>
+      <p class="ld-disclaimer" id="ld-proof-note">Fictional review. Evidence detection is illustrative; changes are not saved.</p>
     </div>
     <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
   </div>
@@ -98,7 +99,7 @@ next_project:
         <source data-ld-src="{{ site.baseurl }}/17.ledger/evidence-gate-mobile-15s.webm" type="video/webm">
         <p>Read the summary above or try the review.</p>
       </video>
-      <button type="button" class="ld-recording-play" hidden aria-describedby="ld-recording-equivalent">Play recording</button>
+      <button type="button" class="ld-recording-play" hidden aria-describedby="ld-proof-note">Play recording</button>
     </figure>
     <p class="ld-recording-error" role="status" hidden>The recording could not play here. Try the review above.</p>
   </details>
@@ -110,7 +111,6 @@ next_project:
 
 <div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
 <p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
-<p><a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh">Open earlier prototype ↗</a></p>
 {% include cs_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
