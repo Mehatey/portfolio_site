@@ -190,7 +190,7 @@ next_project:
   #obin-decisions .op__short,
   #obin-decisions .op__more { display: none !important; }
   /* Keep the evidence readable while the selected source stays in focus. */
-  #obin-decisions { --op-dim: rgba(245, 243, 238, .34); }
+  #obin-decisions { --op-dim: rgba(245, 243, 238, .12); }
   @media (min-width: 1000px) {
     #obin-decisions .op__stage {
       width: calc(100% + 180px);
