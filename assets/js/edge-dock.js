@@ -50,7 +50,7 @@
   scheduleBlink();
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
   const spring = (value, k = 220, damping = 30) => ({ value, target: value, velocity: 0, k, damping });
-  const width = spring(72, 180, 28);
+  const width = spring(66, 180, 28);
   const bulge = spring(0);
   const where = spring(innerHeight / 2);
   let hot = null;
@@ -164,8 +164,8 @@
     if (document.hidden) return;
     const dt = Math.min(0.032, last ? (now - last) / 1000 : 1 / 60);
     last = now;
-    width.target = phone() ? 88 : reading && !hot && settings.hidden ? 54 : 72;
-    bulge.target = !phone() && hot && hover.matches ? 8 : 0;
+    width.target = phone() ? 88 : reading && !hot && settings.hidden ? 56 : 66;
+    bulge.target = !phone() && hot && hover.matches ? 4 : 0;
     const pointed = centers.get(hot) || centers.get(active);
     if (pointed) where.target = phone() ? pointed.x : pointed.y;
     const moving = [width, bulge, where].map((value) => advance(value, dt)).some(Boolean);
@@ -176,7 +176,7 @@
   function wake() {
     if (document.hidden || raf) return;
     if (motion.matches) {
-      width.value = width.target = phone() ? 88 : 72;
+      width.value = width.target = phone() ? 88 : 66;
       bulge.value = bulge.target = 0;
       layout();
       return;
