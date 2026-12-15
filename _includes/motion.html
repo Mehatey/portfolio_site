@@ -40,8 +40,8 @@
   .mo [data-mo="settle"] {
     opacity: 0;
     transition:
-      opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 780ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--mo-d, 0ms);
   }
   .mo [data-mo="rise"] {
@@ -56,6 +56,11 @@
   .mo [data-mo].mo-in {
     opacity: 1;
     transform: none;
+  }
+  /* The first interactive proof must be readable when a page scroll lands on it. */
+  .mo .op[data-mo] {
+    transition-duration: 340ms;
+    transition-delay: 0ms;
   }
   /* A word-split heading carries no opacity of its own — its words do. Marked
      with data-mo purely so the rise pass below knows it is already spoken
@@ -330,10 +335,8 @@
       return;
     }
 
-    /* rootMargin pulls the trigger line 12% up from the bottom of the
-       viewport: an element that reveals the instant its first pixel appears
-       is still moving when you reach it, which reads as lag rather than as
-       arrival. -12% means it has begun by the time it is properly on screen. */
+    /* Start just before the element enters so a fast wheel gesture never
+       lands on an invisible proof. */
     var io = new IntersectionObserver(
       function (entries) {
         for (var i = 0; i < entries.length; i++) {
@@ -342,14 +345,14 @@
           io.unobserve(entries[i].target);
         }
       },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px 8% 0px", threshold: 0.01 }
     );
 
     for (var t = 0; t < targets.length; t++) {
       /* Anything already above the fold on load reveals immediately rather
          than waiting for a scroll that may never come. */
       var r = targets[t].getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.9) targets[t].classList.add("mo-in");
+      if (r.top < window.innerHeight * 1.08) targets[t].classList.add("mo-in");
       else io.observe(targets[t]);
     }
 
