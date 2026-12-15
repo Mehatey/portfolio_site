@@ -22,8 +22,9 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
   {% endif %} {% for d in page.play_decisions limit:focus_count %}
   <p class="op__copy op__short" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>{{ d.short }}</p>
   {% endfor %}
-  <div class="op__stage" id="{{ include.id }}-panel" role="region" aria-label="Interactive proof">
-    <iframe title="{{ include.title }}" loading="lazy" tabindex="-1"></iframe>
+  <div class="op__stage{% if include.poster %} op__stage--poster{% endif %}" id="{{ include.id }}-panel" role="region" aria-label="Interactive proof">
+    {% if include.poster %}<img class="op__poster" src="{{ site.baseurl }}{{ include.poster }}" alt="" loading="eager" decoding="async" />{% endif %}
+    <iframe title="{{ include.title }}" loading="{% if include.poster %}eager{% else %}lazy{% endif %}" tabindex="-1"></iframe>
     <i class="op__spot" aria-hidden="true"></i>
     <span class="op__status" aria-live="polite"></span>
   </div>
@@ -106,6 +107,18 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
   .op__stage.is-ready iframe {
     opacity: 1;
   }
+  .op__poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+  }
+  .op__stage.is-ready .op__poster {
+    display: none;
+  }
   .op__stage::before {
     content: "Opening the prototype";
     position: absolute;
@@ -117,6 +130,9 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     color: var(--op-wait, #5c5a52);
   }
   .op__stage.is-ready::before {
+    display: none;
+  }
+  .op__stage--poster::before {
     display: none;
   }
   .op__spot {
@@ -518,7 +534,7 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
         started = true;
         load();
       },
-      { rootMargin: "200px 0px" }
+      { rootMargin: root.querySelector(".op__poster") ? "900px 0px" : "200px 0px" }
     );
     io.observe(root);
     document.addEventListener("visibilitychange", syncWatch);

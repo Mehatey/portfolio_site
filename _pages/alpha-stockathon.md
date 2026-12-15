@@ -5,9 +5,9 @@ why: "I was still learning the stock market myself, so every level had to teach 
 project_title: Alpha Stockathon
 proj_num: "14"
 tagline: >
-  A three-day Figma concept for a pixel-art stock market game. Its question and consequence screens explore how a choice could teach one financial idea; learning outcomes and a playable build were not tested.
-quick_read: "A three-day Figma game concept exploring stock-market ideas through a question and its consequence."
-cover_summary: "A three-day Figma game concept exploring stock-market ideas through choices and consequences."
+  A Figma concept built over three days for a four-day pixel-art stock market game brief. Its question and consequence screens explore how a choice could teach one financial idea; learning outcomes and a playable build were not tested.
+quick_read: "A Figma game concept built in three days for a four-day stock-market brief."
+cover_summary: "A three-day Figma build for a four-day stock-market game brief."
 category: UI · Gamification
 year: 2021
 hero_bg: "radial-gradient(ellipse at 55% 45%, #0d0d1a 0%, #07070d 50%, #020205 100%)"
@@ -16,7 +16,7 @@ og_image: "assets/img/og/alpha-stockathon.jpg"
 meta:
   - label: Role
     value: Game and interface designer
-  - label: Duration
+  - label: Time spent
     value: 3 days
   - label: Year
     value: 2021
