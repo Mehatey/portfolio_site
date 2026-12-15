@@ -71,7 +71,7 @@ next_project:
     <p class="ent-domains">Hotel operations · Care · Pricing</p>
     <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
   </div></section>
-  <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" srcset="{{ site.baseurl }}/assets/img/marriott/cover-480.webp 480w, {{ site.baseurl }}/assets/img/marriott/cover-900.webp 900w, {{ site.baseurl }}/assets/img/marriott/cover.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (min-width: 1000px) 560px, 60vw" width="1536" height="1024" alt="Marriott dashboard in use at the front desk" loading="eager" fetchpriority="high" decoding="async"></header>
+  <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" srcset="{{ site.baseurl }}/assets/img/marriott/cover-480.webp 480w, {{ site.baseurl }}/assets/img/marriott/cover-900.webp 900w, {{ site.baseurl }}/assets/img/marriott/cover.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (min-width: 1000px) 62vw, 60vw" width="1536" height="1024" alt="Marriott dashboard in use at the front desk" loading="eager" fetchpriority="high" decoding="async"></header>
 </div>
 <div class="case-story"><div class="proj-body" id="case-archive">
 <style>
