@@ -91,7 +91,10 @@ next_project:
       <p class="ld-disclaimer" id="ld-proof-note">Fictional review. Evidence detection is illustrative; changes are not saved.</p>
     </div>
     <button class="ld-preview-trigger" type="button" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false" aria-label="Try the interactive Ledger review">
-      <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review screen showing five of five submitted materials" decoding="async">
+      <picture>
+        <source media="(min-width: 600px)" srcset="{{ site.baseurl }}/17.ledger/00-review-desktop.webp">
+        <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review showing a live submission, its evidence, completeness and scorecard together" decoding="async">
+      </picture>
       <span class="ld-preview-cue" aria-hidden="true">↓</span>
     </button>
   </div>
