@@ -224,13 +224,7 @@ next_project:
 <p class="cube-cap">Fictional memo and source data. No analyst study has been run.</p>
 {% include obin_play.html %}
 
-<div class="cs-section"><span class="cs-section-label">Problem</span></div>
-
-<div class="cs-intro">
-  <p>An AI-written credit memo can look finished before its numbers have been checked.</p>
-</div>
-
-<details class="case-layer"><summary>The rejected timeline and how the queue changed</summary>
+<details class="case-layer"><summary>Earlier approach: timeline to risk queue</summary>
 <div class="cs-section"><span class="cs-section-label">First try</span></div>
 
 <div class="cs-intro">
@@ -268,7 +262,7 @@ next_project:
 
 </details>
 
-<div class="cs-section"><span class="cs-section-label">Next</span></div>
+<div class="cs-section"><span class="cs-section-label">Before shipping</span></div>
 
 <div class="cs-intro">
   <p>No analyst has used this yet. I would measure time to a verified memo.</p>
