@@ -12,6 +12,7 @@ year: 2024
 hero_bg: "radial-gradient(ellipse at 70% 40%, #1a0d0d 0%, #0d0505 50%, #030101 100%)"
 hero_video: "5.bb/d8.mp4"
 hero_image: "5.bb/cover.jpg"
+hero_pos: "50% 55%"
 og_image: "assets/img/og/b-plus-b.jpg"
 meta:
   - label: Role
@@ -178,7 +179,7 @@ next_project:
 <div class="cs-section" id="bb-responses"><h2 class="cs-section-label">Interview footage</h2></div>
 <p class="cube-cap">One question linked the physical stand and the website. This interview capture has no audio; more footage is in the archive.</p>
 <div class="cs-bleed interview-wrap">
-  <video width="1440" height="810" id="int-russell" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" id="int-russell" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/bb-russell-poster.jpg">
     <source data-src="{{ site.baseurl }}/5.bb/russell.mp4" type="video/mp4" />
   </video>
   <span class="interview-name">Russell</span>
