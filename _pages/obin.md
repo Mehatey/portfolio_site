@@ -119,12 +119,12 @@ next_project:
   }
   body.obin-case main#main .obin-clean-intro h1 {
     margin: 0 0 clamp(24px, 3vw, 38px) !important;
-    font-family: "Doto", monospace !important;
+    font-family: "Space Grotesk", sans-serif !important;
     font-size: clamp(30px, 3.35vw, 45px) !important;
-    font-weight: 900 !important;
+    font-weight: 650 !important;
     line-height: 1.15 !important;
     letter-spacing: 0 !important;
-    text-transform: uppercase;
+    text-transform: none;
   }
   body.obin-case main#main .obin-clean-intro dl {
     display: flex;
@@ -133,9 +133,9 @@ next_project:
     margin: 0;
   }
   body.obin-case main#main .obin-clean-intro dt,
-  body.obin-case main#main .obin-clean-intro dd { font-family: "Doto", monospace !important; }
-  body.obin-case main#main .obin-clean-intro dt { font-size: 12px; font-weight: 700; opacity: .78; }
-  body.obin-case main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 800; }
+  body.obin-case main#main .obin-clean-intro dd { font-family: "Space Grotesk", sans-serif !important; }
+  body.obin-case main#main .obin-clean-intro dt { font-size: 12px; font-weight: 500; opacity: .78; }
+  body.obin-case main#main .obin-clean-intro dd { margin: 3px 0 0; font-size: 14px; font-weight: 600; }
   @media (min-width: 601px) {
     /* Let the premise and three facts enter with the product, instead of
        arriving after a whole screen of small interface text. */
