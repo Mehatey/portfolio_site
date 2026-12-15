@@ -7,6 +7,7 @@ if (stage && "IntersectionObserver" in window) {
       observer.disconnect();
       startModel(stage).catch(() => {
         // The authored image remains visible if WebGL or the model cannot load.
+        stage.querySelector("canvas")?.remove();
       });
     },
     { rootMargin: "320px" }
@@ -69,6 +70,8 @@ async function startModel(mount) {
   const ro = new ResizeObserver(resize);
   ro.observe(mount);
   resize();
+  mount.tabIndex = 0;
+  mount.setAttribute("aria-label", "Interactive 3D Cube Guy. Drag or use left and right arrow keys to rotate the character.");
   mount.classList.add("is-ready");
 
   mount.addEventListener("pointerdown", (event) => {

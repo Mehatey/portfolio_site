@@ -300,7 +300,7 @@ next_project:
   }
 </style>
 
-<div class="cube-model-stage" tabindex="0" role="img" aria-label="Interactive 3D Cube Guy. Drag or use left and right arrow keys to rotate the character." data-model-src="{{ site.baseurl }}/assets/models/cube-guy-rigged.glb">
+<div class="cube-model-stage" role="img" aria-label="Cube Guy character study" data-model-src="{{ site.baseurl }}/assets/models/cube-guy-rigged.glb">
   <img class="cube-model-stage__fallback" src="{{ site.baseurl }}/assets/img/cube-guy-model-poster.webp" alt="" loading="lazy" decoding="async" />
 </div>
 
