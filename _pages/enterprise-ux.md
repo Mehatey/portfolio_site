@@ -84,7 +84,7 @@ next_project:
   .ent-proof__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--cs-rule); }
   .ent-proof__choices label {
     box-sizing: border-box; min-block-size: 44px; padding: 7px 4px; display: grid; place-items: center;
-    text-align: center; font: 500 14px/1.25 Figtree, sans-serif; cursor: pointer;
+    text-align: center; font: 500 14px/1.25 "Space Grotesk", sans-serif; cursor: pointer;
     border: 0; border-bottom: 2px solid transparent; color: var(--ink);
   }
   #ent-proof-shift:checked ~ .ent-proof__choices [for="ent-proof-shift"],
@@ -101,7 +101,7 @@ next_project:
   #ent-proof-shift:checked ~ .ent-proof__panels #ent-proof-panel-shift,
   #ent-proof-care:checked ~ .ent-proof__panels #ent-proof-panel-care,
   #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: flex; flex-direction: column; }
-  .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 Figtree, sans-serif; }
+  .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 "Space Grotesk", sans-serif; }
   .ent-proof__media {
     box-sizing: border-box; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     block-size: clamp(192px, 57vw, 350px); border: 1px solid var(--cs-rule);

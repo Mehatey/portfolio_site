@@ -96,14 +96,14 @@ next_project:
 
 <style>
   html body.encoded-cut .ep-case .ep-credits h3 {
-    font: 600 16px/1.4 var(--font-head, Figtree), sans-serif;
+    font: 600 16px/1.4 var(--font-head, "Space Grotesk"), sans-serif;
     margin: 20px 0 8px;
   }
   html body.encoded-cut .ep-case .ep-artists {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 166px), 1fr));
     gap: 6px 18px;
-    font: 400 15px/1.5 var(--font-head, Figtree), sans-serif;
+    font: 400 15px/1.5 var(--font-head, "Space Grotesk"), sans-serif;
   }
   html body.encoded-cut .ep-case .ep-credit-links {
     display: flex;

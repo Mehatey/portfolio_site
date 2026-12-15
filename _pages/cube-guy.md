@@ -233,13 +233,13 @@ next_project:
     margin: 0 !important;
     padding: clamp(30px, 4vw, 54px) !important;
     color: #fff !important;
-    font-family: Doto, "Departure Mono", monospace !important;
+    font-family: "Space Grotesk", sans-serif !important;
     font-size: clamp(30px, 4.15vw, 58px) !important;
-    font-weight: 900 !important;
+    font-weight: 650 !important;
     line-height: 1.22 !important;
     letter-spacing: -0.02em !important;
     text-align: center !important;
-    text-transform: uppercase !important;
+    text-transform: none !important;
   }
   html body main#main .cube-cover-panel dl {
     display: grid;
@@ -259,7 +259,7 @@ next_project:
   html body main#main .cube-cover-panel dd {
     margin: 0;
     color: #fff !important;
-    font-family: Doto, "Departure Mono", monospace !important;
+    font-family: "Space Grotesk", sans-serif !important;
   }
   html body main#main .cube-cover-panel dt {
     margin-bottom: 5px;
