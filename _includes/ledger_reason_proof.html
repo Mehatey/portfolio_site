@@ -73,27 +73,35 @@
   (function () {
     var proof = document.querySelector(".ledger-reason-proof");
     if (!proof) return;
+    var summary = proof.querySelector("summary");
     var frame = proof.querySelector("iframe");
     var openers = document.querySelectorAll("[data-ledger-open-proof]");
-    openers.forEach(function (opener) {
-      opener.addEventListener("click", function (event) {
-        event.preventDefault();
-        proof.open = true;
-        proof.querySelector("summary").focus({ preventScroll: true });
-        proof.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
-      });
-    });
-    proof.addEventListener("toggle", function () {
+    var phone = window.matchMedia("(max-width: 599px)");
+    var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function syncProof() {
       openers.forEach(function (opener) {
         opener.setAttribute("aria-expanded", String(proof.open));
       });
       if (proof.open) {
-        frame.src = frame.dataset.ledgerProofSrc;
+        if (!frame.hasAttribute("src")) frame.src = frame.dataset.ledgerProofSrc;
         frame.hidden = false;
       } else {
         frame.removeAttribute("src");
         frame.hidden = true;
+        if (phone.matches && document.activeElement === summary) openers[0].focus();
       }
+    }
+    openers.forEach(function (opener) {
+      opener.addEventListener("click", function (event) {
+        event.preventDefault();
+        proof.open = true;
+        syncProof();
+        requestAnimationFrame(function () {
+          summary.focus({ preventScroll: true });
+          proof.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+        });
+      });
     });
+    proof.addEventListener("toggle", syncProof);
   })();
 </script>
