@@ -214,6 +214,17 @@ next_project:
   }
   #obin-decisions .op__stage { border: 0; border-radius: 3px; }
   #obin-decisions .op__acts { margin-top: 18px; }
+  .obin-phone-proof { display: none; }
+  @media (max-width: 760px) {
+    .obin-phone-proof {
+      display: block;
+      margin: 12px 0 0;
+      max-width: 38em;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+  }
 </style>
 
 {% include cs_motion.html %}
@@ -222,6 +233,7 @@ next_project:
 
 <div id="obin-proof"></div>
 <p class="cube-cap">Fictional memo and source data. No analyst study has been run.</p>
+<p class="obin-phone-proof">In this example, the deck’s $380k monthly burn suggests 39 months of runway; the bank statements’ $421.3k figure suggests 35.</p>
 {% include obin_play.html %}
 
 <details class="case-layer"><summary>Earlier approach: timeline to risk queue</summary>
