@@ -3,11 +3,21 @@
   <p class="ledger-proof-fallback">
     <a href="{{ site.baseurl }}/ai-prototypes/ledger/?fresh&amp;proof=reason" target="_blank" rel="noopener noreferrer">Open full screen ↗</a>
   </p>
-  <iframe
-    title="Ledger fictional evidence and required-reason state"
-    data-ledger-proof-src="{{ site.baseurl }}/ai-prototypes/ledger/?fresh&amp;proof=reason"
-    hidden
-  ></iframe>
+  <div class="ledger-proof-frame">
+    <iframe
+      title="Ledger fictional evidence and required-reason state"
+      data-ledger-proof-src="{{ site.baseurl }}/ai-prototypes/ledger/?fresh&amp;proof=reason"
+      tabindex="-1"
+    ></iframe>
+    <div class="ledger-proof-wait">
+      <img
+        src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png"
+        width="390"
+        height="600"
+        alt="Ledger review still while the interactive review loads"
+      />
+    </div>
+  </div>
 </details>
 <style>
   html body.ledger-first .ld-case > .ledger-reason-proof {
@@ -55,6 +65,24 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .ledger-proof-frame {
+    position: relative;
+  }
+  .ledger-proof-wait {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--paper, #f8f7f2);
+    pointer-events: auto;
+  }
+  .ledger-proof-wait img {
+    display: block;
+    width: min(100%, 390px);
+    height: auto;
+  }
+  .ledger-reason-proof.is-ready .ledger-proof-wait {
+    display: none;
+  }
   .ledger-reason-proof iframe {
     display: block;
     width: 100%;
@@ -63,9 +91,6 @@
     border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
     border-radius: 12px;
     background: #fff;
-  }
-  .ledger-reason-proof iframe[hidden] {
-    display: none;
   }
   @media (max-width: 599px) {
     .ledger-reason-proof iframe {
@@ -82,16 +107,44 @@
     var openers = document.querySelectorAll("[data-ledger-open-proof]");
     var phone = window.matchMedia("(max-width: 599px)");
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var loadToken = 0;
+    function revealWhenReady(token, tries) {
+      if (token !== loadToken || !proof.open) return;
+      try {
+        var doc = frame.contentDocument;
+        var root = doc && doc.querySelector("#root");
+        if (root && root.children.length && doc.querySelectorAll("button").length > 2) {
+          proof.classList.add("is-ready");
+          frame.removeAttribute("tabindex");
+          return;
+        }
+      } catch (error) {
+        // Keep the original still and full-screen link if the embed is unavailable.
+      }
+      if (tries < 40)
+        setTimeout(function () {
+          revealWhenReady(token, tries + 1);
+        }, 250);
+    }
     function syncProof() {
       openers.forEach(function (opener) {
         opener.setAttribute("aria-expanded", String(proof.open));
       });
       if (proof.open) {
-        if (!frame.hasAttribute("src")) frame.src = frame.dataset.ledgerProofSrc;
-        frame.hidden = false;
+        if (!frame.hasAttribute("src")) {
+          var token = ++loadToken;
+          proof.classList.remove("is-ready");
+          frame.setAttribute("tabindex", "-1");
+          frame.onload = function () {
+            revealWhenReady(token, 0);
+          };
+          frame.src = frame.dataset.ledgerProofSrc;
+        }
       } else {
+        ++loadToken;
+        proof.classList.remove("is-ready");
+        frame.setAttribute("tabindex", "-1");
         frame.removeAttribute("src");
-        frame.hidden = true;
         if (phone.matches && document.activeElement === summary) openers[0].focus();
       }
     }
