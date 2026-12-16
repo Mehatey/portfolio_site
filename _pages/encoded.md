@@ -137,6 +137,7 @@ next_project:
     <div><dt>Client</dt><dd>Amplifier.org</dd></div>
     <div><dt>Year</dt><dd>2025</dd></div>
   </dl>
+  <p class="ep-role-note">For EyeJack, I scanned sculptures in the galleries and tested the AR on site.</p>
 </header>
 {% include portfolio_release/encoded-explorer.html %}
 <section class="ep-outcomes" aria-label="Exhibition outcomes"><p>Flechas's LANDBACK in the gallery. Paintings used image targets; sculptures used visual positioning.</p><a class="ep-award" href="https://winners.webbyawards.com/2026/apps-software-immersive/immersive-experiences/best-community-engagement/365377/encoded-an-unsanctioned-takeover-of-the-metropolitan-museum-of-art" target="_blank" rel="noopener">Two Webby Awards</a><p class="ep-award-note">2026 · Best Use of Augmented Reality and Best Community Engagement. Awarded to the exhibition.</p><p class="ep-credit">An Amplifier project. AR engineering and deployment credited to EyeJack; interpretations by contemporary Indigenous artists.</p></section><p class="ep-sequence">Scan → localize → encounter. The stage recordings show separate source examples, not a matched before-and-after view.</p>
