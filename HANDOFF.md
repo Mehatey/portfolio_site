@@ -1971,6 +1971,11 @@ Sid on /mool/: the one-liner was too big, text did not animate while scrolling, 
 - Broken and Beautiful's Russell recording itself is a 1440×810 landscape file with two portrait clips, a central gutter and black borders baked into the pixels. Do not crop either interview to hide the frame or claim CSS removed it. A re-edit from the original portrait source clips would be needed to change the composition faithfully.
 - The candidate Collectio driver-flow board on Desktop shows a person's name, street address, employee/license identifiers and access details. It was not added to the public site. The existing original app, route recording and hold walkthrough remain the public proof.
 
+## 25 Dec 2026, manual archive recording first play
+
+- Live Collectio at 1280×800: opening the archive and scrolling to `c17-1-belt-scan.mp4` left its `<source data-src>` unattached. A first center click attached the source but left playback paused at 0; a second click was required. Native Play controls can swallow pointer events before the video's listener sees them.
+- The case video lifecycle now hydrates a manually controlled source when its video enters the existing 100px observation margin. It remains paused until the visitor presses Play. In a local 1280×800 Chrome preview the source was ready before the first click; that click advanced playback to 1.00s. At 390×844 it was ready and paused. Headless touch tapping did not start native controls, so physical touch playback still needs a device check. Jekyll build passed. The shared change affects case-body videos only, not hero loops or the separate scroll.
+
 ## 25 Dec 2026, Home first project cold-load check
 
 - Live 390×844 light and dark showed only a bottom strip of the first Enterprise UX image about 450ms after DOM content loaded. Live 1280×800 dark showed both first-row covers as strips. Their original 3:2 images appeared after the 1.15-second scroll reveal settled. The first two projects now skip that reveal and load eagerly; later projects still reveal on scroll.
