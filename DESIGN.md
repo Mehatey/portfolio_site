@@ -33,7 +33,7 @@ Tone:
 
 ## Typography
 
-Doto is Sid’s stippled display face for page, section and project names. Figtree carries sentences and readable controls. Departure Mono is reserved for small technical/navigation labels. Home and Works card captions contain only a Doto project name and one quiet Figtree descriptor. No client, metric, role, tag or status stacks beneath cards.
+Space Grotesk is the current site UI face for headings, body text, labels, and controls. Doto remains available where it is embedded in original project artwork; do not replace that artwork’s typography. Home and Works card captions contain only a Space Grotesk project name and one quiet descriptor. No client, metric, role, tag, or status stacks beneath cards.
 
 Rules:
 

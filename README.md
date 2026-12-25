@@ -1,3 +1,7 @@
+# Siddharth Mehta portfolio
+
+The current site is a custom portfolio built on the [al-folio](https://github.com/alshedivat/al-folio) Jekyll theme. Site-owned typography, navigation, cases, and media live alongside the upstream theme files. The original al-folio README and credits follow below.
+
 # al-folio
 
 <div align="center">
