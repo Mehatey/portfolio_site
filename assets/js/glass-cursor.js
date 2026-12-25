@@ -5,6 +5,7 @@
   const overlayOnly = document.currentScript?.dataset.overlayOnly === "true";
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const forced = matchMedia("(forced-colors: active)");
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("aria-hidden", "true");
@@ -94,7 +95,7 @@
     clickX = 0,
     clickY = 0,
     frames = 0;
-  const active = () => fine.matches && !reduced.matches && !document.hidden;
+  const active = () => fine.matches && !reduced.matches && !forced.matches && !document.hidden;
   const nativeTarget = (el) => el?.closest('input,textarea,select,[contenteditable="true"],iframe,[data-native-cursor]');
   function hide() {
     clickAt = -1000;
@@ -202,6 +203,7 @@
     },
     { passive: true }
   );
+  addEventListener("pointercancel", hide, { passive: true });
   addEventListener("keydown", (e) => {
     if (e.key === "Tab" || e.key === "Escape") hide();
   });
@@ -211,6 +213,7 @@
   document.addEventListener("visibilitychange", hide);
   fine.addEventListener("change", sync);
   reduced.addEventListener("change", sync);
+  forced.addEventListener("change", sync);
   sync();
   window.SidGlassCursor = {
     get state() {
