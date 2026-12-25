@@ -1973,8 +1973,8 @@ Sid on /mool/: the one-liner was too big, text did not animate while scrolling, 
 
 ## 25 Dec 2026, Home first project cold-load check
 
-- Live 390×844 light and dark showed only a bottom strip of the first Enterprise UX image about 450ms after DOM content loaded. Its original 3:2 image appeared after the 1.15-second scroll reveal settled. The first project now skips that reveal and loads its 14KB phone image eagerly; later projects still reveal on scroll.
-- Local 390×844 Chrome at the same 450ms point showed the full first image, `clip-path: none`, no `data-unmask`, decoded image width 346px. Jekyll build and scoped Prettier passed. Production needs a post-release cold-load check.
+- Live 390×844 light and dark showed only a bottom strip of the first Enterprise UX image about 450ms after DOM content loaded. Live 1280×800 dark showed both first-row covers as strips. Their original 3:2 images appeared after the 1.15-second scroll reveal settled. The first two projects now skip that reveal and load eagerly; later projects still reveal on scroll.
+- Local Chrome at the same 450ms point showed both first-row images in full at 390×844 and 1280×800, with `clip-path: none`, no `data-unmask`, and decoded widths of 346px and 588px. Jekyll build and scoped Prettier passed. Production needs a post-release cold-load check.
 
 ## 16 Dec 2026, local mobile handoff preview, not deployed
 
