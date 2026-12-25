@@ -129,8 +129,8 @@ next_project:
 <a class="co-recording-link" href="{{ site.baseurl }}/assets/img/collectio/video/c17-2-network-learned.mp4">Open the network feature recording</a></div>
 </div>
 <p class="cube-cap cube-cap--above ph-hide">Accuracy figures below are offline tests on labeled object crops. The generated conveyor footage above has no ground truth and was not scored.</p>
-<div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="Original results board: 72.1% on held-out photos, 29% on raw crops offline, and 57.6% on reframed held-out objects offline" loading="lazy" decoding="async" /></div>
 {% include collectio_results.html %}
+<div class="cs-bleed ph-hide"><img width="2400" height="1141" src="{{ site.baseurl }}/assets/img/collectio/deck/c20-matrix-panel.webp" alt="Original results board: 72.1% on held-out photos, 29% on raw crops offline, and 57.6% on reframed held-out objects offline" loading="lazy" decoding="async" /></div>
 {% include portfolio_release/collectio-controller.html %}
 
 <p class="cube-cap cube-cap--above"><em>Below 55% confidence it stops guessing and asks a person.</em></p>
