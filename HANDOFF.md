@@ -1971,6 +1971,11 @@ Sid on /mool/: the one-liner was too big, text did not animate while scrolling, 
 - Broken and Beautiful's Russell recording itself is a 1440×810 landscape file with two portrait clips, a central gutter and black borders baked into the pixels. Do not crop either interview to hide the frame or claim CSS removed it. A re-edit from the original portrait source clips would be needed to change the composition faithfully.
 - The candidate Collectio driver-flow board on Desktop shows a person's name, street address, employee/license identifiers and access details. It was not added to the public site. The existing original app, route recording and hold walkthrough remain the public proof.
 
+## 25 Dec 2026, Home first project cold-load check
+
+- Live 390×844 light and dark showed only a bottom strip of the first Enterprise UX image about 450ms after DOM content loaded. Its original 3:2 image appeared after the 1.15-second scroll reveal settled. The first project now skips that reveal and loads its 14KB phone image eagerly; later projects still reveal on scroll.
+- Local 390×844 Chrome at the same 450ms point showed the full first image, `clip-path: none`, no `data-unmask`, decoded image width 346px. Jekyll build and scoped Prettier passed. Production needs a post-release cold-load check.
+
 ## 16 Dec 2026, local mobile handoff preview, not deployed
 
 - Public Chromium at 320×700: ENCODED opening has no horizontal overflow and its original AR recording plays; Fairview's Today or later jump lands on the comparison, and a care-card viewer opens then returns focus on Escape. At 390×844 the viewer also passed. The first Fairview board excerpts remain small at 320, but their captions state the decision and a full-board link follows; the detailed card has a zoom viewer.
