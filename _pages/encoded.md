@@ -5,7 +5,7 @@ release_class: encoded-cut
 release_css: encoded-release.css
 pillar: ai
 permalink: /encoded/
-why: "The exhibition was unsanctioned, so I captured 25 artworks on a phone and looked like any other visitor."
+why: "I scanned sculptures in the galleries and tested how the AR held its position on site, helping visitors encounter the artist-led work in the American Wing."
 project_title: Encoded
 proj_num: "00"
 tagline: >
