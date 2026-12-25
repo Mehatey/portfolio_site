@@ -10135,7 +10135,14 @@
         const state = projectVideoState.get(v);
         if (!state || state.manual) return;
         if (wantsStillProjectVideo()) v.controls = true;
-        if (!state.automatic || !state.near || !canAutoplayProjectVideo()) {
+        // Native media controls handle their own pointer events, so a first tap on Play
+        // may never reach the video's pointerdown listener. Prepare only visible,
+        // manually controlled sources; playback remains the visitor's choice.
+        if (!state.automatic) {
+          if (state.near && v.controls && v.querySelector("source[data-src]")) hydrateProjectVideo(v);
+          return;
+        }
+        if (!state.near || !canAutoplayProjectVideo()) {
           if (state.automatic && !v.paused) v.pause();
           return;
         }
