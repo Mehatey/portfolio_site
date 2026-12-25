@@ -60,6 +60,15 @@ next_project:
 ---
 
 <style>
+  @media (max-width: 599px) {
+    /* Keep the original question, player and consequence UI together on phone. */
+    .proj-hero {
+      min-height: 0 !important;
+      height: auto !important;
+      aspect-ratio: 1800 / 1312 !important;
+    }
+  }
+
   /* cs-bleed: natural-ratio for sparse photo-essay layout */
   .cs-bleed { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
   .cs-bleed img { object-fit: contain !important; height: auto !important; }
