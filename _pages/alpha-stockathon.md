@@ -32,12 +32,12 @@ highlights:
   - value: Solo
     label: product concept & UI
 decisions:
-  - title: "Teach through consequences"
-    short: "Make a bad short, feel it, and the idea sticks."
+  - title: "Make the cost visible"
+    short: "A wrong overnight answer costs health, standing in for money."
     cost: "Three days forced some of the simplification."
-    choice: "Taught each concept through consequence inside a simulated market, not through explanation"
+    choice: "Represented a financial choice through its consequence inside the game, rather than a definition"
     why: >
-      Simplification is not dumbing down: every financial concept, options, shorting, market cap, has a core mechanic, and finding that mechanic was the real design problem. A player who makes a bad short and feels it learns faster than one who reads a definition.
+      The overnight answer triggers a wrong-answer fire state and costs the character health. That makes the choice's cost visible in the prototype; it does not establish a learning result.
     tradeoff: >
       I had three days, and I was still learning the stock market myself while building the mechanic that was supposed to teach it. The simplification is real, but some of it is necessity rather than pure design judgment.
   - title: "Committed to pixel art"

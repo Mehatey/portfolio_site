@@ -39,10 +39,7 @@ decisions:
     tradeoff: >
       A single scan is a much thinner interaction than a built app could offer. The project deliberately does less than it technically could.
 reflection: >
-  This project made me question what most campaigns stop at. Shot on iPhone proves capability, it shows that the camera is good. But after a point it becomes one way. You see something beautiful and move on. What interested me was what happens after that moment, why someone chose that frame, what they felt, and whether a photograph could carry that with it.
-
-
-  The challenge was figuring out how far to push interaction without losing simplicity. The strength of the original idea is how effortless it feels. Adding a layer risks overcomplicating it. Knowing when to stop became the actual design decision.
+  The photograph had to work as a print on its own. The proposed QR response adds the reason behind the frame without turning the piece into an app.
 refl_bg: "8.shotoniphone/5.webp"
 next_project:
   title: "Broken and Beautiful"
