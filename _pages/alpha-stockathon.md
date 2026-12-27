@@ -112,7 +112,7 @@ next_project:
 <div class="cs-bleed" data-zoom><img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Original question screen: when does a day trader sell stock?" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="Original consequence screen: a wrong answer costs the character health" loading="lazy" decoding="async" /></div>
 <p class="cube-cap"><a href="{{ site.baseurl }}/10.alpha/28.webp">Inspect the original question</a> · <a href="{{ site.baseurl }}/10.alpha/29.1.webp">Inspect the consequence</a></p>
-<p class="cube-cap">The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
+<p class="cube-cap" data-case-decisions-after>The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
 
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
