@@ -105,6 +105,8 @@ next_project:
   .cs-bleed + .cs-bleed { margin-top: 40px !important; }
   .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
   .cs-grid + .cs-grid { margin-top: 16px !important; }
+  .alpha-process-frame { max-width: 720px; margin: 40px 0 0; }
+  .alpha-process-frame img { display: block; width: 100%; height: auto; margin-top: 16px; }
 </style>
 
 <div class="cs-section" id="alpha-decision"><h2 class="cs-section-label">A question becomes a consequence</h2></div>
@@ -281,14 +283,7 @@ next_project:
   <img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/27.3.webp" alt="A castle level, with a shield to pick up" loading="lazy" decoding="async" />
 </div>
 
-<div class="cs-bleed">
-  <img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Facing the dragon, who asks when a day trader sells his stock" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="A wrong answer, and the dragon breathes fire" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><details><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details></div>
-</div>
+<details class="alpha-process-frame"><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details>
 
 <p class="cube-cap cube-cap--above"><em>Advertisement idea.</em></p>
 <div class="cs-bleed">
