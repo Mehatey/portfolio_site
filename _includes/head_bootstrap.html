@@ -13,8 +13,47 @@ measurements: fourteen rAF loops and twenty two canvases put the home page at 13
   }
   window.addEventListener("pageswap", settleNavigationTransition);
   window.addEventListener("pagereveal", settleNavigationTransition);
+  {% if page.url == '/works/' or page.url == '/encoded/' %}
+  // The Met exterior and gallery are distinct photographs. Pair only these two
+  // visible frames, including history traversals that have no preceding click.
+  function pairEncodedPhotos(e) {
+    if (!e.viewTransition || !window.navigation) return;
+    var entering = e.type === "pagereveal";
+    var activation = entering ? navigation.activation : e.activation;
+    if (!activation || !activation.from || !activation.entry) return;
+    var from = new URL(activation.from.url);
+    var to = new URL(activation.entry.url);
+    var works = "{{ site.baseurl }}/works/";
+    var gallery = "{{ site.baseurl }}/encoded/";
+    if (from.pathname === works && to.pathname === gallery) {
+      if (from.searchParams.has("p") || to.hash) return;
+    } else if (from.pathname === gallery && to.pathname === works) {
+      if (to.searchParams.has("p") || from.hash) return;
+    } else return;
+
+    var onGrid = location.pathname === works;
+    var photo = document.querySelector(onGrid ? "#work-encoded .wk-cover img" : ".ep-encounter--opening img");
+    var rect = photo && photo.getBoundingClientRect();
+    if (!rect || !photo.complete || !photo.naturalWidth || rect.bottom < 80 || rect.top > innerHeight - 40 ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      e.viewTransition.skipTransition();
+      return;
+    }
+    var root = document.documentElement;
+    photo.style.viewTransitionName = "project-hero";
+    if (entering) root.dataset.encodedCut = onGrid ? "out" : "in";
+    function clear() {
+      photo.style.viewTransitionName = "";
+      delete root.dataset.encodedCut;
+    }
+    e.viewTransition.finished.then(clear, clear);
+  }
+  window.addEventListener("pageswap", pairEncodedPhotos);
+  window.addEventListener("pagereveal", pairEncodedPhotos);
+  {% endif %}
   window.addEventListener("pagereveal", function (e) {
     if (!e.viewTransition || !window.navigation || !navigation.activation || !navigation.activation.from) return;
+    if (document.documentElement.dataset.encodedCut) return;
     if (location.search.indexOf("p=") > -1) return;
     var from = new URL(navigation.activation.from.url).pathname;
     var cards = document.querySelectorAll("a.wk-card, a.sel__card");
