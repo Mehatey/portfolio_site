@@ -110,6 +110,10 @@ next_project:
     box-sizing: border-box; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%;
     object-fit: contain; grid-area: 1 / 1;
   }
+  .ent-proof__panel:not(#ent-proof-panel-shift) .ent-proof__media { display: block; block-size: auto; }
+  .ent-proof__panel:not(#ent-proof-panel-shift) .ent-proof__media img {
+    width: 100%; height: auto; max-height: none;
+  }
 </style>
 <section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Enterprise design decisions" style="scroll-margin-top:24px">
   <fieldset class="ent-proof">
