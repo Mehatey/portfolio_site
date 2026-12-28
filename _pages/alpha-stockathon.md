@@ -60,6 +60,7 @@ next_project:
 ---
 
 <style>
+  .proj-hero { background-color: #0d0d1a !important; }
   @media (max-width: 599px) {
     /* Keep the original question, player and consequence UI together on phone. */
     .proj-hero {
