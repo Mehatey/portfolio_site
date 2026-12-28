@@ -8298,7 +8298,7 @@
       {% if page.opening_layout == 'split' %}<div class="project-opening--split">{% endif %}
       <header
         {% if page.url == '/cube-guy/' %}id="case-overview"{% endif %}
-        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}{% if page.hero_motion %} proj-hero--motion{% endif %}{% if page.url == '/cube-guy/' %} cube-cover{% endif %}"
+        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}{% if page.hero_motion %} proj-hero--motion{% endif %}{% if page.url == '/cube-guy/' %} cube-cover{% endif %}{% unless page.hero_motion or page.hero_frame or page.url == '/cube-guy/' %}{% if page.hero_image %} proj-hero--still{% endif %}{% endunless %}"
         {% if page.hero_image %}style="--cover-src: url('{{ site.baseurl }}/{{ page.hero_image }}'); --hero-pos: {{ page.hero_pos | default: '50% 8%' }};"{% endif %}
       >
         {% if page.hero_motion %}
@@ -9005,12 +9005,35 @@
           border-top: 0;
           margin-top: 24px;
         }
-        /* First screen: the picture takes at most 46% of the viewport so the title, the outcome line and the facts are visible without scrolling. */
+        /* Animated and live covers keep their authored frame. Still covers use
+           the earlier source-ratio aperture: a 46vh strip discarded most of
+           every photo or artwork before the reader saw it. */
         @media (min-width: 1001px) and (min-height: 480px) {
-          html body .proj-hero {
+          html body .proj-hero:not(.proj-hero--still) {
             height: min(457px, 46vh) !important;
             min-height: 0 !important;
           }
+        }
+        @media (min-width: 901px) {
+          html body .proj-hero--still {
+            min-height: 0 !important;
+            height: auto !important;
+            width: min(calc(100% - var(--cs-edge) - var(--cs-end)), calc(68vh * var(--cov-ar, 1.5)));
+            margin-left: var(--cs-edge) !important;
+            margin-right: auto !important;
+            aspect-ratio: var(--cov-ar, 3 / 2);
+          }
+        }
+        @media (max-width: 900px) {
+          html body .proj-hero--still {
+            min-height: 0 !important;
+            height: auto !important;
+            aspect-ratio: var(--cov-ar, 3 / 2);
+          }
+        }
+        html body .proj-hero--still > img.hero-video {
+          object-fit: contain !important;
+          transform: none !important;
         }
         html body .proj-close .proj-close__kicker,
         html body .proj-close .proj-close__line {

@@ -61,7 +61,7 @@ next_project:
 
 <style>
   @media (max-width: 599px) {
-    /* Keep the original question, player and consequence UI together on phone. */
+    /* Keep the question, player and consequence UI together on phone. */
     .proj-hero {
       min-height: 0 !important;
       height: auto !important;
