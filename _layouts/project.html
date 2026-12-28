@@ -2349,9 +2349,8 @@
         }
       }
       /* ── DECISIONS, SKIMMABLE ──────────────────────────────────────────
-         Sid: "design decisions which is too much text". Each decision is a
-         card: a short title, one line of why, one line of cost. The full
-         reasoning is still there, one tap away. */
+         Each choice stays short. One optional archive carries the full
+         reasoning, avoiding a repeated disclosure on every row. */
       .proj-decisions {
         width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
         margin: 0 auto;
@@ -2466,41 +2465,38 @@
         font-weight: 500;
         color: var(--ink-3);
       }
-      .decision__more summary {
+      .decision-reasoning {
+        margin-top: 24px;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      }
+      .decision-reasoning > summary {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
         min-height: 44px;
-        margin-bottom: -12px;
         cursor: pointer;
         list-style: none;
-        font-family: var(--font-head);
-        font-size: 13px;
-        font-weight: 500;
+        font: 500 14px/1.4 var(--font-head);
         color: var(--ink);
       }
-      .decision__more summary::-webkit-details-marker { display: none; }
-      .decision__more summary::after {
-        content: "+";
-        font-size: 17px;
-        line-height: 1;
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      .decision-reasoning > summary::-webkit-details-marker { display: none; }
+      .decision-reasoning > summary::after { content: "+"; font-size: 19px; font-weight: 400; }
+      .decision-reasoning[open] > summary::after { content: "−"; }
+      .decision-reasoning__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 40px;
+        padding: 16px 0 24px;
       }
-      .decision__more[open] summary::after { transform: rotate(45deg); }
-      .decision__full {
-        padding-top: 16px;
-        font-family: var(--font-head);
-        font-size: 14px;
-        line-height: 1.6;
-        color: var(--ink-2);
-      }
-      .decision__full p { margin: 0 0 10px; }
-      .decision__full p + p { color: var(--ink-3); }
+      .decision-reasoning__item h3 { margin: 0 0 8px; font: 500 17px/1.3 var(--font-head); color: var(--ink); }
+      .decision-reasoning__item p { margin: 0 0 10px; font: 400 14px/1.6 var(--font-head); color: var(--ink-2); }
+      .decision-reasoning__item p + p { color: var(--ink-3); }
       @media (max-width: 900px) {
         .decision-list { display: flex; flex-direction: column; }
+        .decision-reasoning__list { grid-template-columns: 1fr; }
       }
       @media print {
-        .decision__more { display: none; }
+        .decision-reasoning { display: none; }
       }
 
       /* ─── WHAT I'D DO NEXT ───
@@ -8678,18 +8674,21 @@
             {% if d.cost %}
             <p class="decision__cost"><b>Trade-off</b>{{ d.cost }}</p>
             {% endif %}
-            <details class="decision__more">
-              <summary>Full reasoning</summary>
-              <div class="decision__full">
-                <p>{{ d.why }}</p>
-                {% if d.tradeoff %}
-                <p>{{ d.tradeoff }}</p>
-                {% endif %}
-              </div>
-            </details>
           </li>
           {% endfor %}
         </ol>
+        <details class="decision-reasoning">
+          <summary>Read the design reasoning</summary>
+          <div class="decision-reasoning__list">
+            {% for d in page.decisions %}
+            <section class="decision-reasoning__item">
+              <h3>{{ d.title | default: d.choice }}</h3>
+              {% if d.why %}<p>{{ d.why }}</p>{% endif %}
+              {% if d.tradeoff %}<p>{{ d.tradeoff }}</p>{% endif %}
+            </section>
+            {% endfor %}
+          </div>
+        </details>
       </section>
       {% endif %}
 
