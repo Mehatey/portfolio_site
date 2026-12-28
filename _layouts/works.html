@@ -1663,6 +1663,32 @@
           filters.hidden = false;
           const initial = location.hash.slice(1);
           if (buttons.some((button) => button.dataset.filter === initial)) setFilter(initial);
+          // A fresh history traversal can restore scroll without restoring focus.
+          // Keep the browser's position and any focus already chosen by the reader.
+          const activation = window.navigation?.activation;
+          if (activation?.navigationType === "traverse" && activation.from?.url) {
+            // Smooth history restoration briefly shows the top of the grid.
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.addEventListener("pageshow", () => {
+              requestAnimationFrame(() => {
+                root.style.scrollBehavior = previous;
+                restoreCardFocus();
+              });
+            }, { once: true });
+          }
+          function restoreCardFocus() {
+            if (new URLSearchParams(location.search).has("p")) return;
+            const from = new URL(activation.from.url);
+            if (from.origin !== location.origin) return;
+            const link = [...document.querySelectorAll(".wk-editorial-grid .wk-card")].find((a) => a.pathname === from.pathname);
+            if (!link) return;
+            const rect = link.getBoundingClientRect();
+            if (document.activeElement === document.body && rect.width && rect.top < innerHeight && rect.bottom > 0) {
+              link.focus({ preventScroll: true });
+            }
+          }
           filters.addEventListener("click", (event) => {
             const button = event.target.closest("button");
             if (!button) return;

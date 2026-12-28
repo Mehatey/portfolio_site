@@ -33,7 +33,7 @@ Tone:
 
 ## Typography
 
-Space Grotesk is the current site UI face for headings, body text, labels, and controls. Doto remains available where it is embedded in original project artwork; do not replace that artwork’s typography. Home and Works card captions contain only a Space Grotesk project name and one quiet descriptor. No client, metric, role, tag, or status stacks beneath cards.
+Production uses Space Grotesk. This review branch tests SUSE as a single family for headings, body text, labels and controls. Use the shared type tokens for all site text. Preserve Doto and other typography embedded in original artwork. Home and Works cards contain a project name and one quiet descriptor. Keep client, metric, role, tag and status lists off the cards.
 
 Rules:
 

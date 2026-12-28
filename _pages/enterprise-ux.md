@@ -84,7 +84,7 @@ next_project:
   .ent-proof__choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--cs-rule); }
   .ent-proof__choices label {
     box-sizing: border-box; min-block-size: 44px; padding: 7px 4px; display: grid; place-items: center;
-    text-align: center; font: 500 14px/1.25 "Space Grotesk", sans-serif; cursor: pointer;
+    text-align: center; font: 500 14px/1.25 var(--font-body); cursor: pointer;
     border: 0; border-bottom: 2px solid transparent; color: var(--ink);
   }
   #ent-proof-shift:checked ~ .ent-proof__choices [for="ent-proof-shift"],
@@ -101,7 +101,7 @@ next_project:
   #ent-proof-shift:checked ~ .ent-proof__panels #ent-proof-panel-shift,
   #ent-proof-care:checked ~ .ent-proof__panels #ent-proof-panel-care,
   #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: flex; flex-direction: column; }
-  .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 "Space Grotesk", sans-serif; }
+  .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 var(--font-body); }
   .ent-proof__media {
     box-sizing: border-box; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     block-size: clamp(192px, 57vw, 350px); border: 1px solid var(--cs-rule);
@@ -113,6 +113,17 @@ next_project:
   .ent-proof__panel:not(#ent-proof-panel-shift) .ent-proof__media { display: block; block-size: auto; }
   .ent-proof__panel:not(#ent-proof-panel-shift) .ent-proof__media img {
     width: 100%; height: auto; max-height: none;
+  }
+  .ent-proof__media picture { display: block; }
+  /* The full boards remain linked. On phones show the redesigned care
+     screen and the two complete financial charts from the original report. */
+  @media (max-width: 600px) {
+    .ent-proof__media:has(picture) { position: relative; overflow: clip; }
+    .ent-proof__media picture { position: absolute; }
+    #ent-proof-panel-care .ent-proof__media { aspect-ratio: 390 / 282; }
+    #ent-proof-panel-care picture { width: 100%; left: 0; top: -131%; }
+    #ent-proof-panel-pricing .ent-proof__media { aspect-ratio: 710 / 412; }
+    #ent-proof-panel-pricing picture { width: 202.82%; left: -47.6%; top: -74.3%; }
   }
 </style>
 <section class="ent-first" id="ent-marriott" tabindex="-1" aria-label="Enterprise design decisions" style="scroll-margin-top:24px">
@@ -132,12 +143,12 @@ next_project:
         <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> Remaining arrivals and unassigned rooms, together.</figcaption>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-care">
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></a>
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Get Care starts with urgency, then service type.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><picture><source media="(max-width: 600px)" srcset="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-phone.webp" width="665" height="1363"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></picture></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Patients choose care for today or schedule a visit.</figcaption>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></a>
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut and Arby’s.</strong> Estimated and actual impact, side by side. Screens use sample data.</figcaption>
+        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><picture><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></picture></a>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut.</strong> Compare estimated and actual changes in sales and gross margin. Sample data.</figcaption>
       </figure>
     </div>
   </fieldset>
