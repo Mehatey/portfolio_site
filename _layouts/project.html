@@ -1629,6 +1629,37 @@
         }
       }
 
+      /* Size each strip against the reading column. Boards have different
+         proportions, so give each one the same readable width instead. */
+      .cs-rail--fit, .cs-rail--boards {
+        container-type: inline-size;
+        padding-right: 0;
+      }
+      .cs-rail--fit .cs-rail-item, .cs-rail--boards .cs-rail-item {
+        flex: 0 0 auto;
+      }
+      .cs-rail--fit .cs-rail-item :is(img, video) {
+        height: min(44vh, 500px, var(--strip-height, 49cqw));
+      }
+      .cs-rail--fit video { aspect-ratio: auto 16 / 9; }
+      .cs-rail--boards { align-items: center; }
+      .cs-rail--boards .cs-rail-item img { width: 90cqw; height: auto; }
+      @media (max-width: 700px) {
+        .cs-rail--fit, .cs-rail--boards {
+          scroll-snap-type: x mandatory;
+          scroll-padding: 0;
+          align-items: center;
+        }
+        .cs-rail--fit .cs-rail-item, .cs-rail--boards .cs-rail-item {
+          flex: 0 0 100%;
+          min-width: 0;
+        }
+        .cs-rail--fit .cs-rail-item :is(img, video), .cs-rail--boards .cs-rail-item img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
       .cs-grid {
         margin: 36px var(--gutter) 0;
         display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
@@ -8447,6 +8478,9 @@
           grid-column: auto !important;
           max-width: 42ch;
         }
+        html body main .project-brief--legacy .project-brief__facts + .project-brief__links {
+          margin-top: 20px;
+        }
         html body main .project-brief--legacy .project-brief__facts {
           display: flex !important;
           flex-direction: row !important;
@@ -8786,7 +8820,8 @@
         /* Show the work before the reasoning. Short cases can mark the exact
            proof where decisions belong; other cases use the first visual chapter. */
         (function () {
-          var d = document.getElementById("case-decisions");
+          /* Inline captions also accept the old fragment. Keep them with their artwork. */
+          var d = document.querySelector(".proj-decisions#case-decisions");
           var body = document.getElementById("case-archive");
           if (!d || !body) return;
           var marked = body.querySelector("[data-case-decisions-after]");
@@ -10092,6 +10127,13 @@
         }
         if (!state.near || !canAutoplayProjectVideo()) {
           if (state.automatic && !v.paused) v.pause();
+          // For opted-in films without a poster, show a paused first frame.
+          // Keep lazy sources dormant offscreen and on data-saving connections.
+          if (state.near && !document.hidden && projectVideoMotion.matches &&
+              !(projectVideoConnection && projectVideoConnection.saveData) &&
+              !v.poster && v.preload === "metadata" && v.querySelector("source[data-src]")) {
+            hydrateProjectVideo(v);
+          }
           return;
         }
         hydrateProjectVideo(v);
