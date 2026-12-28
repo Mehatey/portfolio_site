@@ -21,7 +21,10 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
   </div>
   {% endif %} {% for d in page.play_decisions limit:focus_count %}
   <p class="op__copy op__short" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>{{ d.short }}</p>
-  {% endfor %}
+  {% endfor %} {% if include.guided %}
+  <div class="op__acts" role="group" aria-label="Preview a finding"></div>
+  <p class="op__finding" aria-live="polite" aria-atomic="true"></p>
+  {% endif %}
   <div
     class="op__stage{% if include.poster %} op__stage--poster{% endif %}"
     id="{{ include.id }}-panel"
@@ -33,8 +36,9 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     <i class="op__spot" aria-hidden="true"></i>
     <span class="op__status" aria-live="polite"></span>
   </div>
+  {% unless include.guided %}
   <div class="op__acts"></div>
-  {% for d in page.play_decisions limit:focus_count %}
+  {% endunless %} {% for d in page.play_decisions limit:focus_count %}
   <details class="op__copy op__more" data-i="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
     <summary>Why, and the trade-off</summary>
     <p>{{ d.why }}</p>
@@ -229,6 +233,8 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     var frame = root.querySelector("iframe");
     var stage = root.querySelector(".op__stage");
     var acts = root.querySelector(".op__acts");
+    var finding = root.querySelector(".op__finding");
+    var pendingFinding = null;
     var status = root.querySelector(".op__status");
     var tabs = [].slice.call(root.querySelectorAll(".op__tab"));
     var copies = [].slice.call(root.querySelectorAll(".op__copy"));
@@ -284,6 +290,7 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
       frame.style.width = VW + "px";
       frame.style.height = VH + "px";
       stage.style.height = (w < 700 ? 440 : Math.min(Math.round(VH * k), Math.max(360, window.innerHeight - 256))) + "px";
+      if (finding && w >= 700) stage.style.height = Math.round(VH * k) + "px";
       camera();
     }
     /* Moves the whole live product under a fixed window, so nothing is redrawn or cropped to a bitmap.
@@ -336,6 +343,12 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
                 return r.bottom;
               })
             ) - shift;
+          // The guided phone view shows just the selected source pair and
+          // verdict, without fragments of the paragraphs above or below.
+          if (finding && narrow) {
+            sh = Math.ceil((bt - t) * Math.min(1.05, sw / (r - l + 24)) + 24);
+            stage.style.height = sh + "px";
+          }
           var pad = narrow ? 24 : 96;
           var most = narrow ? 1.05 : k * (aim.max || 1.9);
           lit = [l, t, r, bt];
@@ -422,6 +435,18 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
       status.textContent = "";
       clearInterval(clockTimer);
       watchedRead = null;
+      // Obin renders a finding synchronously. Measure it before revealing the
+      // frame, including any selection made while the native app was loading.
+      if (finding && step.findings) {
+        var selected = step.acts[pendingFinding === null ? step.press : pendingFinding];
+        pendingFinding = null;
+        run(selected[1]);
+        aim = selected[3];
+        camera();
+        stage.classList.add("is-ready");
+        look(aim, 300);
+        return;
+      }
       if (step.start) run(step.start);
       if (step.watch) watch(step.watch);
       if (step.cam) look(step.cam, 900);
@@ -453,15 +478,21 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
           }
         };
         (function wait(tries) {
-          setTimeout(function () {
-            if (mine !== token) return;
-            if (cfg.boot && !cfg.boot(w) && tries < 40) return wait(tries + 1);
-            setTimeout(function () {
+          setTimeout(
+            function () {
               if (mine !== token) return;
-              ready = true;
-              enter();
-            }, cfg.settle || 0);
-          }, 250);
+              if (cfg.boot && !cfg.boot(w)) {
+                if (tries < 40) return wait(tries + 1);
+                if (finding) return;
+              }
+              setTimeout(function () {
+                if (mine !== token) return;
+                ready = true;
+                enter();
+              }, cfg.settle || 0);
+            },
+            finding && !tries ? 0 : 250
+          );
         })(0);
       };
       if (cfg.before) cfg.before();
@@ -471,15 +502,20 @@ Copy comes from the page's `play_decisions`. The page sets window.csPlay (steps,
     function draw() {
       var step = STEPS[current];
       acts.textContent = "";
+      if (finding && step.findings) finding.textContent = step.findings[step.press];
       step.acts.forEach(function (a, i) {
         var b = document.createElement("button");
         b.type = "button";
         b.textContent = a[0];
         if (step.press !== undefined) b.setAttribute("aria-pressed", String(i === step.press));
         b.addEventListener("click", function () {
-          if (!ready) return;
-          run(a[1]);
-          if (a[3]) look(a[3], a[2] ? 1500 : cfg.delay || 800);
+          if (!ready && !finding) return;
+          if (finding && step.findings) finding.textContent = step.findings[i];
+          if (!ready) pendingFinding = i;
+          else {
+            run(a[1]);
+            if (a[3]) look(a[3], finding ? 0 : a[2] ? 1500 : cfg.delay || 800);
+          }
           if (step.press !== undefined)
             [].forEach.call(acts.children, function (c) {
               c.setAttribute("aria-pressed", String(c === b));

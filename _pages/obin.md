@@ -213,7 +213,17 @@ next_project:
     }
   }
   #obin-decisions .op__stage { border: 0; border-radius: 3px; }
-  #obin-decisions .op__acts { margin-top: 18px; }
+  #obin-decisions .op__stage iframe { transition: none; }
+  #obin-decisions .op__acts { margin-top: 0; }
+  #obin-decisions .op__finding {
+    margin: 12px 0 16px;
+    max-width: 62ch;
+    font: var(--type-caption);
+    color: var(--ink);
+  }
+  @media (min-width: 1000px) {
+    #obin-decisions .op__acts, #obin-decisions .op__finding { margin-left: -180px; }
+  }
   .obin-proof-intro {
     display: flex;
     flex-wrap: wrap;
@@ -224,19 +234,9 @@ next_project:
     font-size: 14px;
     line-height: 1.5;
   }
+  @media (min-width: 1000px) { .obin-proof-intro { margin-left: -180px; } }
   .obin-proof-intro p { margin: 0; }
   .obin-proof-intro a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-  .obin-phone-proof { display: none; }
-  @media (max-width: 760px) {
-    .obin-phone-proof {
-      display: block;
-      margin: 12px 0 0;
-      max-width: 38em;
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--ink);
-    }
-  }
 </style>
 
 {% include cs_motion.html %}
@@ -245,10 +245,9 @@ next_project:
 
 <div id="obin-proof"></div>
 <div class="obin-proof-intro">
-  <p>Guided preview · fictional memo and source data. No analyst study has been run.</p>
-  <a href="{{ site.baseurl }}/ai-prototypes/obin/">Open interactive prototype &rarr;</a>
+  <p>Guided preview with fictional data. Untested with analysts.</p>
+  <a href="{{ site.baseurl }}/ai-prototypes/obin/">Try the bank figure and Undo in Obin &rarr;</a>
 </div>
-<p class="obin-phone-proof">In this example, the deck’s $380k monthly burn suggests 39 months of runway; the bank statements’ $421.3k figure suggests 35.</p>
 {% include obin_play.html %}
 
 <details class="case-layer"><summary>Earlier approach: timeline to risk queue</summary>
