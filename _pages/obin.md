@@ -214,6 +214,18 @@ next_project:
   }
   #obin-decisions .op__stage { border: 0; border-radius: 3px; }
   #obin-decisions .op__acts { margin-top: 18px; }
+  .obin-proof-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .obin-proof-intro p { margin: 0; }
+  .obin-proof-intro a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .obin-phone-proof { display: none; }
   @media (max-width: 760px) {
     .obin-phone-proof {
@@ -232,7 +244,10 @@ next_project:
 {% include cs_table.html %}
 
 <div id="obin-proof"></div>
-<p class="cube-cap">Fictional memo and source data. No analyst study has been run.</p>
+<div class="obin-proof-intro">
+  <p>Guided preview · fictional memo and source data. No analyst study has been run.</p>
+  <a href="{{ site.baseurl }}/ai-prototypes/obin/">Open interactive prototype &rarr;</a>
+</div>
 <p class="obin-phone-proof">In this example, the deck’s $380k monthly burn suggests 39 months of runway; the bank statements’ $421.3k figure suggests 35.</p>
 {% include obin_play.html %}
 
@@ -284,10 +299,6 @@ next_project:
   <div class="ob-row" role="row"><span role="rowheader">Risk order</span><span role="cell">Does it match how analysts work under pressure?</span></div>
   <div class="ob-row" role="row"><span role="rowheader">Spot checks</span><span role="cell">Do known samples inflate the accuracy number?</span></div>
   <div class="ob-row" role="row"><span role="rowheader">Left out</span><span role="cell">A chat box, confidence scores and extra motion.</span></div>
-</div>
-
-<div class="cs-intro cs-try">
-  <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/obin/">Open the prototype &rarr;</a></p>
 </div>
 
 {% include cs_decision_archive.html offset=0 %}
