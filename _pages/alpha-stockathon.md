@@ -12,6 +12,7 @@ category: UI · Gamification
 year: 2021
 hero_bg: "radial-gradient(ellipse at 55% 45%, #0d0d1a 0%, #07070d 50%, #020205 100%)"
 hero_image: "10.alpha/28.webp"
+opening_layout: paired
 og_image: "assets/img/og/alpha-stockathon.jpg"
 meta:
   - label: Role
