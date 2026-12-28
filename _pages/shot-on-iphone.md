@@ -38,19 +38,8 @@ decisions:
       The strength of the original idea is how effortless it feels. A heavier layer risks overcomplicating something that works because it is simple. Knowing when to stop became the actual design decision.
     tradeoff: >
       A single scan is a much thinner interaction than a built app could offer. The project deliberately does less than it technically could.
-  - title: "The photo asks a question"
-    short: "Each print leads to why that frame was chosen."
-    cost: "Without scanning, you only get half."
-    choice: "Made the photograph a question by pairing it with the story behind the frame, instead of leaving it to stand alone"
-    why: >
-      Shot on iPhone campaigns prove the camera is good and stop there: you see something beautiful and move on. What interested me was what happens after that moment, why someone chose that frame, and whether a photograph could carry that with it.
-    tradeoff: >
-      Anyone who sees the print without scanning the code only gets half of what the piece is doing. The photograph alone no longer carries the whole point on its own.
 reflection: >
-  This project made me question what most campaigns stop at. Shot on iPhone proves capability, it shows that the camera is good. But after a point it becomes one way. You see something beautiful and move on. What interested me was what happens after that moment, why someone chose that frame, what they felt, and whether a photograph could carry that with it.
-
-
-  The challenge was figuring out how far to push interaction without losing simplicity. The strength of the original idea is how effortless it feels. Adding a layer risks overcomplicating it. Knowing when to stop became the actual design decision.
+  The photograph had to work as a print on its own. The proposed QR response adds the reason behind the frame without turning the piece into an app.
 refl_bg: "8.shotoniphone/5.webp"
 next_project:
   title: "Broken and Beautiful"
@@ -96,7 +85,7 @@ next_project:
     </svg>
   </a>
 </div>
-<p class="cube-cap">Original print and proposed response screen. Sample content; QR destination unverified. <a href="{{ site.baseurl }}/8.shotoniphone/4.webp">Full concept board</a></p>
+<p class="cube-cap" data-case-decisions-after>Original print and proposed response screen. Sample content; QR destination unverified. <a href="{{ site.baseurl }}/8.shotoniphone/4.webp">Full concept board</a></p>
 <style>
   html body main .case-story .cs-bleed.photo-proof { display: grid !important; grid-template-columns: minmax(0, 1fr) 240px; gap: 32px; align-items: center; }
   .photo-proof a { display: block; min-width: 0; }

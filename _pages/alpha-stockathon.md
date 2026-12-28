@@ -32,12 +32,12 @@ highlights:
   - value: Solo
     label: product concept & UI
 decisions:
-  - title: "Teach through consequences"
-    short: "Make a bad short, feel it, and the idea sticks."
+  - title: "Make the cost visible"
+    short: "A wrong overnight answer costs health, standing in for money."
     cost: "Three days forced some of the simplification."
-    choice: "Taught each concept through consequence inside a simulated market, not through explanation"
+    choice: "Represented a financial choice through its consequence inside the game, rather than a definition"
     why: >
-      Simplification is not dumbing down: every financial concept, options, shorting, market cap, has a core mechanic, and finding that mechanic was the real design problem. A player who makes a bad short and feels it learns faster than one who reads a definition.
+      The overnight answer triggers a wrong-answer fire state and costs the character health. That makes the choice's cost visible in the prototype; it does not establish a learning result.
     tradeoff: >
       I had three days, and I was still learning the stock market myself while building the mechanic that was supposed to teach it. The simplification is real, but some of it is necessity rather than pure design judgment.
   - title: "Committed to pixel art"
@@ -60,6 +60,7 @@ next_project:
 ---
 
 <style>
+  .proj-hero { background-color: #0d0d1a !important; }
   @media (max-width: 599px) {
     /* Keep the original question, player and consequence UI together on phone. */
     .proj-hero {
@@ -105,6 +106,8 @@ next_project:
   .cs-bleed + .cs-bleed { margin-top: 40px !important; }
   .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
   .cs-grid + .cs-grid { margin-top: 16px !important; }
+  .alpha-process-frame { max-width: 720px; margin: 40px 0 0; }
+  .alpha-process-frame img { display: block; width: 100%; height: auto; margin-top: 16px; }
 </style>
 
 <div class="cs-section" id="alpha-decision"><h2 class="cs-section-label">A question becomes a consequence</h2></div>
@@ -112,7 +115,7 @@ next_project:
 <div class="cs-bleed" data-zoom><img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Original question screen: when does a day trader sell stock?" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="Original consequence screen: a wrong answer costs the character health" loading="lazy" decoding="async" /></div>
 <p class="cube-cap"><a href="{{ site.baseurl }}/10.alpha/28.webp">Inspect the original question</a> · <a href="{{ site.baseurl }}/10.alpha/29.1.webp">Inspect the consequence</a></p>
-<p class="cube-cap">The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
+<p class="cube-cap" data-case-decisions-after>The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
 
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
@@ -281,14 +284,7 @@ next_project:
   <img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/27.3.webp" alt="A castle level, with a shield to pick up" loading="lazy" decoding="async" />
 </div>
 
-<div class="cs-bleed">
-  <img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Facing the dragon, who asks when a day trader sells his stock" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="A wrong answer, and the dragon breathes fire" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><details><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details></div>
-</div>
+<details class="alpha-process-frame"><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details>
 
 <p class="cube-cap cube-cap--above"><em>Advertisement idea.</em></p>
 <div class="cs-bleed">
