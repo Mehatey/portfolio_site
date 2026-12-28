@@ -116,8 +116,8 @@ next_project:
 {% include cs_table.html %}
 
 <div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
-<p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
-{% include cs_decision_archive.html %}
+<p class="cube-cap cube-cap--above">Fictional candidates; evidence detection is illustrated, not computed.</p>
+{% include ledger_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 
