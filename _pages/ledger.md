@@ -91,8 +91,8 @@ next_project:
     </div>
     <button class="ld-preview-trigger" type="button" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false" aria-label="Try the interactive Ledger review">
       <picture>
-        <source media="(min-width: 600px)" srcset="{{ site.baseurl }}/17.ledger/00-review-desktop.webp">
-        <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review showing a live submission, its evidence, completeness and scorecard together" decoding="async">
+        <source media="(min-width: 600px)" srcset="{{ site.baseurl }}/17.ledger/00-review-vantage.webp">
+        <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Fictional Ledger review of Maya Chen’s Vantage submission, with evidence and scorecard" decoding="async">
       </picture>
       <span class="ld-preview-cue" aria-hidden="true">↓</span>
     </button>
