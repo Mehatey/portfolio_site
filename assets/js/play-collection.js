@@ -22,9 +22,11 @@
     const label = document.createElement("label");
     label.textContent = "Scrub the recording";
     const scrubber = document.createElement("input");
-    Object.assign(scrubber, { type: "range", min: "1", max: "30", value: "15" });
+    const photos = Array.from({ length: 30 }, (_, i) => "../assets/img/coda/g" + String(i + 1).padStart(2, "0") + ".jpg");
+    Object.assign(scrubber, { type: "range", min: "1", max: String(photos.length), value: "15" });
     const update = () => {
-      image.src = viewer.dataset.base + "/assets/img/coda/g" + scrubber.value.padStart(2, "0") + ".jpg";
+      const frame = photos[scrubber.valueAsNumber - 1];
+      if (frame) image.src = frame;
     };
     scrubber.addEventListener("input", update);
     update();

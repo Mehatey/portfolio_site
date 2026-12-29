@@ -222,21 +222,7 @@ next_project:
 </div>
 <p class="cube-cap cube-cap--above" id="case-decisions">My father studies Jain philosophy. We talked about the stories, then I traced them through paintings and temple sculptures.</p>
 <div class="cs-bleed">
-  <img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research connecting Jain stories, symbols, sculpture, and painting" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-zoom">
-  <div class="cs-zoom__frame">
-    <img
-      width="1600" height="1038"
-      style="--zx: 18%; --zy: 87%; --zs: 1.8"
-      src="{{ site.baseurl }}/9.aananda/4.webp"
-      alt="The Namokar Mantra among stories, symbols and sculpture in the research board"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-  <p class="cs-zoom__label">The Namokar Mantra and its symbols on my research board.</p>
+  <img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research board tracing Jain stories and the Namokar Mantra through symbols, sculpture and painting" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="aananda-product">
