@@ -412,15 +412,15 @@ never reloaded. {% endcomment %}
       grid-column: 2;
       min-width: 0;
     }
-    /* The section name holds the left column and travels with its section, so the eye always knows where it is.
-       The script below lets the next name push the last one out. */
+    /* Bound the sticky heading to its own grid rows, even during a jump between controls. */
     html body .proj-body#case-archive > .cs-section {
       grid-column: 1;
+      align-self: stretch;
+      height: auto;
+    }
+    html body .proj-body#case-archive > .cs-section > .cs-section-label {
       position: sticky;
-      top: 80px;
-      height: max-content;
-      align-self: start;
-      margin-top: 72px;
+      top: 96px;
     }
     html body .proj-body#case-archive > .cs-section + * {
       margin-top: 72px;
@@ -672,13 +672,10 @@ never reloaded. {% endcomment %}
 {%- comment -%} `early` is the copy in the head: the same rules in force at first paint, so the page does not jump when the end copy arrives. {%-
 endcomment -%} {% unless include.early %}
 <script>
-  /* Each section name stays beside its section. All of them are held at the same height, so the arriving name pushes the
-     one before it up and out instead of printing over it. Nothing is moved in the document. */
+  /* Span the existing rows without reparenting live frames. CSS handles scrolling. */
   (function () {
     var body = document.getElementById("case-archive");
-    if (!body) return;
-    var labels = [].slice.call(body.querySelectorAll(":scope > .cs-section"));
-    if (!labels.length) return;
+    if (!body || !body.querySelector(":scope > .cs-section")) return;
     function rows() {
       var label = null;
       var n = 0;
@@ -703,48 +700,10 @@ endcomment -%} {% unless include.early %}
       });
       close();
     }
-    function push() {
-      if (window.innerWidth < 1000) {
-        labels.forEach(function (l) {
-          l.style.translate = "";
-          l.style.opacity = "";
-        });
-        return;
-      }
-      /* Where each section really begins: the top of the first thing beside the name. */
-      var starts = labels.map(function (l) {
-        var next = l.nextElementSibling;
-        while (next && (/^(STYLE|SCRIPT)$/.test(next.tagName) || !next.getBoundingClientRect().height)) next = next.nextElementSibling;
-        return next ? next.getBoundingClientRect().top : Infinity;
-      });
-      labels.forEach(function (l, i) {
-        var h = l.offsetHeight;
-        var end = i + 1 < labels.length ? starts[i + 1] : body.getBoundingClientRect().bottom;
-        var d = body.querySelector(":scope > .proj-decisions");
-        if (d && l.compareDocumentPosition(d) & 4) end = Math.min(end, d.getBoundingClientRect().top);
-        var over = Math.min(0, end - 24 - (80 + h));
-        l.style.translate = "0 " + over + "px";
-        l.style.opacity = over < -h * 0.6 || end < 80 + h + 120 ? 0 : "";
-      });
-    }
-    var queued = false;
-    function later() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () {
-        queued = false;
-        push();
-      });
-    }
-    function all() {
-      rows();
-      push();
-    }
-    all();
-    new MutationObserver(all).observe(body, { childList: true });
-    window.addEventListener("load", all);
-    window.addEventListener("resize", all);
-    window.addEventListener("scroll", later, { passive: true });
+    rows();
+    new MutationObserver(rows).observe(body, { childList: true });
+    window.addEventListener("load", rows);
+    window.addEventListener("resize", rows);
   })();
 </script>
 <script>
