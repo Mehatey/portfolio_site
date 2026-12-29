@@ -1,7 +1,7 @@
 {% comment %} A detailed board, readable. Tabs fly the camera to one part at a time; pressing the picture moves on. Params: src (site path), w, h
 (pixels), alt, views ("Label:x,y,w,h|Label:x,y,w,h" in image pixels), bg. {% endcomment %}
 <div class="bd" data-bd data-views="{{ include.views | escape }}">
-  <div class="bd__tabs" role="tablist" aria-label="Parts of this board"></div>
+  <div class="bd__tabs" role="group" aria-label="Parts of this board"></div>
   <div class="bd__stage" style="background: {{ include.bg | default: '#fff' }}">
     <img
       src="{{ site.baseurl }}/{{ include.src }}"
@@ -35,10 +35,12 @@
     border: 1px solid var(--line-2, rgba(20, 24, 30, 0.18));
     border-radius: 999px;
     padding: 10px 14px;
+    min-height: 44px;
+    scroll-margin-block: 96px;
     white-space: nowrap;
     cursor: pointer;
   }
-  .bd__tabs button[aria-selected="true"] {
+  .bd__tabs button[aria-pressed="true"] {
     background: var(--ink);
     border-color: var(--ink);
     color: var(--bg, #f3f1ec);
@@ -57,6 +59,8 @@
     max-width: none !important;
     margin: 0 !important;
     border-radius: 0 !important;
+    /* The stage handles clicks. The enlarged image can extend beyond its crop. */
+    pointer-events: none;
     transform-origin: 0 0;
   }
   .proj-body .bd .bd__stage img {
@@ -76,13 +80,11 @@
       width 0.9s cubic-bezier(0.65, 0, 0.25, 1),
       height 0.9s cubic-bezier(0.65, 0, 0.25, 1);
   }
-  @media (max-width: 760px) {
-    html body .bd a.bd__full {
-      padding: 8px 0;
-    }
-  }
   .bd__full {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    scroll-margin-block: 96px;
     margin-top: 8px;
     font-size: 14px;
     color: var(--ink);
@@ -107,8 +109,7 @@
         views.push(p[1].split(",").map(Number));
         var b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("role", "tab");
-        b.setAttribute("aria-selected", "false");
+        b.setAttribute("aria-pressed", "false");
         b.textContent = p[0].trim();
         row.appendChild(b);
       });
@@ -116,7 +117,6 @@
       views.push([0, 0, W, H]);
       var all = document.createElement("button");
       all.type = "button";
-      all.setAttribute("role", "tab");
       all.textContent = "Whole board";
       row.appendChild(all);
       var tabs = [].slice.call(row.children);
@@ -149,7 +149,7 @@
       function pick(i) {
         at = i;
         tabs.forEach(function (t, n) {
-          t.setAttribute("aria-selected", String(n === i));
+          t.setAttribute("aria-pressed", String(n === i));
         });
         row.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft - 16, behavior: "smooth" });
         draw();

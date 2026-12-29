@@ -62,14 +62,14 @@ decisions:
 next_project:
   title: "Collectio"
   url: /collectio/
-  desc: A waste system that holds uncertain sorting calls instead of guessing.
+  desc: Who sorts a wrapper the model can’t identify?
 ---
 
 <div class="ent-opening">
   <section class="project-brief" id="case-overview" aria-label="Project overview"><div class="project-brief__inner">
     <h1 class="project-brief__title ent-line">Next action first.</h1>
     <p class="ent-domains">Hotel operations · Care · Pricing</p>
-    <dl class="ent-meta" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
+    <dl class="ent-meta case-facts case-facts--wide" aria-label="Project facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Partner</dt><dd>Deloitte Digital</dd></div><div><dt>Period</dt><dd>2023 to 2024</dd></div></dl>
   </div></section>
   <header class="proj-hero ent-cover"><img class="hero-video" src="{{ site.baseurl }}/assets/img/marriott/cover.webp" srcset="{{ site.baseurl }}/assets/img/marriott/cover-480.webp 480w, {{ site.baseurl }}/assets/img/marriott/cover-900.webp 900w, {{ site.baseurl }}/assets/img/marriott/cover.webp 1536w" sizes="(max-width: 600px) calc(100vw - 48px), (min-width: 1000px) 62vw, 60vw" width="1536" height="1024" alt="Marriott dashboard in use at the front desk" loading="eager" fetchpriority="high" decoding="async"></header>
 </div>
@@ -100,7 +100,20 @@ next_project:
   .ent-proof__panel { display: none; margin: 0; }
   #ent-proof-shift:checked ~ .ent-proof__panels #ent-proof-panel-shift,
   #ent-proof-care:checked ~ .ent-proof__panels #ent-proof-panel-care,
-  #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: flex; flex-direction: column; }
+  #ent-proof-pricing:checked ~ .ent-proof__panels #ent-proof-panel-pricing { display: grid; grid-template-columns: var(--proof-columns, minmax(0, 1fr)); }
+  .ent-proof__source { display: block; color: var(--ink); text-decoration: none; }
+  .ent-proof__source .ent-proof__action, .ent-proof__case {
+    display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; text-decoration: underline; color: var(--ink);
+    font: 400 14px/1.4 var(--font-body);
+  }
+  /* Keep the image and its action one link. The case link shares the action row. */
+  @supports (grid-template-columns: subgrid) {
+    .ent-proof__panel:has(.ent-proof__case) { --proof-columns: minmax(0, 1fr) auto; column-gap: 12px; }
+    .ent-proof__caption { grid-column: 1 / -1; }
+    .ent-proof__source { display: grid; grid-area: 2 / 1 / 4 / -1; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    .ent-proof__media { grid-column: 1 / -1; }
+    .ent-proof__case { grid-area: 3 / 2; z-index: 1; }
+  }
   .ent-proof__caption { margin: 12px 0; max-width: 62ch; font: 400 16px/1.45 var(--font-body); }
   .ent-proof__media {
     box-sizing: border-box; display: grid; place-items: center; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -139,22 +152,23 @@ next_project:
     </div>
     <div class="ent-proof__panels">
       <figure class="ent-proof__panel" id="ent-proof-panel-shift">
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="Open original Marriott overview: 37 remaining arrivals, one room needing assignment" loading="lazy" decoding="async"></a>
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> Remaining arrivals and unassigned rooms, together.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-shift"><strong>Marriott.</strong> See which arrivals still need a room.</figcaption>
+        <a class="ent-proof__source" href="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp"><span class="ent-proof__media"><img width="327" height="321" src="{{ site.baseurl }}/assets/img/marriott/arrivals-assignment-proof.webp" alt="37 remaining arrivals, one room needing assignment" loading="lazy" decoding="async"></span><span class="ent-proof__action">Open overview</span></a>
+        <a class="ent-proof__case" href="{{ site.baseurl }}/marriott/">Marriott case study</a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-care">
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><picture><source media="(max-width: 600px)" srcset="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-phone.webp" width="665" height="1363"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Open original Fairview board: Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></picture></a>
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Patients choose care for today or schedule a visit.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-care"><strong>M Health Fairview.</strong> Get care today or schedule a visit.</figcaption>
+        <a class="ent-proof__source" href="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp"><span class="ent-proof__media"><picture><source media="(max-width: 600px)" srcset="{{ site.baseurl }}/assets/img/fairview/06-beforeafter-phone.webp" width="665" height="1363"><img width="1500" height="844" src="{{ site.baseurl }}/assets/img/fairview/08-getcare-fixed.webp" alt="Get Care Today and Schedule Your Care" loading="lazy" decoding="async"></picture></span><span class="ent-proof__action">Open full board</span></a>
+        <a class="ent-proof__case" href="{{ site.baseurl }}/m-health-fairview/">Fairview case study</a>
       </figure>
       <figure class="ent-proof__panel" id="ent-proof-panel-pricing">
-        <a class="ent-proof__media" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><picture><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Open original Pizza Hut report: estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></picture></a>
-        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut.</strong> Compare estimated and actual changes in sales and gross margin. Sample data.</figcaption>
+        <figcaption class="ent-proof__caption" id="ent-proof-caption-pricing"><strong>Pizza Hut.</strong> Estimated and actual changes in sales and gross margin. Sample data.</figcaption>
+        <a class="ent-proof__source" href="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp"><span class="ent-proof__media"><picture><img width="1440" height="1055" src="{{ site.baseurl }}/assets/img/yum/pizza-performance.webp" alt="Estimated and actual sales, margin and transactions compared" loading="lazy" decoding="async"></picture></span><span class="ent-proof__action">Open full Pizza Hut report</span></a>
       </figure>
     </div>
   </fieldset>
-  <nav class="ent-handoffs" aria-label="Enterprise case studies"><a href="{{ site.baseurl }}/marriott/">Marriott case study</a><a href="{{ site.baseurl }}/m-health-fairview/">Fairview case study</a></nav>
 </section>
-<details class="ent-context" style="display:block;margin:16px 0 32px"><summary style="min-height:44px;padding:12px 0;cursor:pointer">Full dashboard and context</summary><div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async"></div><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
+<details class="ent-context" style="display:block;margin:16px 0 32px"><summary style="min-height:44px;padding:12px 0;cursor:pointer">Marriott dashboard and front desk view</summary><div class="cs-bleed" data-zoom><img width="1200" height="947" src="{{ site.baseurl }}/assets/img/marriott/09-desktop.webp" alt="The Marriott operations dashboard on a desktop" loading="lazy" decoding="async"></div><div class="cs-bleed" data-zoom><img src="{{ site.baseurl }}/assets/img/marriott/cover.webp" alt="Marriott dashboard in use at the front desk" loading="lazy" decoding="async"></div></details>
 <div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states from tablet to desktop" loading="lazy" decoding="async" /></div>
 <div class="cs-section" id="ent-fairview">
   <h2 class="cs-section-label">M Health Fairview</h2>

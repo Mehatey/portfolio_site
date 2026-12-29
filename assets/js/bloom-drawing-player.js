@@ -1,120 +1,76 @@
-// Original silent capture, explicitly loaded. No synthesized voice, gaze state or drawing simulation.
+// Use native playback controls, with a single poster button for each silent recording.
 (() => {
-  const v = document.getElementById("bp-video"),
-    poster = document.getElementById("bp-poster"),
-    button = document.getElementById("bp-play"),
-    status = document.getElementById("bp-status"),
-    stage = document.querySelector(".bp-player");
-  if (!v || !button || !poster) return;
-  let interrupted = false;
-  let started = false;
-  let busy = false,
-    reason = "Recording paused.";
-  button.hidden = false;
-  function state(message) {
-    status.textContent = message;
-    button.textContent = busy ? "Loading recording…" : !v.paused ? "Pause recording" : v.ended ? "Replay recording" : "Play 12-second recording";
-  }
-  function onScreen() {
-    const rect = stage.getBoundingClientRect();
-    return !document.hidden && rect.bottom > 0 && rect.top < innerHeight;
-  }
-  function interrupt(message) {
-    if (!busy && !started) return;
-    interrupted = true;
-    reason = message;
-    if (!v.paused) v.pause();
-  }
-  function load() {
-    if (v.readyState >= 1) return Promise.resolve();
-    return new Promise((resolve, reject) => {
-      const cleanup = () => {
-          clearTimeout(timer);
-          v.removeEventListener("loadedmetadata", ready);
-          v.removeEventListener("error", failed);
-        },
-        ready = () => {
-          cleanup();
-          resolve();
-        },
-        failed = () => {
-          cleanup();
-          reject(Error("Recording unavailable"));
-        },
-        timer = setTimeout(failed, 10000);
-      v.addEventListener("loadedmetadata", ready);
-      v.addEventListener("error", failed);
-      if (!v.getAttribute("src")) v.src = v.dataset.source;
-      v.load();
+  const clips = Array.from(document.querySelectorAll(".bp-player video"));
+  const observer =
+    window.IntersectionObserver &&
+    new IntersectionObserver((entries) => {
+      for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
     });
-  }
-  button.addEventListener("click", async () => {
-    if (busy) return;
-    if (!v.paused) {
-      reason = "Recording paused.";
-      v.pause();
-      return;
-    }
-    interrupted = false;
-    busy = true;
-    button.setAttribute("aria-busy", "true");
-    state("Loading the original silent recording.");
-    try {
-      await load();
-      if (interrupted || !onScreen()) {
-        busy = false;
-        state(started ? reason : "Recording ready. Play when in view.");
-        return;
-      }
-      if (v.ended) v.currentTime = 0;
-      reason = "Recording paused.";
-      await v.play();
-      if (interrupted || !onScreen()) {
-        v.pause();
-        busy = false;
-        state(started ? reason : "Recording ready. Play when in view.");
-        return;
-      }
-      started = true;
-      poster.hidden = true;
-      v.hidden = false;
-      busy = false;
-      state("Playing the original silent headset recording.");
-    } catch (error) {
-      busy = false;
-      reason = interrupted && error.name === "AbortError" ? reason : "Recording could not play. Find the original recording under Original captures and studies.";
-      v.pause();
-      v.hidden = true;
-      poster.hidden = false;
-      state(reason);
-    } finally {
-      busy = false;
+  for (const video of clips) {
+    const button = video.nextElementSibling;
+    const duration = button.textContent.trim();
+    const label = button.getAttribute("aria-label").replace(/, \d+ seconds$/, "") + ", " + duration;
+    button.setAttribute("aria-label", label);
+    const message = document.createElement("p");
+    message.className = "bp-status";
+    message.setAttribute("role", "status");
+    message.hidden = true;
+    video.parentElement.after(message);
+    if (video.dataset.mobile && matchMedia("(max-width: 760px)").matches) video.src = video.dataset.mobile;
+    video.controls = false;
+    button.hidden = false;
+    let timer;
+    function clearBusy() {
+      clearTimeout(timer);
       button.removeAttribute("aria-busy");
     }
-  });
-  v.addEventListener("pause", () => {
-    if (started && !busy && !v.ended) state(reason);
-  });
-  v.addEventListener("ended", () => state("Recording finished. Replay when ready."));
-  if ("IntersectionObserver" in window)
-    new IntersectionObserver(
-      (entries) => {
-        for (const e of entries)
-          if (e.target === stage && !e.isIntersecting && !onScreen()) interrupt("Recording paused offscreen. Resume when ready.");
-      },
-      { threshold: 0 }
-    ).observe(stage);
-  window.addEventListener("pagehide", () => interrupt("Recording paused while this page was hidden."));
-  v.addEventListener("error", () => {
-    busy = false;
-    reason = "Recording could not play. Find the original recording under Original captures and studies.";
-    v.pause();
-    v.hidden = true;
-    poster.hidden = false;
-    button.removeAttribute("aria-busy");
-    state(reason);
-  });
+    function unavailable() {
+      clearBusy();
+      const focused = document.activeElement === video;
+      video.pause();
+      video.controls = false;
+      button.hidden = false;
+      button.textContent = "Retry";
+      button.setAttribute("aria-label", label.replace("Play", "Retry"));
+      if (focused) button.focus({ preventScroll: true });
+      const link = document.createElement("a");
+      link.href = video.src;
+      link.textContent = "Open recording";
+      message.hidden = false;
+      message.replaceChildren("Playback unavailable. ", link);
+    }
+    button.addEventListener("click", async () => {
+      if (button.hasAttribute("aria-busy")) return;
+      if (!message.hidden) {
+        message.hidden = true;
+        video.load();
+      }
+      button.textContent = duration;
+      button.setAttribute("aria-label", label);
+      button.setAttribute("aria-busy", "true");
+      timer = setTimeout(unavailable, 10000);
+      try {
+        await video.play();
+        if (!message.hidden) return;
+        const focused = document.activeElement === button;
+        video.controls = true;
+        button.hidden = true;
+        if (focused) video.focus({ preventScroll: true });
+      } catch (error) {
+        if (error.name !== "AbortError" && message.hidden) unavailable();
+      } finally {
+        clearBusy();
+      }
+    });
+    video.addEventListener("play", () => {
+      for (const other of clips) if (other !== video) other.pause();
+    });
+    video.addEventListener("error", unavailable);
+    observer?.observe(video);
+  }
+  const pauseAll = () => clips.forEach((video) => video.pause());
+  window.addEventListener("pagehide", pauseAll);
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) interrupt("Recording paused while this page was hidden.");
+    if (document.hidden) pauseAll();
   });
 })();

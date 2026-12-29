@@ -14,6 +14,7 @@ cover_summary: "Panaji's waste app rolled out. Later AI sorting is being prepare
 category: AI · Civic systems
 year: "2019 · 2026"
 hero_bg: "radial-gradient(ellipse at 40% 45%, #121a14 0%, #0b100c 55%, #06080a 100%)"
+hero_size: [1672, 941]
 hero_image: "assets/img/collectio/deck/cover-app.webp"
 og_image: "assets/img/og/collectio.jpg"
 hero_pos: "62% 45%"
@@ -63,15 +64,15 @@ next_project:
 ---
 
 <article class="co-lead" aria-label="Collectio sorting prototype">
-<header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Uncertain waste stays held.</h1><dl class="co-meta"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later feature</dt><dd>AI sorting prototype</dd></div></dl></header>
+<header class="co-intro"><p class="co-identity">Collectio · Panaji waste collection</p><h1>Who decides where a wrapper goes?</h1><dl class="co-meta case-facts case-facts--wide"><div><dt>Role</dt><dd>Designer and engineer</dd></div><div><dt>Shipped</dt><dd>Original collector app</dd></div><div><dt>Later study</dt><dd>AI sorting prototype</dd></div></dl></header>
 <figure class="co-opening-media"><img src="{{ site.baseurl }}/assets/img/collectio/deck/cover-app.webp" width="1768" height="996" alt="A collector holding the shipped Collectio route app on a phone" loading="eager" decoding="async"></figure>
-<section class="co-example" aria-label="Wrapper review example"><figure class="co-item"><img src="{{ site.baseurl }}/assets/img/collectio/trash/wrapper.webp" width="285" height="310" alt="Original yellow wrapper example asset"><figcaption>Wrapper example. No live prediction.</figcaption></figure>
+<section class="co-example" aria-label="Wrapper review example"><figure class="co-item"><img src="{{ site.baseurl }}/assets/img/collectio/trash/wrapper.webp" width="285" height="310" alt="Original yellow wrapper example asset"><figcaption>Sample wrapper. No live prediction.</figcaption></figure>
 {% include portfolio_release/collectio-review.html %}
 </section>
 <noscript><section class="co-static"><h2>Hold, then human review</h2><p>An unfamiliar item stays held. A person confirms the material before routing. If they cannot tell, it remains held.</p><p>This is prototype policy, not a model result for the wrapper. Original recordings remain below.</p></section></noscript>
 <figure class="co-prototype-contrast" style="margin:clamp(28px,5vw,64px) 0">
   <img width="2200" height="1310" src="{{ site.baseurl }}/assets/img/collectio/flow-one.webp" alt="A held-out cardboard example routed to baler 3 in the Collectio prototype" loading="lazy" decoding="async" style="display:block;width:100%;height:auto" />
-  <figcaption style="margin-top:12px;font-size:14px;line-height:1.5">In this held-out example, familiar cardboard routes automatically; the uncertain wrapper above stays held for review.</figcaption>
+  <figcaption style="margin-top:12px;font-size:14px;line-height:1.5">The prototype routes this cardboard automatically. The wrapper needs a person to check it.</figcaption>
 </figure>
 <section class="co-route" aria-labelledby="co-route-title">
   <div class="co-route__copy">

@@ -11,6 +11,7 @@ cover_summary: "A character world told through a short film, game, and interacti
 category: Film · Game · Character
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 35% 55%, #0d1a1a 0%, #060d0d 50%, #020505 100%)"
+hero_size: [1600, 942]
 hero_image: "2.cube/cover-1600.webp"
 og_image: "assets/img/og/cube-guy.jpg"
 meta:
@@ -29,34 +30,15 @@ highlights:
     label: film · game · character
   - value: Unreal
     label: engine & interactive build
-decisions:
-  - title: "One character, three formats"
-    short: "Film, game and interactive build share the same Cube Guy."
-    cost: "Each format's problems had to be solved around him."
-    choice: "Kept the character and its idea constant across film, game, and interactive build instead of redesigning it per format"
-    why: >
-      The medium kept shifting, across a 17-minute film, a playable game and an interactive build in Unreal, and the character did not need to change to survive any of it. That stability is what let years of work read as one world rather than three separate experiments.
-    tradeoff: >
-      Staying faithful to the original idea meant the hard problems each format raised had to be solved around the character rather than by changing it.
-  - title: "Built interactivity from scratch"
-    short: "Slower, but I came out understanding how it works."
-    cost: "I lost work and rebuilt sections more than once."
-    choice: "Built the game's interactivity from scratch rather than starting from an existing system"
-    why: >
-      Learning by breaking things is slower, but it is also the reason I came out understanding the work in a way I could not have otherwise.
-    tradeoff: >
-      It cost real versions. I lost work and rebuilt sections more than once getting there.
 reflection: >
-  Years of sketching became a 17-minute film, something finished that I could actually share, and that alone made it one of the most fulfilling things I had made.
-
-  The game was harder. Building interactivity from scratch meant learning by breaking things. I lost versions, rebuilt sections, and came out understanding the work in a way I could not have otherwise. What surprised me most was how little the idea needed to change through all of it. The medium kept shifting. The character did not.
+  I lost versions of the game and rebuilt entire sections while learning how to make Cube Guy move. Through all those changes, I kept drawing the same little square.
 refl_bg: "2.cube/5.mp4"
 # The next links form one path through the projects, product work first. Alpha Stockathon is
 # left out of it on purpose: it is the weakest piece to end a case study on.
 next_project:
   title: "Naavo"
   url: /naavo/
-  desc: An Ayurveda identity across packaging, retail and guided products.
+  desc: Packaging and an app for Ayurvedic oils.
 ---
 
 <style>
@@ -233,7 +215,7 @@ next_project:
     margin: 0 !important;
     padding: clamp(30px, 4vw, 54px) !important;
     color: #fff !important;
-    font-family: "Space Grotesk", sans-serif !important;
+    font-family: var(--font-head) !important;
     font-size: clamp(30px, 4.15vw, 58px) !important;
     font-weight: 650 !important;
     line-height: 1.22 !important;
@@ -259,7 +241,7 @@ next_project:
   html body main#main .cube-cover-panel dd {
     margin: 0;
     color: #fff !important;
-    font-family: "Space Grotesk", sans-serif !important;
+    font-family: var(--font-head) !important;
   }
   html body main#main .cube-cover-panel dt {
     margin-bottom: 5px;
@@ -292,10 +274,10 @@ next_project:
       padding: 12px 10px;
     }
     html body main#main .cube-cover-panel dt {
-      font-size: 11px;
+      font-size: 12px;
     }
     html body main#main .cube-cover-panel dd {
-      font-size: 12px;
+      font-size: 13px;
     }
   }
 </style>
@@ -318,7 +300,7 @@ next_project:
   <span class="intro-overview-label">Short Film · 2022</span>
   <div class="cs-body">
     <p>In <em>Squarube</em>, an alien square learns from three people and gains a side with each encounter.</p>
-    <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch Squarube on YouTube, 17 minutes">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
+    <a class="cube-film-cta" href="https://www.youtube.com/watch?v=fl8L5V_pOUU" target="_blank" rel="noopener" aria-label="Watch the film 17 min, Squarube on YouTube">Watch the film <span class="cube-film-cta__time">17 min</span><span aria-hidden="true">↗</span></a>
   </div>
 </div>
 
@@ -551,7 +533,7 @@ next_project:
 <!-- SECTION: 2D GAME -->
 </details>
 <div class="cs-section" id="cube-play">
-  <h2 class="cs-section-label">2D Game</h2>
+  <h2 class="cs-section-label" id="case-decisions">Platformer</h2>
 </div>
 
 <!-- 2D: 1 standalone -->
@@ -565,7 +547,7 @@ next_project:
 <div class="cs-intro">
   <span class="intro-overview-label">2D Game · 2021</span>
   <div class="cs-body">
-    <p>I built a platformer where Cube Guy navigates distractions and faces Doubt in a boss fight.</p>
+    <p>I turned distractions into obstacles. In the boss fight, Cube Guy faces Doubt.</p>
   </div>
 </div>
 
@@ -684,16 +666,15 @@ next_project:
   </video>
 </div>
 
-<!-- 2D GAME LINKS -->
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://mehatey.github.io/game_final/" target="_blank" rel="noopener" class="cs-watch-link" aria-label="Play Squarube on desktop with arrow keys or WASD" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.8);padding:16px 28px 16px 0;margin-right:28px;border-right:1px solid rgba(255,255,255,0.07);white-space:nowrap;text-decoration:none;transition:color 0.2s;">Play on desktop<span class="xarrow" aria-hidden="true"></span></a>
-  <a href="https://github.com/Mehatey/game_final" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">GitHub<span class="xarrow" aria-hidden="true"></span></a>
-</div>
+<p class="cube-cap" style="display:flex; flex-wrap:wrap; gap:8px 24px;">
+  <a href="https://mehatey.github.io/game_final/" target="_blank" rel="noopener" aria-label="Play Squarube on desktop with arrow keys or WASD">Play on desktop ↗</a>
+  <a href="https://github.com/Mehatey/game_final" target="_blank" rel="noopener">GitHub ↗</a>
+</p>
 
 <!-- SECTION: 3D GAME -->
 </details>
 <div class="cs-section" id="cube-build">
-  <h2 class="cs-section-label">3D Game</h2>
+  <h2 class="cs-section-label">Unreal Engine</h2>
 </div>
 
 <!-- 3D: 0 opening bleed -->
@@ -860,14 +841,11 @@ next_project:
   </video>
 </div>
 
-<!-- 3D GAME LINK -->
 </details>
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://www.youtube.com/watch?v=2q1UYA1BzR0" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch Walkthrough<span class="xarrow" aria-hidden="true"></span></a>
-</div>
+<p class="cube-cap"><a href="https://www.youtube.com/watch?v=2q1UYA1BzR0" target="_blank" rel="noopener">Watch the Unreal Engine walkthrough ↗</a></p>
 
 <!-- END OF CUBE -->
-<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>Meh thanks you for staying till the end.</em></p>
+<p class="cube-cap cube-cap--above">Meh thanks you for staying till the end.</p>
 <div class="cs-bleed cs-bleed--no-fade">
   <video width="1440" height="810" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/2.cube/end-of-cube-poster.jpg" aria-label="Cube Guy closing film" style="width:100%;display:block;">
     <source data-src="{{ site.baseurl }}/2.cube/end-of-cube.mp4" type="video/mp4" />

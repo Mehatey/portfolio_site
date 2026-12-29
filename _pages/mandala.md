@@ -1,19 +1,22 @@
 ---
 layout: project
+release_class: mandala-cut
+release_css: bloom-release.css
 pillar: ai
 permalink: /mandalas/
 why: "It was my thesis, and really a personal question: most of us move through life without stopping to ask who we are."
 project_title: "Bloom; who are you"
 proj_num: "04"
-tagline: An interactive installation built around one question. This was my thesis but it was really a personal question, sitting with the idea that most of us move through life without ever stopping to ask who we actually are. Generative mandalas, layered audio, and a darkened space designed to make room for reflection.
-quick_read: >
-  A self-initiated thesis installation where visitors meet generative mandalas, responsive sound, and a single question: who are you?
-cover_summary: "Generative mandalas and responsive sound, built around one question: who are you?"
+tagline: "I built Bloom, a generative mandala installation, to give visitors time to sit with one question. Who are you?"
+quick_read: "Bloom paired a projected mandala with guided sound. The studio tests informed my thesis, Ruminating Spaces."
+cover_summary: "For Bloom, I built a mandala that changes slowly as you move."
 category: Installation · TouchDesigner
 year: 2025
 hero_bg: "radial-gradient(ellipse at 40% 60%, #160d24 0%, #080408 55%, #020102 100%)"
 hero_video: "4.mandala/cover.mp4"
 hero_image: "4.mandala/cover.jpg"
+opening_layout: paired
+hero_size: [1672, 941]
 og_image: "assets/img/og/mandalas.jpg"
 meta:
   - label: Role
@@ -30,248 +33,13 @@ highlights:
   - value: TouchDesigner
     label: generative visual system
 reflection: >
-  Some people closed their eyes and let go of the visuals entirely. That told me more about immersion than anything I had designed for. The generative system was doing its job, but the room was doing more.
-
-
-  Building the mandala engine in TouchDesigner was slower than expected. Each parameter change cascaded into three others, and the system had its own logic that took time to understand. By the end I was adjusting less and listening more.
-
-
-  The installation worked best when the space held still. Darker rooms, fewer people, quieter conditions. What surprised me was how much the lighting and acoustic setup shaped the experience before anyone even looked at the screen. Design kept expanding to include things I had not thought of as design.
+  Some visitors closed their eyes. Others kept looking for traces of the person who had been there before them. I’d designed a solo meditation, but the second visitor wanted to know about the first.
 refl_bg: "4.mandala/blobs.mp4"
-decisions:
-  - title: "One question only"
-    short: "Who are you? Everything that did not serve it was cut."
-    cost: "The second minute feels much like the first."
-    choice: "Asked one question and refused to add a second"
-    why: >
-      Installations drift toward becoming systems with several modes. Holding to a single prompt meant the
-      generative visuals had nothing to explain and the visitor had nothing to complete. The room only had to
-      support one thought, and everything that did not serve that thought could be cut without an argument.
-    tradeoff: >
-      It gave the piece a low ceiling. Visitors who wanted somewhere further to go found the second minute much like
-      the first, and there is nothing waiting to reward them for staying.
-  - title: "Made for a quiet room"
-    short: "It works best when the space is dark and still."
-    cost: "It does not survive a busy opening."
-    choice: "Tuned for a dark, near-empty room rather than for a gallery floor"
-    why: >
-      In testing the piece worked in direct proportion to how still the space was. Rather than harden it against
-      noise and crowds, I tuned the setup for the condition where it was strongest and staged the entry to slow
-      people down before they arrived.
-    tradeoff: >
-      It does not survive a busy opening. In the conditions where most people actually encounter work like this, the
-      piece is at its weakest. That is a real limitation, not a preference.
-  - title: "Tracking that moves slowly"
-    short: "Your body shapes growth over seconds, so it can't be performed."
-    cost: "Some visitors never noticed it was responding."
-    choice: "Used body tracking as a slow influence rather than as direct control"
-    why: >
-      MediaPipe makes one-to-one mapping easy, and one-to-one mapping turns an installation into a mirror: people
-      start testing what the system does instead of being in the room with it. The tracking feeds the mandala's
-      growth over seconds rather than frames, so movement is felt but cannot be performed.
-    tradeoff: >
-      The connection is deniable. Some visitors never registered that the piece was responding to them at all and
-      read the visuals as a video, which means the responsiveness did no work for them.
-next_steps: >
-  The thing I would fix is that ceiling. The single question is right, but the system needs somewhere to go
-  after the first minute for the people who stay: not more modes, but slower structure that only reveals itself
-  to someone who does not leave. I would also stop treating the room as fixed. The lighting and the acoustics
-  turned out to matter more than the visuals did, and I designed them last instead of first.
 next_project:
   title: "Cube of Creations"
   url: /cube-guy/
-  desc: A character world built since 2018, told through film and game.
+  desc: A little square moves from film to game.
 ---
-
-<style>
-  .cs-bleed { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-bleed img, .cs-bleed video { object-fit: contain !important; height: auto !important; }
-  .cs-bleed::before { display: none !important; }
-  .cs-grid-item { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-grid-item img, .cs-grid-item video { object-fit: cover !important; height: 100% !important; }
-  .cs-grid::before { display: none !important; }
-  .cs-grid-3::before { display: none !important; }
-  .cs-grid-item::before { display: none !important; }
-  .cs-grid { gap: 16px !important; align-items: stretch !important; padding: 0 !important; }
-  .cs-grid-3 { gap: 16px !important; align-items: stretch !important; padding: 0 !important; }
-  .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-bleed { margin-top: 40px !important; }
-  .cs-grid, .cs-grid-3 { margin-top: 40px !important; }
-  .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-grid, .cs-grid-3 + .cs-grid, .cs-grid + .cs-grid-3, .cs-grid-3 + .cs-grid-3 { margin-top: 16px !important; }
-
-  /* Grid sizing: fixed height like cube-guy */
-  .cs-grid, .cs-grid-3 {
-    height: clamp(320px, 50vh, 560px);
-    grid-template-rows: 1fr;
-  }
-  .cs-grid-3 { grid-template-columns: 1fr 1fr 1fr !important; }
-  .cs-grid-item { height: 100% !important; min-height: 0; overflow: hidden !important; }
-  .cs-grid-item img, .cs-grid-item video {
-    width: 100%; height: 100%;
-    object-fit: cover !important;
-    object-position: center center;
-  }
-
-  /* ai-contain: override cover for specific items where natural ratio matters */
-  .cs-grid-item.ai-contain img,
-  .cs-grid-item.ai-contain video,
-  .cs-bleed.ai-contain img,
-  .cs-bleed.ai-contain video { object-fit: contain !important; }
-
-  /* g-cover: force cover on grid (with slight zoom for cinematic crop) */
-  .cs-grid.g-cover .cs-grid-item img,
-  .cs-grid.g-cover .cs-grid-item video {
-    object-fit: cover !important;
-    transform: scale(1.08);
-    transform-origin: center center;
-  }
-
-  /* ma-cover: explicit cover override on a specific element */
-  .ma-cover { object-fit: cover !important; }
-
-
-  /* f-vid-wrap: natural-ratio video, no cropping */
-  .f-vid-wrap {
-    margin: 40px 0 0;
-    width: 100%;
-    display: block;
-    background: #000;
-  }
-  .f-vid-wrap video {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* m-watch-link: link bar matching cube-guy */
-  .m-watch-link {
-    display: flex;
-    gap: clamp(20px, 3vw, 40px);
-    flex-wrap: wrap;
-    margin: 40px var(--gutter) 0;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-  .m-watch-link a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    /* 0.42 measured 3.95:1 on an 11px link — under AA, on an interactive
-       element. --ink-3 is the tertiary step, clears AA in both themes, and is
-       one token rather than a fourth hand-picked alpha for what is the same
-       component on four different pages. */
-    color: var(--ink-3);
-    padding: 16px 0;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .m-watch-link a:hover { color: rgba(255,255,255,0.88); }
-
-  /* grid-audio-btn: toggle for in-grid audio */
-  .grid-audio-btn {
-    position: absolute;
-    bottom: 16px; right: 16px;
-    z-index: 10;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(255,255,255,0.30);
-    background: rgba(0,0,0,0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    cursor: none;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .grid-audio-btn:hover {
-    border-color: rgba(255,255,255,0.65);
-    background: rgba(0,0,0,0.75);
-  }
-  .grid-audio-btn svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.85); }
-  .grid-audio-btn .icon-on, .grid-audio-btn .icon-off { transition: opacity 0.15s; }
-  .grid-audio-btn.muted .icon-on { display: none; }
-  .grid-audio-btn:not(.muted) .icon-off { display: none; }
-
-  /* Thesis docs: two-up bordered link cards at top of body */
-  .thesis-docs {
-    display: flex;
-    gap: 12px;
-    margin: 40px var(--gutter) 0;
-    flex-wrap: wrap;
-  }
-  .thesis-doc {
-    flex: 1;
-    min-width: 260px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 24px 28px;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: border-color 0.3s, background 0.3s;
-  }
-  .thesis-doc:hover {
-    border-color: rgba(255, 255, 255, 0.20);
-    background: rgba(255, 255, 255, 0.025);
-  }
-  .thesis-doc-kicker {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    /* Two more hand-picked alphas on one card: 0.45 for the kicker and 0.32
-       for the "PDF" tag, measured at 4.41:1 and 2.67:1 on 10px type. Both are
-       on the ladder now — the kicker is the item's title and the tag is its
-       metadata, which is exactly what ink-2 and ink-3 are for. */
-    color: var(--ink-2);
-  }
-  .thesis-doc-title {
-    font-family: var(--font-head);
-    font-size: 17px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.88);
-    margin-top: 4px;
-    line-height: 1.35;
-  }
-  .thesis-doc-meta {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    margin-top: 16px;
-    transition: color 0.3s;
-  }
-  .thesis-doc:hover .thesis-doc-meta { color: rgba(255, 255, 255, 0.65); }
-
-  /* Light mode. Everything above is written for the dark shell; on the cream
-     page these read at a 1.11 contrast ratio, i.e. white on near-white. */
-  html[data-theme="light"] .m-watch-link {
-    border-top-color: rgba(7,9,15,0.10);
-    border-bottom-color: rgba(7,9,15,0.10);
-  }
-  html[data-theme="light"] .m-watch-link a { color: rgba(7,9,15,0.6); }
-  html[data-theme="light"] .m-watch-link a:hover { color: #07090f; }
-  html[data-theme="light"] .thesis-doc { border-color: rgba(7,9,15,0.12); }
-  html[data-theme="light"] .thesis-doc:hover {
-    border-color: rgba(7,9,15,0.28);
-    background: rgba(7,9,15,0.03);
-  }
-  /* These three were the light-mode half of the same hand-picked alphas the
-     dark rules used, and they override the tokens set above — so fixing the
-     dark page left cream at 4.32:1 and 3.12:1. The ladder already has a light
-     definition for every step; there is nothing for these rules to do. */
-  html[data-theme="light"] .thesis-doc-title { color: var(--ink); }
-  html[data-theme="light"] .thesis-doc:hover .thesis-doc-meta { color: var(--ink); }
-  @media (max-width: 520px) {
-    .m-watch-link {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0;
-    }
-  }
-</style>
 
 {% comment %}
 <!-- ARCHIVED LONG FORM BODY
@@ -672,119 +440,122 @@ next_project:
 
 {% endcomment %}
 
-<!-- CURATED CASE STORY -->
-<div class="cs-section" id="bloom-final">
-  <h2 class="cs-section-label">The final experience</h2>
-</div>
+<style>
+  .mandala-cut .ma-study { padding-top: 36px; min-width: 0; }
+  .mandala-cut .ma-study h2 {
+    margin: 0 0 16px;
+    font: 500 clamp(21px, 2vw, 25px)/1.25 var(--font-head, sans-serif);
+    text-transform: none;
+    text-wrap: balance;
+  }
+  .mandala-cut .ma-study p { max-width: 62ch; margin: 0 0 12px; }
+  .mandala-cut .ma-study img { display: block; width: 100%; height: auto; }
+  .mandala-cut .ma-study figure { min-width: 0; margin: 0; }
+  .mandala-cut .ma-study figure > a { display: block; }
+  .mandala-cut .ma-study :is(a,summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .mandala-cut .ma-pair, .mandala-cut .ma-room {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px;
+    align-items: start;
+  }
+  .mandala-cut .ma-room { grid-template-columns: 1fr 0.75fr 1fr; gap: 12px; }
+  .mandala-cut #bloom-testing .ma-pair img { max-width: 506px; }
+  .mandala-cut #bloom-testing .bp-player { --film-height: 814; }
+  .mandala-cut .ma-room .bp-player { --film-width: 906; --film-height: 1610; }
+  .mandala-cut .ma-study summary, .mandala-cut .ma-links a {
+    font: 500 14px/1.5 var(--font-body, sans-serif);
+    color: var(--ink); padding: 12px 0; cursor: pointer;
+  }
+  .mandala-cut .ma-study details { border-bottom: 1px solid var(--cs-rule); }
+  .mandala-cut .ma-study details .ma-pair { padding: 8px 0 12px; }
+  .mandala-cut .ma-links a { display: block; width: fit-content; text-decoration: underline; text-underline-offset: 4px; }
+  .mandala-cut #reflection-section .cm-w { opacity: 1; transition: none; }
+  @media (min-width: 1000px) {
+    .mandala-cut .ma-study {
+      display: grid; grid-template-columns: 192px minmax(0,1fr);
+      column-gap: 32px; align-items: start;
+    }
+    .mandala-cut .ma-study > :not(h2) { grid-column: 2; }
+  }
+  @media (max-width: 700px) {
+    .mandala-cut .ma-study { padding-top: 28px; }
+    .mandala-cut .ma-pair { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .mandala-cut .ma-room { gap: 8px; grid-template-columns: calc(40% - 5px) 1fr; }
+    .mandala-cut .ma-room .bp-player { grid-column: 2; grid-row: 1 / span 2; }
+    .mandala-cut .ma-room .bp-player button { padding: 8px; gap: 6px; }
+  }
+</style>
 
-<p class="cube-cap cube-cap--above"><em>Laptop testing and the studio installation are shown separately. The laptop test shows the mandala; projection and reflective surfaces give it a spatial setting.</em></p>
-<div class="cs-bleed" data-zoom><img width="506" height="278" src="{{ site.baseurl }}/4.mandala/p1.png" alt="Original laptop test: a participant wearing a sensor watches the blue mandala" loading="lazy" decoding="async" style="width:min(100%,506px)!important;max-width:506px!important;height:auto;" /></div>
-<p class="cube-cap"><a href="#bloom-testing">See the installation and testing evidence</a></p>
-<div class="cs-grid" id="bloom-studio-proof"><div class="cs-grid-item ai-contain"><img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="Original studio installation: the sensor rig, lamps and projected mandala" loading="lazy" decoding="async" /></div><div class="cs-grid-item ai-contain"><img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="The same installation lit red, with its central question visible" loading="lazy" decoding="async" /></div></div>
+{% assign media = '/4.mandala/' | relative_url %}
+<section class="ma-study" id="bloom-final" aria-labelledby="bloom-intent">
+  <h2 id="bloom-intent">Who are you?</h2>
+  <figure>
+    <div class="bp-player">
+      <video id="ma-ripple-web" width="1440" height="810" controls muted playsinline preload="none" poster="{{ media }}posters/ripple-web.jpg" src="{{ media }}ripple-web.mp4" aria-label="Mandala ripple study, silent"></video>
+      <button type="button" hidden aria-controls="ma-ripple-web" aria-label="Play mandala ripple study, 25 seconds">0:25</button>
+    </div>
+    <figcaption>I used body tracking to change the mandala over several seconds. The movement was subtle enough that some visitors missed the connection. The clips here are silent.</figcaption>
+  </figure>
+</section>
 
-<div class="cs-grid">
-  <div class="cs-grid-item" style="position: relative">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/mandala-shorter.jpg" width="1280" height="720" id="mandala-compiled-vid" aria-label="Silent recording of the mandala prototype" autoplay muted loop playsinline preload="metadata">
-      <source src="{{ site.baseurl }}/4.mandala/mandala-shorter.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item ai-contain">
-    <img width="1672" height="941" src="{{ site.baseurl }}/4.mandala/cover.jpg" alt="Bloom projected across the installation wall" loading="lazy" decoding="async" />
-  </div>
-</div>
+<section class="ma-study" id="bloom-studio-proof" aria-labelledby="bloom-room">
+  <h2 id="bloom-room">In the studio</h2>
+  <figure>
+    <div class="ma-room">
+      <a href="{{ media }}13.1.webp"><img width="1800" height="2400" src="{{ media }}13.1.webp" alt="A mandala projected on the studio wall above a table of reflective materials." loading="lazy" decoding="async"></a>
+      <div class="bp-player">
+      <video id="ma-13-2" width="906" height="1610" controls muted playsinline preload="none" poster="{{ media }}posters/13.2.jpg" src="{{ media }}13.2.mp4" aria-label="Reflections in the studio, silent"></video>
+      <button type="button" hidden aria-controls="ma-13-2" aria-label="Play reflections in the studio, 13 seconds">0:13</button>
+    </div>
+      <a href="{{ media }}13.3.webp"><img width="1800" height="2400" src="{{ media }}13.3.webp" alt="Red light across reflective surfaces in the studio." loading="lazy" decoding="async"></a>
+    </div>
+    <figcaption>I used mirrors to carry the projection beyond the wall. In the studio I paired the mandala with a guided meditation.</figcaption>
+  </figure>
+  <details id="bloom-system">
+    <summary>Early studies and TouchDesigner recordings</summary>
+    <div class="ma-pair">
+      <figure><a href="{{ media }}2.webp"><img width="1800" height="1012" src="{{ media }}2.webp" alt="Handmade mandala studies on the wall and floor." loading="lazy" decoding="async"></a><figcaption>Exploring symmetry by hand.</figcaption></figure>
+      <figure><div class="bp-player">
+      <video id="ma-people" width="1440" height="810" controls muted playsinline preload="none" poster="{{ media }}posters/people.jpg" src="{{ media }}people.mp4" aria-label="Spiral of stories, silent"></video>
+      <button type="button" hidden aria-controls="ma-people" aria-label="Play spiral of stories, 12 seconds">0:12</button>
+    </div><figcaption>Arranging stories in a spiral.</figcaption></figure>
+      <figure><div class="bp-player">
+      <video id="ma-ma1" width="1440" height="810" controls muted playsinline preload="none" poster="{{ media }}posters/ma1.jpg" src="{{ media }}ma1.mp4" aria-label="Mandala growth, silent"></video>
+      <button type="button" hidden aria-controls="ma-ma1" aria-label="Play mandala growth, 9 seconds">0:09</button>
+    </div><figcaption>Growing a blue mandala in TouchDesigner.</figcaption></figure>
+      <figure><div class="bp-player">
+      <video id="mandala-compiled-vid" width="1280" height="720" controls muted playsinline preload="none" poster="{{ media }}posters/mandala-shorter.jpg" src="{{ media }}mandala-shorter.mp4" aria-label="Mandala prototype, silent"></video>
+      <button type="button" hidden aria-controls="mandala-compiled-vid" aria-label="Play mandala prototype, 16 seconds">0:16</button>
+    </div><figcaption>A study in faint, shifting particles.</figcaption></figure>
+    </div>
+  </details>
+</section>
 
-<div class="cs-section" id="bloom-intent">
-  <h2 class="cs-section-label">The question</h2>
-</div>
+<section class="ma-study" id="bloom-testing" aria-labelledby="bloom-sensor">
+  <h2 id="bloom-sensor">Laptop tests</h2>
+  <div class="ma-pair">
+    <figure><a href="{{ media }}p1.png"><img width="506" height="278" src="{{ media }}p1.png" alt="A participant wears a headband while watching a blue mandala on a laptop." loading="lazy" decoding="async"></a><figcaption>During laptop tests, I explored what an EEG headband could record.</figcaption></figure>
+    <figure><div class="bp-player">
+      <video id="ma-brainbit" width="1440" height="814" controls muted playsinline preload="none" poster="{{ media }}posters/brainbit.jpg" src="{{ media }}brainbit.mp4" aria-label="Headband signal display, silent"></video>
+      <button type="button" hidden aria-controls="ma-brainbit" aria-label="Play headband signal display, 14 seconds">0:14</button>
+    </div><figcaption>I viewed the sensor readings alongside my observations. The traces alone can’t tell me whether someone felt calmer.</figcaption></figure>
+  </div>
+  <details>
+    <summary>Second laptop session and sensor display</summary>
+    <div class="ma-pair">
+      <a href="{{ media }}p2.png"><img width="506" height="293" src="{{ media }}p2.png" alt="A participant wearing earbuds sits in front of the laptop." loading="lazy" decoding="async"></a>
+      <a href="{{ media }}brainbit.jpg"><img width="2000" height="784" src="{{ media }}brainbit.jpg" alt="Bloom operator screen with EEG channels and session data." loading="lazy" decoding="async"></a>
+    </div>
+  </details>
+</section>
 
-<p class="cube-cap cube-cap--above"><em>The spiral became a record of a person: memory, voice, movement, and the stories people share.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item ai-contain">
-    <img width="1800" height="1012" src="{{ site.baseurl }}/4.mandala/2.webp" alt="Early mandala studies arranged across the studio wall and floor" loading="lazy" decoding="async" />
+<section class="ma-study" id="bloom-outcome" aria-labelledby="bloom-thesis">
+  <h2 id="bloom-thesis">From Bloom to Ruminating Spaces</h2>
+  <div class="ma-links">
+    <p>In the later thesis installation, I projected the mandala onto shallow water. Ambient sound shifted with each visitor’s presence. A trace they left on the way out shaped the starting pattern for the next person.</p>
+    <a href="{{ media }}thesis-paper.pdf" target="_blank" rel="noopener">Read the thesis paper (PDF, 21 pages, 31.6&nbsp;MB)</a>
+    <a href="https://www.youtube.com/watch?v=v14nAzshrLs" target="_blank" rel="noopener">Watch the guided meditation on YouTube</a>
+    <a href="https://parsons.edu/dt-2026/bloom-the-human-condition/" target="_blank" rel="noopener">Later edition at Parsons (2026)</a>
   </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/people.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/4.mandala/people.mp4" type="video/mp4" />
-    </video>
-  </div>
-</div>
+</section>
 
-<div class="cs-section" id="bloom-system">
-  <h2 class="cs-section-label">Building the system</h2>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>TouchDesigner shaped the mandala. Body tracking changed it slowly enough to be felt without turning the room into a game.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/ma1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/4.mandala/ma1.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/ripple-web.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/4.mandala/ripple-web.mp4" type="video/mp4" />
-    </video>
-  </div>
-</div>
-
-<div class="cs-section" id="bloom-testing">
-  <h2 class="cs-section-label">Testing the room</h2>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>EEG channels were explored alongside observation. These recordings are process evidence, not a validated measure of calm or a controlled comparison.</em></p>
-<div class="cs-grid">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/brainbit.jpg" width="1440" height="814" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/4.mandala/brainbit.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item ai-contain">
-    <img width="2000" height="784" src="{{ site.baseurl }}/4.mandala/brainbit.jpg" alt="The Bloom operator view showing live EEG channels and session data" loading="lazy" decoding="async" />
-  </div>
-</div>
-
-<div class="cs-grid-3">
-  <div class="cs-grid-item">
-    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.1.webp" alt="The installation rig in the darkened studio" loading="lazy" decoding="async" />
-  </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/4.mandala/posters/13.2.jpg" width="1080" height="1920" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/4.mandala/13.2.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item">
-    <img width="1800" height="2400" src="{{ site.baseurl }}/4.mandala/13.3.webp" alt="Bloom lit in red with its central question visible" loading="lazy" decoding="async" />
-  </div>
-</div>
-
-<div class="cs-section" id="bloom-outcome">
-  <h2 class="cs-section-label">What changed after testing</h2>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Some visitors closed their eyes. The visual system worked, but the space carried the experience. Bloom became less about controlling attention and more about making room for it.</em></p>
-<div class="cs-grid cs-grid--native">
-  <div class="cs-grid-item">
-    <img width="506" height="278" src="{{ site.baseurl }}/4.mandala/p1.png" alt="A visitor sitting with Bloom as the mandala forms" loading="lazy" decoding="async" />
-  </div>
-  <div class="cs-grid-item">
-    <img width="506" height="293" src="{{ site.baseurl }}/4.mandala/p2.png" alt="A visitor moving through a Bloom session" loading="lazy" decoding="async" />
-  </div>
-</div>
-
-<div class="m-watch-link">
-  <a href="https://www.youtube.com/watch?v=v14nAzshrLs" target="_blank" rel="noopener">Watch the full meditation<span class="xarrow" aria-hidden="true"></span></a>
-  <a href="{{ site.baseurl }}/4.mandala/thesis-paper.pdf" target="_blank" rel="noopener">Read the thesis<span class="xarrow" aria-hidden="true"></span></a>
-</div>
-
-<script>
-  (function () {
-    var btn = document.getElementById("k1-audio-btn");
-    var vid = document.getElementById("k1-vid");
-    if (!btn || !vid) return;
-    btn.addEventListener("click", function () {
-      vid.muted = !vid.muted;
-      btn.classList.toggle("muted", vid.muted);
-      if (!vid.muted) vid.play().catch(function () {});
-    });
-  })();
-</script>
+<script src="{{ site.baseurl }}/assets/js/bloom-drawing-player.js" defer></script>

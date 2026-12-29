@@ -12,6 +12,7 @@ category: Photography · Interactive
 year: 2024
 hero_bg: "radial-gradient(ellipse at 30% 50%, #0d1a18 0%, #05100e 50%, #010504 100%)"
 hero_image: "8.shotoniphone/cover.jpg"
+hero_size: [1600, 900]
 opening_layout: paired
 og_image: "assets/img/og/shot-on-iphone.jpg"
 meta:
@@ -31,7 +32,7 @@ highlights:
   - value: Solo
     label: concept, capture & design
 reflection: >
-  I wanted the photograph to stand on its own for anyone walking past. I kept the question on the print and left the replies on the phone.
+  I wanted the photograph to stand on its own, even if nobody stopped to scan the code.
 refl_bg: "8.shotoniphone/5.webp"
 next_project:
   title: "Broken and Beautiful"

@@ -11,13 +11,14 @@ category: Enterprise UX · Design Systems
 year: 2023
 hero_bg: "radial-gradient(ellipse at 50% 30%, #1c1a17 0%, #100e0c 50%, #050403 100%)"
 hero_image: "assets/img/marriott/cover.webp"
+hero_size: [1536, 1024]
 opening_layout: paired
 hero_mode: artifact
 og_image: "assets/img/og/marriott.jpg"
 refl_bg: "assets/img/marriott/09-desktop.webp"
 meta:
   - label: Role
-    value: Product Designer
+    value: Product designer
   - label: Partner
     value: Deloitte Digital
   - label: Client
@@ -33,53 +34,26 @@ highlights:
     label: for the whole shift
 quick_read: >
   I designed SPOG, a single pane of glass employee application for daily operations, reservations and loyalty enrolment.
-cover_summary: "One staff dashboard for daily hotel operations."
+cover_summary: "I designed one view of arrivals, rooms and guest requests for the front desk."
 reflection: >
-  The hardest trade was colour. Warm neutrals and one gold let an alert feel like an alert, but they give up quick colour coding, so shape, weight and position have to carry the meaning.
-decisions:
-  - title: "The shift on one screen"
-    short: "Arrivals, rooms and cases sit on a single overview."
-    cost: "Secondary metrics moved into detail views."
-    choice: "Built one dashboard that reads in a glance, not a wall of dashboards"
-    why: >
-      An associate does not have time to hunt across screens mid shift. We put the whole day on one overview, arrivals and departures, occupancy, room status, cases and events, with a strict visual hierarchy so the most time sensitive numbers read first and detail waits one tap away.
-    tradeoff: >
-      Several secondary metrics moved into detail views so the overview could prioritize the live shift.
-  - title: "One accent, real alerts"
-    short: "Warm neutrals and one gold, so urgent states stand out."
-    cost: "Less colour coding, so shape and position carry meaning."
-    choice: "Used a warm neutral system with one accent for dense operational data"
-    why: >
-      Operational data is unforgiving, and colour used carelessly turns a dashboard into noise. We held to a warm neutral base with one gold accent and reserved stronger colour only for states that need attention, so an alert actually feels like an alert.
-    tradeoff: >
-      A restrained palette gives up some quick visual coding. We made up for it with shape, weight and position so meaning still comes through without leaning on colour.
-  - title: "Guided loyalty sign up"
-    short: "Associates can enrol a guest while talking to them."
-    cost: "Fewer shortcuts for rare edge cases."
-    choice: "Designed loyalty enrolment as a guided, glanceable flow"
-    why: >
-      Enrolling a guest into Bonvoy at the desk had to be fast and hard to get wrong. We built a membership card carousel and a guided enrolment with clear tiers and benefits, so an associate can move a guest through it while talking to them.
-    tradeoff: >
-      A guided flow is less flexible than a raw form. For the rare edge case an associate has fewer shortcuts, but the common path is far faster and less error prone.
+  I saved strong colors for urgent alerts. That left the rest of the dashboard with one gold accent, so position and type weight had to tell staff where to look first.
 next_project:
   title: "Collectio"
   url: /collectio/
-  desc: A waste system that holds uncertain sorting calls instead of guessing.
+  desc: Who sorts a wrapper the model can’t identify?
 ---
 
 <div class="cs-section">
-  <h2 class="cs-section-label">The dashboard</h2>
+  <h2 class="cs-section-label">Front desk dashboard</h2>
 </div>
 
 <div class="cs-bleed" data-zoom><picture><source media="(max-width: 760px)" width="466" height="1435" srcset="{{ site.baseurl }}/assets/img/marriott/00-spog-phone.webp" /><img width="1440" height="708" src="{{ site.baseurl }}/assets/img/marriott/00-spog-v2.webp" alt="Marriott Bonvoy SPOG: a whole shift in one place, read the day, watch what needs attention, help the guest" loading="lazy" decoding="async" /></picture></div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">The problem</h2>
+  <h2 class="cs-section-label">What stays in view</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Daily hotel operations were scattered across disconnected tools.</p>
-
-<p class="cube-cap cube-cap--above">One screen for the whole shift, recorded from the product.</p>
+<p class="cube-cap cube-cap--above" id="case-decisions">Staff had to switch tools during a shift. I kept room status beside arrivals and moved secondary metrics into detail views.</p>
 
 <div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight-poster.jpg" aria-label="The dashboard, screen recorded"><source data-src="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight.mp4" type="video/mp4" /></video></div>
 
@@ -88,13 +62,13 @@ next_project:
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/05-flow-poster.jpg" aria-label="Peak reservation flow and cases"><source data-src="{{ site.baseurl }}/assets/img/marriott/05-flow.mp4" type="video/mp4" /></video></div>
 </div>
 
-<p class="cube-cap cube-cap--above">Every element on it was mapped to a requirement.</p>
+<p class="cube-cap cube-cap--above">The handoff board maps each control to a requirement.</p>
 
 {% include cs_board.html src="assets/img/marriott/03-spec.webp" w="1535" h="2000" bg="#eaeaea"
   alt="Annotated dashboard specification"
   views="Arrivals and departures:138,420,690,400|Rooms:138,850,690,300|Cases:590,1030,240,400|Interactions:1010,1140,525,820" %}
 
-<p class="cube-cap cube-cap--above">Notifications, from the banner to every state in the panel.</p>
+<p class="cube-cap cube-cap--above">The notification spec shows when a banner appears and what staff can review in the panel.</p>
 
 {% include cs_board.html src="assets/img/marriott/10-notifspec.webp" w="2000" h="1929" bg="#1c1c1c"
   alt="Annotated notifications specification: banner, bell icon, panel states, key functionality and user interaction"
@@ -104,7 +78,7 @@ next_project:
   <h2 class="cs-section-label">Enrolment</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">Loyalty enrolment, without leaving the desk.</p>
+<p class="cube-cap cube-cap--above">Associates can explain Bonvoy tiers and benefits to a guest as they sign them up.</p>
 
 <div class="cs-grid cs-grid--fit cs-stack">
   <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/06-enroll-poster.jpg" aria-label="Bonvoy loyalty enrolment carousel"><source data-src="{{ site.baseurl }}/assets/img/marriott/06-enroll.mp4" type="video/mp4" /></video></div>
@@ -116,9 +90,9 @@ next_project:
   views="Cards and tabs:330,250,1060,420|Benefits and sign up:330,620,1060,430|Notes:1475,150,480,920" %}
 
 <div class="cs-section">
-  <h2 class="cs-section-label">Outcome</h2>
+  <h2 class="cs-section-label">Across devices</h2>
 </div>
 
-<p class="cube-cap cube-cap--above">The same system scales from a tablet at the desk to a browser in the back office.</p>
+<p class="cube-cap cube-cap--above">The dashboard moves from a tablet at reception to a desktop in the back office.</p>
 
 <div class="cs-bleed" data-zoom><img width="1146" height="672" src="{{ site.baseurl }}/assets/img/marriott/12-responsive-v2.webp" alt="The dashboard's responsive states, tablet through desktop, with the notifications panel open" loading="lazy" decoding="async" /></div>

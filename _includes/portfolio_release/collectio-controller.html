@@ -38,10 +38,6 @@
     }
     function step(state) {
       decision.dataset.state = state;
-      box.querySelectorAll("[data-step]").forEach(function (item) {
-        if (item.dataset.step === state) item.setAttribute("aria-current", "step");
-        else item.removeAttribute("aria-current");
-      });
     }
     function confirmHaptic() {
       if (!navigator.vibrate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -49,10 +45,12 @@
         navigator.vibrate(12);
       } catch (_) {}
     }
+    var initialHeading = heading.textContent;
+    var initialStatus = status.textContent.trim();
     function reset(focus) {
       step("evidence");
-      heading.textContent = "A label is not a dispatch";
-      status.textContent = "An unfamiliar item, or a result below 55% confidence, goes to a person before a destination is assigned.";
+      heading.textContent = initialHeading;
+      status.textContent = initialStatus;
       start.hidden = false;
       review.hidden = true;
       replay.hidden = true;
@@ -104,8 +102,7 @@
     start.addEventListener("click", function () {
       step("held");
       heading.textContent = "Held for review";
-      status.textContent =
-        "This example is unfamiliar to the model. No automatic destination is assigned. Choose what a reviewer might identify, or keep the item held.";
+      status.textContent = "The model doesn’t recognize this wrapper. Confirm the material or leave it for review.";
       start.hidden = true;
       review.hidden = false;
       replay.hidden = false;
@@ -118,22 +115,16 @@
       event.preventDefault();
       if (!correction.value) return;
       step("resolved");
-      heading.textContent = "A person made the call";
-      status.textContent =
-        "In this walkthrough, you confirmed " +
-        correction.value +
-        ". The item can now be directed to " +
-        correction.value +
-        ". This is a human decision, not a more confident model prediction.";
+      heading.textContent = "Material confirmed";
+      status.textContent = "You chose " + correction.value + ". Your decision sets the route for this example.";
       review.hidden = true;
       heading.focus();
       confirmHaptic();
     });
     box.querySelector(".cprobe__keep").addEventListener("click", function () {
       step("resolved");
-      heading.textContent = "Still held. Nothing guessed.";
-      status.textContent =
-        "You could not confirm the material, so no destination is assigned. The item stays in review instead of contaminating a material stream.";
+      heading.textContent = "Still held";
+      status.textContent = "The wrapper stays in review. It has no destination yet.";
       review.hidden = true;
       heading.focus();
       confirmHaptic();

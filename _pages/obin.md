@@ -13,7 +13,10 @@ cover_summary: "Review AI-written credit memos and see which numbers are proved 
 category: Agentic AI · Fintech
 year: "2026"
 hero_bg: "radial-gradient(ellipse at 40% 45%, #11151c 0%, #0a0d12 55%, #05070a 100%)"
+hero_size: [2000, 1253]
 hero_image: "16.obin/00-full.webp"
+next_cover: "16.obin/cover-motion.webp"
+next_cover_size: [1200, 900]
 og_image: "assets/img/og/obin.jpg"
 hero_pos: "50% 30%"
 hero_mode: artifact
@@ -85,7 +88,7 @@ refl_bg: "16.obin/01-figures.webp"
 next_project:
   title: "Ledger"
   url: /ledger/
-  desc: One review surface for a repository, a demo, evidence and a score.
+  desc: Review a coding submission and explain a low score.
 ---
 
 <style>

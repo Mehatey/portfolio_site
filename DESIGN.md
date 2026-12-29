@@ -33,7 +33,7 @@ Tone:
 
 ## Typography
 
-Production uses Space Grotesk. This review branch tests SUSE as a single family for headings, body text, labels and controls. Use the shared type tokens for all site text. Preserve Doto and other typography embedded in original artwork. Home and Works cards contain a project name and one quiet descriptor. Keep client, metric, role, tag and status lists off the cards.
+Use SUSE for headings, body text, labels and controls, including footer links. Use the shared type tokens and the local variable font. Keep short captions on one line where they fit. Balance longer captions on desktop. Preserve Doto and other typography embedded in original artwork. Home and Works cards contain a project name and one quiet descriptor. Keep client, metric, role, tag and status lists off the cards.
 
 Rules:
 
@@ -83,9 +83,10 @@ Project detail:
 - Use the shared 12 column case grid: `--grid-cols`, `--grid-gap`, `--grid-margin`, and `--measure` in `design_tokens.html`.
 - Compose with `.case-grid`, `.col-rail`, `.col-text`, `.col-wide`, `.col-full`, `.col-pair-a`, and `.col-pair-b`. Do not add one-off content widths in `project.html`.
 - Keep body copy within `--measure` and collapse all grid columns to one column at 900px.
-- Order the case story as hero, overview and proof, decisions, build archive, result, then next project.
-- Keep the sticky section index useful and labelled. On phones it returns to normal document flow.
-- Long archives should follow the quick case path.
+- Show the work early. Give the role and context once. Write the decision beside the image or recording that shows it. Use sentence case and keep the first sentence concrete.
+- Headings and captions should be readable as soon as they enter the viewport. Keep the next project in normal flow. Scrolling can reveal its cover. Only activating the link opens it.
+- Set `hero_size` to the source dimensions of each still. Use `opening_layout: paired` for a still beside a short overview. Keep the full frame on phones.
+- Reserve disclosures for supporting material. Use a specific label, a single level and a direct path to the next project. Keep the shared navigation clear of the work.
 
 Play:
 

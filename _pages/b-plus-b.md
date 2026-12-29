@@ -13,6 +13,7 @@ year: 2024
 hero_bg: "radial-gradient(ellipse at 70% 40%, #1a0d0d 0%, #0d0505 50%, #030101 100%)"
 hero_video: "5.bb/d8.mp4"
 hero_image: "5.bb/cover.jpg"
+hero_size: [1600, 896]
 hero_pos: "50% 55%"
 og_image: "assets/img/og/b-plus-b.jpg"
 meta:
@@ -43,7 +44,7 @@ refl_bg: "5.bb/board2.2.mp4"
 next_project:
   title: "Illustrations"
   url: /illustrations/
-  desc: Independent illustration that informs product and spatial work.
+  desc: Thirty songs in drawings and a typeface built from musical notes.
 ---
 
 <style>

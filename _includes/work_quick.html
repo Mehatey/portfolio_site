@@ -813,8 +813,8 @@ top of a case study is intro and process. See the commit for how they were chose
        them are what a visitor already expects: the browser's Back button
        closes it, a link to a project someone liked opens straight into it,
        and a reload does not dump them back at the top of a seventeen-card
-       grid. Opening and stepping create history entries. An explicit close
-       replaces the current entry so Back cannot reopen a dismissed sheet. */
+       grid. One preview session owns one entry. Stepping updates its address
+       and an explicit close clears the preview from that same entry. */
     function slugOf(u) {
       var b = u.replace(/\/+$/, "").split("/");
       return b[b.length - 1] || "";
@@ -851,7 +851,9 @@ top of a case study is intro and process. See the commit for how they were chose
       try {
         var url = new URL(location.href);
         url.searchParams.set("p", slugOf(DATA[i].u));
-        history.pushState({ wq: i }, "", url.pathname + url.search + url.hash);
+        var state = Object.assign({}, history.state, { wq: i });
+        if (open) history.replaceState(state, "", url.pathname + url.search + url.hash);
+        else history.pushState(state, "", url.pathname + url.search + url.hash);
       } catch (e) {}
     }
 
@@ -866,7 +868,9 @@ top of a case study is intro and process. See the commit for how they were chose
         try {
           var url = new URL(location.href);
           url.searchParams.delete("p");
-          history.replaceState({}, "", url.pathname + url.search + url.hash);
+          var state = Object.assign({}, history.state);
+          delete state.wq;
+          history.replaceState(state, "", url.pathname + url.search + url.hash);
         } catch (e) {}
       }
       var done = function () {

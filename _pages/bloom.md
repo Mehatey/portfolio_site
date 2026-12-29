@@ -13,6 +13,7 @@ tagline: I built a Vision Pro room where you can speak or draw an answer in the 
 category: Spatial Computing · visionOS
 year: 2025-2026
 hero_bg: "radial-gradient(ellipse at 50% 45%, #0c1622 0%, #060b12 55%, #02050a 100%)"
+hero_size: [1672, 941]
 hero_image: "15.bloom-vp/cover.jpg"
 og_image: "assets/img/og/bloom.jpg"
 meta:
@@ -48,43 +49,11 @@ next_project:
   desc: A library installation that maps feelings to light.
 ---
 
-<style>
-  html body.bodhi-cut .bp-opening {
-    display: grid;
-    gap: 20px;
-  }
-  html body.bodhi-cut .bp-proof {
-    margin-top: 32px;
-  }
-  html body.bodhi-cut .bp-pair {
-    display: grid;
-    align-items: start;
-    gap: 20px;
-  }
-  html body.bodhi-cut .bp-pair p {
-    margin: 0;
-    max-width: 38ch;
-  }
-  html body.bodhi-cut .bp-context__images {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 11fr);
-  }
-  @media (min-width: 1000px) {
-    html body.bodhi-cut .bp-opening {
-      grid-template-columns: minmax(185px, 1fr) minmax(0, 2fr);
-      gap: 28px;
-    }
-    html body.bodhi-cut .bp-pair {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-      gap: 28px;
-    }
-  }
-</style>
 <article class="bp-case">
   <div class="bp-opening">
   <header class="bp-intro">
-    <p class="bp-name">Bodhi on Vision Pro</p>
-    <h1>Speak or draw an answer in a Vision Pro room.</h1>
-    <dl>
+    <h1>In Bodhi, you can speak to a tree or draw your answer in Vision Pro.</h1>
+    <dl class="case-facts case-facts--wide">
       <div><dt>Role</dt><dd>Designer and developer</dd></div>
       <div><dt>Context</dt><dd>MFA thesis, Parsons</dd></div>
       <div><dt>Year</dt><dd>2025 to 2026</dd></div>
@@ -95,54 +64,44 @@ next_project:
   </figure>
   </div>
 
-  <section class="bp-proof" aria-label="Original headset drawing capture">
-    <h2>Draw an answer in the room</h2>
-    <figure>
-      <div class="bp-player">
-        <img id="bp-poster" width="960" height="540" src="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" alt="Original headset still: a hand drawing a white mark beside the tree" loading="lazy" decoding="async">
-        <video id="bp-video" width="1440" height="810" preload="none" muted playsinline hidden data-source="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" aria-label="Original silent headset recording of hand drawing in space"></video>
-      </div>
-      <figcaption>Original silent headset recording.</figcaption>
-    </figure>
-    <p class="bp-actions">
-      <button id="bp-play" type="button" aria-controls="bp-video" hidden>Play 12-second recording</button>
-    </p>
-    <p id="bp-status" class="bp-status" role="status"></p>
-    <noscript><p class="bp-fallback">The drawing still remains visible. Open Original captures and studies to watch without JavaScript.</p></noscript>
-  </section>
+  <figure class="bp-proof">
+    <div class="bp-player">
+      <video id="bp-video" width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/15.bloom-vp/posters/vp-21.jpg" src="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4" aria-label="Drawing in the headset, silent"></video>
+      <button id="bp-play" type="button" aria-controls="bp-video" aria-label="Play drawing in the headset, 12 seconds" hidden>0:12</button>
+    </div>
+    <figcaption>Pinch and move your hand to draw in the air. All three recordings are silent.</figcaption>
+  </figure>
 
-  <section class="bp-decision" aria-labelledby="bp-decision-title">
-    <h2 id="bp-decision-title">Gaze and pacing</h2>
+  <section class="bp-views" aria-labelledby="bp-views-title">
+    <h2 id="bp-views-title">Inside and outside the headset</h2>
     <div class="bp-pair">
       <figure>
-        <img src="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" width="960" height="540" alt="A headset visitor faces a screen mirroring the tree in Vision Pro." loading="lazy" decoding="async">
-      </figure>
-      <p>I designed the branches to still when you look at them. I used pauses in the tree’s voice to leave space for an answer.</p>
-    </div>
-  </section>
-
-  <section class="bp-context" aria-labelledby="bp-context-title">
-    <h2 id="bp-context-title">In the exhibition</h2>
-    <div class="bp-context__images">
-      <figure class="bp-identity">
-        <img src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" width="1280" height="1600" alt="Original thesis poster titled Bloom, Who are you to you?" loading="lazy" decoding="async">
-        <figcaption>Poster for the thesis exhibition, originally titled Bloom.</figcaption>
+        <div class="bp-player">
+          <video id="bp-prompt" width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/assets/img/bodhi-prompt.jpg" src="{{ site.baseurl }}/15.bloom-vp/tree.mp4" data-mobile="{{ site.baseurl }}/15.bloom-vp/tree-mobile.mp4" aria-label="The tree’s question in the Vision Pro prototype, silent"></video>
+          <button type="button" aria-controls="bp-prompt" aria-label="Play the prototype prompt, 36 seconds" hidden>0:36</button>
+        </div>
+        <figcaption>In the headset, the prototype asks, “Tell me what’s happening in your head right now.”</figcaption>
       </figure>
       <figure>
-        <img src="{{ site.baseurl }}/15.bloom-vp/posters/watching.jpg" width="640" height="360" alt="Visitors watch the headset view on an exhibition screen." loading="lazy" decoding="async">
-        <figcaption>A mirrored display let people outside the headset see what the visitor saw.</figcaption>
+        <div class="bp-player">
+          <video id="bp-exhibit" width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/15.bloom-vp/posters/gaze.jpg" src="{{ site.baseurl }}/15.bloom-vp/gaze.mp4" aria-label="Visitor drawing at the exhibition, silent"></video>
+          <button type="button" aria-controls="bp-exhibit" aria-label="Play the exhibition recording, 12 seconds" hidden>0:12</button>
+        </div>
+        <figcaption>At the exhibition, a visitor draws a heart. The mirrored screen lets everyone else follow the gesture.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="bp-decision" aria-labelledby="bp-learning-title">
-    <h2 id="bp-learning-title">What I learned</h2>
-    <p>I had to judge the tree’s distance, scale and voice in the headset. Voice pacing changed how present the tree felt. Recovery after a misunderstood answer remained unresolved.</p>
+    <div>
+      <h2 id="bp-learning-title">Leaving room for an answer</h2>
+      <p>I designed the branches to settle when you look at them. I tested the tree’s distance and scale in the headset and left pauses in its voice so visitors could answer.</p>
+      <p>I still needed a way for visitors to correct the tree when it misunderstood them.</p>
+    </div>
+    <figure>
+      <a href="{{ site.baseurl }}/15.bloom-vp/poster.jpg"><img src="{{ site.baseurl }}/15.bloom-vp/poster.jpg" width="1280" height="1600" alt="View the original Bloom exhibition poster, Who are you to you?" loading="lazy" decoding="async"></a>
+      <figcaption>Bloom was the original thesis title.</figcaption>
+    </figure>
   </section>
-
-  <details class="bp-archive">
-    <summary>Original captures and studies</summary>
-    <p><a href="{{ site.baseurl }}/15.bloom-vp/vp-21.mp4">Open the original headset recording</a></p>
-  </details>
 </article>
 <script src="{{ site.baseurl }}/assets/js/bloom-drawing-player.js" defer></script>

@@ -16,6 +16,7 @@ hero_bg: "radial-gradient(ellipse at 25% 55%, #0d1535 0%, #060b1f 50%, #010208 1
 # The cover used to be cover-webby.jpg, with two Webby ribbons painted into
 # the photograph at about a fifth of its height. Sid: "webby award labels are
 # too big." The plain cover, and the layout's own 132px corner seal instead.
+hero_size: [1600, 850]
 hero_image: "1.met/0.jpg"
 hero_pos: "18% 50%"
 award_image: "assets/img/badge_webby.webp"
@@ -132,7 +133,7 @@ next_project:
 <header class="ep-intro">
   <p class="ep-name">Encoded</p>
   <h1>25 artist-led AR works in The Met's American Wing.</h1>
-  <dl class="ep-facts">
+  <dl class="ep-facts case-facts">
     <div><dt>Role</dt><dd>XR development</dd></div>
     <div><dt>Client</dt><dd>Amplifier.org</dd></div>
     <div><dt>Year</dt><dd>2025</dd></div>

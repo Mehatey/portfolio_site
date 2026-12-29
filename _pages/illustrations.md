@@ -8,22 +8,24 @@ tagline: >
   A collection of illustrations built over the years, functioning more like a playground than a single project. Experiments across styles, themes, and mediums: visual diaries, abstract compositions, cultural graphics, conceptual storytelling. The only rule was following what felt interesting at the time.
 quick_read: >
   An independent illustration practice from 2018 to 2025 that sharpened the visual range behind the product and spatial work. The full archive is here for anyone who wants to see the trail.
-cover_summary: "Independent illustration, 2018 to 2025."
+cover_summary: "I drew 30 songs and built a typeface from musical notation."
 category: Illustration · Visual Diary
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 50% 50%, #1a0d1a 0%, #0d050d 50%, #050105 100%)"
 hero_image: "11.illu/1.JPG"
+opening_layout: paired
+hero_size: [1600, 1071]
 og_image: "assets/img/og/illustrations.jpg"
 refl_bg: "11.illu/refl_bg.jpg"
 meta:
   - label: Role
-    value: Illustrator and visual designer
+    value: Illustrator
   - label: Duration
     value: 2018-2025
   - label: Tools
     value: Illustrator · Photoshop · Procreate
   - label: Context
-    value: Independent visual practice
+    value: Personal work
 highlights:
   - value: 2018-2025
     label: visual archive
@@ -31,31 +33,12 @@ highlights:
     label: illustration tools in rotation
   - value: Solo
     label: independent visual practice
-decisions:
-  - title: "Followed interest, not briefs"
-    short: "No fixed style made it easier to take risks."
-    cost: "No single signature style to point to."
-    choice: "Followed interest rather than a brief from 2018 to 2025, with no fixed style"
-    why: >
-      Without a brief, it was easier to take risks, try things that contradicted each other, and move between structure and intuition without needing to justify the shift.
-    tradeoff: >
-      There is no single consistent style to point to as a signature. What's here is range, not a brand.
-  - title: "Kept the whole archive"
-    short: "Patterns only show when the work is seen together."
-    cost: "Early, weaker pieces sit beside the strongest."
-    choice: "Kept the full archive rather than curating it down to a highlight reel"
-    why: >
-      The value is not in any single piece but in the accumulation. Looking back at all of it together is where the patterns appear.
-    tradeoff: >
-      An uncurated seven-year archive puts weaker, earlier work next to the strongest pieces, rather than only showing a tight best-of.
 reflection: >
-  These illustrations track how my visual instincts developed over the years. Without a brief, it was easier to take risks, try things that contradicted each other, and move between structure and intuition without needing to justify the shift.
-
-  The value is not in any single piece but in the accumulation. Looking back at all of it together is where patterns appear.
+  I kept the early sketches beside the finished pieces. Even when the style changed, I kept coming back to one question. What does a song look like on paper?
 next_project:
   title: "M Health Fairview"
   url: /m-health-fairview/
-  desc: Care discovery redesigned around how soon a patient needs help.
+  desc: Find care for today or book a later visit.
 ---
 
 <style>
@@ -88,12 +71,12 @@ next_project:
   }
 </style>
 
-<div class="cs-section" id="letterform-decision"><h2 class="cs-section-label">A musical rule becomes a letterform</h2></div>
-<p class="cube-cap">Reminiscence builds a letterform from five bars of music and a circle for continuity. The rule creates a related set, at the cost of some conventional letter shapes.</p>
+<div class="cs-section" id="letterform-decision"><h2 class="cs-section-label">Reminiscence</h2></div>
+<p class="cube-cap" id="case-decisions">Five bars and a circle gave the letters a family resemblance. They also made some letters harder to recognize.</p>
 <div class="cs-bleed" data-zoom><img width="1600" height="1113" src="{{ site.baseurl }}/11.illu/22.1.png" alt="Original Reminiscence construction: music bars and a circle" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1600" height="884" src="{{ site.baseurl }}/11.illu/22.2.webp" alt="Original letterform specimen produced by that construction" loading="lazy" decoding="async" /></div>
 
-<details class="case-layer" id="illustration-archive"><summary>Full archive, 2018 to 2025</summary>
+<details class="case-layer" id="illustration-archive"><summary>Songs, books and lettering</summary>
 <!-- SECTION: MUSIC ILLUSTRATIONS -->
 <div class="cs-section">
   <h2 class="cs-section-label">Music</h2>

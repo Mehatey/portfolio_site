@@ -1,5 +1,7 @@
 ---
 layout: project
+release_class: mind-cut
+release_css: bloom-release.css
 permalink: /mind-your-feelings/
 why: "I wanted the brain to respond as people chose, so the room felt connected to their input."
 project_title: Mind Your Feelings
@@ -7,11 +9,13 @@ proj_num: "03"
 tagline: >
   I developed the touchscreen-to-LED system for Mind Your Feelings, a public library installation where visitors map emotions onto a responsive brain sculpture. ArtsBergen reports that the wider project engaged over 800 participants; that figure is not a count of kiosk users.
 quick_read: "Developed the touchscreen-to-LED system for a public library installation about mapping emotions."
-cover_summary: "A touchscreen and responsive LED brain invite visitors to map how they feel."
+cover_summary: "For Mind Your Feelings, I linked a library touchscreen to an LED brain."
 category: Installation · Creative Tech
 year: 2026
 hero_bg: "radial-gradient(ellipse at 50% 50%, #1a0a2e 0%, #0d0518 50%, #030108 100%)"
 hero_image: "6.mindu/cover2.webp"
+opening_layout: paired
+hero_size: [1800, 1019]
 og_image: "assets/img/og/mind-your-feelings.jpg"
 meta:
   - label: Role
@@ -29,23 +33,9 @@ highlights:
     label: participants across the wider project
   - value: "5 months"
     label: installation in public use
-  - value: "Real-time"
-    label: touchscreen-to-LED response
 refl_bg: "6.mindu/refl_bg.jpg"
-decisions:
-  - title: "Response time first"
-    short: "The brain lights up before people finish choosing."
-    cost: "Bridging Python and the LEDs ate time from other features."
-    choice: "Treated the latency between a touchscreen choice and the brain lighting up as the thing to get right, over any other feature"
-    why: >
-      The delay between a touchscreen choice and the brain lighting up shaped the experience. I worked to make the response feel immediate, so the room reacted to a person's input rather than seeming to run a script.
-    tradeoff: >
-      Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected, time that could have gone toward more features instead of one response time.
 reflection: >
-  This was the first project where I had to connect physical hardware to a live software system in a public space. Getting the Python backend to reliably bridge the web interface to the WLED controller took more debugging than I expected. The delay mattered because the brain needed to feel connected to each choice.
-
-
-  The installation made an anonymous response visible without attaching it to a person. ArtsBergen reports over 800 participants across the wider project and says anonymous exhibit data was shared with stakeholders in arts, health and community work. That figure does not measure use of this kiosk.
+  Visitors could share a feeling anonymously. ArtsBergen reports over 800 participants across the wider project, including activities beyond this kiosk.
 next_project:
   title: "AI Self"
   url: /ai-self/
@@ -78,75 +68,62 @@ next_project:
     object-position: center center;
   }
 
-  /* Gentle sway for brain. The keyframes and the timing live in the layout
-     now (see --media-breathe in project.html), so this only opts in. */
-  .brain-sway {
-    animation: projBreathe var(--media-breathe, 9s) ease-in-out infinite;
-    max-width: 350px;
-    width: 50%;
+  .mind-cut .mind-pair:first-of-type { padding-top: 32px; }
+  .mind-cut #reflection-section .cm-w { opacity: 1; transition: none; }
+  .mind-pair, .mind-build {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .mind-pair figure { margin: 0; min-width: 0; }
+  .mind-pair figcaption strong { font-weight: 600; }
+  .mind-build {
+    grid-template-columns: minmax(0, 1fr) 24%;
+    align-items: center;
+    margin: 32px 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--cs-rule);
+  }
+  .mind-build img {
+    display: block;
+    width: 100%;
     height: auto;
+    max-height: 260px;
     object-fit: contain;
-    position: relative;
-    z-index: 1;
   }
-
-  /* Color blobs behind brain */
-  .brain-wrap {
-    position: relative;
-    text-align: center;
-    display: flex;
-    justify-content: center;
-    padding: 40px 0;
-    margin-top: 40px;
-  }
-  .brain-wrap::before {
-    content: '';
-    position: absolute;
-    width: 300px; height: 300px;
-    top: 50%; left: 40%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(140,80,220,0.15) 0%, transparent 70%);
-    filter: blur(60px);
-    pointer-events: none;
-  }
-  .brain-wrap::after {
-    content: '';
-    position: absolute;
-    width: 250px; height: 250px;
-    top: 45%; left: 60%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(60,180,220,0.12) 0%, transparent 70%);
-    filter: blur(50px);
-    pointer-events: none;
+  .mind-build p { max-width: 48ch; margin: 0; }
+  .mind-pair + .cs-section, .cs-bleed + .mind-pair { margin-top: 32px; }
+  @media (max-width: 700px) {
+    .mind-pair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .mind-build { gap: 12px; margin: 24px 0; }
   }
 </style>
 
-<!-- Show the touchscreen choice and the physical light response before process imagery. -->
-<div class="cs-grid">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk1.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="A visitor selects a feeling and draws where they feel it on the touchscreen">
-      <source data-src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk2.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="The selected color travels from the touchscreen to the LED brain">
-      <source data-src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" type="video/mp4" />
-    </video>
-  </div>
+<div class="mind-pair" role="group" aria-label="From touchscreen to sculpture">
+  <figure>
+    <div class="bp-player">
+      <video id="mind-kiosk1" width="1280" height="720" controls muted playsinline preload="none" poster="{{ site.baseurl }}/6.mindu/posters/kiosk1.jpg" src="{{ site.baseurl }}/6.mindu/kiosk1.mp4" aria-label="Touchscreen input, silent" aria-describedby="mind-kiosk1-caption"></video>
+      <button type="button" aria-controls="mind-kiosk1" aria-label="Play touchscreen input, 8 seconds" hidden>0:08</button>
+    </div>
+    <figcaption id="mind-kiosk1-caption"><strong>Touchscreen.</strong> A visitor chooses “Happy” and marks the torso in purple.</figcaption>
+  </figure>
+  <figure>
+    <div class="bp-player">
+      <video id="mind-kiosk2" width="1280" height="720" controls muted playsinline preload="none" poster="{{ site.baseurl }}/6.mindu/posters/kiosk2.jpg" src="{{ site.baseurl }}/6.mindu/kiosk2.mp4" aria-label="LED brain, silent" aria-describedby="mind-kiosk2-caption"></video>
+      <button type="button" aria-controls="mind-kiosk2" aria-label="Play led brain, 5 seconds" hidden>0:05</button>
+    </div>
+    <figcaption id="mind-kiosk2-caption"><strong>LED brain.</strong> Above the screen, the sculpture glows the same purple as the mark on the map.</figcaption>
+  </figure>
 </div>
 
-<div class="brain-wrap">
-  <img width="874" height="2081" src="{{ site.baseurl }}/6.mindu/1.webp" alt="The kiosk: a lit brain on a stand above a touchscreen" class="brain-sway" decoding="async" />
-</div>
-
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/6.mindu/posters/2.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/6.mindu/2.1.mp4" type="video/mp4" />
-  </video>
+<div class="mind-build" id="case-decisions">
+  <p>I used Python to send the selected color to the WLED controller. I wanted visitors to look up and recognize their mark in the lights.</p>
+  <img width="874" height="2081" src="{{ site.baseurl }}/6.mindu/1.webp" alt="The LED brain sits just above the angled touchscreen." loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section">
-  <h2 class="cs-section-label">The piece</h2>
+  <h2 class="cs-section-label">From map to results</h2>
 </div>
 
 <div class="cs-bleed">
@@ -157,8 +134,21 @@ next_project:
   <img width="1800" height="540" src="{{ site.baseurl }}/6.mindu/5.webp" alt="The flow on screen: tell us what you are feeling today, where do you feel it, and what the findings say" loading="lazy" decoding="async" />
 </div>
 
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/6.mindu/posters/kiosk3.jpg" width="1280" height="720" muted loop playsinline autoplay preload="none" aria-label="Mind Your Feelings kiosk in use"><source data-src="{{ site.baseurl }}/6.mindu/kiosk3.mp4" type="video/mp4" /></video>
+<div class="mind-pair" role="group" aria-label="Results and setting">
+  <figure>
+    <div class="bp-player">
+      <video id="mind-kiosk3" width="1280" height="720" controls muted playsinline preload="none" poster="{{ site.baseurl }}/6.mindu/posters/kiosk3.jpg" src="{{ site.baseurl }}/6.mindu/kiosk3.mp4" aria-label="Results screen, silent" aria-describedby="mind-kiosk3-caption"></video>
+      <button type="button" aria-controls="mind-kiosk3" aria-label="Play results screen, 4 seconds" hidden>0:04</button>
+    </div>
+    <figcaption id="mind-kiosk3-caption">The results screen pairs “Happy” with the drawing, then thanks the visitor.</figcaption>
+  </figure>
+  <figure>
+    <div class="bp-player">
+      <video id="mind-2-1" width="1440" height="810" controls muted playsinline preload="none" poster="{{ site.baseurl }}/6.mindu/posters/2.1.jpg" src="{{ site.baseurl }}/6.mindu/2.1.mp4" aria-label="Library installation, silent" aria-describedby="mind-2-1-caption"></video>
+      <button type="button" aria-controls="mind-2-1" aria-label="Play library installation, 7 seconds" hidden>0:07</button>
+    </div>
+    <figcaption id="mind-2-1-caption">A walk around the installation shows the screen and sculpture among the library tables.</figcaption>
+  </figure>
 </div>
 
 <div class="cs-section">
@@ -178,3 +168,5 @@ next_project:
 <div class="cs-bleed">
   <img width="1800" height="864" src="{{ site.baseurl }}/6.mindu/2.0.webp" alt="Funders and partners, from the ArtsBergen initiative to Johnson Public Library" loading="lazy" decoding="async" />
 </div>
+
+<script src="{{ site.baseurl }}/assets/js/bloom-drawing-player.js" defer></script>

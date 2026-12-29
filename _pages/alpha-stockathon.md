@@ -12,6 +12,7 @@ category: UI · Gamification
 year: 2021
 hero_bg: "radial-gradient(ellipse at 55% 45%, #0d0d1a 0%, #07070d 50%, #020205 100%)"
 hero_image: "10.alpha/28.webp"
+hero_size: [1800, 1312]
 opening_layout: paired
 og_image: "assets/img/og/alpha-stockathon.jpg"
 meta:
@@ -38,7 +39,7 @@ refl_bg: "10.alpha/reflection.jpg"
 next_project:
   title: "M Health Fairview"
   url: /m-health-fairview/
-  desc: Care discovery redesigned around how soon a patient needs help.
+  desc: Find care for today or book a later visit.
 ---
 
 <style>
