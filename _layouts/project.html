@@ -9680,10 +9680,7 @@
       function wantsStillProjectVideo() {
         return projectVideoMotion.matches || (projectVideoConnection && projectVideoConnection.saveData) || !("IntersectionObserver" in window);
       }
-      function canAutoplayProjectVideo() {
-        return !document.hidden && !wantsStillProjectVideo();
-      }
-      function hydrateProjectVideo(v) {
+      function hydrateProjectVideo(v, preload = "metadata") {
         if (v.dataset.csActivated) return;
         v.dataset.csActivated = "1";
         const sources = v.querySelectorAll("source[data-src]");
@@ -9692,30 +9689,30 @@
           source.removeAttribute("data-src");
         });
         if (sources.length) {
-          v.preload = "metadata";
-          v.load();
+          v.preload = preload;
+          // A direct src enables native Play without load() forcing an early request in Chrome.
+          if (preload === "none" && sources.length === 1) v.src = sources[0].src;
+          else v.load();
         }
       }
       function syncProjectVideo(v) {
         const state = projectVideoState.get(v);
         if (!state || state.manual) return;
-        if (wantsStillProjectVideo()) v.controls = true;
-        // Native media controls handle their own pointer events, so a first tap on Play
-        // may never reach the video's pointerdown listener. Prepare only visible,
-        // manually controlled sources; playback remains the visitor's choice.
-        if (!state.automatic) {
-          if (state.near && v.controls && v.querySelector("source[data-src]")) hydrateProjectVideo(v);
+        const still = wantsStillProjectVideo();
+        if (still) v.controls = true;
+        // Native Play can consume the tap without sending pointerdown to the video.
+        // Prepare visible controls without prefetching paused previews on data saving connections.
+        if (!state.automatic || still) {
+          if (state.automatic && !v.paused) v.pause();
+          if (state.near && v.controls && v.querySelector("source[data-src]")) {
+            const saveData = projectVideoConnection && projectVideoConnection.saveData;
+            const defer = saveData || v.poster || (state.automatic && v.preload !== "metadata");
+            hydrateProjectVideo(v, defer ? "none" : "metadata");
+          }
           return;
         }
-        if (!state.near || !canAutoplayProjectVideo()) {
-          if (state.automatic && !v.paused) v.pause();
-          // For opted-in films without a poster, show a paused first frame.
-          // Keep lazy sources dormant offscreen and on data-saving connections.
-          if (state.near && !document.hidden && projectVideoMotion.matches &&
-              !(projectVideoConnection && projectVideoConnection.saveData) &&
-              !v.poster && v.preload === "metadata" && v.querySelector("source[data-src]")) {
-            hydrateProjectVideo(v);
-          }
+        if (!state.near || document.hidden) {
+          if (!v.paused) v.pause();
           return;
         }
         hydrateProjectVideo(v);
@@ -9727,7 +9724,7 @@
         if (playing && playing.catch) playing.catch(() => {});
       }
       projectVideos.forEach((v) => {
-        const state = { automatic: v.hasAttribute("autoplay"), near: false, manual: false };
+        const state = { automatic: v.hasAttribute("autoplay"), near: !("IntersectionObserver" in window), manual: false };
         projectVideoState.set(v, state);
         v.removeAttribute("autoplay");
         if (state.automatic) v.pause();
@@ -9736,8 +9733,21 @@
           state.manual = true;
           hydrateProjectVideo(v);
         }
+        v.addEventListener("play", () => {
+          if (!state.automatic || wantsStillProjectVideo()) manualPlayback();
+        });
         v.addEventListener("pointerdown", manualPlayback);
-        v.addEventListener("keydown", manualPlayback);
+        v.addEventListener("keydown", (event) => {
+          if (!v.controls || event.defaultPrevented || event.key !== " " || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          manualPlayback();
+          // WebKit can focus the player through its native controls without giving
+          // the video a tab stop. In that state Space scrolls the page.
+          if (v.tabIndex >= 0 || !v.matches(":focus-visible")) return;
+          event.preventDefault();
+          if (event.repeat) return;
+          if (v.paused) v.play().catch(() => {});
+          else v.pause();
+        });
         v.addEventListener("loadeddata", () => syncProjectVideo(v));
         v.addEventListener("canplay", () => syncProjectVideo(v));
         v.addEventListener("timeupdate", () => {
