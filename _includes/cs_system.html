@@ -2,8 +2,8 @@
 type scale, one rhythm for every case study. Loaded last so it settles older per-section rules. GRID a page edge 40px in from the vertical rule. From
 1000px up: a 192px rail (section name, project facts) and one content column. Text and media share the content column's left edge. Below 1000px: one
 column, same edge. TYPE five sizes only: 40 title, 22 section and lead, 17 sentences, 14 controls and captions, 12 labels. SPACE 8pt steps: 16 inside
-a group, 24 between text and media, 72 between sections. Nothing here moves elements in the document, so live frames are never reloaded. {% endcomment
-%}
+a group, 24 between text and media, 72 between sections on desktop, 48 on phones. Nothing here moves elements in the document, so live frames are
+never reloaded. {% endcomment %}
 <style>
   /* A drawn cover starts below the top bar. */
   html body .proj-hero--artifact iframe.hero-frame.hero-video {
@@ -217,6 +217,11 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
     border-top: 1px solid var(--cs-rule);
     text-align: left;
   }
+  @media (max-width: 760px) {
+    html body .proj-body#case-archive > .cs-section {
+      margin-top: 48px;
+    }
+  }
   html body[data-pillar] .case-story .proj-body#case-archive > .cs-section {
     padding: 16px 0 0 !important;
   }
@@ -396,20 +401,6 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
     font-size: var(--t-body) !important;
     line-height: 1.6;
   }
-  html body .proj-decisions .decision__more {
-    margin: 8px 0 0;
-    padding: 0;
-    border: 0;
-  }
-  html body .proj-decisions .decision__more summary {
-    font-size: var(--t-ui) !important;
-  }
-  html body .proj-decisions .decision__full p {
-    max-width: 38em;
-    margin: 12px 0 0;
-    font-size: var(--t-body) !important;
-    line-height: 1.6;
-  }
   @media (min-width: 1000px) {
     html body .proj-body#case-archive:has(> .cs-section) {
       display: grid;
@@ -421,15 +412,15 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
       grid-column: 2;
       min-width: 0;
     }
-    /* The section name holds the left column and travels with its section, so the eye always knows where it is.
-       The script below lets the next name push the last one out. */
+    /* Bound the sticky heading to its own grid rows, even during a jump between controls. */
     html body .proj-body#case-archive > .cs-section {
       grid-column: 1;
+      align-self: stretch;
+      height: auto;
+    }
+    html body .proj-body#case-archive > .cs-section > .cs-section-label {
       position: sticky;
-      top: 80px;
-      height: max-content;
-      align-self: start;
-      margin-top: 72px;
+      top: 96px;
     }
     html body .proj-body#case-archive > .cs-section + * {
       margin-top: 72px;
@@ -439,6 +430,9 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
     html body[data-pillar] .case-story .proj-body#case-archive > section.proj-decisions {
       grid-column: 1 / -1;
       grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+    }
+    html body[data-pillar] .case-story .proj-body#case-archive > section.proj-decisions > .decision-reasoning {
+      grid-column: 2;
     }
   }
 
@@ -596,6 +590,12 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
   html body .proj-body#case-archive > .cube-cap.cube-cap {
     padding: 0 !important;
   }
+  /* Balance long captions without forcing short ones onto two lines. */
+  @media (min-width: 1000px) {
+    html body .proj-body#case-archive > p.cube-cap {
+      text-wrap: balance;
+    }
+  }
   html body .proj-body#case-archive > .cs-section + .cube-cap.cube-cap {
     padding-top: 16px !important;
   }
@@ -672,13 +672,10 @@ a group, 24 between text and media, 72 between sections. Nothing here moves elem
 {%- comment -%} `early` is the copy in the head: the same rules in force at first paint, so the page does not jump when the end copy arrives. {%-
 endcomment -%} {% unless include.early %}
 <script>
-  /* Each section name stays beside its section. All of them are held at the same height, so the arriving name pushes the
-     one before it up and out instead of printing over it. Nothing is moved in the document. */
+  /* Span the existing rows without reparenting live frames. CSS handles scrolling. */
   (function () {
     var body = document.getElementById("case-archive");
-    if (!body) return;
-    var labels = [].slice.call(body.querySelectorAll(":scope > .cs-section"));
-    if (!labels.length) return;
+    if (!body || !body.querySelector(":scope > .cs-section")) return;
     function rows() {
       var label = null;
       var n = 0;
@@ -703,48 +700,10 @@ endcomment -%} {% unless include.early %}
       });
       close();
     }
-    function push() {
-      if (window.innerWidth < 1000) {
-        labels.forEach(function (l) {
-          l.style.translate = "";
-          l.style.opacity = "";
-        });
-        return;
-      }
-      /* Where each section really begins: the top of the first thing beside the name. */
-      var starts = labels.map(function (l) {
-        var next = l.nextElementSibling;
-        while (next && (/^(STYLE|SCRIPT)$/.test(next.tagName) || !next.getBoundingClientRect().height)) next = next.nextElementSibling;
-        return next ? next.getBoundingClientRect().top : Infinity;
-      });
-      labels.forEach(function (l, i) {
-        var h = l.offsetHeight;
-        var end = i + 1 < labels.length ? starts[i + 1] : body.getBoundingClientRect().bottom;
-        var d = body.querySelector(":scope > .proj-decisions");
-        if (d && l.compareDocumentPosition(d) & 4) end = Math.min(end, d.getBoundingClientRect().top);
-        var over = Math.min(0, end - 24 - (80 + h));
-        l.style.translate = "0 " + over + "px";
-        l.style.opacity = over < -h * 0.6 || end < 80 + h + 120 ? 0 : "";
-      });
-    }
-    var queued = false;
-    function later() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(function () {
-        queued = false;
-        push();
-      });
-    }
-    function all() {
-      rows();
-      push();
-    }
-    all();
-    new MutationObserver(all).observe(body, { childList: true });
-    window.addEventListener("load", all);
-    window.addEventListener("resize", all);
-    window.addEventListener("scroll", later, { passive: true });
+    rows();
+    new MutationObserver(rows).observe(body, { childList: true });
+    window.addEventListener("load", rows);
+    window.addEventListener("resize", rows);
   })();
 </script>
 <script>

@@ -1,33 +1,7 @@
-{%- comment -%} Case study text motion. Sid: "nothing animates on its own while you are scrolling like text". Three behaviours, all plain DOM: rise
-(from text_rise.html), ink (the reflection fills in word by word with the scroll) and count (result figures count up). Reduced motion and print get
-the finished page. Must be included before motion.html. {%- endcomment -%} {% include text_rise.html %}
+{% include text_rise.html %}
 <style>
-  .cm [data-cm="ink"] .cm-w {
-    opacity: 0.28;
-    transition: opacity 0.25s linear;
-  }
-  .cm [data-cm="ink"] .cm-w.cm-on {
-    opacity: 1;
-  }
   .cm .project-brief__proof b {
     font-variant-numeric: tabular-nums;
-  }
-  .proj-body .cube-cap[data-caption-rise] {
-    transform: translateY(4px);
-    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .proj-body .cube-cap[data-caption-rise].caption-in {
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cm [data-cm="ink"] .cm-w {
-      opacity: 1;
-      transition: none;
-    }
-    .proj-body .cube-cap[data-caption-rise] {
-      transform: none;
-      transition: none;
-    }
   }
 </style>
 <script>
@@ -37,35 +11,7 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
 
     window.sidRise(".proj-why", 40, 150);
     window.sidRise(".proj-decisions__eyebrow", 60);
-    var captionObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("caption-in");
-          captionObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".proj-body .cube-cap").forEach(function (caption) {
-      caption.setAttribute("data-mo", "caption");
-      caption.setAttribute("data-caption-rise", "");
-      captionObserver.observe(caption);
-    });
     window.sidRise(".proj-close__line", 45);
-    /* Names and the opening never animate: they are what a reader looks for first. */
-    Array.prototype.forEach.call(document.querySelectorAll(".proj-body .cs-section"), function (el) {
-      el.setAttribute("data-mo", "words");
-    });
-
-    var ink = [];
-    Array.prototype.forEach.call(document.querySelectorAll(".refl-quote p"), function (el) {
-      var words = window.sidSplit(el);
-      if (!words.length) return;
-      el.setAttribute("data-cm", "ink");
-      ink.push({ el: el, words: words });
-    });
-
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -104,30 +50,6 @@ the finished page. Must be included before motion.html. {%- endcomment -%} {% in
       };
       io.observe(el);
     });
-
-    var queued = false;
-    function sweep() {
-      queued = false;
-      var vh = window.innerHeight;
-      ink.forEach(function (item) {
-        var top = item.el.getBoundingClientRect().top;
-        var p = Math.max(0, Math.min(1, (vh * 0.98 - top) / (vh * 0.22)));
-        var n = Math.round(p * item.words.length);
-        item.words.forEach(function (w, i) {
-          w.classList.toggle("cm-on", i < n);
-        });
-      });
-    }
-    function onScroll() {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(sweep);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    /* Late media moves the text without a scroll event. */
-    if (window.ResizeObserver) new ResizeObserver(onScroll).observe(document.body);
-    sweep();
   })();
 </script>
 

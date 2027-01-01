@@ -3,7 +3,9 @@
   if (window.SidGlassCursor) return;
   const root = document.documentElement;
   const overlayOnly = document.currentScript?.dataset.overlayOnly === "true";
-  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  // Keep the native pointer over narrow case studies, including when a desktop window is resized.
+  const casePage = document.querySelector('#edge-dock-back[data-case="true"]');
+  const fine = matchMedia("(hover: hover) and (pointer: fine)" + (casePage ? " and (min-width: 761px)" : ""));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const forced = matchMedia("(forced-colors: active)");
   const NS = "http://www.w3.org/2000/svg";

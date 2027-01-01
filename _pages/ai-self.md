@@ -1,17 +1,21 @@
 ---
 layout: project
+release_class: ai-cut
+release_css: bloom-release.css
 permalink: /ai-self/
 why: "I wanted to know what an AI actually notices, and whether living beside one all day feels like company or like intrusion."
 project_title: AI Self
 proj_num: "02"
-tagline: A research arc in three phases. First, experiments asking what AI actually perceives, and what that reveals about the gap between pattern and meaning. Second, a design concept for an AI that lives alongside you in mixed reality. Third, a VR world where an AI wakes up inside everything it has ever learned about humanity.
-quick_read: "Ran a three-part research arc across AI, AR and VR, probing what machines actually perceive and designing an intelligence that lives alongside you rather than answers to you."
-cover_summary: "Machine-perception experiments, an untested AR companion concept and a rough VR prototype."
+tagline: "I tested how Google Cloud Vision labeled my photos, designed an AR companion and built an exploratory VR world in Unity."
+quick_read: "An experiment with family photos led me to imagine an AI companion and build a world from its point of view."
+cover_summary: "AI Self took me from testing photo labels to building a world in VR."
 category: AI · AR · VR
 year: 2024-2025
 hero_bg: "radial-gradient(ellipse at 30% 60%, #0a0f28 0%, #050810 50%, #010105 100%)"
 hero_video: "2.ai-self/19.mp4"
 hero_image: "2.ai-self/cover.jpg"
+opening_layout: paired
+hero_size: [1800, 857]
 og_image: "assets/img/og/ai-self.jpg"
 meta:
   - label: Role
@@ -24,33 +28,117 @@ meta:
     value: Independent research and concepts
 highlights:
   - value: "3"
-    label: research arcs
+    label: connected studies
   - value: AI · AR · VR
     label: modes of exploration
   - value: Solo
     label: research & prototyping
-decisions:
-  - title: "A companion, not a chatbot"
-    short: "Chaise is a mascot that grows familiar over time."
-    cost: "When presence turns into intrusion is still unresolved."
-    choice: "Designed Chaise as a mascot that becomes a companion over time, not a chat assistant you open and close"
-    why: >
-      If an AI perceives pattern rather than meaning, the real design question isn't what it can answer, it's what it feels like to have that living alongside you all day.
-    tradeoff: >
-      That question, when presence becomes intrusion, is one I raised and did not resolve. Chaise is a design concept, not a tested one.
-  - title: "Left it rough"
-    short: "A system building a room from what it learned shouldn't look finished."
-    cost: "Some roughness is just me being new to Unity."
-    choice: "Let AI Self stay rough rather than polish it, in Unity, a tool I was learning for the first time"
-    why: >
-      The roughness fit the premise: a system trying to understand humanity by building a room out of everything it had learned shouldn't look finished.
-    tradeoff: >
-      Some of that roughness is genuinely Unity being new to me, not a deliberate choice, and it would be dishonest to call all of it intentional.
+studies:
+  - label: Cloud Vision experiment
+    question: What does a label leave out?
+    archive: Image and language experiments
+    works:
+      - image: "2"
+        height: 894
+        alt: "Original Google Cloud Vision results for a family photograph and other images"
+        caption: "Google Cloud Vision labeled my family photo People 99%, Happiness 99% and Skin 98%. The labels miss what that moment meant to my family."
+      - clip: "3"
+        height: 742
+        seconds: 22
+        caption: "Loading photos into the image explorer."
+      - clip: "4"
+        seconds: 13
+        caption: "A visualization of how a question breaks into tokens."
+      - clip: "5"
+        height: 742
+        seconds: 30
+        caption: "Exploring a room through object labels and questions."
+      - clip: "7"
+        seconds: 12
+        caption: "Camera input, a conversation and a digital orb."
+      - clip: "8"
+        height: 764
+        seconds: 15
+        caption: "A study of what motivates people to change."
+      - image: "1"
+        height: 1012
+        alt: "Two generated images of Will Smith eating spaghetti"
+        caption: "Visual reference for changes in generated imagery from 2023 to 2024."
+  - label: Chaise · AR concept
+    question: When does a companion get in the way?
+    archive: Companion screens and walkthrough
+    works:
+      - clip: "14.1"
+        seconds: 10
+        caption: "I imagined Chaise as a companion for everyday routines. In this film, it greets you as you step outside with coffee."
+      - image: "12"
+        height: 1454
+        alt: "Companion selection screen with Meh the Cube, Fantastic Fox and Baloo the Bear"
+        caption: "Choose a character to keep you company."
+      - image: "13"
+        height: 1210
+        alt: "A list of topics alongside a text field and a microphone"
+        caption: "Pick a topic, type a thought or speak to the character."
+    links:
+      - url: "https://www.youtube.com/watch?v=aj6NS5bwz6I"
+        text: Watch the Chaise walkthrough on YouTube
+  - label: AI Self · VR prototype
+    question: What would the world look like from inside an AI?
+    archive: Unity scenes, sketches and films
+    works:
+      - clip: "20.1"
+        seconds: 9
+        caption: "I built a world in Unity from fragments of human knowledge. A strand of DNA floats next to a galaxy, almost as large."
+      - clip: "16.1"
+        seconds: 4
+        caption: "Asking Claude what it dreams about."
+      - image: "17"
+        height: 804
+        alt: "Reference board of discoveries, consumption, nature, other AI, art and history"
+        caption: "Collecting the images that would fill the room."
+      - clip: "18"
+        seconds: 6
+        caption: "The premise for the VR experience."
+      - clip: "19"
+        poster: 19-poster.jpg
+        seconds: 6
+        caption: "Entering the landscape of floating objects."
+      - clip: "20.2"
+        seconds: 7
+        caption: "Moving among brands, machines and fragments of interfaces."
+      - image: "21"
+        height: 1064
+        alt: "Four renders of a cube, a monitor, a galaxy and a verification puzzle"
+        caption: "An alternate opening for Eva, the AI in the story."
+      - image: "22"
+        height: 1012
+        alt: "Four scene studies showing a figure, a distorted landscape, colored rails and a bright world"
+        caption: "Testing the look of each environment."
+      - clip: "23"
+        poster: 23-poster.jpg
+        seconds: 16
+        caption: "Eva wakes up inside a cube."
+      - clip: "24"
+        seconds: 22
+        caption: "A computer monitor floats above the mountains."
+      - clip: "25.1"
+        poster: 25.1-poster.jpg
+        seconds: 6
+        caption: "An encounter on the ice."
+      - clip: "25.2"
+        seconds: 10
+        caption: "Following a path through colored rails."
+      - clip: "26"
+        poster: 26-poster.jpg
+        seconds: 6
+        caption: "A verification puzzle breaks apart."
+    links:
+      - url: "https://www.youtube.com/watch?v=AVle15KS3gU"
+        text: Watch the VR walkthrough on YouTube
+      - url: "https://www.youtube.com/watch?v=7lWs56AOUaI"
+        text: Watch the full experience on YouTube
 reflection: >
-  The research started as a joke. Feeding images into Cloud Vision just to see how badly it misread them. But the patterns kept surfacing. Not about what AI fails at, but about what it has decided is worth noticing in the first place.
-
-
-  Chaise was the harder problem. If AI sees pattern instead of meaning, what would it feel like to have that living alongside you all day? The design question was when presence becomes intrusion. AI Self was the most difficult to make. Unity was new to me, and the result was rougher than intended. That roughness fit a system trying to understand humanity by building a room out of it.
+  Cloud Vision could name a smile. Chaise would have to decide whether to speak. I haven’t tested the greeting with people, so I still don’t know when they’d prefer silence.
 refl_bg: "2.ai-self/reflection.webp"
 next_project:
   title: "Bloom; who are you"
@@ -59,198 +147,102 @@ next_project:
 ---
 
 <style>
-  .cs-bleed { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-bleed img, .cs-bleed video { object-fit: contain !important; height: auto !important; }
-  .cs-bleed::before { display: none !important; }
-  .cs-grid-item { aspect-ratio: auto !important; overflow: visible !important; background: transparent !important; }
-  .cs-grid-item img, .cs-grid-item video { object-fit: cover !important; height: 100% !important; }
-  .cs-grid::before { display: none !important; }
-  .cs-grid-item::before { display: none !important; }
-  /* Matched to mool / aananda / naavo so the AI case study reads with the same
-     rhythm as the rest of the work — it was the odd one out: no gutter reset on
-     the grid and half-height gaps between blocks. */
-  .cs-grid { gap: 16px !important; align-items: stretch !important; padding: 0 !important; }
-  .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-bleed { margin-top: 40px !important; }
-  .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-grid { margin-top: 16px !important; }
+  .ai-cut .ai-study {
+    margin: 0;
+    padding-top: 40px;
+    color: var(--ink);
+  }
+  .ai-cut .ai-study + .ai-study { padding-top: 48px; }
+  .ai-cut .ai-study .ai-kind {
+    font: 500 14px/1.5 var(--font-body, sans-serif);
+    margin: 0 0 6px;
+  }
+  .ai-cut .ai-study h2 {
+    font: 500 clamp(21px, 2vw, 26px)/1.25 var(--font-head, sans-serif);
+    text-transform: none;
+    text-wrap: balance;
+    margin: 0 0 18px;
+  }
+  .ai-cut .ai-study figure { margin: 0; min-width: 0; }
+  .ai-cut .ai-study img { display: block; width: 100%; height: auto; }
+  .ai-cut .ai-study figure > a { display: block; }
+  .ai-cut .ai-study a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .ai-cut .ai-study details { border-bottom: 1px solid var(--cs-rule); }
+  .ai-cut .ai-study summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font: 500 14px/1.5 var(--font-body, sans-serif);
+  }
+  .ai-cut .ai-archive {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 12px 0;
+  }
+  .ai-cut .ai-films a { display: block; width: fit-content; padding: 12px 0; font-size: 14px; }
+  .ai-cut #reflection-section .cm-w { opacity: 1; transition: none; }
+  .ai-cut .ai-study :is(summary, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  @media (min-width: 1000px) {
+    .ai-cut .ai-study {
+      display: grid;
+      grid-template-columns: minmax(200px, 24%) minmax(0, 1fr);
+      column-gap: 32px;
+      align-items: start;
+    }
+    .ai-cut .ai-study h2 { font-size: 23px; }
+    .ai-cut .ai-study details { grid-column: 2; min-width: 0; }
+  }
+  @media (max-width: 700px) {
+    .ai-cut .ai-study { padding-top: 28px; }
+    .ai-cut .ai-study + .ai-study { padding-top: 32px; }
+    .ai-cut .ai-archive { grid-template-columns: minmax(0, 1fr); }
+    /* Detail of the family photo with all seven labels. The link opens the complete board. */
+    .ai-cut #perception-proof { aspect-ratio: 1.88; overflow: hidden; position: relative; }
+    .ai-cut #perception-proof img {
+      position: absolute; bottom: 0; right: 0; width: 208%; max-width: none;
+    }
+  }
 </style>
 
-<!-- HERO -->
-<details class="case-layer"><summary>Context: changes in generated imagery</summary>
-<div class="cs-bleed-full">
-  <img width="1800" height="1012" src="{{ site.baseurl }}/2.ai-self/1.webp" alt="Will Smith eating spaghetti, generated in 2023 and again in 2024" loading="lazy" decoding="async" />
-</div>
-</details>
-
-<!-- SECTION: AI PERCEPTION -->
-<div class="cs-section">
-  <h2 class="cs-section-label">AI Perception</h2>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Google Cloud Vision run against my own photographs. My first experiment with machine perception.</em></p>
-<p class="cube-cap cube-cap--above">Recognition is the first experiment, not proof of understanding. Chaise remains an untested companion concept; the VR work is an exploratory prototype.</p>
-<div class="cs-bleed" id="perception-proof" data-zoom>
-  <img width="1800" height="894" src="{{ site.baseurl }}/2.ai-self/2.webp" alt="Vision model output: objects, labels and faces scored against a photograph" loading="lazy" decoding="async" />
-</div>
-<p class="cube-cap">The family photograph is labeled People 99%, Happiness 99% and Skin 98%. Those recognition scores leave its personal meaning unanswered. <a href="{{ site.baseurl }}/2.ai-self/2.webp">Inspect the original recognition output</a>.</p>
-
-<p class="cube-cap cube-cap--above"><em>A simple system to feed images through a model and watch what it decides is worth naming.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/3.jpg" width="1440" height="742" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/3.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- 4 standalone -->
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/4.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/4.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- 5 standalone -->
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/5.jpg" width="1440" height="742" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/5.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>I asked the model about grief, loneliness, fear. It answered each with the cadence of weather.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/7.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/7.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>The flip side. What if the coldness was solved? What if AI could help someone change?</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/8.jpg" width="1440" height="764" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/8.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- SECTION: AR EXPERIENCE -->
-<div class="cs-section">
-  <h2 class="cs-section-label">AR Experience</h2>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>The first UI concept. Pick a mascot. Talk to it. Over time it becomes a companion, not a tool.</em></p>
-<div class="cs-bleed">
-  <img width="1800" height="1454" src="{{ site.baseurl }}/2.ai-self/12.webp" alt="Choose an AI you like: Meh the Cube, Fantastic Fox, or Baloo the Bear" loading="lazy" decoding="async" />
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Beyond the app. Not a screen you hold up, a layer that lives with you.</em></p>
-<div class="cs-bleed">
-  <img width="1800" height="1210" src="{{ site.baseurl }}/2.ai-self/13.webp" alt="If you had to tell me something you are going through that you need help with, what would it be" loading="lazy" decoding="async" />
-</div>
-
-<p class="cube-cap cube-cap--above"><em>AR walkthrough. Idea conception, not a live build.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/14.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/14.1.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- AR LINK -->
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://www.youtube.com/watch?v=aj6NS5bwz6I" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch Chaise Walkthrough<span class="xarrow" aria-hidden="true"></span></a>
-</div>
-
-<!-- SECTION: VR EXPERIENCE -->
-<div class="cs-section">
-  <h2 class="cs-section-label">VR Experience</h2>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 72px;"><em>I asked Claude if it dreams. This is that conversation.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/16.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/16.1.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed">
-  <img width="1800" height="804" src="{{ site.baseurl }}/2.ai-self/17.webp" alt="Reference board: consumption, discoveries, nature, other AI, art and history" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/18.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/18.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>AI arrives. Not as a tool, as a presence trying to understand what it inherited.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/19-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/19.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- 20.1 + 20.2 grid -->
-<div class="cs-grid">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/2.ai-self/posters/20.1.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/2.ai-self/20.1.mp4" type="video/mp4" />
-    </video>
+{% assign media = '/2.ai-self/' | relative_url %}
+{% for study in page.studies %}
+<section class="ai-study" aria-labelledby="ai-question-{{ forloop.index }}" id="case-chapter-{{ forloop.index }}">
+  <div>
+    <p class="ai-kind">{{ study.label }}</p>
+    <h2 id="ai-question-{{ forloop.index }}">{{ study.question }}</h2>
   </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/2.ai-self/posters/20.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/2.ai-self/20.2.mp4" type="video/mp4" />
-    </video>
-  </div>
-</div>
-
-<!-- AI SELF VR LINK -->
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://www.youtube.com/watch?v=AVle15KS3gU" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch AI Self Experience<span class="xarrow" aria-hidden="true"></span></a>
-</div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 40px;"><em>A different entry point. An AI assembling a sense of self from fragments of what it has learned.</em></p>
-<div class="cs-bleed">
-  <img width="1800" height="1064" src="{{ site.baseurl }}/2.ai-self/21.webp" alt="AI dream of self, in four renders" loading="lazy" decoding="async" />
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Process sketches for how the scenes were structured.</em></p>
-<div class="cs-bleed">
-  <img width="1800" height="1012" src="{{ site.baseurl }}/2.ai-self/22.webp" alt="Four more renders from the same series" loading="lazy" decoding="async" />
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Eva, the AI that wakes up. Silent prototype capture.</em></p>
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/23-poster.jpg" width="1440" height="810" id="ai-vid-23" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/23.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<div class="cs-bleed-full" data-audio>
-  <video poster="{{ site.baseurl }}/2.ai-self/posters/24.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/24.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- 25.1 + 25.2 grid -->
-<div class="cs-grid">
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/2.ai-self/25.1-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/2.ai-self/25.1.mp4" type="video/mp4" />
-    </video>
-  </div>
-  <div class="cs-grid-item">
-    <video poster="{{ site.baseurl }}/2.ai-self/posters/25.2.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-      <source data-src="{{ site.baseurl }}/2.ai-self/25.2.mp4" type="video/mp4" />
-    </video>
-  </div>
-</div>
-
-<div class="cs-bleed">
-  <video poster="{{ site.baseurl }}/2.ai-self/26-poster.jpg" width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/2.ai-self/26.mp4" type="video/mp4" />
-  </video>
-</div>
-
-<!-- FULL EXPERIENCE LINK -->
-<div style="display:flex;gap:0;margin:40px var(--gutter) 0;border-top:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07);">
-  <a href="https://www.youtube.com/watch?v=7lWs56AOUaI" target="_blank" rel="noopener" class="cs-watch-link" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.56);padding:16px 0;white-space:nowrap;text-decoration:none;transition:color 0.2s;">Watch Full Experience<span class="xarrow" aria-hidden="true"></span></a>
-</div>
+  {% for work in study.works %}
+  {% if forloop.index == 2 %}
+  <details>
+    <summary>{{ study.archive }}</summary>
+    <div class="ai-archive">
+  {% endif %}
+  <figure>
+    {% if work.image %}
+    <a href="{{ media }}{{ work.image }}.webp"{% if work.image == '2' %} id="perception-proof"{% endif %}>
+      <img src="{{ media }}{{ work.image }}.webp" width="1800" height="{{ work.height }}" loading="lazy" decoding="async" alt="{{ work.alt | escape }}">
+    </a>
+    {% else %}
+    {% assign poster = work.clip | prepend: 'posters/' | append: '.jpg' %}
+    <div class="bp-player" style="--film-height: {{ work.height | default: 810 }}">
+      <video id="ai-vid-{{ work.clip | replace: '.', '-' }}" width="1440" height="{{ work.height | default: 810 }}" controls muted playsinline preload="none" poster="{{ media }}{{ work.poster | default: poster }}" src="{{ media }}{{ work.clip }}.mp4" aria-label="{{ work.caption | escape }} Silent recording"></video>
+      <button type="button" hidden aria-controls="ai-vid-{{ work.clip | replace: '.', '-' }}" aria-label="Play recording, {{ work.seconds }} seconds" aria-describedby="ai-caption-{{ work.clip | replace: '.', '-' }}">0:{{ work.seconds | prepend: '0' | slice: -2, 2 }}</button>
+    </div>
+    {% endif %}
+    <figcaption{% if work.clip %} id="ai-caption-{{ work.clip | replace: '.', '-' }}"{% endif %}>{{ work.caption }}{% if work.image == '2' %} <a href="{{ media }}2.webp">Full results</a>{% endif %}</figcaption>
+  </figure>
+  {% endfor %}
+  {% if study.works.size > 1 %}
+    </div>
+    {% if study.links %}
+    <div class="ai-films">
+      {% for link in study.links %}
+      <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.text }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </details>
+  {% endif %}
+</section>
+{% endfor %}
+<script src="{{ site.baseurl }}/assets/js/bloom-drawing-player.js" defer></script>

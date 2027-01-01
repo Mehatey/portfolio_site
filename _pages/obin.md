@@ -13,7 +13,10 @@ cover_summary: "Review AI-written credit memos and see which numbers are proved 
 category: Agentic AI · Fintech
 year: "2026"
 hero_bg: "radial-gradient(ellipse at 40% 45%, #11151c 0%, #0a0d12 55%, #05070a 100%)"
+hero_size: [2000, 1253]
 hero_image: "16.obin/00-full.webp"
+next_cover: "16.obin/cover-motion.webp"
+next_cover_size: [1200, 900]
 og_image: "assets/img/og/obin.jpg"
 hero_pos: "50% 30%"
 hero_mode: artifact
@@ -85,7 +88,7 @@ refl_bg: "16.obin/01-figures.webp"
 next_project:
   title: "Ledger"
   url: /ledger/
-  desc: One review surface for a repository, a demo, evidence and a score.
+  desc: Review a coding submission and explain a low score.
 ---
 
 <style>
@@ -213,18 +216,30 @@ next_project:
     }
   }
   #obin-decisions .op__stage { border: 0; border-radius: 3px; }
-  #obin-decisions .op__acts { margin-top: 18px; }
-  .obin-phone-proof { display: none; }
-  @media (max-width: 760px) {
-    .obin-phone-proof {
-      display: block;
-      margin: 12px 0 0;
-      max-width: 38em;
-      font-size: 14px;
-      line-height: 1.45;
-      color: var(--ink);
-    }
+  #obin-decisions .op__stage iframe { transition: none; }
+  #obin-decisions .op__acts { margin-top: 0; }
+  #obin-decisions .op__finding {
+    margin: 12px 0 16px;
+    max-width: 62ch;
+    font: var(--type-caption);
+    color: var(--ink);
   }
+  @media (min-width: 1000px) {
+    #obin-decisions .op__acts, #obin-decisions .op__finding { margin-left: -180px; }
+  }
+  .obin-proof-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @media (min-width: 1000px) { .obin-proof-intro { margin-left: -180px; } }
+  .obin-proof-intro p { margin: 0; }
+  .obin-proof-intro a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 </style>
 
 {% include cs_motion.html %}
@@ -232,8 +247,10 @@ next_project:
 {% include cs_table.html %}
 
 <div id="obin-proof"></div>
-<p class="cube-cap">Fictional memo and source data. No analyst study has been run.</p>
-<p class="obin-phone-proof">In this example, the deck’s $380k monthly burn suggests 39 months of runway; the bank statements’ $421.3k figure suggests 35.</p>
+<div class="obin-proof-intro">
+  <p>Guided preview with fictional data. Untested with analysts.</p>
+  <a href="{{ site.baseurl }}/ai-prototypes/obin/">Try the bank figure and Undo in Obin &rarr;</a>
+</div>
 {% include obin_play.html %}
 
 <details class="case-layer"><summary>Earlier approach: timeline to risk queue</summary>
@@ -284,10 +301,6 @@ next_project:
   <div class="ob-row" role="row"><span role="rowheader">Risk order</span><span role="cell">Does it match how analysts work under pressure?</span></div>
   <div class="ob-row" role="row"><span role="rowheader">Spot checks</span><span role="cell">Do known samples inflate the accuracy number?</span></div>
   <div class="ob-row" role="row"><span role="rowheader">Left out</span><span role="cell">A chat box, confidence scores and extra motion.</span></div>
-</div>
-
-<div class="cs-intro cs-try">
-  <p><a class="cs-try__link" href="{{ site.baseurl }}/ai-prototypes/obin/">Open the prototype &rarr;</a></p>
 </div>
 
 {% include cs_decision_archive.html offset=0 %}

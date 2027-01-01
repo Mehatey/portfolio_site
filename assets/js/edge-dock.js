@@ -362,10 +362,12 @@
     });
     renderHandState(handAvailability());
   })();
-  document.addEventListener("pointerdown", (event) => {
+  function dismissOutside(event) {
     if (!cvMenu.hidden && !cvMenu.contains(event.target) && !cv.contains(event.target)) hideCV();
     if (!settings.hidden && !settings.contains(event.target) && !tools.contains(event.target)) hideSettings();
-  });
+  }
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !cvMenu.hidden) {
       event.preventDefault();

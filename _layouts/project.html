@@ -43,7 +43,7 @@
 
     <meta charset="UTF-8" />
     {% if page.hero_motion and page.hero_image %}<link rel="preload" as="image" href="{{ site.baseurl }}/{{ page.hero_image }}" fetchpriority="high" />{% endif %}
-    {% if page.url == '/cube-guy/' and page.hero_image %}<link rel="preload" as="image" href="{{ site.baseurl }}/{{ page.hero_image }}" fetchpriority="high" />{% endif %}
+    {% if page.url == '/cube-guy/' or page.url == '/alpha-stockathon/' %}{% if page.hero_image %}<link rel="preload" as="image" href="{{ site.baseurl }}/{{ page.hero_image }}" fetchpriority="high" />{% endif %}{% endif %}
     <link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/favicon.svg" />
     <!-- The .ico fallback. Browsers and link-preview crawlers request
          /favicon.ico whether or not a page declares one, and this site was
@@ -1629,6 +1629,37 @@
         }
       }
 
+      /* Size each strip against the reading column. Boards have different
+         proportions, so give each one the same readable width instead. */
+      .cs-rail--fit, .cs-rail--boards {
+        container-type: inline-size;
+        padding-right: 0;
+      }
+      .cs-rail--fit .cs-rail-item, .cs-rail--boards .cs-rail-item {
+        flex: 0 0 auto;
+      }
+      .cs-rail--fit .cs-rail-item :is(img, video) {
+        height: min(44vh, 500px, var(--strip-height, 49cqw));
+      }
+      .cs-rail--fit video { aspect-ratio: auto 16 / 9; }
+      .cs-rail--boards { align-items: center; }
+      .cs-rail--boards .cs-rail-item img { width: 90cqw; height: auto; }
+      @media (max-width: 700px) {
+        .cs-rail--fit, .cs-rail--boards {
+          scroll-snap-type: x mandatory;
+          scroll-padding: 0;
+          align-items: center;
+        }
+        .cs-rail--fit .cs-rail-item, .cs-rail--boards .cs-rail-item {
+          flex: 0 0 100%;
+          min-width: 0;
+        }
+        .cs-rail--fit .cs-rail-item :is(img, video), .cs-rail--boards .cs-rail-item img {
+          width: 100%;
+          height: auto;
+        }
+      }
+
       .cs-grid {
         margin: 36px var(--gutter) 0;
         display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
@@ -2196,7 +2227,8 @@
           font-size: 16px;
         }
       }
-      .proj-why + .proj-hero {
+      .proj-why + .proj-hero,
+      .project-opening--paired > .proj-hero {
         margin-top: 0;
       }
       .proj-pop {
@@ -2349,9 +2381,8 @@
         }
       }
       /* ── DECISIONS, SKIMMABLE ──────────────────────────────────────────
-         Sid: "design decisions which is too much text". Each decision is a
-         card: a short title, one line of why, one line of cost. The full
-         reasoning is still there, one tap away. */
+         Each choice stays short. One optional archive carries the full
+         reasoning, avoiding a repeated disclosure on every row. */
       .proj-decisions {
         width: min(var(--content-max), calc(100% - 2 * var(--gutter)));
         margin: 0 auto;
@@ -2466,41 +2497,38 @@
         font-weight: 500;
         color: var(--ink-3);
       }
-      .decision__more summary {
+      .decision-reasoning {
+        margin-top: 24px;
+        border-top: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+      }
+      .decision-reasoning > summary {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
+        gap: 12px;
         min-height: 44px;
-        margin-bottom: -12px;
         cursor: pointer;
         list-style: none;
-        font-family: var(--font-head);
-        font-size: 13px;
-        font-weight: 500;
+        font: 500 14px/1.4 var(--font-head);
         color: var(--ink);
       }
-      .decision__more summary::-webkit-details-marker { display: none; }
-      .decision__more summary::after {
-        content: "+";
-        font-size: 17px;
-        line-height: 1;
-        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      .decision-reasoning > summary::-webkit-details-marker { display: none; }
+      .decision-reasoning > summary::after { content: "+"; font-size: 19px; font-weight: 400; }
+      .decision-reasoning[open] > summary::after { content: "−"; }
+      .decision-reasoning__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 40px;
+        padding: 16px 0 24px;
       }
-      .decision__more[open] summary::after { transform: rotate(45deg); }
-      .decision__full {
-        padding-top: 16px;
-        font-family: var(--font-head);
-        font-size: 14px;
-        line-height: 1.6;
-        color: var(--ink-2);
-      }
-      .decision__full p { margin: 0 0 10px; }
-      .decision__full p + p { color: var(--ink-3); }
+      .decision-reasoning__item h3 { margin: 0 0 8px; font: 500 17px/1.3 var(--font-head); color: var(--ink); }
+      .decision-reasoning__item p { margin: 0 0 10px; font: 400 14px/1.6 var(--font-head); color: var(--ink-2); }
+      .decision-reasoning__item p + p { color: var(--ink-3); }
       @media (max-width: 900px) {
         .decision-list { display: flex; flex-direction: column; }
+        .decision-reasoning__list { grid-template-columns: 1fr; }
       }
       @media print {
-        .decision__more { display: none; }
+        .decision-reasoning { display: none; }
       }
 
       /* ─── WHAT I'D DO NEXT ───
@@ -2746,195 +2774,76 @@
         }
       }
 
-      /* ══ THE HANDOVER ══════════════════════════════════════════════════
-         220vh of section holding one sticky viewport-tall panel. The height
-         IS the interaction: it is the distance over which the reader decides,
-         and it is why turning back costs nothing. Shorter than about 2x and
-         the gesture is over before it registers as a choice; much longer and
-         it reads as the page being broken. */
-      /* ══ THE HANDOVER ══════════════════════════════════════════════════
-         220vh with a sticky viewport-tall panel. The height IS the
-         interaction: it is the distance over which the reader decides, and it
-         is why turning back costs nothing.
-
-         Sid, on the first version: "I wasn't expecting this page. Come on."
-         It stacked a display-size name, a category line, a tagline, a meter
-         and a "keep scrolling to open" instruction in one column over a
-         darkened photograph -- five pieces of chrome to say two things. It
-         says two things now. */
+      /* The next cover fills as it enters. Only the link changes pages. */
       .nextscroll {
-        position: relative;
-        /* ── THE RUNWAY ──────────────────────────────────────────────────
-           Sid: the handover "arrives too suddenly."
-
-           One short viewport of travel gives the cover time to fill and the
-           reader time to reverse, without making a single teaser occupy
-           several screens after the case has ended. */
-        height: 175vh;
-        border-top: 1px solid var(--border);
-        margin-top: clamp(60px, 8vh, 120px);
+        margin-top: 64px;
       }
       .nextscroll__pin {
-        position: sticky;
-        top: 0;
-        height: 100vh;
         display: grid;
-        grid-template-rows: 1fr auto;
-        align-items: end;
-        gap: clamp(20px, 3vh, 34px);
-        padding: clamp(64px, 9vh, 110px) var(--grid-left, 5vw) clamp(48px, 7vh, 84px);
-        box-sizing: border-box;
-        overflow: hidden;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        align-items: center;
+        gap: 32px;
+        border-top: 1px solid var(--cs-rule);
+        padding-top: 24px;
+        color: var(--ink);
         text-decoration: none;
-        color: inherit;
-        isolation: isolate;
       }
-
-      /* ── THE PICTURE IS THE PROGRESS ───────────────────────────────────
-         Two copies of the cover. The base is dim and desaturated; the fill is
-         full strength and clipped from the right by --ns-p, so scrolling
-         paints the image in from the left edge. At 0 you are looking at a
-         ghost of the next project; at 1 it is fully there and the page turns.
-         Nothing else needs to announce the progress. */
+      .nextscroll__pin:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 6px;
+      }
       .nextscroll__visual {
+        display: block;
         position: relative;
-        grid-row: 1;
-        align-self: stretch;
+        overflow: hidden;
         border-radius: 4px;
-        overflow: hidden;
-      }
-      .nextscroll__meter {
-        position: relative;
-        display: block;
-        height: 1px;
-        margin: 0 0 16px;
-        background: rgba(190, 214, 240, 0.16);
-        overflow: hidden;
-      }
-      .nextscroll__fill {
-        position: absolute;
-        inset: 0 auto 0 0;
-        display: block;
-        /* Driven by the same --ns-p everything else here reads, so the meter
-           cannot disagree with the picture. */
-        width: calc(var(--ns-p, 0) * 100%);
-        background: linear-gradient(90deg, rgba(150, 200, 255, 0.5), rgba(196, 226, 255, 0.95));
-      }
-      .nextscroll.is-ready .nextscroll__fill {
-        background: rgba(226, 244, 255, 1);
-      }
-      html[data-theme="light"] .nextscroll__meter {
-        background: rgba(30, 50, 90, 0.16);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .nextscroll__meter {
-          display: none;
-        }
       }
       .nextscroll__cover {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
         display: block;
+        width: 100%;
+        height: auto;
       }
       .nextscroll__cover--base {
-        opacity: 0.42;
-        filter: grayscale(0.6) brightness(0.86);
+        filter: grayscale(1);
+        opacity: 0.75;
       }
       .nextscroll__cover--fill {
-        opacity: 1;
-        clip-path: inset(0 calc((1 - var(--ns-p, 0)) * 100%) 0 0);
-      }
-      /* The wet edge. A single bright hairline riding the boundary between
-         the filled and unfilled halves, which is what makes it read as
-         something being painted rather than a box being resized. */
-      .nextscroll__edge {
         position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        left: calc(var(--ns-p, 0) * 100%);
-        margin-left: -1px;
-        background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-        opacity: calc(var(--ns-p, 0) * (1 - var(--ns-p, 0)) * 4);
-        pointer-events: none;
+        inset: 0;
+        clip-path: inset(0 calc((1 - var(--ns-p, 1)) * 100%) 0 0);
       }
-
-      /* ── TWO THINGS, ONE ROW ───────────────────────────────────────────
-         Name bottom left, tagline to its right. The name is
-         --type-title rather than a display size: at 104px "Marriott Bonvoy
-         SPOG" ran three lines and became the loudest thing on a page whose
-         subject is the picture above it. */
-      .nextscroll__row {
-        grid-row: 2;
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: clamp(24px, 5vw, 80px);
-        flex-wrap: wrap;
-      }
-      .nextscroll__lead {
+      .nextscroll__row, .nextscroll__lead {
         display: grid;
-        gap: 8px;
-        min-width: 0;
+        gap: 6px;
       }
-      /* ── THE WORDS WERE WHITE ON CREAM ──────────────────────────────────
-         Sid: "now it just shows a loader bar with cover pic it doesnt
-         signify to me we are scrolling to next project."
-
-         "Next project", the name and the one-liner have been in this row the
-         whole time. They were set in #fff and rgba(255,255,255) with no
-         light-mode rule, and the site opens in light mode, so on the cream
-         ground they were invisible and the only things left to read were
-         the picture and the meter. Ink tokens instead, which are white on
-         the dark theme and near-black on the light one. */
+      .nextscroll__label, .nextscroll__desc {
+        color: var(--ink-2);
+        font: 400 15px/1.5 var(--font-body);
+        text-wrap: pretty;
+      }
       .nextscroll__label {
-        font: var(--type-micro);
-        letter-spacing: var(--track-micro);
-        text-transform: uppercase;
-        color: var(--ink-4);
+        font-size: 13px;
+        letter-spacing: 0;
+        text-transform: none;
       }
       .nextscroll__title {
-        font: var(--type-title);
+        font: 600 24px/1.22 var(--font-head);
         letter-spacing: -0.02em;
-        color: var(--ink);
         text-wrap: balance;
       }
-      .nextscroll__desc {
-        font: var(--type-meta);
-        color: var(--ink-3);
-        max-width: 34ch;
-        text-align: right;
+      .nextscroll__arrow {
+        display: inline-block;
+        margin-left: 0.36em;
+        font-style: normal;
       }
-      @media (max-width: 860px) {
-        .nextscroll__row {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 12px;
-        }
-        .nextscroll__desc {
-          text-align: left;
-        }
+      @media (prefers-reduced-motion: no-preference) {
+        .nextscroll__arrow { transition: transform 220ms ease-out; }
+        .nextscroll__pin:is(:hover, :focus-visible) .nextscroll__arrow { transform: translateX(5px); }
       }
-      /* No JS and no motion: one screen with the cover fully painted, read
-         and clicked, with no runway to scroll through. */
-      @media (prefers-reduced-motion: reduce) {
-        .nextscroll {
-          height: auto;
-        }
-        .nextscroll__pin {
-          position: static;
-          height: auto;
-          min-height: 70vh;
-        }
-        .nextscroll__cover--fill {
-          clip-path: none;
-        }
-        .nextscroll__edge {
-          display: none;
-        }
+      @media (max-width: 760px) {
+        .nextscroll { margin-top: 48px; }
+        .nextscroll__pin { grid-template-columns: 1fr; gap: 16px; padding-top: 20px; }
+        .nextscroll__title { font-size: 22px; }
       }
 
       .proj-next-row {
@@ -3077,30 +2986,6 @@
         color: var(--ink-3);
       }
 
-      /* ─── SCROLL REVEAL ─── */
-      .cs-row, .cs-bleed, .cs-bleed-full, .cs-wide, .cs-grid, .cs-grid-3, .cs-stats, .cs-idea, .cs-artists, .cs-links, .cs-meta-below, .cs-split, .cs-pair, .proj-reflection, .proj-intro, .cs-chapter, .proj-next-row, .cube-cap {
-        opacity: 0;
-        transform: translateY(22px);
-        filter: blur(6px);
-        transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out), filter 0.5s var(--ease-out);
-      }
-      .reveal {
-        opacity: 1 !important;
-        /* none, not 0: blur(0) and a translate keep the block on a
-           resampled compositor layer after the reveal, which is the
-           "little blurry" Sid saw on his boards. */
-        transform: none !important;
-        filter: none !important;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .cs-row, .cs-bleed, .cs-bleed-full, .cs-wide, .cs-grid, .cs-grid-3, .cs-stats, .cs-idea, .cs-artists, .cs-links, .cs-meta-below, .cs-split, .cs-pair, .proj-reflection, .proj-intro, .cs-chapter, .proj-next-row, .cube-cap {
-          opacity: 1;
-          transform: none;
-          filter: none;
-          transition: none;
-        }
-      }
-
       /* ─── RESPONSIVE ─── */
       @media (max-width: 900px) {
         :root { --gutter: 28px; }
@@ -3222,28 +3107,13 @@
         align-items: center;
         gap: 12px;
       }
-      .cs-section::before {
-        content: '';
-        display: block;
-        width: 28px;
-        height: 1px;
-        background: rgba(255,255,255,0.18);
-        flex-shrink: 0;
-        transform: scaleX(0);
-        transform-origin: left center;
-        transition: transform 1s var(--ease-out) 0.1s;
-      }
-      .cs-section.is-visible::before { transform: scaleX(1); }
       .cs-section-label {
         font: var(--type-micro);
         letter-spacing: var(--track-micro);
         text-transform: uppercase;
         color: var(--ink-4);
         margin: 0;
-        opacity: 0;
-        transition: opacity 0.7s ease 0.55s;
       }
-      .cs-section.is-visible .cs-section-label { opacity: 1; }
 
       /* ─── CAPTIONS (global) ─── */
       /* ── THE DEFAULT WAS WRONG, SO EVERY PAGE CORRECTED IT ────────────────
@@ -3420,25 +3290,11 @@
         color: var(--ink-3);
       }
 
-      /* ─── INTRO ENTRY ANIMATIONS (global) ─── */
-      @keyframes introTrackIn {
-        from { opacity: 0; letter-spacing: 0.04em; transform: translateY(6px); }
-        to   { opacity: 1; letter-spacing: 0.18em; transform: translateY(0); }
-      }
       @keyframes introFadeUp {
         from { opacity: 0; transform: translateY(24px); }
         to   { opacity: 1; transform: translateY(0); }
       }
-      .cs-intro .intro-overview-label {
-        animation: introTrackIn 0.9s var(--ease-out) 0.1s both;
-      }
-      .cs-intro .cs-body {
-        animation: introFadeUp 1s var(--ease-out) 0.38s both;
-      }
-      .cs-intro .cs-body--insight {
-        animation: introFadeUp 1s var(--ease-out) 0.78s both;
-      }
-          a:focus-visible, button:focus-visible { outline: 2px solid rgba(100,160,255,0.6); outline-offset: 3px; border-radius: 2px; }
+      a:focus-visible, button:focus-visible { outline: 2px solid rgba(100,160,255,0.6); outline-offset: 3px; border-radius: 2px; }
       :focus:not(:focus-visible) { outline: none; }
 
       /* ── LIGHT MODE — project case-study ── covers proj-* surfaces not handled by the
@@ -7210,25 +7066,11 @@
         font-size: 15px;
         line-height: 1.55;
         color: var(--ink-2, rgba(198, 214, 236, 0.72));
-        opacity: 0;
-        transform: translateY(6px);
-        transition:
-          opacity 0.5s ease 0.9s,
-          transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.9s;
-      }
-      .cs-zoom.is-playing .cs-zoom__label {
-        opacity: 1;
-        transform: none;
       }
       @media (prefers-reduced-motion: reduce) {
         .cs-zoom__frame img {
           transition: none;
           transform: scale(var(--zs, 1.6));
-        }
-        .cs-zoom__label {
-          transition: none;
-          opacity: 1;
-          transform: none;
         }
       }
       @media (max-width: 760px) {
@@ -7236,104 +7078,6 @@
           height: clamp(280px, 90vw, 380px);
         }
       }
-
-      /* ══ THE HANDOVER'S THREE SIGNALS ═══════════════════════════════════
-         Sid: "next project footer: clearer boundary, arrow signalling you are
-         leaving, return to top."
-
-         THE BOUNDARY. It was `1px solid var(--border)`, which measured
-         rgba(26,26,34,0.08) -- a hairline at eight percent, under a block
-         that is three hundred viewport heights tall and behaves completely
-         differently from everything above it. The edge between "you are
-         reading a case study" and "you are being handed to the next one" is
-         the most consequential boundary on the page and it was the faintest
-         line on it. It is a rule at full strength with a labelled gap above
-         it now: the kicker already says "Next project", so the rule's job is
-         only to say where the reading stops.
-
-         THE ARROW. A right arrow set after the name, which is the site's own
-         convention for a link that leaves where you are -- the nav's outbound
-         links, the meta rows and the prototype links all use it. It travels
-         on hover, which is the second half of the same convention.
-
-         Both are cheap, and they answer the same complaint from the reader
-         Sid quoted about the old version: "I didn't realise I was doing
-         that." */
-      .nextscroll {
-        border-top: 1px solid var(--line-2, rgba(26, 26, 34, 0.22)) !important;
-        margin-top: clamp(84px, 11vh, 150px) !important;
-      }
-      .nextscroll__arrow {
-        font-style: normal;
-        display: inline-block;
-        margin-left: 0.42em;
-        transform: translateX(0);
-        transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-        opacity: 0.72;
-      }
-      .nextscroll__pin:hover .nextscroll__arrow,
-      .nextscroll__pin:focus-visible .nextscroll__arrow {
-        transform: translateX(8px);
-        opacity: 1;
-      }
-
-      /* The way back. Sticky rather than absolute, so it is reachable at any
-         point in the three hundred viewports rather than only at the top of
-         them -- a reader who has scrolled halfway into the handover and
-         changed their mind is exactly the person this is for. */
-      .nextscroll__top {
-        position: sticky;
-        top: calc(100svh - 76px);
-        z-index: 4;
-        float: right;
-        /* Clear of the corner controls. They sit at right: 12px and are 46px
-           wide, so they occupy 1342..1388 on a 1400 viewport -- and the
-           measure's own right edge is 1344. Aligning this to the measure put
-           its right edge two pixels inside the rail of buttons, which
-           photographed as the pill touching the Talk-to-Sid control. The
-           gutter plus the rail's full width is the only offset that is
-           correct at every viewport, because both are the same two numbers
-           everywhere. */
-        margin-right: calc(var(--gutter, 56px) + 58px);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5em;
-        padding: 9px 16px;
-        border-radius: 999px;
-        border: 1px solid var(--line-2, rgba(26, 26, 34, 0.22));
-        background: var(--bg, #f5f3ee);
-        font-family: var(--font-mono);
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink-2);
-        text-decoration: none;
-        transition:
-          color 200ms ease,
-          border-color 200ms ease,
-          transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .nextscroll__top i {
-        font-style: normal;
-        transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .nextscroll__top:hover,
-      .nextscroll__top:focus-visible {
-        color: var(--ink);
-        border-color: var(--ink-3);
-      }
-      .nextscroll__top:hover i,
-      .nextscroll__top:focus-visible i {
-        transform: translateY(-3px);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .nextscroll__arrow,
-        .nextscroll__top,
-        .nextscroll__top i {
-          transition: none;
-        }
-      }
-
 
       /* ══ THE TITLE COMES OFF THE PICTURE ════════════════════════════════
          Sid: "the black large text on the cover pic in work details doesnt
@@ -7591,22 +7335,6 @@
       .refl-top i {
         font-style: normal;
       }
-      .nextscroll__top {
-        display: none !important;
-      }
-      /* Sid: "the obin description should be in one line, why does it move
-         to two lines and ruin all the alignment." A one-liner gets the room
-         it needs; it only stacks when the row itself does. */
-      .nextscroll__desc {
-        max-width: none !important;
-        white-space: nowrap;
-      }
-      @media (max-width: 860px) {
-        .nextscroll__desc {
-          white-space: normal;
-        }
-      }
-
       /* ══ EVERY BLOCK SHARES THE COLUMN'S TWO EDGES ═════════════════════
          Sid: "why are different media have different spacing or gutter on
          sides like it all doesnt come in a line, some images and vids are
@@ -7679,7 +7407,6 @@
          single CSS transition that runs once on scroll-in and then holds, a
          GPU-composited scale with nothing left running after it settles,
          which is a different thing wearing a similar name. */
-      .reveal,
       .proj-body .cs-bleed,
       .proj-body .cs-grid-item,
       .proj-body .cs-rail-item {
@@ -7890,53 +7617,6 @@
       .case-layer > summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-weight: 500; }
       .case-chapter-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 16px 0 24px; }
       .case-chapter-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-      /* ── THE BRIEF RESOLVES AS IT ENTERS ───────────────────────────────
-         Scroll-linked, not time-based: each line sharpens out of a soft blur
-         as it crosses into view, so scrolling back up un-resolves it and the
-         motion is always tied to the reader's own hand. Browsers without
-         scroll timelines, and reduced motion, just see the finished page. */
-      @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-          .project-brief__title,
-          .project-brief__proof,
-          .project-brief__facts,
-          .project-brief__links {
-            animation: briefResolve linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 55%;
-          }
-          .project-brief__proof { animation-range: entry 8% entry 66%; }
-          .project-brief__facts { animation-range: entry 10% entry 70%; }
-          .project-brief__links { animation-range: entry 15% entry 78%; }
-        }
-      }
-      /* ── MEDIA SETTLES INTO PLACE ──────────────────────────────────────
-         Same idea as the brief, quieter: pictures and chapter labels drift up
-         a few pixels and fade in across the first third of their entry. Only
-         the individual `translate` and `opacity` properties move, never
-         `transform` or `filter`, so hover scaling, the lightbox morph and the
-         video guardian are untouched and large images stay cheap to paint. */
-      @supports (animation-timeline: view()) {
-        @media (prefers-reduced-motion: no-preference) {
-          .cs-grid-item,
-          .cs-bleed {
-            animation: mediaSettle linear both;
-            animation-timeline: view();
-            animation-range: entry 0% cover 30%;
-          }
-          .cs-grid-item:nth-child(2) { animation-range: entry 10% cover 34%; }
-          .cs-grid-item:nth-child(3) { animation-range: entry 18% cover 38%; }
-        }
-      }
-      @keyframes mediaSettle {
-        0% { opacity: 0; translate: 0 72px; scale: 0.93; }
-        45% { opacity: 1; }
-        100% { opacity: 1; translate: 0 0; scale: 1; }
-      }
-      @keyframes briefResolve {
-        from { opacity: 0; transform: translateY(22px); filter: blur(7px); }
-        to { opacity: 1; transform: none; filter: blur(0); }
-      }
       /* ── A SCREENSHOT COVER IS SHOWN WHOLE ───────────────────────────────
          When the cover is a picture of the product itself, the name does not
          go on it: it landed on top of the interface's own type (the Obin memo,
@@ -8152,8 +7832,7 @@
       @media (max-width: 760px) {
         .case-context { display: none !important; }
       }
-      /* Section headings are big enough to be read, and to be seen moving.
-         They and their captions share the media's left edge. */
+      /* Headings and captions share the media's left edge. */
       body[data-pillar] .case-story .proj-body .cs-section {
         padding-left: 0 !important;
         padding-right: 0 !important;
@@ -8189,6 +7868,46 @@
       }
     </style>
   {% if page.release_css %}<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/{{ page.release_css }}">{% endif %}
+  {% if page.release_body %}
+  <style>
+    /* Keep a four-digit year compact. Longer periods and descriptions get an equal column. */
+    @media (max-width: 760px) {
+      html body[data-pillar] main dl.case-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) max-content;
+        align-items: start;
+        gap: 16px;
+      }
+      html body[data-pillar] main dl.case-facts--wide {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      html body[data-pillar] main dl.case-facts > div {
+        min-width: 0;
+        text-wrap: pretty;
+      }
+      html body[data-pillar] main dl.case-facts dt {
+        margin: 0 0 3px;
+        font: 400 13px/1.4 var(--font-body);
+      }
+      html body[data-pillar] main dl.case-facts dd {
+        margin: 0;
+        font: 450 14px/1.5 var(--font-body);
+      }
+    }
+    @media (max-width: 359px) {
+      html body[data-pillar] main dl.case-facts {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      html body[data-pillar] main dl.case-facts > div {
+        display: grid;
+        grid-template-columns: 6em minmax(0, 1fr);
+        align-items: baseline;
+      }
+    }
+  </style>
+  {% endif %}
   </head>
   <body data-pillar="{{ page.pillar }}"{% if page.release_class %} class="{{ page.release_class }}"{% endif %}>
     {% include site_field.html %}
@@ -8295,11 +8014,13 @@
       {% if page.why %}
       <p class="proj-why">{{ page.why }}</p>
       {% endif %}
-      {% if page.opening_layout == 'split' %}<div class="project-opening--split">{% endif %}
+      {% if page.opening_layout == 'split' or page.opening_layout == 'paired' %}
+      <div class="project-opening--{{ page.opening_layout }}">
+      {% endif %}
       <header
         {% if page.url == '/cube-guy/' %}id="case-overview"{% endif %}
-        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}{% if page.hero_motion %} proj-hero--motion{% endif %}{% if page.url == '/cube-guy/' %} cube-cover{% endif %}"
-        {% if page.hero_image %}style="--cover-src: url('{{ site.baseurl }}/{{ page.hero_image }}'); --hero-pos: {{ page.hero_pos | default: '50% 8%' }};"{% endif %}
+        class="proj-hero{% if page.hero_mode == 'artifact' %} proj-hero--artifact{% endif %}{% if page.hero_motion %} proj-hero--motion{% endif %}{% if page.url == '/cube-guy/' %} cube-cover{% endif %}{% unless page.hero_motion or page.hero_frame or page.url == '/cube-guy/' %}{% if page.hero_image %} proj-hero--still{% endif %}{% endunless %}"
+        {% if page.hero_image %}style="{% if page.hero_size %}--cov-ar: calc({{ page.hero_size[0] }} / {{ page.hero_size[1] }}); {% endif %}--cover-src: url('{{ site.baseurl }}/{{ page.hero_image }}'); --hero-pos: {{ page.hero_pos | default: '50% 8%' }};"{% endif %}
       >
         {% if page.hero_motion %}
         <video class="hero-video" data-motion-cover data-src="{{ site.baseurl }}/{{ page.hero_motion }}" poster="{{ site.baseurl }}/{{ page.hero_image }}" muted loop playsinline preload="none" aria-label="{{ page.project_title }} product animation"></video>
@@ -8316,6 +8037,7 @@
         <img
           class="hero-video"
           src="{{ site.baseurl }}/{{ page.hero_image }}"
+          {% if page.hero_size %}width="{{ page.hero_size[0] }}" height="{{ page.hero_size[1] }}"{% endif %}
           alt="{{ page.project_title }}{% if page.award_badge and page.award_image == nil %} cover, {{ page.award_badge }}{% endif %}"
           loading="eager"
           fetchpriority="high"
@@ -8380,7 +8102,9 @@
       {% endif %}
       <section class="project-brief{% if page.url == '/cube-guy/' %} project-brief--cube-hidden{% elsif page.url != '/obin/' %} project-brief--legacy{% endif %}" {% unless page.url == '/cube-guy/' %}id="case-overview"{% endunless %} aria-label="Project overview">
         <div class="project-brief__inner">
+          {% unless page.url == '/cube-guy/' or page.url == '/obin/' %}
           <h1 class="project-brief__title">{{ page.project_title }}</h1>
+          {% endunless %}
           <p class="project-brief__summary">{{ page.cover_summary | default: page.quick_read | default: page.tagline }}</p>
           {% if page.case_entry %}
           <a class="project-brief__entry" href="{{ page.case_entry.href }}">{{ page.case_entry.label }}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.4" /></svg></a>
@@ -8448,22 +8172,76 @@
           grid-column: auto !important;
           max-width: 42ch;
         }
+        html body main .project-brief--legacy .project-brief__facts + .project-brief__links {
+          margin-top: 20px;
+        }
         html body main .project-brief--legacy .project-brief__facts {
           display: flex !important;
           flex-direction: row !important;
           flex-wrap: wrap;
-          gap: 20px 46px;
-          margin-top: 22px;
+          gap: 16px 40px;
+          margin-top: 20px;
         }
         @media (max-width: 760px) {
-          .project-brief--legacy { padding-top: 24px; padding-bottom: 34px; }
+          html body main .proj-hero--still { margin-bottom: 0 !important; }
+          html body main .project-brief--legacy { padding-block: 24px 0; }
           html body main .project-brief--legacy .project-brief__facts {
-            gap: 14px 20px;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+            gap: 12px;
+            align-items: start;
           }
-          html body main .project-brief--legacy .project-brief__facts li { flex: 1 1 40%; }
+          html body main .project-brief--legacy .project-brief__facts li {
+            text-wrap: pretty;
+            overflow-wrap: anywhere;
+          }
+          html body main .project-brief--legacy .project-brief__summary {
+            text-wrap: balance;
+            font-weight: 500;
+          }
+        }
+        @media (max-width: 359px) {
+          html body main .project-brief--legacy .project-brief__facts {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+          }
+          html body main .project-brief--legacy .project-brief__facts li {
+            grid-template-columns: 5em minmax(0, 1fr);
+            align-items: baseline;
+          }
         }
       </style>
-      {% if page.opening_layout == 'split' %}
+      {% if page.opening_layout == 'paired' %}
+      </div>
+      <style>
+        @media (min-width: 1050px) and (min-height: 640px) {
+          .project-opening--paired {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 32px var(--cs-end) 0 var(--cs-edge);
+          }
+          html body main .project-opening--paired .proj-hero--still {
+            width: min(730px, calc(68vh * var(--cov-ar, 1.5)));
+            min-width: 0;
+            margin: 0 !important;
+          }
+          html body main .project-opening--paired .project-brief {
+            flex: 1 0 248px;
+            max-width: 340px;
+            margin: 0 !important;
+            padding: 0 !important;
+          }
+          html body main .project-opening--paired .project-brief--legacy .project-brief__summary {
+            text-wrap: balance;
+          }
+          html body main .project-opening--paired .project-brief--legacy .project-brief__facts {
+            flex-direction: column !important;
+            gap: 16px;
+          }
+        }
+      </style>
+      {% elsif page.opening_layout == 'split' %}
       </div>
       <style>
         @media (min-width: 1001px) {
@@ -8511,6 +8289,10 @@
             height: min(46svh, 330px) !important;
             min-height: 0 !important;
             margin-bottom: 20px !important;
+          }
+          html body main .project-opening--split .proj-hero.proj-hero--still {
+            margin-block: 0 !important;
+            height: auto !important;
           }
         }
       </style>
@@ -8665,7 +8447,7 @@
       {% if page.decisions %}
       <section class="proj-decisions" id="case-decisions" aria-labelledby="case-decisions-title">
         <div class="proj-decisions__head">
-          <h2 class="proj-decisions__eyebrow" id="case-decisions-title">Decisions</h2>
+          <h2 class="proj-decisions__eyebrow" id="case-decisions-title">{% if page.decisions.size == 1 %}Decision{% else %}Decisions{% endif %}</h2>
         </div>
         <ol class="decision-list" data-n="{{ page.decisions | size }}">
           {% for d in page.decisions %}
@@ -8675,21 +8457,22 @@
             {% if d.short %}
             <p class="decision__short">{{ d.short }}</p>
             {% endif %}
-            {% if d.cost %}
-            <p class="decision__cost"><b>Trade-off</b>{{ d.cost }}</p>
-            {% endif %}
-            <details class="decision__more">
-              <summary>Full reasoning</summary>
-              <div class="decision__full">
-                <p>{{ d.why }}</p>
-                {% if d.tradeoff %}
-                <p>{{ d.tradeoff }}</p>
-                {% endif %}
-              </div>
-            </details>
           </li>
           {% endfor %}
         </ol>
+        <details class="decision-reasoning">
+          <summary>Read the design reasoning</summary>
+          <div class="decision-reasoning__list">
+            {% for d in page.decisions %}
+            <section class="decision-reasoning__item">
+              <h3>{{ d.title | default: d.choice }}</h3>
+              {% if d.cost %}<p><strong>Trade-off:</strong> {{ d.cost }}</p>{% endif %}
+              {% if d.why %}<p>{{ d.why }}</p>{% endif %}
+              {% if d.tradeoff %}<p>{{ d.tradeoff }}</p>{% endif %}
+            </section>
+            {% endfor %}
+          </div>
+        </details>
       </section>
       {% endif %}
 
@@ -8753,22 +8536,32 @@
       </div>
 
       <script>
-        /* Show the problem and the work before the reasoning. The decision cards used to sit straight under the cover, so the first
-           thing after the picture was a wall of text. They now follow the first visual section: cover, headline and
-           proof, then the product, then why it looks that way. */
+        /* Show the work before the reasoning. Short cases can mark the exact
+           proof where decisions belong; other cases use the first visual chapter. */
         (function () {
-          var d = document.getElementById("case-decisions");
+          /* Inline captions also accept the old fragment. Keep them with their artwork. */
+          var d = document.querySelector(".proj-decisions#case-decisions");
           var body = document.getElementById("case-archive");
           if (!d || !body) return;
-          var secs = Array.prototype.slice.call(body.querySelectorAll(".cs-section"));
+          var marked = body.querySelector("[data-case-decisions-after]");
+          if (marked) {
+            marked.insertAdjacentElement("afterend", d);
+            d.classList.add("is-after-first");
+            return;
+          }
+          /* An archived chapter is one disclosure. Keep the decision archive
+             beside it, never inside it as a second dropdown. */
+          var secs = Array.prototype.slice.call(body.querySelectorAll(".cs-section")).filter(function (s) {
+            return !s.closest("details");
+          });
           /* A trade-off means nothing before the reader knows what was wrong, so the cards follow the problem
              section where a page has one, and the first visual section where it does not. */
           var at = secs.findIndex(function (s) {
             return /problem/i.test(s.textContent);
           });
           var next = secs[at > -1 ? at + 1 : 1];
-          if (!next || !next.parentNode) return;
-          next.parentNode.insertBefore(d, next);
+          if (next && next.parentNode) next.parentNode.insertBefore(d, next);
+          else body.appendChild(d);
           d.classList.add("is-after-first");
         })();
       </script>
@@ -8804,120 +8597,6 @@
            A case study ended on "Next project" and nothing else. A reader who
            has just been convinced had no way to act: no email, no résumé, no
            sign that Sid is looking. This is that moment, said once, plainly. -->
-      {% comment %} The facts rail. Role, client and year stay on screen at the left edge while the work scrolls, once the brief has gone, and step aside for the reflection and the next project. Laptop width only; on a phone the brief is short enough to sit above the work. {% endcomment %}
-      <aside class="facts-rail" id="facts-rail" aria-label="Project facts" hidden>
-        <p class="facts-rail__now" id="facts-rail-now"></p>
-        <dl class="facts-rail__facts" id="facts-rail-facts"></dl>
-      </aside>
-      <style>
-        .facts-rail {
-          position: fixed;
-          z-index: 40;
-          left: calc(var(--gutter) + 40px);
-          bottom: 24px;
-          width: 192px;
-          padding: 16px;
-          box-sizing: border-box;
-          border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
-          border-radius: 12px;
-          background: color-mix(in srgb, var(--bg) 82%, transparent);
-          -webkit-backdrop-filter: blur(14px);
-          backdrop-filter: blur(14px);
-          opacity: 0;
-          transform: translateY(8px);
-          transition: opacity 0.4s ease, transform 0.4s ease;
-          pointer-events: none;
-        }
-        .facts-rail.is-on {
-          opacity: 1;
-          transform: none;
-        }
-        .facts-rail[hidden] {
-          display: none;
-        }
-        .facts-rail__now {
-          display: none;
-          margin: 0 0 12px;
-          font-family: "Space Grotesk", sans-serif;
-          font-weight: 700;
-          font-size: 16px;
-          line-height: 1.2;
-          color: var(--ink);
-        }
-        .facts-rail__facts {
-          margin: 0;
-          display: grid;
-          gap: 8px;
-        }
-        .facts-rail__facts div {
-          display: grid;
-          gap: 0;
-        }
-        .facts-rail__facts dt {
-          font-size: 12px;
-          line-height: 16px;
-          color: var(--ink-3);
-        }
-        .facts-rail__facts dd {
-          margin: 0;
-          font-size: 13px;
-          line-height: 18px;
-          color: var(--ink);
-        }
-        @media (max-width: 1099px), (max-height: 560px), print {
-          .facts-rail {
-            display: none !important;
-          }
-        }
-      </style>
-      <script>
-        (function () {
-          var rail = document.getElementById("facts-rail");
-          var brief = document.querySelector(".project-brief");
-          var facts = document.querySelectorAll(".project-brief__facts li");
-          if (!rail || !brief || !facts.length || window.innerWidth < 1100) return;
-          var dl = document.getElementById("facts-rail-facts");
-          var seen = 0;
-          facts.forEach(function (li) {
-            var label = li.querySelector(".project-brief__label");
-            var val = li.querySelector("span:not(.project-brief__label)");
-            if (!label || !val || seen >= 4) return;
-            var row = document.createElement("div");
-            var dt = document.createElement("dt");
-            dt.textContent = label.textContent.trim();
-            var dd = document.createElement("dd");
-            dd.textContent = val.textContent.trim();
-            row.appendChild(dt);
-            row.appendChild(dd);
-            dl.appendChild(row);
-            seen++;
-          });
-          rail.hidden = false;
-          var now = document.getElementById("facts-rail-now");
-          var labels = Array.prototype.slice.call(document.querySelectorAll(".proj-body > .cs-section .cs-section-label"));
-          var end = document.querySelector(".proj-reflection") || document.querySelector(".nextscroll");
-          var raf = 0;
-          function read() {
-            raf = 0;
-            var past = brief.getBoundingClientRect().bottom < 0;
-            var finished = end && end.getBoundingClientRect().top < window.innerHeight * 0.85;
-            rail.classList.toggle("is-on", past && !finished);
-            var cur = "";
-            labels.forEach(function (l) {
-              if (l.getBoundingClientRect().top < window.innerHeight * 0.5) cur = l.textContent.trim();
-            });
-            if (now.textContent !== cur) now.textContent = cur;
-          }
-          window.addEventListener(
-            "scroll",
-            function () {
-              if (!raf) raf = requestAnimationFrame(read);
-            },
-            { passive: true }
-          );
-          read();
-        })();
-      </script>
       <style>
         /* The ending, simplified. Reflection is an ordinary section on the page: hairline, a pixel label on the left edge, a short text on the content edge. No band, no water. The close keeps only the three actions. */
         html body #reflection-section.proj-reflection {
@@ -8926,10 +8605,10 @@
           min-height: 0 !important;
           width: 100% !important;
           max-width: none !important;
-          margin: 72px 0 0 !important;
+          margin: 64px 0 0 !important;
           float: none !important;
-          padding: 16px 0 0 !important;
-          border-top: 1px solid var(--cs-rule, color-mix(in srgb, var(--ink) 16%, transparent));
+          padding: 0 !important;
+          border-top: 0;
           overflow: visible;
         }
         html body #reflection-section.proj-reflection::before,
@@ -8939,12 +8618,12 @@
         }
         html body #reflection-section.proj-reflection .refl-inner {
           display: grid;
-          grid-template-columns: 224px minmax(0, 1fr);
-          column-gap: 0;
+          grid-template-columns: var(--cs-rail) minmax(0, var(--cs-col));
+          column-gap: var(--cs-gap);
           row-gap: 16px;
           width: auto !important;
           padding: 16px 0 0 !important;
-          margin: 0 calc(var(--gutter) + 40px) !important;
+          margin: 0 var(--cs-end) 0 var(--cs-edge) !important;
           max-width: none !important;
           border-top: 1px solid var(--cs-rule, color-mix(in srgb, var(--ink) 16%, transparent));
           text-align: left;
@@ -8952,7 +8631,7 @@
         html body #reflection-section.proj-reflection .refl-kicker {
           grid-column: 1;
           justify-self: start;
-          font-family: "Space Grotesk", sans-serif !important;
+          font-family: var(--font-head) !important;
           font-size: var(--t-lead, 22px) !important;
           font-weight: 700 !important;
           letter-spacing: 0;
@@ -8990,10 +8669,11 @@
         html body #reflection-section.proj-reflection .refl-top {
           display: none !important;
         }
-        @media (max-width: 760px) {
+        @media (max-width: 999px) {
+          html body #reflection-section.proj-reflection { margin-top: 48px !important; }
           html body #reflection-section.proj-reflection .refl-inner {
             grid-template-columns: minmax(0, 1fr);
-            margin: 0 var(--gutter) !important;
+            row-gap: 10px;
           }
           html body #reflection-section.proj-reflection .refl-kicker,
           html body #reflection-section.proj-reflection .refl-quote,
@@ -9005,12 +8685,35 @@
           border-top: 0;
           margin-top: 24px;
         }
-        /* First screen: the picture takes at most 46% of the viewport so the title, the outcome line and the facts are visible without scrolling. */
+        /* Animated and live covers keep their authored frame. Still covers use
+           the earlier source-ratio aperture: a 46vh strip discarded most of
+           every photo or artwork before the reader saw it. */
         @media (min-width: 1001px) and (min-height: 480px) {
-          html body .proj-hero {
+          html body .proj-hero:not(.proj-hero--still) {
             height: min(457px, 46vh) !important;
             min-height: 0 !important;
           }
+        }
+        @media (min-width: 901px) {
+          html body .proj-hero--still {
+            min-height: 0 !important;
+            height: auto !important;
+            width: min(calc(100% - var(--cs-edge) - var(--cs-end)), calc(68vh * var(--cov-ar, 1.5)));
+            margin-left: var(--cs-edge) !important;
+            margin-right: auto !important;
+            aspect-ratio: var(--cov-ar, 3 / 2);
+          }
+        }
+        @media (max-width: 900px) {
+          html body .proj-hero--still {
+            min-height: 0 !important;
+            height: auto !important;
+            aspect-ratio: var(--cov-ar, 3 / 2);
+          }
+        }
+        html body .proj-hero--still > img.hero-video {
+          object-fit: contain !important;
+          transform: none !important;
         }
         html body .proj-close .proj-close__kicker,
         html body .proj-close .proj-close__line {
@@ -9164,58 +8867,35 @@
         </a>
         {% endfor %}
       </div>
-      {% elsif page.next_project %} {% assign npPage = site.pages | where: "permalink", page.next_project.url | first %} {% comment %} ── THE CASE
-      STUDY DOES NOT END, IT HANDS OVER ───────────── Sid: "when you're scrolling on a project you continue scrolling, and then you automatically go
-      to the Bloom project ... we can have a loader across, maybe full screen, and the loader could be on the cover image, with a little bit about the
-      artwork, which you then keep scrolling. If you scroll back, then you don't go, and you go up on the page." Every part of that is load-bearing,
-      including the last sentence. The section is 220vh with a sticky full-viewport panel inside it, so scrolling through it drives a progress value
-      from 0 to 1 rather than triggering anything at a threshold. Cover, copy and meter all read that one number. Reaching 1 opens the next project;
-      turning around takes the number back down and nothing happens. Committing is something you do by continuing, and it is reversible for the entire
-      length of the gesture, which is exactly what he described and the opposite of a scroll-jack. It is a real anchor element wrapping the whole
-      panel, so it is a link before it is an effect: middle-click, cmd-click, right-click and the keyboard all behave, and with JS or reduced motion
-      the panel is simply a large card you click. {% endcomment %}
+      {% elsif page.next_project %} {% assign npPage = site.pages | where: "permalink", page.next_project.url | first %}
+      {% assign nextImage = npPage.next_cover | default: npPage.hero_image %}
+      {% assign nextSize = npPage.next_cover_size | default: npPage.hero_size %}
       <section
         class="nextscroll"
         id="project-next-step"
-        data-next-url="{{ site.baseurl }}{{ page.next_project.url }}"
         aria-label="Next project: {{ page.next_project.title | default: npPage.project_title }}"
       >
         <a class="nextscroll__pin" href="{{ site.baseurl }}{{ page.next_project.url }}">
-          {% comment %} The cover is drawn twice. The lower copy is dim and desaturated; the upper one is full strength and clipped from the right by
-          the scroll progress, so continuing to scroll fills the picture in from the left the way a loading block fills. Sid: "I wanted a loader bar
-          on the image itself ... you know how you have those loader screens where it kind of fills in color or fills in that rectangular block, and
-          then you keep scrolling and it gets to 100%." A bar under a picture is a widget; the picture arriving IS the progress. {% endcomment %}
           <span class="nextscroll__visual" style="background: {{ page.next_project.bg | default: '#060608' }};">
-            {% if npPage.hero_image %}
+            {% if nextImage %}
             <img
               class="nextscroll__cover nextscroll__cover--base"
-              src="{{ site.baseurl }}/{{ npPage.hero_image }}"
+              {% if nextSize %}width="{{ nextSize[0] }}" height="{{ nextSize[1] }}"{% endif %}
+              src="{{ site.baseurl }}/{{ nextImage }}"
               alt=""
               loading="lazy"
               decoding="async"
             />
             <img
               class="nextscroll__cover nextscroll__cover--fill"
-              src="{{ site.baseurl }}/{{ npPage.hero_image }}"
+              {% if nextSize %}width="{{ nextSize[0] }}" height="{{ nextSize[1] }}"{% endif %}
+              src="{{ site.baseurl }}/{{ nextImage }}"
               alt=""
               loading="lazy"
               decoding="async"
             />
             {% endif %}
-            <span class="nextscroll__edge" aria-hidden="true"></span>
           </span>
-
-          {% comment %} Two things, on one line, at the foot. Sid: "We just need Next Project and the name of the project in simple typography, and it
-          can be on the bottom left. We don't need Enterprise UX. We don't need 'Keep scrolling to open.' We can just have 'The world's largest hotel
-          network' on the right side of it. Marriott Bonvoy SPOG doesn't need to be so big." So the category and year line is gone, the hint is gone,
-          the name comes down from a display size to something a person reads rather than is shouted at by, and the tagline moves to the right of the
-          row where it balances the name instead of stacking under it. {% endcomment %} {% comment %} A hairline that fills with the scroll, directly
-          under the name of the thing it is opening. Sid removed the old hint copy and was right to -- "we don't need 'Keep scrolling to open'" -- but
-          removing the sentence removed the only signal that this panel was a door, and a reader told him so: "I didn't realise I was doing that." A
-          meter is not copy. It says the same thing without a sentence, it is the same language as the progress bar at the top of the page, and
-          because it runs backwards when you scroll up it also shows that turning back cancels, which the words never did. {% endcomment %}
-          <span class="nextscroll__meter" aria-hidden="true"><i class="nextscroll__fill"></i></span>
-
           <span class="nextscroll__row">
             <span class="nextscroll__lead">
               <span class="nextscroll__label">Next project</span>
@@ -9226,30 +8906,9 @@
             <span class="nextscroll__desc">{{ page.next_project.desc | default: npPage.tagline | strip_html | truncate: 90 }}</span>
           </span>
         </a>
-        <!-- ── AND A WAY BACK UP ─────────────────────────────────────────
-             Sid asked for three things on this handover: a clearer boundary,
-             an arrow that signals you are leaving, and a return to top. This
-             is the third, and it has to sit OUTSIDE .nextscroll__pin -- that
-             anchor covers the whole three-hundred-viewport-height block, and
-             a link inside a link is invalid and unclickable in every browser
-             that resolves it.
-
-             Placed at the top right of the handover, which is where a reader
-             is when they arrive at it: the alternative to going on is going
-             back, and both choices should be reachable from the same scroll
-             position. It scrolls rather than jumps, and it is the only
-             element in the block that is not the door. -->
-        <a class="nextscroll__top" href="#top" data-np-top>Back to top<i aria-hidden="true">&uarr;</i></a>
       </section>
       {% endif %}
       <style>
-        html body .nextscroll__title,
-        html body .nextscroll__title * {
-          font-family: "Space Grotesk", sans-serif !important;
-          font-weight: 650 !important;
-          font-variation-settings: normal !important;
-          letter-spacing: 0 !important;
-        }
         .proj-close {
           display: flex;
           flex-wrap: wrap;
@@ -9312,23 +8971,6 @@
         });
       })();
 
-      /* ══ THE HANDOVER ═══════════════════════════════════════════════════
-         One number, read from the scroll position, written to the panel as a
-         custom property. Everything visible -- the cover's opacity and scale,
-         the copy's drift, the meter -- is a function of it, so there is only
-         ever one thing to be right about.
-
-         WHY IT NAVIGATES AT THE END RATHER THAN SNAPPING PART-WAY. A
-         threshold ("past 60%, go") takes the decision off the reader mid
-         gesture, and the one thing Sid asked for by name is that turning back
-         works: "if you scroll back, then you don't go, and you go up on the
-         page." Progress that runs both ways gives that for free -- there is
-         no committed state until the very end, and reversing is just the
-         number going down.
-
-         The navigation fires once, at the bottom of a 220vh runway the reader
-         has to actively travel. `armed` prevents it repeating if the browser
-         restores scroll or a rubber-band overshoots the end. */
       /* ══ THE MARKER'S ONE NUMBER ═══════════════════════════════════════
          0 while the hero is on screen, 1 once it has gone, and back to 0 as
          the handover arrives. Read from the scroll position, written as a
@@ -9605,111 +9247,57 @@
       (function () {
         var section = document.querySelector(".nextscroll");
         if (!section) return;
-        var url = section.getAttribute("data-next-url");
-        if (!url) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        var fill = section.querySelector(".nextscroll__fill");
-        var hint = section.querySelector(".nextscroll__hint");
-        var armed = false;
+        // A history traversal may rebuild the page and reset Tab to the skip link.
+        // Remember only keyboard activation in this entry. Leave pointer scrolling native.
+        var link = section.querySelector(".nextscroll__pin");
+        if (!link) return;
+        link.addEventListener("click", function (event) {
+          if (event.defaultPrevented || event.detail || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          var nextReturn = { href: link.href, top: link.getBoundingClientRect().top, width: innerWidth };
+          history.replaceState({ ...history.state, nextReturn }, "");
+        });
+        window.addEventListener("pageshow", function (event) {
+          var saved = history.state?.nextReturn;
+          if (!saved) return;
+          var state = { ...history.state };
+          delete state.nextReturn;
+          history.replaceState(state, "");
+          if (saved.href !== link.href || (!event.persisted && performance.getEntriesByType("navigation")[0]?.type !== "back_forward")) return;
+          requestAnimationFrame(function () {
+            if (document.activeElement !== document.body && document.activeElement !== link) return;
+            var top = saved.width === innerWidth ? Math.min(saved.top, innerHeight / 3) : 64;
+            window.scrollBy({ top: link.getBoundingClientRect().top - Math.max(24, top), behavior: "instant" });
+            link.focus({ preventScroll: true });
+          });
+        });
+        var cover = section.querySelector(".nextscroll__visual");
+        var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
         var raf = 0;
-
-        function read() {
+        function paint() {
           raf = 0;
-          var r = section.getBoundingClientRect();
-          var travel = r.height - window.innerHeight;
-          if (travel <= 0) return;
-          /* 0 when the panel first pins, 1 when the runway is spent. */
-          var p = Math.max(0, Math.min(1, -r.top / travel));
-
-          /* ── THE FEEDBACK HAD TO COME FORWARD ──────────────────────────
-             A reader, unprompted: "when I scrolled to the next case study
-             from the previous one, I didn't realise I was doing that."
-
-             That is this curve. A smoothstep is flat at both ends, so a third
-             of the way down a 2700px runway the progress was 0.08 and the
-             cover was still sitting at its base opacity -- the reader had
-             travelled a long way and NOTHING had visibly answered them. By
-             the time the panel started moving they were nearly committed,
-             which is why the arrival felt like something that happened TO
-             them rather than something they were doing.
-
-             So the response is front-loaded: pow(p, 0.62) moves immediately
-             and visibly on the first scroll, then eases as it completes. The
-             first flick now says "you are opening something", which is the
-             entire job of this panel and the one thing it was not doing. The
-             ease-out at the top is kept, because the half of "too sudden"
-             that is about how it LOOKS was always correct. */
-          var pe = Math.pow(p, 0.62);
-          section.style.setProperty("--ns-p", pe.toFixed(4));
-          /* From 0.34 to 0.5 at rest. At 0.34 the next project's cover is
-             near-black against a dark page, so what the reader sees when the
-             panel first pins is an empty rectangle rather than a photograph
-             of somewhere they could go. Half-lit, it is legibly a picture
-             from the first frame and still clearly not yet arrived. */
-          section.style.setProperty("--ns-cover-o", (0.5 + 0.44 * pe).toFixed(3));
-          section.style.setProperty("--ns-cover-s", (1.06 - 0.06 * pe).toFixed(4));
-          section.style.setProperty("--ns-copy-y", (18 - 18 * pe).toFixed(1) + "px");
-
-          /* Reaching the end must not navigate. A recruiter can inspect the
-             footer, reverse direction, or use Back to top without the page
-             changing underneath them. The panel remains one large ordinary
-             link, so continuing is explicit and keyboard safe. */
-          armed = p > 0.985;
-          section.classList.toggle("is-ready", armed);
+          var rect = cover.getBoundingClientRect();
+          var distance = Math.min(rect.height, innerHeight * 0.42);
+          var progress = (innerHeight - rect.top - 40) / Math.max(1, distance);
+          cover.style.setProperty("--ns-p", Math.min(1, Math.max(0, progress)).toFixed(3));
         }
-
-        function onScroll() {
-          if (!raf) raf = requestAnimationFrame(read);
+        function queue() {
+          if (!raf) raf = requestAnimationFrame(paint);
         }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
-        /* Arriving at the end never navigates. Pushing on past a full panel does: about three more flicks of wheel or one more swipe. */
-        var push = 0,
-          pushAt = 0,
-          going = false;
-        function go() {
-          if (going) return;
-          going = true;
-          section.classList.add("is-leaving");
-          window.location.href = url;
+        function sync() {
+          cancelAnimationFrame(raf);
+          raf = 0;
+          window.removeEventListener("scroll", queue);
+          window.removeEventListener("resize", queue);
+          if (motion.matches) {
+            cover.style.removeProperty("--ns-p");
+            return;
+          }
+          window.addEventListener("scroll", queue, { passive: true });
+          window.addEventListener("resize", queue);
+          queue();
         }
-        function atEnd() {
-          return armed && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-        }
-        window.addEventListener(
-          "wheel",
-          function (e) {
-            if (!atEnd() || e.deltaY <= 0) {
-              push = 0;
-              return;
-            }
-            var now = Date.now();
-            if (now - pushAt > 700) push = 0;
-            pushAt = now;
-            push += e.deltaY;
-            if (push > 360) go();
-          },
-          { passive: true }
-        );
-        var ty = null;
-        window.addEventListener(
-          "touchstart",
-          function (e) {
-            ty = e.touches[0].clientY;
-          },
-          { passive: true }
-        );
-        window.addEventListener(
-          "touchmove",
-          function (e) {
-            if (ty !== null && atEnd() && ty - e.touches[0].clientY > 90) go();
-          },
-          { passive: true }
-        );
-        /* Not on load: a restored scroll position at the foot of the page
-           would navigate before the reader has done anything. The first
-           genuine scroll event starts it. */
+        if (motion.addEventListener) motion.addEventListener("change", sync);
+        sync();
       })();
     </script>
 
@@ -10083,42 +9671,16 @@
         { passive: true }
       );
 
-      // Scroll reveal
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("reveal");
-              const vid = e.target.querySelector("video");
-              if (vid) activateProjectVideo(vid);
-              observer.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.01, rootMargin: "200px 0px 200px 0px" }
-      );
-
-      document
-        .querySelectorAll(
-          ".cs-row, .cs-bleed, .cs-bleed-full, .cs-wide, .cs-grid, .cs-grid-3, .cs-stats, .cs-idea, .cs-artists, .cs-links, .cs-meta-below, .cs-split, .cs-pair, .proj-reflection, .proj-intro, .cs-chapter, .proj-next-row, .cube-cap"
-        )
-        .forEach((el) => {
-          observer.observe(el);
-        });
-
       // One owner for case-body media. Cover videos have their own player;
       // native/manual playback remains under the visitor's control.
       const projectVideoMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const projectVideoConnection = navigator.connection;
-      const projectVideos = Array.from(document.querySelectorAll(".proj-body video:not([data-motion-cover])"));
+      const projectVideos = Array.from(document.querySelectorAll(".proj-body video:not([data-motion-cover], .bp-player video)"));
       const projectVideoState = new WeakMap();
       function wantsStillProjectVideo() {
         return projectVideoMotion.matches || (projectVideoConnection && projectVideoConnection.saveData) || !("IntersectionObserver" in window);
       }
-      function canAutoplayProjectVideo() {
-        return !document.hidden && !wantsStillProjectVideo();
-      }
-      function hydrateProjectVideo(v) {
+      function hydrateProjectVideo(v, preload = "metadata") {
         if (v.dataset.csActivated) return;
         v.dataset.csActivated = "1";
         const sources = v.querySelectorAll("source[data-src]");
@@ -10127,23 +9689,30 @@
           source.removeAttribute("data-src");
         });
         if (sources.length) {
-          v.preload = "metadata";
-          v.load();
+          v.preload = preload;
+          // A direct src enables native Play without load() forcing an early request in Chrome.
+          if (preload === "none" && sources.length === 1) v.src = sources[0].src;
+          else v.load();
         }
       }
       function syncProjectVideo(v) {
         const state = projectVideoState.get(v);
         if (!state || state.manual) return;
-        if (wantsStillProjectVideo()) v.controls = true;
-        // Native media controls handle their own pointer events, so a first tap on Play
-        // may never reach the video's pointerdown listener. Prepare only visible,
-        // manually controlled sources; playback remains the visitor's choice.
-        if (!state.automatic) {
-          if (state.near && v.controls && v.querySelector("source[data-src]")) hydrateProjectVideo(v);
+        const still = wantsStillProjectVideo();
+        if (still) v.controls = true;
+        // Native Play can consume the tap without sending pointerdown to the video.
+        // Prepare visible controls without prefetching paused previews on data saving connections.
+        if (!state.automatic || still) {
+          if (state.automatic && !v.paused) v.pause();
+          if (state.near && v.controls && v.querySelector("source[data-src]")) {
+            const saveData = projectVideoConnection && projectVideoConnection.saveData;
+            const defer = saveData || v.poster || (state.automatic && v.preload !== "metadata");
+            hydrateProjectVideo(v, defer ? "none" : "metadata");
+          }
           return;
         }
-        if (!state.near || !canAutoplayProjectVideo()) {
-          if (state.automatic && !v.paused) v.pause();
+        if (!state.near || document.hidden) {
+          if (!v.paused) v.pause();
           return;
         }
         hydrateProjectVideo(v);
@@ -10154,13 +9723,8 @@
         const playing = v.play();
         if (playing && playing.catch) playing.catch(() => {});
       }
-      // Reveal callbacks elsewhere may request activation. They never bypass
-      // the lifecycle's visibility and preference checks.
-      function activateProjectVideo(v) {
-        if (projectVideoState.has(v)) syncProjectVideo(v);
-      }
       projectVideos.forEach((v) => {
-        const state = { automatic: v.hasAttribute("autoplay"), near: false, manual: false };
+        const state = { automatic: v.hasAttribute("autoplay"), near: !("IntersectionObserver" in window), manual: false };
         projectVideoState.set(v, state);
         v.removeAttribute("autoplay");
         if (state.automatic) v.pause();
@@ -10169,8 +9733,21 @@
           state.manual = true;
           hydrateProjectVideo(v);
         }
+        v.addEventListener("play", () => {
+          if (!state.automatic || wantsStillProjectVideo()) manualPlayback();
+        });
         v.addEventListener("pointerdown", manualPlayback);
-        v.addEventListener("keydown", manualPlayback);
+        v.addEventListener("keydown", (event) => {
+          if (!v.controls || event.defaultPrevented || event.key !== " " || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+          manualPlayback();
+          // WebKit can focus the player through its native controls without giving
+          // the video a tab stop. In that state Space scrolls the page.
+          if (v.tabIndex >= 0 || !v.matches(":focus-visible")) return;
+          event.preventDefault();
+          if (event.repeat) return;
+          if (v.paused) v.play().catch(() => {});
+          else v.pause();
+        });
         v.addEventListener("loadeddata", () => syncProjectVideo(v));
         v.addEventListener("canplay", () => syncProjectVideo(v));
         v.addEventListener("timeupdate", () => {
@@ -10192,20 +9769,6 @@
       document.addEventListener("visibilitychange", syncProjectVideos);
       projectVideoMotion.addEventListener("change", syncProjectVideos);
       if (projectVideoConnection && projectVideoConnection.addEventListener) projectVideoConnection.addEventListener("change", syncProjectVideos);
-
-      // Section label animation (line draws + label fades)
-      const sectionObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("is-visible");
-              sectionObserver.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.3 }
-      );
-      document.querySelectorAll(".cs-section").forEach((s) => sectionObserver.observe(s));
 
       // ── CASE PATH STATE ── The compact rail doubles as a quiet reading-progress
       // cue: it marks the current beat of a long story without pinning a loud UI

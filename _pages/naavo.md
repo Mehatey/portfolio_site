@@ -7,11 +7,13 @@ proj_num: "09"
 tagline: >
   Identity and packaging system making Ayurveda feel contemporary without becoming clinical or nostalgic.
 quick_read: "Built an Ayurveda brand end to end, identity through packaging, in eight weeks, using botanical forms and warm materials without clinical or nostalgic clichés."
-cover_summary: A contemporary Ayurveda identity spanning packaging, retail, and guided products.
+cover_summary: "I used three Ayurvedic doshas to shape Naavo’s packaging and app."
 category: Branding · Packaging
 year: 2020
 hero_bg: "radial-gradient(ellipse at 45% 55%, #141c16 0%, #0a0e0b 50%, #020302 100%)"
 hero_image: "7.naavo/cover.jpg"
+opening_layout: paired
+hero_size: [1800, 1286]
 hero_pos: "50% 42%"
 og_image: "assets/img/og/naavo.jpg"
 meta:
@@ -32,33 +34,13 @@ highlights:
     label: brand · logo · packaging
   - value: Solo
     label: concept & visual system
-decisions:
-  - title: "Warmth with structure"
-    short: "Botanical forms sit on a precise type system."
-    cost: "Neither side could be pushed all the way."
-    choice: "Balanced botanical forms and warm materials against a precise typographic structure, instead of leaning into either"
-    why: >
-      Traditional references alone could quickly become nostalgic. A clinical system alone would lose Ayurveda's material character. Holding both at once is what kept the identity contemporary without becoming either.
-    tradeoff: >
-      Every choice was a compromise between two pulls rather than a confident single direction. Neither the warmth nor the precision could be pushed as far as it could have gone alone.
-  - title: "Designed to be held"
-    short: "Packaging reads in the hand, on the shelf and before the label."
-    cost: "Three viewing distances made the system harder to finish."
-    choice: "Designed packaging for how it is physically encountered, not just how the identity reads flat"
-    why: >
-      How it sits in someone's hand, how it reads from three feet away on a shelf, and what it says before anyone reads the label are three different moments, and a system that only works as a flat logo application fails at least two of them.
-    tradeoff: >
-      Designing for three distinct distances made the system harder to finish than a single, consistent application would have been.
 reflection: >
-  Traditional references could quickly become nostalgic, while a clinical system would lose Ayurveda's material character. Botanical forms, warm materials and a precise typographic structure held the identity between those extremes.
-
-
-  I started thinking more carefully about packaging as a physical encounter. How it sits in someone's hand, how it reads from three feet away on a shelf, and what it says before anyone reads the label.
+  A box has to work twice. From three feet away, I want to recognize the range. In my hand, I want to know which oil I’ve picked up.
 refl_bg: "7.naavo/19.webp"
 next_project:
   title: "Aananda"
   url: /aananda/
-  desc: A learning app and print system for Jain philosophy.
+  desc: Jain stories in a book and an app.
 ---
 
 <style>
@@ -233,11 +215,7 @@ next_project:
 </div>
 {% endcomment %}
 
-<div class="cs-section" id="naavo-finished">
-  <h2 class="cs-section-label">The system</h2>
-</div>
-<p class="cube-cap cube-cap--above"><em>A botanical identity built to work across packaging, retail, and a guided product experience.</em></p>
-<div class="cs-bleed breathe">
+<div class="cs-bleed breathe" id="naavo-finished">
   <img width="1920" height="1080" src="{{ site.baseurl }}/7.naavo/1.png" alt="The Naavo identity and New Age Ayurveda positioning" loading="eager" decoding="async" />
 </div>
 <div class="cs-grid">
@@ -248,7 +226,7 @@ next_project:
 <div class="cs-section" id="naavo-packaging">
   <h2 class="cs-section-label">Packaging</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>Color, material, and pattern distinguish each product while keeping the family recognizable at shelf distance.</em></p>
+<p class="cube-cap cube-cap--above" id="case-decisions"><em>I used color and pattern to distinguish the oils on a shelf and kept the type consistent across the range.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1600" height="1132" src="{{ site.baseurl }}/7.naavo/15.1.webp" alt="Naavo massage oil cartons in kraft board" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1800" height="1350" src="{{ site.baseurl }}/7.naavo/18.1.webp" alt="Naavo body polisher packaging" loading="lazy" decoding="async" /></div>
@@ -257,11 +235,11 @@ next_project:
 <div class="cs-section" id="naavo-mark">
   <h2 class="cs-section-label">Mark construction</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>I used overlapping forms to translate the Ayurvedic doshas into a mark that stays recognizable on small labels.</em></p>
+<p class="cube-cap cube-cap--above"><em>I overlapped the three forms so the mark could fit on a bottle label.</em></p>
 {% include naavo_mark_explorer.html %}
 
 <div class="cs-section" id="naavo-world">
-  <h2 class="cs-section-label">In the world</h2>
+  <h2 class="cs-section-label">Tote and billboard</h2>
 </div>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1800" height="1270" src="{{ site.baseurl }}/7.naavo/19.webp" alt="A Naavo tote carried through foliage" loading="lazy" decoding="async" /></div>

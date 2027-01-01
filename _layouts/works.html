@@ -1492,7 +1492,7 @@
   .wk-editorial-filters { display: flex; gap: 2px; margin: 0 0 clamp(12px, 2vw, 24px); }
   .wk-editorial-filters button {
     min-width: 44px; min-height: 44px; padding: 0 8px; border: 0;
-    font: 600 14px/1 "Space Grotesk", sans-serif; color: var(--ink); background: transparent;
+    font: 560 14px/1 var(--font-body); color: var(--ink); background: transparent;
     text-underline-offset: 5px; cursor: pointer;
   }
   .wk-editorial-filters button[aria-pressed="true"] { text-decoration: underline; }
@@ -1515,6 +1515,13 @@
     object-fit: cover; border-radius: 3px; filter: none; transform: none;
   }
   .wk-editorial-grid .wk-cover--pair img { object-fit: cover; }
+  /* Keep the raised hands and the full facade visible before entering the gallery. */
+  #work-encoded .wk-cover img {
+    aspect-ratio: auto 480 / 255;
+    object-fit: contain;
+    transform: none !important;
+    filter: none !important;
+  }
   /* The artwork tips briefly as its edge enters or leaves the viewport. */
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .wk-editorial-grid .wk-cover:not(:hover):not(:focus-within) > img {
@@ -1556,16 +1563,26 @@
       opacity: 0;
     }
   }
-  .wk-editorial-grid .wk-feature-full .wk-cover:not(.wk-cover--pair) img { aspect-ratio: 2.1; }
+  .wk-editorial-grid .wk-feature-full .wk-cover:not(.wk-cover--pair) img { aspect-ratio: var(--paired-cover, 2.1); }
   .wk-editorial-grid .work-caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
-  .wk-editorial-grid .work-caption__name { margin: 0; font-size: clamp(17px, 2vw, 22px) !important; }
-  .wk-editorial-grid .work-caption__description { margin: 0; font-size: 14px !important; }
+  @media (max-width: 720px) {
+    .wk-editorial-grid .work-caption { display: grid; gap: 4px; }
+  }
   .wk-editorial-grid .wk-body { padding: 10px 0 0; }
   @media (min-width: 721px) {
+    /* Filtering removes Encoded’s or Mool’s neighbour. Pair the next feature with it. */
+    .wk-editorial-filters:has([data-filter="ct"][aria-pressed="true"]) + .wk-editorial-grid > li:has(#work-cube-guy) {
+      grid-column: span 3;
+      --paired-cover: 480 / 255;
+    }
+    .wk-editorial-filters:has([data-filter="product"][aria-pressed="true"]) + .wk-editorial-grid > li:has(#work-collectio) {
+      grid-column: span 3;
+      --paired-cover: 16 / 10;
+    }
     .wk-editorial-grid .wk-obin-card .wk-card { display: flex; flex-direction: column; }
     .wk-editorial-grid .wk-obin-card .wk-body { order: -1; padding: 0 0 12px; }
     .wk-editorial-grid .wk-obin-card .work-caption__name::after {
-      content: "↗";
+      content: "↗" / "";
       margin-left: 9px;
       font: 400 15px/1 var(--font-head, sans-serif);
     }
@@ -1629,9 +1646,9 @@
         <nav class="wk-editorial-filters" aria-label="Filter work by discipline" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="ai" aria-label="AI" aria-pressed="false">AI</button>
-          <button type="button" data-filter="ct" aria-label="Creative technology" aria-pressed="false">CT</button>
-          <button type="button" data-filter="product" aria-label="Product design" aria-pressed="false">PD</button>
-          <button type="button" data-filter="culture" aria-label="Visual and brand design" aria-pressed="false">VD</button>
+          <button type="button" data-filter="ct" aria-label="Tech, creative technology" aria-pressed="false">Tech</button>
+          <button type="button" data-filter="product" aria-label="Product design" aria-pressed="false">Product</button>
+          <button type="button" data-filter="culture" aria-label="Visual and brand design" aria-pressed="false">Visual</button>
         </nav>
         <ul class="wk-editorial-grid">
           {% for url in lead %}
@@ -1655,6 +1672,32 @@
           filters.hidden = false;
           const initial = location.hash.slice(1);
           if (buttons.some((button) => button.dataset.filter === initial)) setFilter(initial);
+          // A fresh history traversal can restore scroll without restoring focus.
+          // Keep the browser's position and any focus already chosen by the reader.
+          const activation = window.navigation?.activation;
+          if (activation?.navigationType === "traverse" && activation.from?.url) {
+            // Smooth history restoration briefly shows the top of the grid.
+            const root = document.documentElement;
+            const previous = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.addEventListener("pageshow", () => {
+              requestAnimationFrame(() => {
+                root.style.scrollBehavior = previous;
+                restoreCardFocus();
+              });
+            }, { once: true });
+          }
+          function restoreCardFocus() {
+            if (new URLSearchParams(location.search).has("p")) return;
+            const from = new URL(activation.from.url);
+            if (from.origin !== location.origin) return;
+            const link = [...document.querySelectorAll(".wk-editorial-grid .wk-card")].find((a) => a.pathname === from.pathname);
+            if (!link) return;
+            const rect = link.getBoundingClientRect();
+            if (document.activeElement === document.body && rect.width && rect.top < innerHeight && rect.bottom > 0) {
+              link.focus({ preventScroll: true });
+            }
+          }
           filters.addEventListener("click", (event) => {
             const button = event.target.closest("button");
             if (!button) return;

@@ -7,11 +7,13 @@ proj_num: "14"
 tagline: >
   A Figma concept built over three days for a four-day pixel-art stock market game brief. Its question and consequence screens explore how a choice could teach one financial idea; learning outcomes and a playable build were not tested.
 quick_read: "A Figma game concept built in three days for a four-day stock-market brief."
-cover_summary: "A three-day Figma build for a four-day stock-market game brief."
+cover_summary: "I designed a stock market quiz as a duel with a dragon."
 category: UI · Gamification
 year: 2021
 hero_bg: "radial-gradient(ellipse at 55% 45%, #0d0d1a 0%, #07070d 50%, #020205 100%)"
 hero_image: "10.alpha/28.webp"
+hero_size: [1800, 1312]
+opening_layout: paired
 og_image: "assets/img/og/alpha-stockathon.jpg"
 meta:
   - label: Role
@@ -23,7 +25,7 @@ meta:
   - label: Tools
     value: Figma · Pixel Art
   - label: Context
-    value: Independent game concept
+    value: Solo Figma concept
 highlights:
   - value: 3 days
     label: research to prototype
@@ -31,37 +33,19 @@ highlights:
     label: financial learning system
   - value: Solo
     label: product concept & UI
-decisions:
-  - title: "Teach through consequences"
-    short: "Make a bad short, feel it, and the idea sticks."
-    cost: "Three days forced some of the simplification."
-    choice: "Taught each concept through consequence inside a simulated market, not through explanation"
-    why: >
-      Simplification is not dumbing down: every financial concept, options, shorting, market cap, has a core mechanic, and finding that mechanic was the real design problem. A player who makes a bad short and feels it learns faster than one who reads a definition.
-    tradeoff: >
-      I had three days, and I was still learning the stock market myself while building the mechanic that was supposed to teach it. The simplification is real, but some of it is necessity rather than pure design judgment.
-  - title: "Committed to pixel art"
-    short: "Each shape landed and stayed, which suited a three day build."
-    cost: "Little room to revise a level once placed."
-    choice: "Committed to pixel art instead of a more flexible, higher-fidelity style"
-    why: >
-      Pixel art made commitment unavoidable. Each shape landed and stayed, which matched the pace a three-day build needed.
-    tradeoff: >
-      That same commitment left little room to revise a level's visual read once it was placed.
 reflection: >
-  Three days to understand the stock market and turn it into a game. I had to start teaching it before I'd finished learning it myself.
-
-  Simplification is not dumbing down: every financial concept has a core mechanic, and finding that mechanic was the real design problem. Pixel art made commitment unavoidable. Each shape landed and stayed.
+  The brief gave me four days. I built the screens in three while I was still learning how trading worked. Pixel art let me move quickly, but changing a level meant redrawing it.
 refl_bg: "10.alpha/reflection.jpg"
 next_project:
   title: "M Health Fairview"
   url: /m-health-fairview/
-  desc: Care discovery redesigned around how soon a patient needs help.
+  desc: Find care for today or book a later visit.
 ---
 
 <style>
+  .proj-hero { background-color: #0d0d1a !important; }
   @media (max-width: 599px) {
-    /* Keep the original question, player and consequence UI together on phone. */
+    /* Keep the question, player and consequence UI together on phone. */
     .proj-hero {
       min-height: 0 !important;
       height: auto !important;
@@ -74,45 +58,15 @@ next_project:
   .cs-bleed img { object-fit: contain !important; height: auto !important; }
   .cs-bleed::before { display: none !important; }
 
-  /* cs-grid: fixed-height with cover crop, matches cube-guy */
-  .cs-grid {
-    margin-top: 40px !important;
-    gap: 16px !important;
-    padding: 0 !important;
-    height: clamp(320px, 50vh, 560px);
-    grid-template-rows: 1fr;
-    align-items: stretch !important;
-  }
-  .cs-grid::before { display: none !important; }
-  .cs-grid-item {
-    aspect-ratio: auto !important;
-    height: 100% !important;
-    min-height: 0;
-    overflow: hidden !important;
-    background: transparent !important;
-  }
-  .cs-grid-item::before { display: none !important; }
-  .cs-grid-item img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center center;
-    display: block;
-  }
-
-  /* Spacing rhythm */
-  .cs-bleed { margin-top: 40px !important; }
-  .cs-bleed + .cs-bleed { margin-top: 40px !important; }
-  .cs-grid + .cs-bleed, .cs-bleed + .cs-grid { margin-top: 40px !important; }
-  .cs-grid + .cs-grid { margin-top: 16px !important; }
+  .proj-body .cube-cap a { text-decoration: underline; text-underline-offset: 3px; }
+  .alpha-process-frame { max-width: 720px; margin: 40px 0 0; }
+  .alpha-process-frame img { display: block; width: 100%; height: auto; margin-top: 16px; }
 </style>
 
-<div class="cs-section" id="alpha-decision"><h2 class="cs-section-label">A question becomes a consequence</h2></div>
-<p class="cube-cap">The dragon asks when a day trader sells: buy at 9 and sell at 3, or buy at the day's end and sell the next morning. Choosing overnight leads to the wrong-answer fire state. A wrong choice costs health, which represents the player's money. These are Figma concept screens, not a playable game hosted here.</p>
-<div class="cs-bleed" data-zoom><img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Original question screen: when does a day trader sell stock?" loading="lazy" decoding="async" /></div>
-<div class="cs-bleed" data-zoom><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="Original consequence screen: a wrong answer costs the character health" loading="lazy" decoding="async" /></div>
-<p class="cube-cap"><a href="{{ site.baseurl }}/10.alpha/28.webp">Inspect the original question</a> · <a href="{{ site.baseurl }}/10.alpha/29.1.webp">Inspect the consequence</a></p>
-<p class="cube-cap">The tradeoff: a three-day concept compresses financial ideas into a simple game mechanic. No learning outcome is documented here.</p>
+<div class="cs-section" id="alpha-decision"><h2 class="cs-section-label">The cost of a wrong answer</h2></div>
+<p class="cube-cap">The dragon asks <a href="{{ site.baseurl }}/10.alpha/28.webp">when a day trader sells</a>. Pick the next morning and <a href="{{ site.baseurl }}/10.alpha/29.1.webp">the dragon breathes fire</a>. Losing health stands in for losing money.</p>
+<div class="cs-bleed" data-zoom><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="The dragon breathes fire after the player chooses to hold overnight." loading="lazy" decoding="async" /></div>
+<p class="cube-cap" id="case-decisions">Figma concept only. No playable demo or measured learning results.</p>
 
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
@@ -128,7 +82,7 @@ next_project:
      Only runs of three or more convert. Two frames read as a pair and a pair
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
-<div class="cs-rail" tabindex="0" role="group" aria-label="Alpha Stockathon screens, scroll sideways">
+<div class="cs-rail cs-rail--fit" style="--strip-height: 45cqw" tabindex="0" role="group" aria-label="Game brief and competitive research, scroll sideways">
   <figure class="cs-rail-item">
   <img width="1800" height="1016" src="{{ site.baseurl }}/10.alpha/0.webp" alt="The brief: design a gamified desktop application that teaches people to trade and learn about the stock market, in four days" loading="eager" decoding="async" />
   </figure>
@@ -140,13 +94,13 @@ next_project:
   </figure>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Brand positioning.</em></p>
+<p class="cube-cap cube-cap--above"><em>Early sketches for the trading game</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1604" height="1156" src="{{ site.baseurl }}/10.alpha/3.1.webp" alt="Early concept sketches: factions, a stock price race, choose your fighter" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1516" height="1076" src="{{ site.baseurl }}/10.alpha/3.2.webp" alt="Working notes on rules, hurdles and how a stock market simulator differs from the real market" loading="lazy" decoding="async" /></div>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Ideation for gamification.</em></p>
+<p class="cube-cap cube-cap--above"><em>Stock Baba guides the player through four locations.</em></p>
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
      because a lot of the media are sometimes similar ... it becomes a
@@ -162,7 +116,7 @@ next_project:
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
 
-<div class="cs-rail" tabindex="0" role="group" aria-label="Alpha Stockathon screens, scroll sideways">
+<div class="cs-rail cs-rail--fit" style="--strip-height: 54cqw" tabindex="0" role="group" aria-label="Characters and locations, scroll sideways">
   <figure class="cs-rail-item">
   <img width="1440" height="916" src="{{ site.baseurl }}/10.alpha/4.png" alt="Name your hero, and begin the adventure" loading="lazy" decoding="async" />
   </figure>
@@ -174,7 +128,7 @@ next_project:
   </figure>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Characters.</em></p>
+<p class="cube-cap cube-cap--above"><em>From the city map to the trading library</em></p>
 <!-- ── A RUN OF PEERS IS A RAIL, NOT A COLUMN ─────────────────────────
      Sid: "think about where we can have horizontally scrollable media,
      because a lot of the media are sometimes similar ... it becomes a
@@ -190,7 +144,7 @@ next_project:
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
 
-<div class="cs-rail" tabindex="0" role="group" aria-label="Alpha Stockathon screens, scroll sideways">
+<div class="cs-rail cs-rail--fit" style="--strip-height: 42cqw" tabindex="0" role="group" aria-label="Map and trading lessons, scroll sideways">
   <figure class="cs-rail-item">
   <img width="1800" height="872" class="breathe" src="{{ site.baseurl }}/10.alpha/7.webp" alt="The screen set at a glance" loading="lazy" decoding="async" />
   </figure>
@@ -247,7 +201,7 @@ next_project:
      Only runs of three or more convert. Two frames read as a pair and a pair
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
-<div class="cs-rail" tabindex="0" role="group" aria-label="Alpha Stockathon screens, scroll sideways">
+<div class="cs-rail cs-rail--fit" style="--strip-height: 57cqw" tabindex="0" role="group" aria-label="Portfolio, garden and tavern, scroll sideways">
   <figure class="cs-rail-item">
   <img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/21.webp" alt="The portfolio dashboard: account value, best and worst stock, and holdings by breed" loading="lazy" decoding="async" />
   </figure>
@@ -281,16 +235,9 @@ next_project:
   <img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/27.3.webp" alt="A castle level, with a shield to pick up" loading="lazy" decoding="async" />
 </div>
 
-<div class="cs-bleed">
-  <img width="1800" height="1312" src="{{ site.baseurl }}/10.alpha/28.webp" alt="Facing the dragon, who asks when a day trader sells his stock" loading="lazy" decoding="async" />
-</div>
+<details class="alpha-process-frame"><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details>
 
-<div class="cs-grid">
-  <div class="cs-grid-item"><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.1.webp" alt="A wrong answer, and the dragon breathes fire" loading="lazy" decoding="async" /></div>
-  <div class="cs-grid-item"><details><summary>Exploratory correct-answer frame</summary><p>This original process frame retains a stock-image watermark; it is not presented as cleared final artwork.</p><img width="1800" height="1280" src="{{ site.baseurl }}/10.alpha/29.2.webp" alt="Exploratory correct-answer concept with original watermark preserved" loading="lazy" decoding="async" /></details></div>
-</div>
-
-<p class="cube-cap cube-cap--above"><em>Advertisement idea.</em></p>
+<p class="cube-cap cube-cap--above"><em>Poster concepts</em></p>
 <div class="cs-bleed">
   <img width="1800" height="900" src="{{ site.baseurl }}/10.alpha/30.webp" alt="Posters for the game: fun, and for everyone, and easy" loading="lazy" decoding="async" />
 </div>

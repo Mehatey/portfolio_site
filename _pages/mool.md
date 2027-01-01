@@ -13,6 +13,7 @@ tagline: >
 category: UI · Fintech
 year: 2021
 hero_bg: "radial-gradient(ellipse at 50% 40%, #1a237e 0%, #0d1442 50%, #050818 100%)"
+hero_size: [2000, 1333]
 hero_image: "5.mool/cover-award.webp"
 # The Kyoorius ribbon is the point of this cover and it was being cut in half.
 # Measured: the image is 2000x1333 and the hero box is 1440x520, so `cover`
@@ -50,7 +51,7 @@ quick_read: >
 cover_summary: A culturally resonant banking app built for underserved communities in India.
 refl_bg: "5.mool/reflection.png"
 reflection: >
-  Regional motifs carry the brand through illustration, empty states and confirmations, while balances, dates and account numbers remain neutral and precise. The split lets the interface feel locally familiar without making financial information decorative.
+  I kept the illustrations out of balances, dates and account numbers. Empty screens and confirmations gave the artwork room.
 decisions:
   - title: "Folk art inside the system"
     short: "Regional motifs live in illustrations, empty states and confirmations."
@@ -97,7 +98,7 @@ next_steps: >
 next_project:
   title: "Encoded"
   url: /encoded/
-  desc: 25 artist led AR activations in the American Wing.
+  desc: 25 AR works in The Met’s American Wing.
 ---
 
 <style>
@@ -345,10 +346,10 @@ next_project:
 </div>
 {% endcomment %}
 <div class="mf-case"><div class="case-story"><div class="proj-body" id="case-archive">
-<header class="mf-context"><h1>Mool</h1><p>Banking built for communities underserved by digital products.</p><dl><div><dt>Role</dt><dd>Visual design · Product UI</dd></div><div><dt>Team</dt><dd>Leaf Design Studio</dd></div><div><dt>Year</dt><dd>2021</dd></div></dl></header>
+<header class="mf-context"><h1>Mool</h1><p>I paired Indian folk art with everyday banking.</p><dl class="case-facts"><div><dt>Role</dt><dd>Visual design · Product UI</dd></div><div><dt>Team</dt><dd>Leaf Design Studio</dd></div><div><dt>Year</dt><dd>2021</dd></div></dl></header>
 {% include mool_flow.html %}
 <noscript><p class="mf-fallback">This walkthrough needs JavaScript to change screens. <a href="{{ site.baseurl }}/5.mool/scroll-4.webp">View the original monthly plan: ₹5,000 due on the seventh.</a> No account is connected and no money moves.</p></noscript>
-<section class="mf-board" aria-label="Original Mool UI examples"><h2>Plain numbers, familiar language.</h2><p>Original interface details. Amounts, returns and goals are example UI content.</p><div class="mf-board__pair"><figure><a href="{{ site.baseurl }}/5.mool/snip-1.webp" target="_blank" rel="noopener"><img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="Original performance chart comparing an example portfolio with its benchmark" loading="lazy"></a><figcaption>Performance and benchmark, with distinct labels.</figcaption></figure><figure><a href="{{ site.baseurl }}/5.mool/snip-3.webp" target="_blank" rel="noopener"><img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="Original example bike goal with target amount and date" loading="lazy"></a><figcaption>A goal with an amount and date.</figcaption></figure></div><figure class="mf-store"><div class="cs-bleed">
+<section class="mf-board" aria-label="Original Mool UI examples"><h2>Balances and goals</h2><div class="mf-board__pair"><figure><a href="{{ site.baseurl }}/5.mool/snip-1.webp" target="_blank" rel="noopener"><img width="1198" height="1274" src="{{ site.baseurl }}/5.mool/snip-1.webp" alt="Original performance chart comparing an example portfolio with its benchmark" loading="lazy"></a><figcaption>The chart compares the portfolio with its benchmark.</figcaption></figure><figure><a href="{{ site.baseurl }}/5.mool/snip-3.webp" target="_blank" rel="noopener"><img width="1204" height="1278" src="{{ site.baseurl }}/5.mool/snip-3.webp" alt="Original example bike goal with target amount and date" loading="lazy"></a><figcaption>A bike, a target amount and a date.</figcaption></figure></div><figure class="mf-store"><div class="cs-bleed">
   <img width="2000" height="1108" src="{{ site.baseurl }}/5.mool/store-listing.webp" alt="The Mool app store listing and logo construction" loading="eager" decoding="async" />
 </div><figcaption>Original Mool listing and identity presentation. <a href="{{ site.baseurl }}/5.mool/store-listing.webp" target="_blank" rel="noopener">Inspect original</a></figcaption></figure></section>
 <details class="mf-originals"><summary>Original cover and screen boards</summary><div class="mf-originals__body"><p><a href="https://www.leafdesign.co/work/mool" target="_blank" rel="noopener">Original studio case study</a></p><p>{{ page.quick_read }}</p><section aria-label="Original design decisions">{% for decision in page.decisions %}<h3>{{ decision.title }}</h3><p>{{ decision.why }}</p><p>{{ decision.tradeoff }}</p>{% endfor %}</section><figure><img src="{{ site.baseurl }}/5.mool/cover-award.webp" alt="Original Mool cover and Kyoorius award presentation" loading="lazy" decoding="async"></figure>
@@ -397,10 +398,10 @@ next_project:
 <script src="{{ site.baseurl }}/assets/js/mool-scroll-media.js" defer></script>
 
 <div class="cs-section" id="mool-problem">
-  <h2 class="cs-section-label">The problem</h2>
+  <h2 class="cs-section-label">Saving and planning</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Six kinds of users, with very different comfort around digital tools.</em></p>
+<p class="cube-cap cube-cap--above">Some people needed their savings to last through the off season. Others wanted a simpler way to plan for a goal.</p>
 <div class="cs-bleed ph-hide">
   <img width="1999" height="938" src="{{ site.baseurl }}/5.mool/segmentation.webp" alt="Customer segments mapped by income and openness to digital tools" loading="lazy" decoding="async" />
 </div>
@@ -410,7 +411,6 @@ next_project:
   <h2 class="cs-section-label">Visual system</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Folk art carries the brand. Money stays plain and precise.</em></p>
 <div class="cs-grid cs-grid--one">
   <div class="cs-grid-item"><img width="1600" height="866" src="{{ site.baseurl }}/5.mool/2.2.png" alt="The four Mool brand colors and the meanings assigned to them" loading="lazy" decoding="async" /></div>
 </div>
@@ -420,10 +420,9 @@ next_project:
 </div>
 
 <div class="cs-section" id="mool-decisions">
-  <h2 class="cs-section-label">Trust</h2>
+  <h2 class="cs-section-label">Everyday banking</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Goals are written in the words people already use.</em></p>
 <div class="cs-bleed">
   <img width="1920" height="1188" src="{{ site.baseurl }}/5.mool/money-mgmt.webp" alt="Income, expenses, and monthly balance shown through clear charts" loading="lazy" decoding="async" />
 </div>
@@ -432,10 +431,9 @@ next_project:
 </div>
 
 <div class="cs-section" id="mool-outcome">
-  <h2 class="cs-section-label">In the world</h2>
+  <h2 class="cs-section-label">Outdoor campaign</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Out of home, the campaign speaks about empathy, equality and freedom.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1920" height="1133" src="{{ site.baseurl }}/5.mool/13.jpg" alt="Mool outdoor campaign at a bus shelter" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item"><img width="1919" height="2000" src="{{ site.baseurl }}/5.mool/closing-banking.webp" alt="Mool campaign closing statement about better banking" loading="lazy" decoding="async" /></div>

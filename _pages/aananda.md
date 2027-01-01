@@ -7,11 +7,13 @@ proj_num: "13"
 tagline: >
   Identity, mobile app, and print system translating Jain philosophy for younger audiences without flattening its meaning.
 quick_read: "Designed a complete identity system, mobile app, book and print, that translates Jain philosophy into a visual language a younger audience can actually sit with."
-cover_summary: A learning app and print system translating Jain philosophy for younger audiences.
+cover_summary: "Aananda introduces Jain philosophy through an app and a book."
 category: Branding · App Design
 year: 2020
 hero_bg: "radial-gradient(ellipse at 35% 65%, #24110c 0%, #120806 50%, #050202 100%)"
 hero_image: "9.aananda/cover.jpg"
+opening_layout: paired
+hero_size: [1536, 1024]
 og_image: "assets/img/og/aananda.jpg"
 refl_bg: "9.aananda/reflection.jpg"
 meta:
@@ -30,31 +32,12 @@ highlights:
     label: identity & product concept
   - value: 2020
     label: self-initiated study
-decisions:
-  - title: "Started with my father"
-    short: "He studies Jain philosophy, so I learned the ideas before choosing any visuals."
-    cost: "No visual library to borrow. Everything came from the source."
-    choice: "Started from conversations with my father, who studies Jain philosophy, instead of from visual references"
-    why: >
-      Translating Jain philosophy into design meant carrying responsibility alongside the aesthetics. Understanding these ideas from the inside, before any visual decision, changed how I approached the system that followed.
-    tradeoff: >
-      There was no existing visual library to adapt. The vocabulary for stories, symbols, and sculpture had to be built from the source material rather than borrowed from comparable apps.
-  - title: "One identity, screen to temple"
-    short: "App, book, temple cards and stands share one system."
-    cost: "It had to survive small black and white print."
-    choice: "Carried one identity across the app, the book, and physical touchpoints like temple cards and stands"
-    why: >
-      The work depended on staying faithful to the source, so type, colour, and compositional patterns had to interpret the material rather than just decorate it, and that interpretation needed to hold from a phone screen to a card left at the foot of an idol.
-    tradeoff: >
-      A system tuned to read well in a book spread still had to survive being printed small, in black and white, on a card someone reads standing in a temple.
 reflection: >
-  This project pushed me to work with something deeply personal and culturally layered. Translating Jain philosophy into design meant carrying responsibility alongside the aesthetics. The process was shaped more by conversations than by references: sitting with my father and understanding these ideas from the inside changed how I approached the visual decisions.
-
-  The work depended on staying faithful to the source. Type, color and compositional patterns had to interpret the material instead of borrowing its surface.
+  The smallest piece set the hardest constraint. A temple card had to work in black and white, at a size someone could read while standing.
 next_project:
   title: "Shot on iPhone"
   url: /shot-on-iphone/
-  desc: Photography prints that open the story behind each frame.
+  desc: A conversation that starts at a bus stop.
 ---
 
 <style>
@@ -226,11 +209,7 @@ next_project:
 </div>
 {% endcomment %}
 
-<div class="cs-section" id="aananda-system">
-  <h2 class="cs-section-label">The system</h2>
-</div>
-<p class="cube-cap cube-cap--above"><em>One visual language spanning a learning app, book, and physical touchpoints.</em></p>
-<div class="cs-bleed">
+<div class="cs-bleed" id="aananda-system">
   <img width="2048" height="1152" class="breathe" src="{{ site.baseurl }}/9.aananda/1.png" alt="The Aananda identity and its central principles" loading="eager" decoding="async" />
 </div>
 <div class="cs-grid">
@@ -239,31 +218,17 @@ next_project:
 </div>
 
 <div class="cs-section" id="aananda-source">
-  <h2 class="cs-section-label">Source</h2>
+  <h2 class="cs-section-label">Jain art and stories</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>Research connecting Jain stories, symbols, sculpture and painting.</em></p>
+<p class="cube-cap cube-cap--above" id="case-decisions">My father studies Jain philosophy. We talked about the stories, then I traced them through paintings and temple sculptures.</p>
 <div class="cs-bleed">
-  <img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research connecting Jain stories, symbols, sculpture, and painting" loading="lazy" decoding="async" />
-</div>
-
-<div class="cs-zoom">
-  <div class="cs-zoom__frame">
-    <img
-      width="1600" height="1038"
-      style="--zx: 18%; --zy: 87%; --zs: 1.8"
-      src="{{ site.baseurl }}/9.aananda/4.webp"
-      alt="The Namokar Mantra among stories, symbols and sculpture in the research board"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-  <p class="cs-zoom__label">The Namokar Mantra alongside stories, symbols and sculpture in the research board. The source material shaped the interface.</p>
+  <img width="1600" height="1038" src="{{ site.baseurl }}/9.aananda/4.webp" alt="Research board tracing Jain stories and the Namokar Mantra through symbols, sculpture and painting" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-section" id="aananda-product">
-  <h2 class="cs-section-label">Learning</h2>
+  <h2 class="cs-section-label">The app</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>Teachers and learners could move between stories, classes, events, temples, and conversation without turning the philosophy into a feed.</em></p>
+<p class="cube-cap cube-cap--above"><em>Students could browse stories, join live classes and find events at nearby temples.</em></p>
 <div class="cs-bleed">
   <img width="1800" height="838" src="{{ site.baseurl }}/9.aananda/7.webp" alt="Aananda onboarding and the illustrated guide" loading="lazy" decoding="async" />
 </div>
@@ -272,9 +237,8 @@ next_project:
 </div>
 
 <div class="cs-section" id="aananda-physical">
-  <h2 class="cs-section-label">Off screen</h2>
+  <h2 class="cs-section-label">Book and temple cards</h2>
 </div>
-<p class="cube-cap cube-cap--above"><em>The interwoven motif and compact wordmark carry from the book into temple cards. The format changes while the identity stays recognizable. These are concept applications.</em></p>
 <div class="aananda-proof">
   <fieldset class="aananda-proof__controls">
     <legend>Compare the original designs</legend>

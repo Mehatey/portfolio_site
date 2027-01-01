@@ -76,11 +76,31 @@
     </script>
 
     <script>
-      // Force scroll to top on first paint only. We deliberately do NOT re-fire on `load`
-      // (yanks the user back if they scrolled while images were still loading) or `pageshow`
-      // (yanks them back when they hit Browser Back to return to this page).
-      if (history.scrollRestoration) history.scrollRestoration = "manual";
-      window.scrollTo(0, 0);
+      // Keep the return target on this About entry only, including when Back
+      // recreates the document instead of restoring it from the page cache.
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest(".exp-list a[href]");
+        if (!link || link.target || link.origin !== location.origin) return;
+        const aboutReturn = { href: link.href, y: scrollY, width: innerWidth };
+        history.replaceState({ ...history.state, aboutReturn }, "");
+      });
+      window.addEventListener("pageshow", (event) => {
+        const saved = history.state?.aboutReturn;
+        if (!saved) return;
+        const state = { ...history.state };
+        delete state.aboutReturn;
+        history.replaceState(state, "");
+        if (!event.persisted && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+        const link = Array.from(document.querySelectorAll(".exp-list a[href]")).find((item) => item.href === saved.href);
+        if (!link) return;
+        requestAnimationFrame(() => {
+          // Restore the same page position unless a resize has reflowed the list.
+          if (saved.width === innerWidth) window.scrollTo({ top: saved.y, behavior: "instant" });
+          else link.scrollIntoView({ block: "center", behavior: "instant" });
+          link.focus({ preventScroll: true });
+        });
+      });
     </script>
     {% include design_tokens.html %}
     <style>
@@ -258,7 +278,7 @@
       .about-page {
         min-height: 100vh; /* fallback */
         min-height: 100dvh;
-        padding-top: calc(var(--nav-h) + 48px + env(safe-area-inset-top, 0px));
+        padding-top: calc(clamp(32px, 6svh, 80px) + env(safe-area-inset-top, 0px));
         display: flex;
         flex-direction: column;
       }
@@ -309,33 +329,8 @@
         max-width: 1320px;
         width: 100%;
         margin: 0 auto;
-        opacity: 0;
-        animation: fadeUp 0.8s var(--ease-out) 0.1s both;
-      }
-      @keyframes fadeUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
       }
 
-      @media (min-width: 901px) {
-        .about-hero > .hero-bio-col {
-          display: flex;
-          flex-direction: column;
-          height: 100%;
-        }
-        /* The floor. auto here rather than a fixed margin so the gap grows and
-           shrinks with whatever the portrait's height turns out to be, instead
-           of being tuned to one viewport and drifting at every other. */
-      }
-
-      .hero-ident {
-      }
       .hero-ident {
         position: relative;
         /* The bloom is deliberately wider than the card -- that horizontal
@@ -418,49 +413,6 @@
          animate. The motion on this element is now the one motion a visitor
          asks for: the colour-cell resolve on approach. */
 
-      /* ── THE PORTRAIT STAYS WHILE YOU READ ────────────────────────────
-         The two paragraphs now live in a 200vh sticky section inside the
-         right-hand column, so without this the portrait scrolls away at the
-         first nudge and the reader spends the whole passage looking at one
-         column of text against an empty half-screen. Measured at 1512: the
-         block sat at x=785 with nothing to its left.
-
-         Sticking the card to the same top edge keeps the composition -- face
-         on the left, sentences lighting on the right -- for the length of the
-         read, and is a better answer to "this rectangular image placement is
-         very basic" than any treatment applied to the frame itself. It stops
-         being a picture next to some text and becomes half of a spread. */
-      .hero-ident {
-        position: sticky;
-        /* Sid: "the description should be on the right and in the middle of my
-           pic." Both columns now pin to the same band, between the nav and the
-           bottom of the window, and centre inside it, so the text is level with
-           the middle of the portrait for the whole hold. */
-        top: var(--nav-h, 72px);
-        min-height: calc(100vh - var(--nav-h, 72px));
-        display: grid;
-        align-content: center;
-        /* ── AND STICKY MADE IT A CONTAINING BLOCK ──────────────────────
-           `position: sticky` is not `static`, so this element became the
-           containing block for its absolutely positioned children -- and
-           `.about-ident-bloom`, the 500px out-of-focus copy of the portrait
-           that the masked top edge dissolves into, started resolving its
-           offsets against this box instead of the one it was authored
-           against. QA caught it immediately: 55px of body overflow on
-           /about/ at 390px, which is the bloom's right edge at 445.
-
-           Clipped on one axis only. The bloom's whole job is to bleed
-           UPWARD past the top of the card, so `overflow: clip` would remove
-           the effect; `overflow-x` alone keeps the vertical bleed and stops
-           the horizontal scrollbar. */
-        overflow-x: clip;
-      }
-      @media (max-width: 900px) {
-        .hero-ident {
-          position: static;
-          min-height: 0;
-        }
-      }
       /* The @property registration for --blob-a went with the blob. It
          existed so three radial-gradient positions could interpolate across
          a 26s cycle, which is the animation that was re-rasterising the
@@ -1015,235 +967,25 @@
           0 0 12px rgba(0, 0, 0, 0.42);
         text-align: right;
       }
-      /* Bio column */
+      /* The introduction and portrait share a row on desktop. Text is
+         readable on first paint, on fast scroll and on a history return. */
       .hero-bio-col {
-        padding-top: 0;
-        align-self: start;
+        align-self: center;
       }
-      /* The argument, at the scale of an argument. The biggest type in this
-         column was the name — a word the nav, the tab title and the URL have
-         all already said — while the one sentence with a position in it was
-         set at body size. */
-      /* The loop diagram's ~110 lines of CSS went with it -- the two paths,
-         the three nodes, three keyframes and their reduced-motion block. What
-         remains styles the list that replaced it. */
-      .about-claim {
-        font-family: var(--font-head);
-        /* The element is an <h1> now (see the markup). Both of the defaults a
-           heading brings and a paragraph does not are reset here, so the
-           change is structural only: the block is set at the same weight and
-           the same size it has always been. */
-        font-weight: 400;
-        font-size: clamp(21px, 2.05vw, 29px);
-        line-height: 1.26;
-        letter-spacing: -0.015em;
-        /* --ink-1 does not exist. The ladder is ink, ink-2, ink-3, ink-4 —
-           there has never been an ink-1 — so this declaration was invalid and
-           the largest statement on the page took whatever it inherited. It
-           happened to look right, which is why it survived; it was not this
-           rule doing it. This is the only use of the name on the site. */
-        color: var(--ink);
-        max-width: 20ch;
-        margin: 0 0 26px;
-        text-wrap: pretty;
-      }
-      html[data-theme="light"] .about-claim {
-        color: #07090f;
-      }
-
-      /* ── THE TWO PARAGRAPHS ─────────────────────────────────────────────
-         Sid: "let the paragraph on about feel personal and also have hover
-         and animation... don't do so many typography styles and layers."
-
-         So this is ONE style. Both paragraphs share a size, a weight and a
-         colour; the only thing that separates them is the gap between them.
-         What used to be here — a bold lead-in inside each paragraph, a
-         separate .about-bio at a different size, a role line above and an
-         eyebrow above that — was five levels doing the work of one.
-
-         Slightly larger than body copy and a touch looser in the leading,
-         because a personal paragraph read at arm's length is not the same
-         object as a caption. */
-      /* ══ THE READING SECTION ═══════════════════════════════════════════
-         200vh of runway with a sticky inner, so the two paragraphs hold the
-         screen while they are being read and release when they are done.
-         The height IS the reading time: shorter and the words all light
-         before the block has settled, much longer and it reads as the page
-         having stopped working. */
-      .about-read {
-        position: relative;
-        height: 200vh;
-      }
-      /* The block inherits the bio column's position, which put it hard
-         against the right of a screen it now has entirely to itself --
-         measured at 1512 it started at x=667 with nothing beside it. Centred
-         on its own measure instead, because once the portrait has scrolled
-         away this is a reading screen and a reading screen has one column. */
-      .about-read__pin {
-        position: sticky;
-        /* Sid: "i want top of image to be aligned with the text now it just
-           shoots up." The block was centred in the viewport, so it floated
-           280px below the portrait's top edge. It starts level with the card
-           now and sticks just under the nav as the column scrolls. */
-        top: var(--nav-h, 72px);
-        min-height: calc(100vh - var(--nav-h, 72px));
-        display: grid;
-        align-content: center;
-        justify-items: start;
-        /* box-sizing, because this pin sits inside a column that is already
-           the full width of its track: without it the horizontal padding is
-           added to 100% and the page gains a scrollbar. QA caught it as 55px
-           of body overflow on /about/ at 390px, which is exactly twice the
-           24px gutter plus the column's own inset. */
-        box-sizing: border-box;
-        width: 100%;
-        padding: 0 clamp(0px, 2vw, 24px);
-      }
-      .about-read__pin .about-say {
-        max-width: min(44ch, 100%);
-        width: 100%;
-      }
-      /* Below 900px the pin used to centre the text in a full screen, so a screen of nothing sat between the portrait and the first word.
-         Start at the top and keep the runway short. */
-      @media (max-width: 900px) {
-        .about-read {
-          height: auto;
-          padding-bottom: 45vh;
-        }
-        .about-read__pin {
-          min-height: 0;
-          align-content: start;
-          padding-top: 6vh;
-        }
-      }
-      /* The script does not split words on phones or touch screens, so there is nothing to scrub: no runway, no pin. */
-      @media (max-width: 767px), (pointer: coarse) {
-        .about-read {
-          padding-bottom: 0;
-        }
-        .about-read__pin {
-          position: static;
-          padding-top: 0;
-        }
-      }
-      /* Each word is wrapped by the script and brightened as the scroll
-         passes it. The resting copy still has to be readable before a
-         recruiter discovers the effect; motion adds emphasis, not access. */
-      .about-say .w {
-        color: var(--ink);
-        opacity: 0.72;
-        transition: opacity 320ms ease;
-      }
-      .about-say .w.on {
-        opacity: 1;
-      }
-      /* Reduced motion: the paragraphs are simply readable and the runway
-         collapses, so the page does not become 200vh of nothing. */
-      @media (prefers-reduced-motion: reduce) {
-        .about-read {
-          height: auto;
-        }
-        .about-read__pin {
-          position: static;
-          min-height: 0;
-        }
-        .about-say .w {
-          opacity: 1;
-          transition: none;
-        }
-      }
-
       .about-say {
         display: grid;
         gap: 20px;
-        max-width: 54ch;
+        max-width: 44ch;
       }
       .about-say p {
         margin: 0;
-        /* ── BIGGER ──────────────────────────────────────────────────────
-           Sid: "i dont like how small the description in about is."
-
-           17px at 300 weight against a 29px claim above it is a caption, not
-           a paragraph -- and this is the only prose on the page a stranger
-           actually reads to find out who he is. 21px at 350, which is a size
-           somebody reads rather than scans past. */
         font-size: clamp(17px, 1.55vw, 21px);
-        font-weight: 350;
-        line-height: 1.62;
-        color: var(--ink-2);
-        text-wrap: pretty;
-        /* Each paragraph rises on its own beat rather than the block arriving
-           as one slab — the same staggered entry the home page uses, so About
-           reads as part of the same site rather than a document. --i sets the
-           beat and is written on the element. */
-        opacity: 0;
-        transform: translateY(22px);
-        /* ── THESE WERE INVISIBLE ─────────────────────────────────────────
-           Sid: "about is so less text."
-
-           It was not less text. It was the same text at opacity 0. This rule
-           set the from-state and then wrote `animation: none` while keeping
-           the animation-delay below it, so nothing ever ran and both
-           paragraphs of the hero -- half the copy on the page -- were never
-           painted at all. Measured on the live page: computed opacity 0,
-           animation-name none, on both.
-
-           @keyframes about-say-in was sitting a few lines down this same
-           file, unused, doing exactly what was wanted. `both` so the
-           from-state is held through the delay rather than flashing at full
-           opacity first. */
-        /* ── AND IT ARRIVES ──────────────────────────────────────────────
-           Sid: "and doesnt animate."
-
-           It does now, and the entrance is slower and travels further than
-           the old one: 22px and 1.1s per paragraph, staggered 0.22s apart,
-           so the block assembles line by line instead of appearing as a
-           slab. Slow is the point -- he asked for slow effects, and prose
-           that arrives quickly reads as a UI element rather than as
-           something being said. */
-        animation: about-say-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
-        animation-delay: calc(0.35s + var(--i, 0) * 0.22s);
-        transition: color 0.4s ease;
-      }
-      /* Hovering a paragraph brings it fully forward and lets the other one
-         step back — reading one at a time rather than both at once, which is
-         how the eye handles two paragraphs anyway. Pure CSS off the group. */
-      .about-say:hover p {
-        color: var(--ink-2);
-      }
-      .about-say:hover p:hover {
+        font-weight: 400;
+        line-height: 1.55;
         color: var(--ink);
+        text-wrap: pretty;
       }
-      @keyframes about-say-in {
-        to {
-          opacity: 1;
-          transform: none;
-        }
-      }
-      html[data-theme="light"] .about-say p {
-        color: var(--ink-2);
-      }
-      html[data-theme="light"] .about-say:hover p {
-        color: var(--ink-2);
-      }
-      html[data-theme="light"] .about-say:hover p:hover {
-        color: #07090f;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .about-say p {
-          animation: none;
-          opacity: 1;
-          transform: none;
-        }
-      }
-      /* A coarse pointer has no hover, and a dimmed paragraph that never
-         un-dims is just low-contrast text. */
-      @media (hover: none) {
-        .about-say:hover p,
-        .about-say:hover p:hover {
-          color: var(--ink-2);
-        }
-      }
+
       /* Proof sits under the claim at body size and steps back in colour, so
          the order of reading is position first, evidence second. The lead-in
          is the only bold on the page and it is doing wayfinding, not emphasis:
@@ -1284,45 +1026,6 @@
          object on a page of hand-drawn marks. It gets scale, full ink and a
          rule at full strength; Resume keeps the quiet treatment, which is now
          a hierarchy rather than a coincidence. */
-      /* ── Generic scroll reveal — used by .gcol, .exp-item, .faq-item, .cap-tag, etc.
-           One observer flips .is-visible; per-element delay is set inline via --d. ── */
-      /* ── THE READING DOES NOT PERFORM ─────────────────────────────────────
-         Sid: "no animations on text in about page in general not that much
-         animation and not playful and creative."
-
-         Thirty-two elements on this page carried a scroll reveal: each one
-         started invisible, 18px low and under a 6px blur, then eased in on its
-         own delay. On a page that is almost entirely prose, that means every
-         paragraph a reader arrives at is briefly unreadable, and the ones with
-         a --d wait their turn before becoming legible. An entrance is a cost
-         paid by the reader and About is the page where they are trying hardest
-         to actually read.
-
-         The attribute stays on the markup and the observer still runs -- both
-         are used elsewhere for state, and stripping 32 attributes out of the
-         HTML is a bigger edit with more ways to go wrong than neutralising the
-         rule that acts on them. The text is simply always there.
-
-         What is kept: the marquee, the nav mark's blink and the pinned "now"
-         column. Those are furniture that happens to move, not copy being
-         withheld until it has finished arriving. */
-      [data-reveal],
-      [data-reveal].is-visible,
-      .cap-tag[data-reveal],
-      .cap-tag[data-reveal].is-visible {
-        opacity: 1;
-        transform: none;
-        filter: none;
-        transition: none;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        [data-reveal] {
-          opacity: 1 !important;
-          transform: none !important;
-          filter: none !important;
-        }
-      }
-
       /* ── GRID: 3 columns ── */
       .about-grid {
         border-top: 1px solid rgba(255, 255, 255, 0.07);
@@ -1344,25 +1047,6 @@
           "exp cur"
           "exp rec";
         padding: 0 var(--gutter);
-        opacity: 0;
-        transform: translateY(16px);
-        transition:
-          opacity 0.7s var(--ease-out),
-          transform 0.7s var(--ease-out);
-      }
-      .about-grid.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      /* Fallback: if observer never fires, show grid after delay */
-      .about-grid {
-        animation: gridFallback 0s linear 1.4s forwards;
-      }
-      @keyframes gridFallback {
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
       }
 
       .gcol {
@@ -1446,9 +1130,6 @@
         flex-direction: column;
         gap: 16px;
       }
-      /* Rows read as inert lists until you touch them. On hover a hairline
-         wipes in beneath the row and the year steps back toward its column,
-         so running down the list feels like tracking a finger along it. */
       .exp-item,
       .recog-item {
         position: relative;
@@ -1457,39 +1138,6 @@
         align-items: flex-start;
         gap: 16px;
         padding-bottom: 8px;
-        transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .exp-item::after,
-      .recog-item::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        height: 1px;
-        background: linear-gradient(90deg, rgba(160, 200, 255, 0.62), rgba(160, 200, 255, 0.06));
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .exp-item:hover::after,
-      .recog-item:hover::after {
-        transform: scaleX(1);
-      }
-      .exp-item:hover,
-      .recog-item:hover {
-        transform: translateX(4px);
-      }
-      .exp-item:hover .exp-role,
-      .recog-item:hover .recog-name {
-        color: #fff;
-      }
-      .exp-item:hover .exp-co {
-        color: var(--accent);
-      }
-      .exp-item:hover .exp-yr,
-      .recog-item:hover .recog-yr {
-        color: var(--ink-3);
       }
       /* ── ONE SIZE ACROSS THE THREE COLUMNS ──────────────────────────
          Sid: "i want all the text in the section to follow same design
@@ -1526,6 +1174,16 @@
         color: var(--ink-2);
         max-width: 52ch;
         text-wrap: pretty;
+      }
+      .exp-desc a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--ink-3);
+        text-underline-offset: 3px;
+      }
+      .exp-desc a:hover,
+      .exp-desc a:focus-visible {
+        text-decoration-color: currentColor;
       }
       .exp-co {
         font-family: var(--font-head);
@@ -3376,66 +3034,13 @@
           </div>
         </div>
         <div class="hero-bio-col">
-          <!-- ── WHAT CAME OUT OF HERE ──────────────────────────────────────
-               Sid: "we don't need to mention Siddharth Mehta again... why have
-               you given a secondary label 'New York, New York' as blue? it
-               feels important and it's not... look at how bad the typography
-               box is... don't do so many typography styles and layers."
-
-               Three elements are gone and each was a level in the stack:
-
-               · The blue "NEW YORK, NY" eyebrow. Blue is this site's accent —
-                 the colour of every link and every active nav item — so it was
-                 announcing a fact of no consequence in the loudest voice the
-                 palette has.
-               · The <h1> "Sid Mehta". The nav, the tab title, the URL and the
-                 portrait caption had all already said it. It was the largest
-                 type on the page and it carried no information.
-               · The "Product designer & creative technologist" role line,
-                 which the first sentence below says better by demonstrating it.
-
-               That takes the column from six type levels — eyebrow, name,
-               role, claim, proof, bio — down to two: one statement and one
-               paragraph. -->
-          <!-- Keep the opening to two readable paragraphs with verifiable project evidence. -->
-          <!-- ── THE PAGE HAD NO H1 ────────────────────────────────────────
-               Audited across every route, /about/ was the only page on the
-               site whose document outline began at h2. It has a page-level
-               statement — this one, the largest type on the screen and the
-               thing the whole page is an argument for — it was simply marked
-               up as a paragraph.
-
-               An <h1> rather than a hidden one above it, because a hidden
-               heading duplicating visible type is two versions of the same
-               claim that then drift apart. The element carries the same class
-               and the same data attributes, so it looks and behaves exactly as
-               it did; .about-claim resets the heading defaults. -->
-          {% comment %} ── ONE VOICE, TWO PARAGRAPHS, AND THE READER SETS THE PACE ────────── Sid: "Don't focus on most spatial and AI work. Redo this
-          thing. I'm mainly going for product design, visual design, and a little sprinkle of AI ... I want that styling, and I want you to activate
-          it in terms of low contrast such that when I scroll, it fills in and locks onto the page until I'm done scrolling across the two paragraphs.
-          We'll finally just have two paragraphs in the font size of the bottom two paragraphs." WHAT WENT. The display headline, which read "Most
-          spatial and AI work demos beautifully and falls apart the moment a real person uses it in a real room." It is a good sentence and it was the
-          wrong first thing: it opens by positioning him inside spatial and AI, which is not the job he is applying for. He is a product designer who
-          also does visual work and reaches for AI when it earns its place, and the page has to say that in the first line or a recruiter has already
-          filed him somewhere else. Two paragraphs now, both at the size the body copy already used, no headline above them. Every checkable fact in
-          here is published elsewhere on this site: ENCODED's 25 works and two Webbys, and the named project work. Nothing new is claimed. AND THE
-          READER SETS THE PACE. The block sits in a 200vh section with a sticky inner, and scroll position lights the words one at a time from a
-          low-contrast resting state. So the page holds while the paragraphs are being read and releases when they are finished, which is the "locks
-          onto the page until I'm done scrolling" he asked for -- and it is reversible, because it is a position rather than a trigger. {% endcomment
-          %}
-          <div class="about-read" id="about-read">
-            <div class="about-read__pin">
-              <div class="about-say" id="about-say">
-                <p>
-                  I am a product designer and design engineer with 4+ years of experience. I research, design and build interfaces that hold up when
-                  people use them.
-                </p>
-                <p>
-                  At Mool, I designed banking UI rooted in regional art. For ENCODED, I helped bring 25 artworks into an AR exhibition at The Met; the
-                  project won two Webby Awards.
-                </p>
-              </div>
-            </div>
+          {% comment %} Keep identity in the first sentence without repeating it as a separate display heading. {% endcomment %}
+          <div class="about-say" id="about-say">
+            <p>I’m Sid Mehta, a product designer and design engineer with 4+ years of experience.</p>
+            <p>
+              At Mool, I designed banking interfaces inspired by regional art. For ENCODED, I helped bring 25 artworks into an AR exhibition at The
+              Met. The exhibition won two Webby Awards.
+            </p>
           </div>
 
           <!-- ── THE LOOP DIAGRAM CAME OUT, AND SO DID ITS CAPTION ────────
@@ -3559,7 +3164,7 @@
 
       <!-- GRID -->
       <div class="about-grid" id="about-grid">
-        <div class="gcol" data-reveal>
+        <div class="gcol">
           <h2 class="g-label">Experience</h2>
           <!-- Titles and dates from the September 2026 resume. The list used
                to stop at Deloitte 2022-23, which left three years unaccounted
@@ -3570,7 +3175,7 @@
               <div class="exp-left">
                 <span class="exp-role">Design Engineer</span>
                 <span class="exp-co">Compete · New York</span>
-                <span class="exp-desc">Design engineer on a sports product: interface, motion and the front-end code that ships it.</span>
+                <span class="exp-desc">Designed and built the interface and motion for a sports product.</span>
               </div>
               <span class="exp-yr">2025-26</span>
             </li>
@@ -3579,8 +3184,8 @@
                 <span class="exp-role">XR Developer</span>
                 <span class="exp-co">EyeJack · New York</span>
                 <span class="exp-desc"
-                  >XR developer on Encoded at The Met: on-site capture, VPS localisation for 25 AR artworks. The exhibition received two Webby
-                  Awards.</span
+                  >Scanned sculptures and tested AR positioning in the galleries for <a href="{{ site.baseurl }}/encoded/">Encoded at The Met</a>. The
+                  exhibition received two Webby Awards.</span
                 >
               </div>
               <span class="exp-yr">2025</span>
@@ -3590,7 +3195,8 @@
                 <span class="exp-role">UI/UX Designer</span>
                 <span class="exp-co">Deloitte Digital</span>
                 <span class="exp-desc"
-                  >UI/UX on enterprise and healthcare products: Marriott staff operations and M Health Fairview care discovery.</span
+                  >Designed <a href="{{ site.baseurl }}/marriott/">Marriott’s staff dashboard</a> and
+                  <a href="{{ site.baseurl }}/m-health-fairview/">M&nbsp;Health Fairview’s care finder</a>.</span
                 >
               </div>
               <span class="exp-yr">2022-24</span>
@@ -3599,7 +3205,7 @@
               <div class="exp-left">
                 <span class="exp-role">Product Design Intern</span>
                 <span class="exp-co">Philips</span>
-                <span class="exp-desc">Product design intern on consumer health interfaces.</span>
+                <span class="exp-desc">Worked on consumer health interfaces.</span>
               </div>
               <span class="exp-yr">2021</span>
             </li>
@@ -3607,7 +3213,10 @@
               <div class="exp-left">
                 <span class="exp-role">Design Intern</span>
                 <span class="exp-co">Leaf Design</span>
-                <span class="exp-desc">Design intern on Mool's banking UI and visual system, recognised with a Kyoorius Design Award.</span>
+                <span class="exp-desc"
+                  >Worked on <a href="{{ site.baseurl }}/mool/">Mool’s banking UI and visual system</a>, recognised with a Kyoorius Design
+                  Award.</span
+                >
               </div>
               <span class="exp-yr">2021</span>
             </li>
@@ -3631,7 +3240,7 @@
           </ul>
         </div>
 
-        <div class="gcol" data-reveal>
+        <div class="gcol">
           <h2 class="g-label">Recognition</h2>
           <ul class="recog-list">
             <li class="recog-item">
@@ -3681,10 +3290,10 @@
           </ul>
         </div>
 
-        <div class="gcol" data-reveal>
+        <div class="gcol">
           <h2 class="g-label">Currently</h2>
           <dl class="now-list">
-            <div class="now-row" data-reveal>
+            <div class="now-row">
               <dt>
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <path d="M8 1.6c-2.4 0-4.3 1.9-4.3 4.3 0 3.2 4.3 8.5 4.3 8.5s4.3-5.3 4.3-8.5c0-2.4-1.9-4.3-4.3-4.3z" />
@@ -3694,7 +3303,7 @@
               </dt>
               <dd>Brooklyn, New York</dd>
             </div>
-            <div class="now-row" data-reveal>
+            <div class="now-row">
               <dt>
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <circle cx="8" cy="8" r="6.1" />
@@ -3704,7 +3313,7 @@
               </dt>
               <dd><span id="now-clock">Eastern Time</span></dd>
             </div>
-            <div class="now-row" data-reveal>
+            <div class="now-row">
               <dt>
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <path d="M2 5.4h12v8H2z" />
@@ -3714,7 +3323,7 @@
               </dt>
               <dd>Open to remote, hybrid, or relocating</dd>
             </div>
-            <div class="now-row" data-reveal>
+            <div class="now-row">
               <dt>
                 <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                   <path d="M8 2.4 14.4 5.8 8 9.2 1.6 5.8z" />
@@ -3732,7 +3341,7 @@
       <div class="faq-section">
         <h2 class="g-label">Working together</h2>
         <div class="faq-list">
-          <details class="faq-item" data-reveal open>
+          <details class="faq-item" open>
             <summary>Which project taught you the most?</summary>
             <div class="faq-panel">
               <div>
@@ -3740,7 +3349,7 @@
               </div>
             </div>
           </details>
-          <details class="faq-item" data-reveal>
+          <details class="faq-item">
             <summary>What kind of team brings out your best work?</summary>
             <div class="faq-panel">
               <div>
@@ -3752,8 +3361,7 @@
       </div>
     </main>
 
-    {% include live_type.html %} {% include text_rise.html targets=".about-grid .g-label, .faq-section .g-label" %} {% include motion.html %} {%
-    include site_footer.html hide_ticker=true %} {% include cursor_fluid.html %}
+    {% include site_footer.html hide_ticker=true %} {% include cursor_fluid.html %}
 
     <script>
       (function () {
@@ -3766,66 +3374,6 @@
           },
           { passive: true }
         );
-      })();
-
-      (function () {
-        const grid = document.getElementById("about-grid");
-        if (!grid) return;
-        const obs = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                e.target.classList.add("is-visible");
-                obs.disconnect();
-              }
-            });
-          },
-          { threshold: 0, rootMargin: "0px" }
-        );
-        obs.observe(grid);
-        // Fallback: force visible if already in viewport at load
-        requestAnimationFrame(function () {
-          const r = grid.getBoundingClientRect();
-          if (r.top < window.innerHeight) grid.classList.add("is-visible");
-        });
-      })();
-
-      // Generic scroll reveal — staggers siblings within their parent.
-      (function () {
-        var els = document.querySelectorAll("[data-reveal]");
-        if (!els.length) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          els.forEach(function (el) {
-            el.classList.add("is-visible");
-          });
-          return;
-        }
-        var obs = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (!entry.isIntersecting) return;
-              var el = entry.target;
-              var parent = el.parentElement;
-              var peers = parent ? parent.querySelectorAll(":scope > [data-reveal]") : [el];
-              var idx = Array.prototype.indexOf.call(peers, el);
-              var stagger = el.matches(".cap-tag") ? 0.045 : 0.09;
-              el.style.setProperty("--d", idx * stagger + "s");
-              el.classList.add("is-visible");
-              obs.unobserve(el);
-            });
-          },
-          { threshold: 0.05, rootMargin: "0px 0px -6% 0px" }
-        );
-        els.forEach(function (el) {
-          obs.observe(el);
-        });
-        setTimeout(function () {
-          els.forEach(function (el) {
-            if (el.classList.contains("is-visible")) return;
-            var r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("is-visible");
-          });
-        }, 1600);
       })();
 
       // Profile card: a quiet 3D tilt with a deliberate two-photo flip.
@@ -3951,81 +3499,6 @@
       </defs>
     </svg>
     {% include motion_stack.html %}
-    <script>
-      /* ══ THE PARAGRAPHS LIGHT AS YOU READ THEM ═════════════════════════
-         Sid: "activate it in terms of low contrast such that when I scroll,
-         it fills in and locks onto the page until I'm done scrolling across
-         the two paragraphs."
-
-         One number, read from the scroll position: how far through the 200vh
-         runway the reader has travelled. That number says how many words are
-         lit, and everything else follows from it.
-
-         WHY WORDS AND NOT LINES OR CHARACTERS. A line is a layout accident --
-         it changes with the window, so the same scroll would light different
-         amounts of text at different widths. A character is too fine to read
-         as anything but a typing effect. A word is the unit the eye actually
-         moves in, so lighting them one at a time reads as reading.
-
-         It is a POSITION, not a trigger: scroll back and the words go out
-         again, which is what makes the block feel held rather than played. */
-      (function () {
-        var sec = document.getElementById("about-read");
-        var box = document.getElementById("about-say");
-        if (!sec || !box) return;
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        /* Preserve the readable, static copy on phones. Splitting every word
-           into its own node adds main-thread work without improving the
-           touch experience, where there is no precise scroll-hover feedback. */
-        if (window.innerWidth < 768 || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) return;
-
-        var words = [];
-        [].forEach.call(box.querySelectorAll("p"), function (para) {
-          var parts = (para.textContent || "").trim().split(/\s+/);
-          para.textContent = "";
-          parts.forEach(function (t, k) {
-            var sp = document.createElement("span");
-            sp.className = "w";
-            sp.textContent = t;
-            para.appendChild(sp);
-            if (k < parts.length - 1) para.appendChild(document.createTextNode(" "));
-            words.push(sp);
-          });
-        });
-        if (!words.length) return;
-
-        var lit = -1;
-        var raf = 0;
-
-        function read() {
-          raf = 0;
-          var r = sec.getBoundingClientRect();
-          var vh = window.innerHeight;
-          /* Starts when the block's top reaches mid-screen, finishes just before
-             the pin releases, so every word is read at the pace of the scroll. */
-          var travel = r.height - vh * 0.7;
-          if (travel <= 0) return;
-          var p = Math.max(0, Math.min(1, (vh * 0.5 - r.top) / travel));
-          /* Lit slightly ahead of the scroll so the word under the reader's
-             eye is already on rather than arriving as they reach it. */
-          var n = Math.round(Math.max(0.06, Math.min(1, p * 1.12)) * words.length);
-          if (n === lit) return;
-          if (n > lit) {
-            for (var i = Math.max(0, lit); i < n; i++) words[i].classList.add("on");
-          } else {
-            for (var j = lit - 1; j >= n; j--) if (words[j]) words[j].classList.remove("on");
-          }
-          lit = n;
-        }
-
-        function onScroll() {
-          if (!raf) raf = requestAnimationFrame(read);
-        }
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll, { passive: true });
-        read();
-      })();
-    </script>
     <script>
       /* The portrait turns toward the pointer. Two numbers, -1..1, written on
          the card; the CSS above turns them into a rotation. Eased in the

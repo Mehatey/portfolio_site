@@ -8,22 +8,24 @@ tagline: >
   A collection of illustrations built over the years, functioning more like a playground than a single project. Experiments across styles, themes, and mediums: visual diaries, abstract compositions, cultural graphics, conceptual storytelling. The only rule was following what felt interesting at the time.
 quick_read: >
   An independent illustration practice from 2018 to 2025 that sharpened the visual range behind the product and spatial work. The full archive is here for anyone who wants to see the trail.
-cover_summary: "Independent illustration, 2018 to 2025."
+cover_summary: "I drew 30 songs and built a typeface from musical notation."
 category: Illustration · Visual Diary
 year: 2018-2025
 hero_bg: "radial-gradient(ellipse at 50% 50%, #1a0d1a 0%, #0d050d 50%, #050105 100%)"
 hero_image: "11.illu/1.JPG"
+opening_layout: paired
+hero_size: [1600, 1071]
 og_image: "assets/img/og/illustrations.jpg"
 refl_bg: "11.illu/refl_bg.jpg"
 meta:
   - label: Role
-    value: Illustrator and visual designer
+    value: Illustrator
   - label: Duration
     value: 2018-2025
   - label: Tools
     value: Illustrator · Photoshop · Procreate
   - label: Context
-    value: Independent visual practice
+    value: Personal work
 highlights:
   - value: 2018-2025
     label: visual archive
@@ -31,31 +33,12 @@ highlights:
     label: illustration tools in rotation
   - value: Solo
     label: independent visual practice
-decisions:
-  - title: "Followed interest, not briefs"
-    short: "No fixed style made it easier to take risks."
-    cost: "No single signature style to point to."
-    choice: "Followed interest rather than a brief from 2018 to 2025, with no fixed style"
-    why: >
-      Without a brief, it was easier to take risks, try things that contradicted each other, and move between structure and intuition without needing to justify the shift.
-    tradeoff: >
-      There is no single consistent style to point to as a signature. What's here is range, not a brand.
-  - title: "Kept the whole archive"
-    short: "Patterns only show when the work is seen together."
-    cost: "Early, weaker pieces sit beside the strongest."
-    choice: "Kept the full archive rather than curating it down to a highlight reel"
-    why: >
-      The value is not in any single piece but in the accumulation. Looking back at all of it together is where the patterns appear.
-    tradeoff: >
-      An uncurated seven-year archive puts weaker, earlier work next to the strongest pieces, rather than only showing a tight best-of.
 reflection: >
-  These illustrations track how my visual instincts developed over the years. Without a brief, it was easier to take risks, try things that contradicted each other, and move between structure and intuition without needing to justify the shift.
-
-  The value is not in any single piece but in the accumulation. Looking back at all of it together is where patterns appear.
+  I kept the early sketches beside the finished pieces. Even when the style changed, I kept coming back to one question. What does a song look like on paper?
 next_project:
   title: "M Health Fairview"
   url: /m-health-fairview/
-  desc: Care discovery redesigned around how soon a patient needs help.
+  desc: Find care for today or book a later visit.
 ---
 
 <style>
@@ -86,30 +69,60 @@ next_project:
     object-fit: cover !important;
     object-position: center center;
   }
+
+  /* Keep wide artwork inside the strip and reserve the same height while swiping. */
+  #illustration-archive .cs-rail-item :is(img, video) {
+    max-width: 100cqw;
+  }
+  @media (max-width: 700px) {
+    #illustration-archive .cs-rail-item {
+      height: 76cqw;
+      display: flex;
+      align-items: center;
+    }
+    #illustration-archive .cs-rail-item :is(img, video) {
+      max-height: 100%;
+    }
+  }
+  /* The expanded archive contains independent pieces beyond the type study. */
+  #case-archive > #letterform-decision:has(~ #illustration-archive[open]) > .cs-section-label {
+    position: static;
+  }
+  #illustration-archive .cs-section-label {
+    font-size: var(--t-lead) !important;
+    line-height: 1.25;
+    margin: 0;
+  }
+  #illustration-archive .cube-cap {
+    font-size: var(--t-body) !important;
+    line-height: 1.5 !important;
+    opacity: 1;
+    margin-top: 12px;
+  }
 </style>
 
-<div class="cs-section" id="letterform-decision"><h2 class="cs-section-label">A musical rule becomes a letterform</h2></div>
-<p class="cube-cap">Reminiscence builds a letterform from five bars of music and a circle for continuity. The rule creates a related set, at the cost of some conventional letter shapes.</p>
+<div class="cs-section" id="letterform-decision"><h2 class="cs-section-label">Reminiscence</h2></div>
+<p class="cube-cap" id="case-decisions">Five bars and a circle gave the letters a family resemblance. They also made some letters harder to recognize.</p>
 <div class="cs-bleed" data-zoom><img width="1600" height="1113" src="{{ site.baseurl }}/11.illu/22.1.png" alt="Original Reminiscence construction: music bars and a circle" loading="lazy" decoding="async" /></div>
 <div class="cs-bleed" data-zoom><img width="1600" height="884" src="{{ site.baseurl }}/11.illu/22.2.webp" alt="Original letterform specimen produced by that construction" loading="lazy" decoding="async" /></div>
 
-<details class="case-layer" id="illustration-archive"><summary>Full archive, 2018 to 2025</summary>
+<details class="case-layer" id="illustration-archive"><summary>Songs, books and lettering</summary>
 <!-- SECTION: MUSIC ILLUSTRATIONS -->
 <div class="cs-section">
   <h2 class="cs-section-label">Music</h2>
 </div>
 
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>30 songs illustrated.</em></p>
+<p class="cube-cap cube-cap--above">A selection from 30 songs I illustrated.</p>
 
-<div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Music illustrations, scroll sideways">
+<div class="cs-rail cs-rail--art cs-rail--fit" tabindex="0" role="group" aria-label="Music illustrations, scroll sideways">
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/2.mp4" type="video/mp4" /> </video>
+    <video width="1440" height="810" autoplay muted loop playsinline preload="none" aria-label="A pink illustration appears against a garden fence" poster="{{ site.baseurl }}/11.illu/2-still.jpg"> <source data-src="{{ site.baseurl }}/11.illu/2.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
     <img width="1600" height="816" src="{{ site.baseurl }}/11.illu/3.webp" alt="An essay about hearing the same song differently every time, set on a pink field" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <video width="1280" height="720" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/4.mp4" type="video/mp4" /> </video>
+    <video width="1280" height="720" autoplay muted loop playsinline preload="none" aria-label="Fine white lines move across a black field" poster="{{ site.baseurl }}/11.illu/4-still.jpg"> <source data-src="{{ site.baseurl }}/11.illu/4.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
     <img width="1407" height="1410" src="{{ site.baseurl }}/11.illu/5.1.webp" alt="The 11.2 km/s mark tattooed on a forearm" loading="lazy" decoding="async" />
@@ -132,8 +145,6 @@ next_project:
 <div class="cs-section">
   <h2 class="cs-section-label">There Will Come Soft Rains</h2>
 </div>
-
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Illustrative book.</em></p>
 
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="1600" height="1130" src="{{ site.baseurl }}/11.illu/8.1.webp" alt="There Will Come Soft Rains, the cover and spine" loading="lazy" decoding="async" /></div>
@@ -168,7 +179,13 @@ next_project:
   <h2 class="cs-section-label">Avatar Vishnu</h2>
 </div>
 
-<div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Avatar Vishnu illustrations, scroll sideways">
+<div class="cs-rail cs-rail--art cs-rail--fit" tabindex="0" role="group" aria-label="Avatar Vishnu illustrations, scroll sideways">
+  <figure class="cs-rail-item">
+    <video width="1040" height="936" autoplay muted loop playsinline preload="none" aria-label="Constructing the circular symbol on a grid" poster="{{ site.baseurl }}/11.illu/17.1-still.jpg"> <source data-src="{{ site.baseurl }}/11.illu/17.1.mp4" type="video/mp4" /> </video>
+  </figure>
+  <figure class="cs-rail-item">
+    <video width="1200" height="686" autoplay muted loop playsinline preload="none" aria-label="The avatar symbols in sequence" poster="{{ site.baseurl }}/11.illu/17.2-still.jpg"> <source data-src="{{ site.baseurl }}/11.illu/17.2.mp4" type="video/mp4" /> </video>
+  </figure>
   <figure class="cs-rail-item">
     <img width="1600" height="367" src="{{ site.baseurl }}/11.illu/14.png" alt="Dashavatara, the title" loading="lazy" decoding="async" />
   </figure>
@@ -179,17 +196,11 @@ next_project:
     <img width="1600" height="964" src="{{ site.baseurl }}/11.illu/16.webp" alt="The Dashavatara explained as the ten incarnations of Vishnu, and as the evolution of consciousness" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <video width="1040" height="936" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/17.1.mp4" type="video/mp4" /> </video>
-  </figure>
-  <figure class="cs-rail-item">
-    <video width="1200" height="686" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/17.2.mp4" type="video/mp4" /> </video>
-  </figure>
-  <figure class="cs-rail-item">
     <img width="1600" height="802" src="{{ site.baseurl }}/11.illu/18.webp" alt="The ten avatars, each drawn as a gold medallion" loading="lazy" decoding="async" />
   </figure>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Mock-up of cards.</em></p>
+<p class="cube-cap cube-cap--above">Front and back of the Buddha card.</p>
 <div class="cs-bleed">
   <img width="1600" height="1066" src="{{ site.baseurl }}/11.illu/19.webp" alt="Buddha, as a card and its explanation" loading="lazy" decoding="async" />
 </div>
@@ -202,7 +213,7 @@ next_project:
 <div class="cs-grid">
   <div class="cs-grid-item"><img width="600" height="1150" src="{{ site.baseurl }}/11.illu/b20.1.png" alt="Three geometric constructions used to build the cards" loading="lazy" decoding="async" /></div>
   <div class="cs-grid-item">
-    <video width="1400" height="1400" autoplay muted loop playsinline preload="none">
+    <video width="1400" height="1400" autoplay muted loop playsinline preload="none" aria-label="Gold lines form the Astrologer identity" poster="{{ site.baseurl }}/11.illu/b20.2-still.jpg">
       <source data-src="{{ site.baseurl }}/11.illu/b20.2.mp4" type="video/mp4" />
     </video>
   </div>
@@ -219,9 +230,9 @@ next_project:
   <h2 class="cs-section-label">Reminiscence</h2>
 </div>
 
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Font designed by me.</em></p>
+<p class="cube-cap cube-cap--above">From paper sketches to a full alphabet.</p>
 
-<div class="cs-rail cs-rail--art" tabindex="0" role="group" aria-label="Reminiscence typeface, scroll sideways">
+<div class="cs-rail cs-rail--art cs-rail--fit" tabindex="0" role="group" aria-label="Reminiscence typeface, scroll sideways">
   <figure class="cs-rail-item">
     <img width="1600" height="900" src="{{ site.baseurl }}/11.illu/b21.1.webp" alt="Cut paper letterforms laid out on the studio floor" loading="lazy" decoding="async" />
   </figure>
@@ -232,7 +243,7 @@ next_project:
     <img width="1054" height="1882" src="{{ site.baseurl }}/11.illu/21.1.webp" alt="Laying out the specimen sheets on the floor" loading="lazy" decoding="async" />
   </figure>
   <figure class="cs-rail-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none"> <source data-src="{{ site.baseurl }}/11.illu/21.2.mp4" type="video/mp4" /> </video>
+    <video width="1440" height="810" autoplay muted loop playsinline preload="none" aria-label="From specimen sheets to the word Hello in Reminiscence" poster="{{ site.baseurl }}/11.illu/21.2-still.jpg"> <source data-src="{{ site.baseurl }}/11.illu/21.2.mp4" type="video/mp4" /> </video>
   </figure>
   <figure class="cs-rail-item">
     <img width="1600" height="1113" src="{{ site.baseurl }}/11.illu/22.1.png" alt="Reminiscence: the logic of the letterform, five bars of music and a circle for continuity" loading="lazy" decoding="async" />
@@ -250,10 +261,10 @@ next_project:
 
 <!-- SECTION: ILLUSTRATIVE IDENTITY -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Identity</h2>
+  <h2 class="cs-section-label">Apna Adda</h2>
 </div>
 
-<p class="cube-cap cube-cap--above" style="padding-top: 24px;"><em>Made for an Indian small shop owner.</em></p>
+<p class="cube-cap cube-cap--above">We used to eat here after college.</p>
 
 <div class="cs-bleed">
   <img width="1600" height="1032" src="{{ site.baseurl }}/11.illu/24.webp" alt="Apna Adda, in Devanagari on red" loading="lazy" decoding="async" />
@@ -263,7 +274,7 @@ next_project:
   <img width="1600" height="998" src="{{ site.baseurl }}/11.illu/25.webp" alt="The shop the project is named after: after college we all used to eat here and it became our spot" loading="lazy" decoding="async" />
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Settled on Apna Adda, meaning my spot.</em></p>
+<p class="cube-cap cube-cap--above">Apna Adda means “my spot.”</p>
 <div class="cs-bleed">
   <img width="1600" height="1156" src="{{ site.baseurl }}/11.illu/26.webp" alt="The naming and concept board on a studio wall" loading="lazy" decoding="async" />
 </div>
@@ -273,12 +284,12 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1104" height="730" autoplay muted loop playsinline preload="none">
+  <video width="1104" height="730" autoplay muted loop playsinline preload="none" aria-label="The Apna Adda identity in motion" poster="{{ site.baseurl }}/11.illu/27.2-still.jpg">
     <source data-src="{{ site.baseurl }}/11.illu/27.2.mp4" type="video/mp4" />
   </video>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Ideating logo type.</em></p>
+<p class="cube-cap cube-cap--above">From the shopfront to the wordmark.</p>
 <div class="cs-bleed">
   <img width="1240" height="1354" src="{{ site.baseurl }}/11.illu/28.1.webp" alt="A drawing of the shopfront, with the menu beside it" loading="lazy" decoding="async" />
 </div>
@@ -292,7 +303,7 @@ next_project:
   <div class="cs-grid-item"><img width="1600" height="793" src="{{ site.baseurl }}/11.illu/29.2.png" alt="Building the अ monogram" loading="lazy" decoding="async" /></div>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Menu.</em></p>
+<p class="cube-cap cube-cap--above">The menu and packaging patterns.</p>
 <div class="cs-bleed">
   <img width="1600" height="1174" src="{{ site.baseurl }}/11.illu/30.1.webp" alt="The menu, in red" loading="lazy" decoding="async" />
 </div>

@@ -6,12 +6,14 @@ project_title: Broken and Beautiful
 proj_num: "05"
 tagline: "A public interaction project inspired by the Strangers Project. After hours reading anonymous thoughts there, I wanted to recreate that sense of shared emotion by asking one simple question: what feels beautiful, and what feels broken."
 quick_read: "Built and ran a public interaction piece in New York that gathered 285+ anonymous answers to one question: what feels beautiful, and what feels broken."
-cover_summary: "285+ answers in a New York public interaction: what feels beautiful, what feels broken?"
+opening_layout: paired
+cover_summary: "I asked New Yorkers what felt beautiful and what felt broken."
 category: Research · Public Art
 year: 2024
 hero_bg: "radial-gradient(ellipse at 70% 40%, #1a0d0d 0%, #0d0505 50%, #030101 100%)"
 hero_video: "5.bb/d8.mp4"
 hero_image: "5.bb/cover.jpg"
+hero_size: [1600, 896]
 hero_pos: "50% 55%"
 og_image: "assets/img/og/b-plus-b.jpg"
 meta:
@@ -22,9 +24,9 @@ meta:
   - label: Tools
     value: Vercel · Backend · Web Interface
   - label: Context
-    value: Independent public interaction
+    value: Independent public art
   - label: Watch Experience
-    value: "YouTube ↗"
+    value: "Watch the process"
     url: "https://www.youtube.com/watch?v=zUG-hui0tkw"
 highlights:
   - value: "285+"
@@ -33,27 +35,8 @@ highlights:
     label: interface build
   - value: NYC
     label: public interaction
-decisions:
-  - title: "One open question"
-    short: "It drew specific, personal answers a survey would not."
-    cost: "285+ answers can't be charted. I read them all."
-    choice: "Asked one open question instead of a structured survey"
-    why: >
-      The prompt created the opening; the artifact just recorded what people chose to share. An open question is what got answers as specific as "my grandmother at 3am" instead of "my grandmother," people writing for themselves, which is what let the piece feel like people writing for each other.
-    tradeoff: >
-      285+ free-text answers don't aggregate into anything you can chart. Reading them was the analysis; there was no faster way through it.
-  - title: "Two days building, then reading"
-    short: "The responses were the real material, so my time went there."
-    cost: "The interface never got its polish pass."
-    choice: "Spent two days on the interface and the rest of the project reading submissions"
-    why: >
-      The responses were the actual material. Once the piece could collect what people wrote, more time on the build would have been time away from the thing worth paying attention to.
-    tradeoff: >
-      The interface itself stayed intentionally minimal and has not had the polish pass the engagement it generated would justify.
 reflection: >
-  I built the interface in two days and spent the rest of the project reading what people submitted. The responses were more specific than I expected. Not "my grandmother" but "my grandmother at 3am." That specificity kept appearing across hundreds of entries: people writing for themselves but somehow writing for each other.
-
-  In public research, the prompt created the opening. The artifact recorded what people chose to share.
+  I built the interface in two days, then read every response. One person wrote “my grandmother at 3am.” I kept thinking about the time of night. A list of choices might have given me “family” and lost that detail.
 refl_bg: "5.bb/board2.2.mp4"
 # Was Shot on iPhone, now hidden from the grid. Rerouted to what that page
 # pointed at, so the handover chain stays a complete cycle over the thirteen
@@ -61,7 +44,7 @@ refl_bg: "5.bb/board2.2.mp4"
 next_project:
   title: "Illustrations"
   url: /illustrations/
-  desc: Independent illustration that informs product and spatial work.
+  desc: Thirty songs in drawings and a typeface built from musical notes.
 ---
 
 <style>
@@ -90,107 +73,42 @@ next_project:
     object-position: center center;
   }
 
-  /* Interview videos: wrapper, name tag, audio toggle */
+  /* Keep names clear of the native playback controls. */
   .interview-wrap { position: relative; }
   .interview-name {
     position: absolute;
-    bottom: 14px; left: 14px;
-    z-index: 10;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.92);
-    background: rgba(0,0,0,0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    padding: 6px 10px;
+    top: 12px; left: 12px;
+    pointer-events: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: white;
+    background: rgba(0,0,0,0.72);
+    padding: 4px 8px;
   }
-  .interview-audio {
-    position: absolute;
-    bottom: 14px; right: 14px;
-    z-index: 10;
-    width: 36px; height: 36px;
-    border: 1px solid rgba(255,255,255,0.30);
-    background: rgba(0,0,0,0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    display: flex; align-items: center; justify-content: center;
-    cursor: none;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .interview-audio:hover {
-    border-color: rgba(255,255,255,0.65);
-    background: rgba(0,0,0,0.75);
-  }
-  .interview-audio svg { width: 14px; height: 14px; fill: rgba(255,255,255,0.85); }
-  .interview-audio.is-muted .icon-sound { display: none; }
-  .interview-audio:not(.is-muted) .icon-muted { display: none; }
-
-  /* Process link bar matches cube-guy pattern */
-  .bb-process-link-bar {
-    display: flex;
-    gap: 0;
-    margin: 40px var(--gutter) 0;
-    border-top: 1px solid rgba(255,255,255,0.07);
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-  .bb-process-link-bar a {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    /* 0.42 measured 3.95:1 on an 11px link — under AA, on an interactive
-       element. --ink-3 is the tertiary step, clears AA in both themes, and is
-       one token rather than a fourth hand-picked alpha for what is the same
-       component on four different pages. */
-    color: var(--ink-3);
-    padding: 16px 0;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .bb-process-link-bar a:hover { color: rgba(255,255,255,0.88); }
-
-  /* Light mode — the bar is page-level, not over media, so white text vanishes. */
-  html[data-theme="light"] .bb-process-link-bar {
-    border-top-color: rgba(7,9,15,0.10);
-    border-bottom-color: rgba(7,9,15,0.10);
-  }
-  html[data-theme="light"] .bb-process-link-bar a { color: rgba(7,9,15,0.6); }
-  html[data-theme="light"] .bb-process-link-bar a:hover { color: #07090f; }
 </style>
 
-<!-- INSIGHT -->
-<div class="cs-intro">
-  <div class="cs-body--insight">
-    <span class="insight-label">Insight</span>
-    <p>285+ responses. 15 street interviews. A quiet thread of human thoughts, gathered in parks and on phones across New York City.</p>
-  </div>
-</div>
-
-<!-- HERO -->
+<div class="cs-section" id="case-decisions"><h2 class="cs-section-label">One question, 285+ answers</h2></div>
+<p class="cube-cap">People could write on a board in Union Square Park or leave an anonymous response online. I kept the question open so they could use their own words.</p>
 <div class="cs-bleed-full">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="auto">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata" aria-label="Responses to Broken and Beautiful">
     <source data-src="{{ site.baseurl }}/5.bb/d8.mp4" type="video/mp4" />
   </video>
 </div>
 
-<div class="cs-section" id="bb-responses"><h2 class="cs-section-label">Interview footage</h2></div>
-<p class="cube-cap">One question linked the physical stand and the website. This interview capture has no audio; more footage is in the archive.</p>
+<div class="cs-section" id="bb-responses"><h2 class="cs-section-label">Street interviews</h2></div>
+<p class="cube-cap">I interviewed 15 people in New York. These clips are silent.</p>
 <div class="cs-bleed interview-wrap">
-  <video width="1440" height="810" id="int-russell" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/bb-russell-poster.jpg">
+  <video width="1440" height="810" id="int-russell" aria-label="Silent interview with Russell" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/bb-russell-poster.jpg">
     <source data-src="{{ site.baseurl }}/5.bb/russell.mp4" type="video/mp4" />
   </video>
-  <span class="interview-name">Russell</span>
 </div>
 <details class="case-layer" id="bb-archive"><summary>Build process, response boards and more interviews</summary>
 <!-- SECTION: THE STAND -->
 <div class="cs-section">
-  <h2 class="cs-section-label">The Stand</h2>
+  <h2 class="cs-section-label">The stand</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>A Reddit thread: places to cry in NYC.</em></p>
+<p class="cube-cap cube-cap--above"><em>Where in New York can you go to cry?</em></p>
 <div class="cs-zoom">
   <div class="cs-zoom__frame">
     <img
@@ -202,7 +120,7 @@ next_project:
       decoding="async"
     />
   </div>
-  <p class="cs-zoom__label">A real r/AskNYC thread. People answered with a bridge, a cemetery and a waterfall.</p>
+  <p class="cs-zoom__label">On r/AskNYC, people suggested a bridge, a cemetery and a waterfall.</p>
 </div>
 
 <div class="cs-bleed">
@@ -227,7 +145,7 @@ next_project:
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
 
-<div class="cs-rail" tabindex="0" role="group" aria-label="Broken and Beautiful frames, scroll sideways">
+<div class="cs-rail cs-rail--boards" tabindex="0" role="group" aria-label="References and prototype, scroll sideways">
   <figure class="cs-rail-item">
   <img width="1600" height="744" src="{{ site.baseurl }}/5.bb/4.webp" alt="Space reference: what it should feel like" loading="lazy" decoding="async" />
   </figure>
@@ -241,21 +159,21 @@ next_project:
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/1.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/1.2.mp4" type="video/mp4" />
     </video>
   </div>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>A stop sign already means something. Redeployed not as a warning, but as an invitation.</em></p>
+<p class="cube-cap cube-cap--above"><em>I borrowed the shape of a stop sign to invite people to pause.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/board1.2.mp4" type="video/mp4" />
     </video>
   </div>
@@ -265,7 +183,7 @@ next_project:
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/board2.1.mp4" type="video/mp4" />
   </video>
 </div>
@@ -274,19 +192,19 @@ next_project:
   <em>Moment of truth. Union Square Park.</em>
 </p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/board2.2.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/board3.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/board4.mp4" type="video/mp4" />
     </video>
   </div>
@@ -306,47 +224,43 @@ next_project:
      Only runs of three or more convert. Two frames read as a pair and a pair
      reads better stacked; a rail with two items in it is a scrollbar with
      nothing to scroll. -->
-<div class="cs-rail" tabindex="0" role="group" aria-label="Broken and Beautiful frames, scroll sideways">
+<div class="cs-rail cs-rail--fit" tabindex="0" role="group" aria-label="People using the board, scroll sideways">
   <figure class="cs-rail-item">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
   <source data-src="{{ site.baseurl }}/5.bb/board5.mp4" type="video/mp4" />
   </video>
   </figure>
   <figure class="cs-rail-item">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
   <source data-src="{{ site.baseurl }}/5.bb/board6.mp4" type="video/mp4" />
   </video>
   </figure>
   <figure class="cs-rail-item">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
   <source data-src="{{ site.baseurl }}/5.bb/board7.mp4" type="video/mp4" />
   </video>
   </figure>
 </div>
 
-<div class="bb-process-link-bar">
-  <a href="https://www.youtube.com/watch?v=zUG-hui0tkw" target="_blank" rel="noopener">View Full Process<span class="xarrow" aria-hidden="true"></span></a>
-</div>
-
 <!-- SECTION: THE SITE -->
 <div class="cs-section">
-  <h2 class="cs-section-label">The Site</h2>
+  <h2 class="cs-section-label">The website</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>I had an idea to create an online, Reddit-like site to store stories.</em></p>
+<p class="cube-cap cube-cap--above"><em>The website let people read each other’s stories and add their own.</em></p>
 
 <div class="cs-bleed-full">
   <img width="1600" height="746" src="{{ site.baseurl }}/5.bb/branding.webp" alt="Broken and Beautiful branding" loading="lazy" decoding="async" />
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/d1.mp4" type="video/mp4" />
   </video>
 </div>
 
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/d2.mp4" type="video/mp4" />
   </video>
 </div>
@@ -362,7 +276,7 @@ next_project:
 
 <p class="cube-cap cube-cap--above"><em>Responses coming in. What felt broken, and what felt beautiful.</em></p>
 <div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/d5.mp4" type="video/mp4" />
   </video>
 </div>
@@ -372,12 +286,12 @@ next_project:
 </p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/d6.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/d6.2.mp4" type="video/mp4" />
     </video>
   </div>
@@ -386,40 +300,33 @@ next_project:
 <p class="cube-cap cube-cap--above"><em>Words people kept using, given visual shape. Not illustrating, just looking.</em></p>
 <div class="cs-grid">
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/d7.1.mp4" type="video/mp4" />
     </video>
   </div>
   <div class="cs-grid-item">
-    <video width="1440" height="810" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/d7.2.mp4" type="video/mp4" />
     </video>
   </div>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>An image of what we carry without knowing others carry it too.</em></p>
-<div class="cs-bleed">
-  <video width="1440" height="810" autoplay muted loop playsinline preload="none">
-    <source data-src="{{ site.baseurl }}/5.bb/d8.mp4" type="video/mp4" />
-  </video>
-</div>
-
 <!-- SECTION: STREET INTERVIEWS -->
 <div class="cs-section">
-  <h2 class="cs-section-label">Interviews</h2>
+  <h2 class="cs-section-label">More interviews</h2>
 </div>
 
-<p class="cube-cap cube-cap--above"><em>Fifteen strangers. One question. These captures have no audio.</em></p>
+<p class="cube-cap cube-cap--above"><em>Silent clips from the street interviews.</em></p>
 
 <div class="cs-grid">
   <div class="cs-grid-item interview-wrap">
-    <video width="1440" height="810" id="int-john" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" id="int-john" aria-label="Silent interview with John" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/john.mp4" type="video/mp4" />
     </video>
     <span class="interview-name">John</span>
   </div>
   <div class="cs-grid-item interview-wrap">
-    <video width="1440" height="810" id="int-karis" autoplay muted loop playsinline preload="none">
+    <video width="1440" height="810" id="int-karis" aria-label="Silent interview with Karis" autoplay muted loop playsinline preload="metadata">
       <source data-src="{{ site.baseurl }}/5.bb/karis.mp4" type="video/mp4" />
     </video>
     <span class="interview-name">Karis</span>
@@ -427,7 +334,7 @@ next_project:
 </div>
 
 <div class="cs-bleed interview-wrap">
-  <video width="1440" height="810" id="int-tsing" autoplay muted loop playsinline preload="none">
+  <video width="1440" height="810" id="int-tsing" aria-label="Silent interview with Tsing" autoplay muted loop playsinline preload="metadata">
     <source data-src="{{ site.baseurl }}/5.bb/tsing.mp4" type="video/mp4" />
   </video>
   <span class="interview-name">Tsing</span>

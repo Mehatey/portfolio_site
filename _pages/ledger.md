@@ -15,6 +15,7 @@ cover_summary: "Review design engineering submissions, with work, evidence and s
 category: Agentic AI · Design Systems
 year: "2026"
 hero_bg: "radial-gradient(ellipse at 45% 40%, #1b1e2c 0%, #12141d 55%, #0a0b11 100%)"
+hero_size: [2000, 1253]
 hero_image: "17.ledger/01-review.webp"
 og_image: "assets/img/og/ledger.jpg"
 hero_pos: "50% 16%"
@@ -76,23 +77,23 @@ refl_bg: "17.ledger/04-system.webp"
 next_project:
   title: "Mool"
   url: /mool/
-  desc: Folk art brought into a banking app for underserved communities in India.
+  desc: Indian folk art in a banking app.
 ---
 
 <article class="ld-case" aria-label="Ledger case study">
   <div class="ld-opening">
     <div class="ld-opening-copy">
       <header class="ld-intro">
-        <h1>Complete isn’t a quality score.</h1>
-        <dl><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
+        <h1>A low score needs a reason.</h1>
+        <dl class="case-facts"><div><dt>Role</dt><dd>Design + front end</dd></div><div><dt>Context</dt><dd>Interview concept</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl>
       </header>
-      <p class="ld-deck">Review a fictional submission, check its evidence, and decide what needs a reason.</p>
-      <p class="ld-disclaimer" id="ld-proof-note">Fictional review. Evidence detection is illustrative; changes are not saved.</p>
+      <p class="ld-deck">Choose Hold in Ledger, then explain Maya’s low score to enable submission.</p>
+      <p class="ld-disclaimer" id="ld-proof-note">Fictional submission. Evidence checks are simulated. Changes aren’t saved.</p>
     </div>
     <button class="ld-preview-trigger" type="button" data-ledger-open-proof aria-controls="ledger-review-proof" aria-expanded="false" aria-label="Try the interactive Ledger review">
       <picture>
-        <source media="(min-width: 600px)" srcset="{{ site.baseurl }}/17.ledger/00-review-desktop.webp">
-        <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Ledger review showing a live submission, its evidence, completeness and scorecard together" decoding="async">
+        <source media="(min-width: 600px)" srcset="{{ site.baseurl }}/17.ledger/00-review-vantage.webp">
+        <img class="ld-preview" src="{{ site.baseurl }}/assets/img/ledger/evidence-gate-poster.png" width="390" height="600" alt="Fictional Ledger review of Maya Chen’s Vantage submission, with evidence and scorecard" decoding="async">
       </picture>
       <span class="ld-preview-cue" aria-hidden="true">↓</span>
     </button>
@@ -116,8 +117,8 @@ next_project:
 {% include cs_table.html %}
 
 <div class="cs-section" id="ledger-review"><h2 class="cs-section-label">Completeness and quality</h2></div>
-<p class="cube-cap cube-cap--above">Try completeness and anchored scoring. This is a working interface concept with fictional candidates; evidence detection is illustrated, not computed.</p>
-{% include cs_decision_archive.html %}
+<p class="cube-cap cube-cap--above">Fictional candidates; evidence detection is illustrated, not computed.</p>
+{% include ledger_decision_archive.html %}
 
 <div class="cs-section"><span class="cs-section-label">Problem</span></div>
 

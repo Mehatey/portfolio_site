@@ -163,64 +163,18 @@
         }
       }
 
-      /* Entry stagger. Each block rises through its own blur, so the page
-         assembles rather than snapping in. Pure CSS — no layout thrash. */
-      /* This used to read `.contact-copy > *, .contact-meta`, and .contact-copy
-         is not in the markup — the wrappers are .c-corner, and the only
-         near-match in the document is the .contact-copybtn button. So of the
-         seven elements this stagger was written for, exactly one ever moved:
-         the footer trivia row, at the end of its own 760ms delay. Verified at
-         runtime, not read off the sheet — one element on the page computed an
-         animation-name of contactRise, and it was FOOTER.contact-meta.
-
-         Forty lines of entry motion, a reduced-motion guard around it, and a
-         comment promising the page "assembles rather than snapping in", on a
-         page that snapped in flat. Every delay target below existed and was
-         unique the whole time; only the shorthand that carries the animation
-         was pointed at nothing.
-
-         So the animation now rides the same named elements the delays do,
-         rather than a parent-child relationship a rename can quietly sever.
-         The list is longer to read and cannot be orphaned by markup drift. */
-      .contact-status,
-      .c-corner h1,
-      .contact-intro,
-      .contact-primary,
-      .contact-links,
-      .contact-hint,
-      .contact-meta {
-        animation: contactRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      /* The contact details must be readable on the first frame. Keep
+         animation on the desk and controls, outside the reading path. */
+      html:not(.is-theme-wipe)::view-transition-old(root) {
+        animation: none;
+        opacity: 0;
       }
-      .contact-status {
-        animation-delay: 90ms;
+      html:not(.is-theme-wipe)::view-transition-new(root) {
+        animation: none;
       }
-      .c-corner h1 {
-        animation-delay: 190ms;
-      }
-      .contact-intro {
-        animation-delay: 320ms;
-      }
-      .contact-primary {
-        animation-delay: 430ms;
-      }
-      .contact-links {
-        animation-delay: 530ms;
-      }
-      .contact-meta {
-        animation-delay: 760ms;
-      }
-
-      @keyframes contactRise {
-        from {
-          opacity: 0;
-          transform: translateY(16px);
-          filter: blur(7px);
-        }
-        to {
-          opacity: 1;
-          transform: none;
-          filter: blur(0);
-        }
+      .contact-copybtn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
       }
 
       /* ── THE STATUS IS A LINE OF TYPE AGAIN ───────────────────────────
@@ -517,13 +471,6 @@
         pointer-events: none;
       }
 
-      /* `animation: none` is not decoration here, it is the fix. The entry
-         stagger runs with `both`, so contactRise's final keyframe keeps
-         writing opacity: 1 onto every child of .contact-copy forever —
-         animation fill outranks any rule in the cascade. Setting opacity: 0
-         alone measured 1.000 after retirement. Dropping the finished
-         animation hands the property back to the cascade, and the 620ms
-         transition then has something to travel. */
       .contact-hint.is-retired {
         animation: none;
         opacity: 0;
@@ -1245,17 +1192,6 @@
         .contact-copybtn {
           transition-duration: 1ms !important;
         }
-        /* Same dead selector as the stagger it guards. It cost nothing while
-           the animation was also pointed at nothing; now that the stagger
-           actually runs, this list has to match it or reduced-motion users
-           would be the only people who ever received the motion. */
-        .contact-status,
-        .c-corner h1,
-        .contact-intro,
-        .contact-primary,
-        .contact-links,
-        .contact-hint,
-        .contact-meta,
         .contact-status::before {
           animation: none !important;
           opacity: 1 !important;
@@ -2326,7 +2262,6 @@
           display: none !important;
         }
         html[data-theme="dark"] .contact-shell > .contact-desk {
-          height: 300px !important;
           -webkit-mask-image: none !important;
           mask-image: none !important;
         }
@@ -2338,7 +2273,7 @@
         min-height: 100svh;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto auto;
+        grid-template-rows: repeat(6, auto);
         justify-items: center;
         align-content: start;
         gap: clamp(8px, 1.5vh, 16px);
@@ -2390,8 +2325,22 @@
         margin: 0;
         text-align: center;
       }
-      .contact-shell .contact-links {
+      /* Reserve one line for copy recovery. A successful copy already has a checkmark. */
+      #contact-copy-status {
         grid-row: 5;
+        margin: 0;
+        min-height: 1.4em;
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+        color: inherit;
+        z-index: 4;
+      }
+      #contact-copy-status:not(.copy-failed) {
+        clip-path: inset(50%);
+      }
+      .contact-shell .contact-links {
+        grid-row: 6;
         display: flex;
         flex-direction: row;
         justify-content: center;
@@ -2399,7 +2348,7 @@
         flex-wrap: wrap;
         gap: clamp(18px, 2.5vw, 38px) !important;
         width: auto;
-        margin: 6px 0 0;
+        margin: 0;
       }
       .contact-shell .contact-links a {
         min-height: 36px;
@@ -2578,12 +2527,7 @@
             </button>
           </span>
         </p>
-        <p
-          id="contact-copy-status"
-          role="status"
-          aria-atomic="true"
-          style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap"
-        ></p>
+        <p id="contact-copy-status" role="status" aria-atomic="true"></p>
       </div>
 
       <div class="c-corner c-corner--tr">
@@ -2794,10 +2738,13 @@
 
         // Copy to clipboard, with the button itself carrying the confirmation
         // so nothing has to pop in and shift the layout.
+        let copyAttempt = 0;
+        let clearFeedback;
         document.querySelectorAll(".contact-copybtn").forEach((btn) => {
           const label = btn.getAttribute("aria-label");
-          let reset = 0;
           btn.addEventListener("click", async () => {
+            const attempt = ++copyAttempt;
+            clearFeedback?.();
             const status = document.getElementById("contact-copy-status");
             status.textContent = "";
             const value = btn.getAttribute("data-copy") || "";
@@ -2806,23 +2753,31 @@
               await navigator.clipboard.writeText(value);
               ok = true;
             } catch (_) {
+              if (attempt !== copyAttempt) return;
+              const ta = document.createElement("textarea");
+              const restoreFocus = document.activeElement === btn;
               try {
-                const ta = document.createElement("textarea");
                 ta.value = value;
                 ta.setAttribute("readonly", "");
                 ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
                 document.body.appendChild(ta);
                 ta.select();
                 ok = document.execCommand("copy");
-                document.body.removeChild(ta);
               } catch (__) {
                 ok = false;
+              } finally {
+                ta.remove();
+                if (restoreFocus) btn.focus({ preventScroll: true });
               }
             }
-            const kind = btn.getAttribute("data-copy").includes("@") ? "Email address" : "Phone number";
-            btn.setAttribute("aria-label", ok ? kind + " copied" : "Copy failed. Select " + kind.toLowerCase() + " manually.");
-            btn.title = ok ? kind + " copied" : "Copy failed. Select manually";
-            status.textContent = ok ? kind + " copied to clipboard." : "Copy failed. Select the " + kind.toLowerCase() + " to copy it manually.";
+            if (attempt !== copyAttempt) return;
+            const email = value.includes("@");
+            const kind = email ? "Email address" : "Phone number";
+            const recovery = email ? "Copy failed. Use the email link above." : "Copy failed. Use the phone link above.";
+            status.classList.toggle("copy-failed", !ok);
+            status.textContent = ok ? kind + " copied to clipboard." : recovery;
+            btn.setAttribute("aria-label", ok ? kind + " copied" : label);
+            btn.title = ok ? kind + " copied" : recovery;
             btn.classList.toggle("is-done", ok);
             if (ok && btn.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
               btn.animate([{ transform: "scale(0.9)" }, { transform: "scale(1)" }], {
@@ -2830,12 +2785,16 @@
                 easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               });
             }
-            clearTimeout(reset);
-            reset = setTimeout(() => {
+            clearFeedback = () => {
+              clearTimeout(reset);
               btn.setAttribute("aria-label", label);
               btn.title = label;
               btn.classList.remove("is-done");
-            }, 2000);
+              status.classList.remove("copy-failed");
+              status.textContent = "";
+              clearFeedback = null;
+            };
+            const reset = setTimeout(clearFeedback, ok ? 2000 : 8000);
           });
         });
         desk.addEventListener("keydown", (event) => {
