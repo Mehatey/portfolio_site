@@ -43,6 +43,12 @@ next_project:
   desc: Who sorts a wrapper the model can’t identify?
 ---
 
+<style>
+  /* Keep the boards anchored while the recordings above them load. */
+  .proj-body .marriott-media { content-visibility: visible; }
+  .proj-body .marriott-media video { width: 100%; height: auto; }
+</style>
+
 <div class="cs-section">
   <h2 class="cs-section-label">Front desk dashboard</h2>
 </div>
@@ -55,24 +61,22 @@ next_project:
 
 <p class="cube-cap cube-cap--above" id="case-decisions">Staff had to switch tools during a shift. I kept room status beside arrivals and moved secondary metrics into detail views.</p>
 
-<div class="cs-bleed"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight-poster.jpg" aria-label="The dashboard, screen recorded"><source data-src="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight.mp4" type="video/mp4" /></video></div>
+<div class="cs-bleed marriott-media"><video width="1124" height="786" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight-poster.jpg" aria-label="The dashboard, screen recorded"><source data-src="{{ site.baseurl }}/assets/img/marriott/09-dashboard-rec-tight.mp4" type="video/mp4" /></video></div>
 
-<div class="cs-grid cs-grid--fit cs-stack">
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/04-overview-poster.jpg" aria-label="Operational overview metrics"><source data-src="{{ site.baseurl }}/assets/img/marriott/04-overview.mp4" type="video/mp4" /></video></div>
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/05-flow-poster.jpg" aria-label="Peak reservation flow and cases"><source data-src="{{ site.baseurl }}/assets/img/marriott/05-flow.mp4" type="video/mp4" /></video></div>
+<div class="cs-grid cs-grid--fit cs-stack marriott-media">
+  <div class="cs-grid-item"><video width="1200" height="674" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/04-overview-poster.jpg" aria-label="Operational overview metrics"><source data-src="{{ site.baseurl }}/assets/img/marriott/04-overview.mp4" type="video/mp4" /></video></div>
+  <div class="cs-grid-item"><video width="1100" height="618" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/05-flow-poster.jpg" aria-label="Peak reservation flow and cases"><source data-src="{{ site.baseurl }}/assets/img/marriott/05-flow.mp4" type="video/mp4" /></video></div>
 </div>
 
-<p class="cube-cap cube-cap--above">The handoff board maps each control to a requirement.</p>
-
 {% include cs_board.html src="assets/img/marriott/03-spec.webp" w="1535" h="2000" bg="#eaeaea"
-  alt="Annotated dashboard specification"
-  views="Arrivals and departures:138,420,690,400|Rooms:138,850,690,300|Cases:590,1030,240,400|Interactions:1010,1140,525,820" %}
-
-<p class="cube-cap cube-cap--above">The notification spec shows when a banner appears and what staff can review in the panel.</p>
+  name="dashboard spec" alt="Front desk dashboard"
+  views="Shift:138,420,690,400|Rooms:138,850,690,300|Cases:590,1030,240,400|Actions:1010,1140,525,820"
+  notes="Staff can see how many arrivals and departures remain.|Room counts show what’s available to sell and what needs attention.|Of 50 open cases, 9 are overdue, 16 are due soon and 25 are due later.|Each arrow opens the matching reservation list.|The handoff maps dashboard controls to staff actions." %}
 
 {% include cs_board.html src="assets/img/marriott/10-notifspec.webp" w="2000" h="1929" bg="#1c1c1c"
-  alt="Annotated notifications specification: banner, bell icon, panel states, key functionality and user interaction"
-  views="Banners:40,200,690,500|Banner rules:775,140,1180,570|Panel:365,835,605,960|Panel behaviour:1010,898,920,920" %}
+  name="notification spec" alt="Front desk notifications"
+  views="Alerts:40,200,690,500|Timing:775,140,1180,570|Inbox:365,835,605,960|Filters:1010,898,920,920"
+  notes="Banners show one event or a count of several alerts.|Banners show up to two lines and disappear after 3.5 seconds.|Staff can find missed alerts in the panel, newest first.|Staff can narrow a search to unread alerts.|Staff can revisit a brief alert in the notification panel." %}
 
 <div class="cs-section">
   <h2 class="cs-section-label">Enrolment</h2>
@@ -80,14 +84,15 @@ next_project:
 
 <p class="cube-cap cube-cap--above">Associates can explain Bonvoy tiers and benefits to a guest as they sign them up.</p>
 
-<div class="cs-grid cs-grid--fit cs-stack">
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/06-enroll-poster.jpg" aria-label="Bonvoy loyalty enrolment carousel"><source data-src="{{ site.baseurl }}/assets/img/marriott/06-enroll.mp4" type="video/mp4" /></video></div>
-  <div class="cs-grid-item"><video autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/08-enrollmodal-poster.jpg" aria-label="Enroll new member modal"><source data-src="{{ site.baseurl }}/assets/img/marriott/08-enrollmodal.mp4" type="video/mp4" /></video></div>
+<div class="cs-grid cs-grid--fit cs-stack marriott-media">
+  <div class="cs-grid-item"><video width="1100" height="618" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/bonvoy-tiers.jpg" aria-label="Comparing Bonvoy tiers and benefits"><source data-src="{{ site.baseurl }}/assets/img/marriott/08-enrollmodal.mp4" type="video/mp4" /></video></div>
+  <div class="cs-grid-item"><video width="1100" height="618" autoplay muted loop playsinline preload="none" poster="{{ site.baseurl }}/assets/img/marriott/bonvoy-form.jpg" aria-label="Enrolling a new Bonvoy member at the front desk"><source data-src="{{ site.baseurl }}/assets/img/marriott/06-enroll.mp4" type="video/mp4" /></video></div>
 </div>
 
 {% include cs_board.html src="assets/img/marriott/07-enrollspec.webp" w="1999" h="1186" bg="#161616"
-  alt="Loyalty enrolment key functionality"
-  views="Cards and tabs:330,250,1060,420|Benefits and sign up:330,620,1060,430|Notes:1475,150,480,920" %}
+  name="enrolment spec" alt="Bonvoy enrolment"
+  views="Tiers:330,250,1060,420|Benefits:330,620,1060,430|Sign up:1475,150,480,920"
+  notes="Choosing a tier brings its membership card into view.|Staff can review benefits while keeping the enrolment button in reach.|Staff must complete every field before enrolling a guest.|A guest can compare tiers and join Bonvoy at the front desk." %}
 
 <div class="cs-section">
   <h2 class="cs-section-label">Across devices</h2>

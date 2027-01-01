@@ -72,19 +72,21 @@ next_project:
 <div class="cs-section">
   <h2 class="cs-section-label">The problem</h2>
 </div>
-<p class="cube-cap cube-cap--above">Patients had to sort through service names to find a booking link. Teams wanted to promote virtual visits, labs and preventive care while directing patients to clinics with capacity.</p>
+<p class="cube-cap cube-cap--above">Patients had to sort through service names to find a booking link. Teams wanted to direct patients to clinics with capacity.</p>
 {% include cs_board.html src="assets/img/fairview/03-audit-fixed.webp" w="1400" h="1188" bg="#ffffff"
-  alt="Annotated heuristic audit of the existing site"
-  views="A misleading button:850,340,520,170|Walls of text:35,380,780,370|Buried booking:420,740,960,200" %}
+  name="site audit" alt="Audit of the original care page"
+  views="Emergency:850,340,520,170|Text:35,380,780,370|Booking:420,740,960,200"
+  notes="The Emergency Care button opened a page with no next step.|Long descriptions made the link to treatable conditions easy to miss.|Both booking links led to the same list of providers.|Booking links sat below long descriptions of urgent care options." %}
 <p class="cube-cap cube-cap--above">MyChart handled scheduling. We had just over two sprints and no access to patients for interviews or testing.</p>
 
 <div class="cs-section">
   <h2 class="cs-section-label">The route we dropped</h2>
 </div>
-<p class="cube-cap cube-cap--above">My first flow asked patients to choose online or in person before they knew what was available. I mapped the alternatives with the team, designed the screens and checked the build.</p>
+<p class="cube-cap cube-cap--above">I mapped the options with the team, designed the screens and checked the build.</p>
 {% include cs_board.html src="assets/img/fairview/flow-get-care-1.webp" w="1999" h="984" bg="#ffffff"
-  alt="Get Care Flow 1: care type medium, online or in-person, up front"
-  views="Online or in person:150,360,780,360|Urgent and emergency:660,180,760,420|Pros and cons:1400,220,420,570" %}
+  name="early care flow" alt="First care flow, later discarded"
+  views="Format:150,360,780,360|Urgency:660,180,760,420|Tradeoffs:1400,220,420,570"
+  notes="Patients had to choose online or in person before seeing the options.|The urgent care branch offered clinics, virtual care and eVisits.|Grouping by format shortened the list but risked extra clicks.|We switched to asking when patients needed care." %}
 
 </details>
 <div class="cs-section" id="care-shipped">
